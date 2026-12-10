@@ -75,18 +75,18 @@ func b3EmitCompoundPairs(tls *_Stack, context uintptr, compoundShapeId int32, ot
 	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b5, c, center, compoundShape, compoundTransform, extent, localAABB, m2, newSize, oldSize, otherAABB, otherProxyKey, otherShape, out, out1, out2, r, rv, startCount, t11, t12, t21, t22, t3, t31, view, world, xw, xx, xy, xz, yw, yy, yz, zw, zz, v1, v100, v102, v103, v104, v106, v107, v109, v11, v110, v111, v113, v114, v115, v117, v118, v119, v12, v121, v122, v124, v125, v126, v128, v129, v13, v130, v132, v133, v135, v136, v138, v139, v140, v142, v143, v144, v146, v147, v148, v15, v150, v151, v152, v154, v155, v156, v158, v16, v160, v161, v17, v18, v19, v2, v21, v22, v23, v24, v26, v27, v28, v3, v30, v32, v33, v34, v35, v37, v38, v4, v40, v42, v43, v44, v45, v47, v48, v49, v5, v51, v52, v53, v55, v56, v57, v58, v59, v60, v62, v63, v64, v65, v67, v68, v69, v7, v71, v73, v74, v75, v76, v78, v8, v80, v81, v82, v84, v85, v87, v88, v89, v9, v91, v92, v94, v95, v96, v98, v99
 	world = (*b3PairContext)(unsafe.Pointer(context)).World
 	if v1 = !!(0 <= compoundShapeId && compoundShapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+4782, __ccgo_ts+4517, int32FromInt32(226))
+		b3InternalAssert(tls, __ccgo_ts+4557, __ccgo_ts+4292, int32FromInt32(227))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	compoundShape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(compoundShapeId)*208
 	if v2 = !!(0 <= otherShapeId && otherShapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+4856, __ccgo_ts+4517, int32FromInt32(227))
+		b3InternalAssert(tls, __ccgo_ts+4631, __ccgo_ts+4292, int32FromInt32(228))
 	}
 	_ = v2 || bool(int32FromInt32(0) != 0)
 	otherShape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(otherShapeId)*208
 	otherProxyKey = (*b3Shape)(unsafe.Pointer(otherShape)).ProxyKey
 	if v3 = !!(otherProxyKey != -int32FromInt32(1)); !v3 {
-		b3InternalAssert(tls, __ccgo_ts+4924, __ccgo_ts+4517, int32FromInt32(230))
+		b3InternalAssert(tls, __ccgo_ts+4699, __ccgo_ts+4292, int32FromInt32(231))
 	}
 	_ = v3 || bool(int32FromInt32(0) != 0)
 	v4 = world + 536 + uintptr(otherProxyKey&int32FromInt32(3))*80
@@ -462,7 +462,7 @@ _159:
 	localAABB = v158
 	*(*b3CompoundPairContext)(unsafe.Add(nil, bp)) = b3CompoundPairContext{
 		PairContext:     context,
-		PairSet:         world + 536 + 244,
+		PairSet:         world + 536 + 248,
 		CompoundShapeId: compoundShapeId,
 		OtherShapeId:    otherShapeId,
 	}
@@ -500,7 +500,7 @@ func b3GetCompoundCapsule(tls *_Stack, compound uintptr, index int32) (r Compoun
 	var v1 bool
 	_, _, _ = capsules, result, v1
 	if v1 = !!(0 <= index && index < (*CompoundData)(unsafe.Pointer(compound)).CapsuleCount && (*CompoundData)(unsafe.Pointer(compound)).CapsuleOffset > 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+5247, __ccgo_ts+5323, int32FromInt32(67))
+		b3InternalAssert(tls, __ccgo_ts+5000, __ccgo_ts+5076, int32FromInt32(67))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	result = CompoundCapsule{}
@@ -517,7 +517,7 @@ func b3GetCompoundSphere(tls *_Stack, compound uintptr, index int32) (r Compound
 	var v1 bool
 	_, _, _ = result, spheres, v1
 	if v1 = !!(0 <= index && index < (*CompoundData)(unsafe.Pointer(compound)).SphereCount && (*CompoundData)(unsafe.Pointer(compound)).SphereOffset > 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+5657, __ccgo_ts+5323, int32FromInt32(121))
+		b3InternalAssert(tls, __ccgo_ts+5410, __ccgo_ts+5076, int32FromInt32(121))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	result = CompoundSphere{}
@@ -537,7 +537,7 @@ func b3GetCompoundChild(tls *_Stack, compound uintptr, childIndex int32) (r cChi
 	// Capsule?
 	if 0 <= childIndex && childIndex < (*CompoundData)(unsafe.Pointer(compound)).CapsuleCount {
 		if v1 = !!((*CompoundData)(unsafe.Pointer(compound)).CapsuleOffset > int32FromInt32(0)); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+5731, __ccgo_ts+5323, int32FromInt32(138))
+			b3InternalAssert(tls, __ccgo_ts+5484, __ccgo_ts+5076, int32FromInt32(138))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		capsules = uintptr(int32(compound) + (*CompoundData)(unsafe.Pointer(compound)).CapsuleOffset)
@@ -557,7 +557,7 @@ func b3GetCompoundChild(tls *_Stack, compound uintptr, childIndex int32) (r cChi
 	// Hull?
 	if 0 <= childIndex && childIndex < (*CompoundData)(unsafe.Pointer(compound)).HullCount {
 		if v1 = !!((*CompoundData)(unsafe.Pointer(compound)).HullOffset > int32FromInt32(0)); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+5759, __ccgo_ts+5323, int32FromInt32(153))
+			b3InternalAssert(tls, __ccgo_ts+5512, __ccgo_ts+5076, int32FromInt32(153))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		hullInstances = uintptr(int32(compound) + (*CompoundData)(unsafe.Pointer(compound)).HullOffset)
@@ -603,12 +603,12 @@ func b3GetCompoundChild(tls *_Stack, compound uintptr, childIndex int32) (r cChi
 	}
 	childIndex = childIndex - (*CompoundData)(unsafe.Pointer(compound)).MeshCount
 	if v1 = !!(0 <= childIndex && childIndex < (*CompoundData)(unsafe.Pointer(compound)).SphereCount); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+5784, __ccgo_ts+5323, int32FromInt32(185))
+		b3InternalAssert(tls, __ccgo_ts+5537, __ccgo_ts+5076, int32FromInt32(185))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	// Sphere?
 	if v1 = !!((*CompoundData)(unsafe.Pointer(compound)).SphereOffset > int32FromInt32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+5838, __ccgo_ts+5323, int32FromInt32(189))
+		b3InternalAssert(tls, __ccgo_ts+5591, __ccgo_ts+5076, int32FromInt32(189))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	spheres = uintptr(int32(compound) + (*CompoundData)(unsafe.Pointer(compound)).SphereOffset)
@@ -666,7 +666,7 @@ func b3CreateCompound(tls *_Stack, def uintptr) (r uintptr) {
 	shapeCount = convexCount + (*CompoundDef)(unsafe.Pointer(def)).meshCount
 	if shapeCount >= int32FromInt32(1)<<(int32FromInt32(64)-int32FromInt32(2)*int32FromInt32(_B3_SHAPE_POWER)) {
 		if v1 = bool(!!(int32FromInt32(false1) != 0)); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+5323, int32FromInt32(271))
+			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+5076, int32FromInt32(271))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		return uintptrFromInt32(0)
@@ -690,7 +690,7 @@ func b3CreateCompound(tls *_Stack, def uintptr) (r uintptr) {
 			break
 		}
 		if v1 = !!((*(*cCompoundMeshDef)(unsafe.Add(nil, (*CompoundDef)(unsafe.Pointer(def)).meshes+uintptr(i)*52))).MaterialCount > int32FromInt32(0)); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+5929, __ccgo_ts+5323, int32FromInt32(293))
+			b3InternalAssert(tls, __ccgo_ts+5682, __ccgo_ts+5076, int32FromInt32(293))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		materialCapacity = materialCapacity + (*(*cCompoundMeshDef)(unsafe.Add(nil, (*CompoundDef)(unsafe.Pointer(def)).meshes+uintptr(i)*52))).MaterialCount
@@ -2406,7 +2406,7 @@ _12:
 			childIndex = childIndex + int32(1)
 			// No effort to share mesh materials. It would be easier to do if the number of materials was limited.
 			if v1 = !!((*MeshData)(unsafe.Pointer(meshData)).MaterialCount == (*cCompoundMeshDef)(unsafe.Pointer(meshDef)).MaterialCount); !v1 {
-				b3InternalAssert(tls, __ccgo_ts+5962, __ccgo_ts+5323, int32FromInt32(408))
+				b3InternalAssert(tls, __ccgo_ts+5715, __ccgo_ts+5076, int32FromInt32(408))
 			}
 			_ = v1 || bool(int32FromInt32(0) != 0)
 			meshMaterialStart = meshMaterialCursor
@@ -4003,15 +4003,15 @@ _12:
 		i4 = i4 + 1
 	}
 	if v1 = !!(materialCount <= materialCapacity); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+6012, __ccgo_ts+5323, int32FromInt32(485))
+		b3InternalAssert(tls, __ccgo_ts+5765, __ccgo_ts+5076, int32FromInt32(485))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	if v1 = !!(materialCount <= int32FromInt32(_UINT16_MAX1)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+6046, __ccgo_ts+5323, int32FromInt32(486))
+		b3InternalAssert(tls, __ccgo_ts+5799, __ccgo_ts+5076, int32FromInt32(486))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	if v1 = !!((*(*b3DynamicTree)(unsafe.Add(nil, bp+72))).ProxyCount > int32FromInt32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+6074, __ccgo_ts+5323, int32FromInt32(487))
+		b3InternalAssert(tls, __ccgo_ts+5827, __ccgo_ts+5076, int32FromInt32(487))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	b3DynamicTree_Rebuild(tls, bp+72, boolUint8(true1 != 0))
@@ -4099,7 +4099,7 @@ _1012:
 	byteCount = byteCount + v6
 	compound = b3Alloc(tls, byteCount)
 	memset(tls, compound, 0, byteCount)
-	(*CompoundData)(unsafe.Pointer(compound)).Version = uint64FromUint64(0x9E4B17D3A25C68F1) ^ uint64FromUint64(0xAAAB9A00F1A8AAF7) ^ uint64FromUint64(0x6B1E39D4A87C25F3)
+	(*CompoundData)(unsafe.Pointer(compound)).Version = uint64FromUint64(0x9E4B17D3A25C68F1) ^ uint64FromUint64(0x24AA0BF74682501D) ^ uint64FromUint64(0x6B1E39D4A87C25F3)
 	(*CompoundData)(unsafe.Pointer(compound)).ByteCount = int32FromUint32(byteCount)
 	(*CompoundData)(unsafe.Pointer(compound)).NodeOffset = nodeOffset
 	(*CompoundData)(unsafe.Pointer(compound)).Bounds = b3DynamicTree_GetRootBounds(tls, bp+72)
@@ -4120,7 +4120,7 @@ _1012:
 	memcpy(tls, nodes, (*(*b3DynamicTree)(unsafe.Add(nil, bp+72))).Nodes, uint32(uint32FromInt32((*(*b3DynamicTree)(unsafe.Add(nil, bp+72))).NodeEnd)*uint32(32)))
 	// Materials
 	if v1 = !!(materialCount > int32FromInt32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+6094, __ccgo_ts+5323, int32FromInt32(563))
+		b3InternalAssert(tls, __ccgo_ts+5847, __ccgo_ts+5076, int32FromInt32(563))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	destinationMaterials = uintptr(int32(compound) + (*CompoundData)(unsafe.Pointer(compound)).MaterialOffset)
@@ -4130,7 +4130,7 @@ _1012:
 	// Capsules
 	if (*CompoundDef)(unsafe.Pointer(def)).capsuleCount > 0 {
 		if v1 = !!((*CompoundData)(unsafe.Pointer(compound)).CapsuleOffset > int32FromInt32(0)); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+5731, __ccgo_ts+5323, int32FromInt32(573))
+			b3InternalAssert(tls, __ccgo_ts+5484, __ccgo_ts+5076, int32FromInt32(573))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		capsules = uintptr(int32(compound) + (*CompoundData)(unsafe.Pointer(compound)).CapsuleOffset)
@@ -4145,7 +4145,7 @@ _1012:
 		// Fix up offsets
 		sharedIndex = int32FromUint32((*(*b3HullInstance)(unsafe.Add(nil, hullInstances+uintptr(i7)*36))).HullOffset)
 		if v1 = !!(0 <= sharedIndex && sharedIndex < sharedHullCount); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+6112, __ccgo_ts+5323, int32FromInt32(583))
+			b3InternalAssert(tls, __ccgo_ts+5865, __ccgo_ts+5076, int32FromInt32(583))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		(*(*b3HullInstance)(unsafe.Add(nil, hullInstances+uintptr(i7)*36))).HullOffset = uint32FromInt32((*(*b3SharedHull)(unsafe.Add(nil, sharedHulls+uintptr(sharedIndex)*8))).HullOffset)
@@ -4154,8 +4154,10 @@ _1012:
 		;
 		i7 = i7 + 1
 	}
-	destinationHullInstances = uintptr(int32(compound) + hullArrayOffset)
-	memcpy(tls, destinationHullInstances, hullInstances, uint32(uint32FromInt32(hullCount)*uint32(36)))
+	if hullCount > 0 {
+		destinationHullInstances = uintptr(int32(compound) + hullArrayOffset)
+		memcpy(tls, destinationHullInstances, hullInstances, uint32(uint32FromInt32(hullCount)*uint32(36)))
+	}
 	i8 = 0
 	for {
 		if !(i8 < sharedHullCount) {
@@ -4179,7 +4181,7 @@ _1012:
 		// Fix up offsets
 		sharedIndex1 = int32FromUint32((*(*b3MeshInstance)(unsafe.Add(nil, meshInstances+uintptr(i9)*52))).MeshOffset)
 		if v1 = !!(0 <= sharedIndex1 && sharedIndex1 < sharedMeshCount); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+6162, __ccgo_ts+5323, int32FromInt32(604))
+			b3InternalAssert(tls, __ccgo_ts+5915, __ccgo_ts+5076, int32FromInt32(607))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		(*(*b3MeshInstance)(unsafe.Add(nil, meshInstances+uintptr(i9)*52))).MeshOffset = uint32FromInt32((*(*b3SharedMesh)(unsafe.Add(nil, sharedMeshes+uintptr(sharedIndex1)*8))).MeshOffset)
@@ -4190,8 +4192,10 @@ _1012:
 		;
 		i9 = i9 + 1
 	}
-	destinationMeshInstances = uintptr(int32(compound) + meshArrayOffset)
-	memcpy(tls, destinationMeshInstances, meshInstances, uint32(uint32FromInt32(meshCount)*uint32(52)))
+	if meshCount > 0 {
+		destinationMeshInstances = uintptr(int32(compound) + meshArrayOffset)
+		memcpy(tls, destinationMeshInstances, meshInstances, uint32(uint32FromInt32(meshCount)*uint32(52)))
+	}
 	if meshMaterialTotal > 0 {
 		destinationMeshMaterials = uintptr(int32(compound) + meshMaterialMapOffset)
 		memcpy(tls, destinationMeshMaterials, meshMaterialStaging, uint32(uint32FromInt32(meshMaterialTotal)*uint32(2)))
@@ -4213,7 +4217,7 @@ _1012:
 	// Spheres
 	if (*CompoundDef)(unsafe.Pointer(def)).sphereCount > 0 {
 		if v1 = !!((*CompoundData)(unsafe.Pointer(compound)).SphereOffset > int32FromInt32(0)); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+5838, __ccgo_ts+5323, int32FromInt32(632))
+			b3InternalAssert(tls, __ccgo_ts+5591, __ccgo_ts+5076, int32FromInt32(638))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		spheres = uintptr(int32(compound) + (*CompoundData)(unsafe.Pointer(compound)).SphereOffset)
@@ -4262,7 +4266,7 @@ func b3ValidateCompound(tls *_Stack, bytes uintptr, byteCount int32) (r uintptr)
 		return uintptrFromInt32(0)
 	}
 	compound = bytes
-	if (*CompoundData)(unsafe.Pointer(compound)).Version != uint64FromUint64(0x9E4B17D3A25C68F1)^uint64FromUint64(0xAAAB9A00F1A8AAF7)^uint64FromUint64(0x6B1E39D4A87C25F3) {
+	if (*CompoundData)(unsafe.Pointer(compound)).Version != uint64FromUint64(0x9E4B17D3A25C68F1)^uint64FromUint64(0x24AA0BF74682501D)^uint64FromUint64(0x6B1E39D4A87C25F3) {
 		return uintptrFromInt32(0)
 	}
 	if (*CompoundData)(unsafe.Pointer(compound)).ByteCount != byteCount {
@@ -4307,7 +4311,7 @@ func b3CompoundOverlapCallback(tls *_Stack, proxyId int32, userData uint64, cont
 		overlap = b3OverlapSphere(tls, bp, (*(*cChildShape)(unsafe.Add(nil, bp))).Transform, overlapContext+4)
 	default:
 		if v1 = bool(!!(int32FromInt32(false1) != 0)); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+5323, int32FromInt32(734))
+			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+5076, int32FromInt32(740))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		break
@@ -4338,7 +4342,7 @@ func b3OverlapCompound(tls *_Stack, shape uintptr, shapeTransform Transform, pro
 	var _ /* view at bp+1560 */ b3TreeView
 	_, _, _, _, _ = aabb, view, v1, v2, v3
 	if v1 = !!(0 < (*cShapeProxy)(unsafe.Pointer(proxy)).Count && (*cShapeProxy)(unsafe.Pointer(proxy)).Count <= int32(_B3_MAX_HULL_VERTICES)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+6212, __ccgo_ts+5323, int32FromInt32(754))
+		b3InternalAssert(tls, __ccgo_ts+5965, __ccgo_ts+5076, int32FromInt32(760))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	*(*b3CompoundOverlapContext)(unsafe.Add(nil, bp+1536)) = b3CompoundOverlapContext{
@@ -4495,7 +4499,7 @@ _46:
 	case int32(b3_meshShape):
 		output = b3RayCastMesh(tls, bp, bp+68)
 		if v52 = !!(0 <= output.MaterialIndex && output.MaterialIndex < (*(*cChildShape)(unsafe.Add(nil, bp))).MaterialCount); !v52 {
-			b3InternalAssert(tls, __ccgo_ts+6273, __ccgo_ts+5323, int32FromInt32(814))
+			b3InternalAssert(tls, __ccgo_ts+6026, __ccgo_ts+5076, int32FromInt32(820))
 		}
 		_ = v52 || bool(int32FromInt32(0) != 0)
 		output.MaterialIndex = int32FromUint16(*(*uint16_t)(unsafe.Add(nil, (*(*cChildShape)(unsafe.Add(nil, bp))).MaterialIndices+uintptr(output.MaterialIndex)*2)))
@@ -4504,7 +4508,7 @@ _46:
 		output.MaterialIndex = int32FromUint16(*(*uint16_t)(unsafe.Add(nil, (*(*cChildShape)(unsafe.Add(nil, bp))).MaterialIndices)))
 	default:
 		if v52 = bool(!!(int32FromInt32(false1) != 0)); !v52 {
-			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+5323, int32FromInt32(825))
+			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+5076, int32FromInt32(831))
 		}
 		_ = v52 || bool(int32FromInt32(0) != 0)
 		break
@@ -4932,7 +4936,7 @@ _32:
 	(*(*Capsule)(unsafe.Add(nil, bp+68))).Radius = (*b3CompoundMoverContext)(unsafe.Pointer(moverContext)).Mover.Radius
 	capacity = (*b3CompoundMoverContext)(unsafe.Pointer(moverContext)).PlaneCapacity - (*b3CompoundMoverContext)(unsafe.Pointer(moverContext)).PlaneCount
 	if v59 = !!(capacity > int32FromInt32(0)); !v59 {
-		b3InternalAssert(tls, __ccgo_ts+6397, __ccgo_ts+5323, int32FromInt32(1143))
+		b3InternalAssert(tls, __ccgo_ts+6150, __ccgo_ts+5076, int32FromInt32(1149))
 	}
 	_ = v59 || bool(int32FromInt32(0) != 0)
 	planes = (*b3CompoundMoverContext)(unsafe.Pointer(moverContext)).Planes + uintptr((*b3CompoundMoverContext)(unsafe.Pointer(moverContext)).PlaneCount)*40
@@ -4948,7 +4952,7 @@ _32:
 		planeCount = b3CollideMoverAndSphere(tls, planes, bp, bp+68)
 	default:
 		if v59 = bool(!!(int32FromInt32(false1) != 0)); !v59 {
-			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+5323, int32FromInt32(1167))
+			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+5076, int32FromInt32(1173))
 		}
 		_ = v59 || bool(int32FromInt32(0) != 0)
 		break
@@ -5065,7 +5069,7 @@ _32:
 		(*(*PlaneResult)(unsafe.Add(nil, planes+uintptr(i)*40))).Point = v23
 		(*(*PlaneResult)(unsafe.Add(nil, planes+uintptr(i)*40))).ChildIndex = childIndex
 		if v59 = !!(0 <= (*(*PlaneResult)(unsafe.Add(nil, planes+uintptr(i)*40))).MaterialIndex && (*(*PlaneResult)(unsafe.Add(nil, planes+uintptr(i)*40))).MaterialIndex < (*(*cChildShape)(unsafe.Add(nil, bp))).MaterialCount); !v59 {
-			b3InternalAssert(tls, __ccgo_ts+6410, __ccgo_ts+5323, int32FromInt32(1178))
+			b3InternalAssert(tls, __ccgo_ts+6163, __ccgo_ts+5076, int32FromInt32(1184))
 		}
 		_ = v59 || bool(int32FromInt32(0) != 0)
 		(*(*PlaneResult)(unsafe.Add(nil, planes+uintptr(i)*40))).MaterialIndex = int32FromUint16(*(*uint16_t)(unsafe.Add(nil, (*(*cChildShape)(unsafe.Add(nil, bp))).MaterialIndices+uintptr((*(*PlaneResult)(unsafe.Add(nil, planes+uintptr(i)*40))).MaterialIndex)*2)))
@@ -5947,7 +5951,7 @@ func b3CompoundTimeOfImpactFcn(tls *_Stack, compound uintptr, childIndex int32, 
 		output = b3TimeOfImpact(tls, toiContext)
 	default:
 		if v373 = bool(!!(int32FromInt32(false1) != 0)); !v373 {
-			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+29599, int32FromInt32(2257))
+			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+34122, int32FromInt32(2292))
 		}
 		_ = v373 || bool(int32FromInt32(0) != 0)
 		break

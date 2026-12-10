@@ -113,7 +113,7 @@ _17:
 	case int32(b3_meshShape):
 		output = b3ShapeCastMesh(tls, bp, bp+80)
 		if v23 = !!(0 <= output.MaterialIndex && output.MaterialIndex < (*(*cChildShape)(unsafe.Add(nil, bp))).MaterialCount); !v23 {
-			b3InternalAssert(tls, __ccgo_ts+6273, __ccgo_ts+5323, int32FromInt32(891))
+			b3InternalAssert(tls, __ccgo_ts+6026, __ccgo_ts+5076, int32FromInt32(897))
 		}
 		_ = v23 || bool(int32FromInt32(0) != 0)
 		output.MaterialIndex = int32FromUint16(*(*uint16_t)(unsafe.Add(nil, (*(*cChildShape)(unsafe.Add(nil, bp))).MaterialIndices+uintptr(output.MaterialIndex)*2)))
@@ -122,7 +122,7 @@ _17:
 		output.MaterialIndex = int32FromUint16(*(*uint16_t)(unsafe.Add(nil, (*(*cChildShape)(unsafe.Add(nil, bp))).MaterialIndices)))
 	default:
 		if v23 = bool(!!(int32FromInt32(false1) != 0)); !v23 {
-			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+5323, int32FromInt32(902))
+			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+5076, int32FromInt32(908))
 		}
 		_ = v23 || bool(int32FromInt32(0) != 0)
 		break
@@ -267,7 +267,7 @@ func b3ShapeCastCompound(tls *_Stack, shape uintptr, input uintptr) (r1 CastOutp
 	v2 = (*cShapeCastInput)(unsafe.Pointer(input)).Proxy.Count
 	v3 = (*cShapeCastInput)(unsafe.Pointer(input)).Proxy.Radius
 	if v4 = !!(v2 > int32FromInt32(0)); !v4 {
-		b3InternalAssert(tls, __ccgo_ts+6345, __ccgo_ts+6355, int32FromInt32(948))
+		b3InternalAssert(tls, __ccgo_ts+6098, __ccgo_ts+6108, int32FromInt32(989))
 	}
 	_ = v4 || bool(int32FromInt32(0) != 0)
 	a6 = AABB{
@@ -490,7 +490,7 @@ _6:
 	proxyB = input + 16
 	// Compute initial simplex from cache
 	if v7 = !!(int32FromUint16((*SimplexCache)(unsafe.Pointer(cache)).Count) <= int32FromInt32(_B3_MAX_SIMPLEX_VERTICES)); !v7 {
-		b3InternalAssert(tls, __ccgo_ts+10707, __ccgo_ts+10532, int32FromInt32(726))
+		b3InternalAssert(tls, __ccgo_ts+10334, __ccgo_ts+10159, int32FromInt32(726))
 	}
 	_ = v7 || bool(int32FromInt32(0) != 0)
 	*(*Simplex)(unsafe.Add(nil, bp)) = Simplex{}
@@ -504,11 +504,11 @@ _6:
 		index1 = int32FromUint8(*(*uint8_t)(unsafe.Add(nil, cache+6+uintptr(i))))
 		index2 = int32FromUint8(*(*uint8_t)(unsafe.Add(nil, cache+10+uintptr(i))))
 		if v7 = !!(0 <= index1 && index1 < (*cShapeProxy)(unsafe.Pointer(proxyA)).Count); !v7 {
-			b3InternalAssert(tls, __ccgo_ts+10747, __ccgo_ts+10532, int32FromInt32(737))
+			b3InternalAssert(tls, __ccgo_ts+10374, __ccgo_ts+10159, int32FromInt32(737))
 		}
 		_ = v7 || bool(int32FromInt32(0) != 0)
 		if v7 = !!(0 <= index2 && index2 < (*cShapeProxy)(unsafe.Pointer(proxyB)).Count); !v7 {
-			b3InternalAssert(tls, __ccgo_ts+10785, __ccgo_ts+10532, int32FromInt32(738))
+			b3InternalAssert(tls, __ccgo_ts+10412, __ccgo_ts+10159, int32FromInt32(738))
 		}
 		_ = v7 || bool(int32FromInt32(0) != 0)
 		vertex1 = *(*Vec3)(unsafe.Add(nil, (*cShapeProxy)(unsafe.Pointer(proxyA)).Points+uintptr(index1)*12))
@@ -632,8 +632,8 @@ _6:
 		case int32(4):
 			solved = b3SolveSimplex4(tls, bp)
 		default:
-			if v7 = bool(!!!(__ccgo_ts+10598 != 0)); !v7 {
-				b3InternalAssert(tls, __ccgo_ts+10621, __ccgo_ts+10532, int32FromInt32(823))
+			if v7 = bool(!!!(__ccgo_ts+10225 != 0)); !v7 {
+				b3InternalAssert(tls, __ccgo_ts+10248, __ccgo_ts+10159, int32FromInt32(823))
 			}
 			_ = v7 || bool(int32FromInt32(0) != 0)
 			break
@@ -641,7 +641,7 @@ _6:
 		if int32FromUint8(solved) == false1 {
 			// No progress - reconstruct last simplex
 			if v7 = !!(backup.Count != int32FromInt32(0)); !v7 {
-				b3InternalAssert(tls, __ccgo_ts+10823, __ccgo_ts+10532, int32FromInt32(830))
+				b3InternalAssert(tls, __ccgo_ts+10450, __ccgo_ts+10159, int32FromInt32(830))
 			}
 			_ = v7 || bool(int32FromInt32(0) != 0)
 			*(*Simplex)(unsafe.Add(nil, bp)) = backup
@@ -736,8 +736,8 @@ _6:
 		_67:
 			closestPoint = v24
 		default:
-			if v7 = bool(!!!(__ccgo_ts+10598 != 0)); !v7 {
-				b3InternalAssert(tls, __ccgo_ts+10621, __ccgo_ts+10532, int32FromInt32(883))
+			if v7 = bool(!!!(__ccgo_ts+10225 != 0)); !v7 {
+				b3InternalAssert(tls, __ccgo_ts+10248, __ccgo_ts+10159, int32FromInt32(883))
 			}
 			_ = v7 || bool(int32FromInt32(0) != 0)
 			break
@@ -751,7 +751,7 @@ _6:
 		if distanceSq >= oldDistanceSq {
 			// No progress - reconstruct last simplex
 			if v7 = !!(backup.Count != int32FromInt32(0)); !v7 {
-				b3InternalAssert(tls, __ccgo_ts+10823, __ccgo_ts+10532, int32FromInt32(892))
+				b3InternalAssert(tls, __ccgo_ts+10450, __ccgo_ts+10159, int32FromInt32(892))
 			}
 			_ = v7 || bool(int32FromInt32(0) != 0)
 			*(*Simplex)(unsafe.Add(nil, bp)) = backup
@@ -864,8 +864,8 @@ _6:
 			}
 			searchDirection = v25
 		default:
-			if v7 = bool(!!!(__ccgo_ts+10598 != 0)); !v7 {
-				b3InternalAssert(tls, __ccgo_ts+10621, __ccgo_ts+10532, int32FromInt32(938))
+			if v7 = bool(!!!(__ccgo_ts+10225 != 0)); !v7 {
+				b3InternalAssert(tls, __ccgo_ts+10248, __ccgo_ts+10159, int32FromInt32(938))
 			}
 			_ = v7 || bool(int32FromInt32(0) != 0)
 			break
@@ -1145,7 +1145,7 @@ _4:
 	target = v3
 	tolerance = float32(float32FromFloat32(0.25) * linearSlop)
 	if v6 = !!(target > tolerance); !v6 {
-		b3InternalAssert(tls, __ccgo_ts+10841, __ccgo_ts+10532, int32FromInt32(1052))
+		b3InternalAssert(tls, __ccgo_ts+10468, __ccgo_ts+10159, int32FromInt32(1052))
 	}
 	_ = v6 || bool(int32FromInt32(0) != 0)
 	// Prepare input for distance query
@@ -1258,7 +1258,7 @@ _4:
 						v26 = c2
 						v3 = float32FromFloat32(0.5)
 						if v6 = !!(float32FromFloat32(0) <= v3 && v3 <= float32FromFloat32(1)); !v6 {
-							b3InternalAssert(tls, __ccgo_ts+9783, __ccgo_ts+6355, int32FromInt32(354))
+							b3InternalAssert(tls, __ccgo_ts+9410, __ccgo_ts+6108, int32FromInt32(395))
 						}
 						_ = v6 || bool(int32FromInt32(0) != 0)
 						c = Vec3{
@@ -1303,31 +1303,31 @@ _4:
 							break
 						}
 						p = *(*Vec3)(unsafe.Add(nil, (*cShapeCastPairInput)(unsafe.Pointer(input)).ProxyA.Points+uintptr(i)*12))
-						b3Log(tls, __ccgo_ts+10860, vaList(bp+88, i, float64(p.X), float64(p.Y), float64(p.Z)))
+						b3Log(tls, __ccgo_ts+10487, vaList(bp+88, i, float64(p.X), float64(p.Y), float64(p.Z)))
 						goto _51
 					_51:
 						;
 						i = i + 1
 					}
-					b3Log(tls, __ccgo_ts+10892, vaList(bp+88, float64((*cShapeCastPairInput)(unsafe.Pointer(input)).ProxyA.Radius)))
+					b3Log(tls, __ccgo_ts+10519, vaList(bp+88, float64((*cShapeCastPairInput)(unsafe.Pointer(input)).ProxyA.Radius)))
 					i1 = 0
 					for {
 						if !(i1 < (*cShapeCastPairInput)(unsafe.Pointer(input)).ProxyB.Count) {
 							break
 						}
 						p1 = *(*Vec3)(unsafe.Add(nil, (*cShapeCastPairInput)(unsafe.Pointer(input)).ProxyB.Points+uintptr(i1)*12))
-						b3Log(tls, __ccgo_ts+10907, vaList(bp+88, i1, float64(p1.X), float64(p1.Y), float64(p1.Z)))
+						b3Log(tls, __ccgo_ts+10534, vaList(bp+88, i1, float64(p1.X), float64(p1.Y), float64(p1.Z)))
 						goto _52
 					_52:
 						;
 						i1 = i1 + 1
 					}
-					b3Log(tls, __ccgo_ts+10939, vaList(bp+88, float64((*cShapeCastPairInput)(unsafe.Pointer(input)).ProxyB.Radius)))
+					b3Log(tls, __ccgo_ts+10566, vaList(bp+88, float64((*cShapeCastPairInput)(unsafe.Pointer(input)).ProxyB.Radius)))
 					xf = (*cShapeCastPairInput)(unsafe.Pointer(input)).Transform
-					b3Log(tls, __ccgo_ts+10954, vaList(bp+88, float64(xf.P.X), float64(xf.P.Y), float64(xf.P.Z), float64(xf.Q.V.X), float64(xf.Q.V.Y), float64(xf.Q.V.Z), float64(xf.Q.S)))
+					b3Log(tls, __ccgo_ts+10581, vaList(bp+88, float64(xf.P.X), float64(xf.P.Y), float64(xf.P.Z), float64(xf.Q.V.X), float64(xf.Q.V.Y), float64(xf.Q.V.Z), float64(xf.Q.S)))
 					t = (*cShapeCastPairInput)(unsafe.Pointer(input)).TranslationB
-					b3Log(tls, __ccgo_ts+11014, vaList(bp+88, float64(t.X), float64(t.Y), float64(t.Z)))
-					b3Log(tls, __ccgo_ts+11037, vaList(bp+88, float64((*cShapeCastPairInput)(unsafe.Pointer(input)).MaxFraction), int32FromUint8((*cShapeCastPairInput)(unsafe.Pointer(input)).CanEncroach)))
+					b3Log(tls, __ccgo_ts+10641, vaList(bp+88, float64(t.X), float64(t.Y), float64(t.Z)))
+					b3Log(tls, __ccgo_ts+10664, vaList(bp+88, float64((*cShapeCastPairInput)(unsafe.Pointer(input)).MaxFraction), int32FromUint8((*cShapeCastPairInput)(unsafe.Pointer(input)).CanEncroach)))
 					// Numerical problem. Likely extreme input.
 					return output
 				}
@@ -1351,7 +1351,7 @@ _4:
 			}
 		}
 		if v6 = !!(distanceOutput.Distance > float32FromFloat32(0)); !v6 {
-			b3InternalAssert(tls, __ccgo_ts+11074, __ccgo_ts+10532, int32FromInt32(1179))
+			b3InternalAssert(tls, __ccgo_ts+10701, __ccgo_ts+10159, int32FromInt32(1179))
 		}
 		_ = v6 || bool(int32FromInt32(0) != 0)
 		v8 = distanceOutput.Normal
@@ -1375,7 +1375,7 @@ _4:
 	_65:
 		;
 		if v6 = !!(v44 != 0); !v6 {
-			b3InternalAssert(tls, __ccgo_ts+11105, __ccgo_ts+10532, int32FromInt32(1180))
+			b3InternalAssert(tls, __ccgo_ts+10732, __ccgo_ts+10159, int32FromInt32(1180))
 		}
 		_ = v6 || bool(int32FromInt32(0) != 0)
 		v8 = delta2
@@ -1450,7 +1450,7 @@ func b3ShapeCastHeightField(tls *_Stack, heightField uintptr, input uintptr) (r1
 	v2 = (*cShapeCastInput)(unsafe.Pointer(input)).Proxy.Count
 	v3 = (*cShapeCastInput)(unsafe.Pointer(input)).Proxy.Radius
 	if v4 = !!(v2 > int32FromInt32(0)); !v4 {
-		b3InternalAssert(tls, __ccgo_ts+6345, __ccgo_ts+6355, int32FromInt32(948))
+		b3InternalAssert(tls, __ccgo_ts+6098, __ccgo_ts+6108, int32FromInt32(989))
 	}
 	_ = v4 || bool(int32FromInt32(0) != 0)
 	a14 = AABB{
@@ -1801,7 +1801,7 @@ _119:
 	absClampedDelta = v7
 	if columnStart < columnEnd {
 		if v4 = !!(absClampedDelta.X > float32FromFloat32(0)); !v4 {
-			b3InternalAssert(tls, __ccgo_ts+13437, __ccgo_ts+12644, int32FromInt32(686))
+			b3InternalAssert(tls, __ccgo_ts+13306, __ccgo_ts+12362, int32FromInt32(913))
 		}
 		_ = v4 || bool(int32FromInt32(0) != 0)
 		// Going forward on x columns
@@ -1811,7 +1811,7 @@ _119:
 	} else {
 		if columnEnd < columnStart {
 			if v4 = !!(absClampedDelta.X > float32FromFloat32(0)); !v4 {
-				b3InternalAssert(tls, __ccgo_ts+13437, __ccgo_ts+12644, int32FromInt32(695))
+				b3InternalAssert(tls, __ccgo_ts+13306, __ccgo_ts+12362, int32FromInt32(922))
 			}
 			_ = v4 || bool(int32FromInt32(0) != 0)
 			// Going backwards on x columns
@@ -1827,7 +1827,7 @@ _119:
 	}
 	if rowStart < rowEnd {
 		if v4 = !!(absClampedDelta.Z > float32FromFloat32(0)); !v4 {
-			b3InternalAssert(tls, __ccgo_ts+13462, __ccgo_ts+12644, int32FromInt32(716))
+			b3InternalAssert(tls, __ccgo_ts+13331, __ccgo_ts+12362, int32FromInt32(943))
 		}
 		_ = v4 || bool(int32FromInt32(0) != 0)
 		// Going forward on z rows
@@ -1837,7 +1837,7 @@ _119:
 	} else {
 		if rowEnd < rowStart {
 			if v4 = !!(absClampedDelta.Z > float32FromFloat32(0)); !v4 {
-				b3InternalAssert(tls, __ccgo_ts+13462, __ccgo_ts+12644, int32FromInt32(725))
+				b3InternalAssert(tls, __ccgo_ts+13331, __ccgo_ts+12362, int32FromInt32(952))
 			}
 			_ = v4 || bool(int32FromInt32(0) != 0)
 			// Going backwards on z rows
@@ -2024,7 +2024,7 @@ _187:
 				}
 				cellIndex = row*(columnCount-int32(1)) + column
 				if v4 = !!(cellIndex < cellCount); !v4 {
-					b3InternalAssert(tls, __ccgo_ts+13487, __ccgo_ts+12644, int32FromInt32(819))
+					b3InternalAssert(tls, __ccgo_ts+13356, __ccgo_ts+12362, int32FromInt32(1046))
 				}
 				_ = v4 || bool(int32FromInt32(0) != 0)
 				v1 = heightField
@@ -2339,7 +2339,7 @@ _187:
 					vertex3 = v313
 					alpha = b3IntersectRayTriangle(tls, rayOrigin, rayTranslation, vertex1, vertex2, vertex3)
 					if v4 = !!(float32FromInt32(0) <= alpha && alpha <= float32FromFloat32(1)); !v4 {
-						b3InternalAssert(tls, __ccgo_ts+13509, __ccgo_ts+12644, int32FromInt32(862))
+						b3InternalAssert(tls, __ccgo_ts+13378, __ccgo_ts+12362, int32FromInt32(1089))
 					}
 					_ = v4 || bool(int32FromInt32(0) != 0)
 					if alpha < bestFraction {
@@ -2434,7 +2434,7 @@ _187:
 					vertex31 = v313
 					alpha1 = b3IntersectRayTriangle(tls, rayOrigin, rayTranslation, vertex11, vertex21, vertex31)
 					if v4 = !!(float32FromInt32(0) <= alpha1 && alpha1 <= float32FromFloat32(1)); !v4 {
-						b3InternalAssert(tls, __ccgo_ts+13509, __ccgo_ts+12644, int32FromInt32(886))
+						b3InternalAssert(tls, __ccgo_ts+13378, __ccgo_ts+12362, int32FromInt32(1113))
 					}
 					_ = v4 || bool(int32FromInt32(0) != 0)
 					if alpha1 < bestFraction {
@@ -2859,7 +2859,7 @@ _3:
 	v5 = (*cShapeCastInput)(unsafe.Pointer(input)).Proxy.Count
 	v6 = (*cShapeCastInput)(unsafe.Pointer(input)).Proxy.Radius
 	if v7 = !!(v5 > int32FromInt32(0)); !v7 {
-		b3InternalAssert(tls, __ccgo_ts+6345, __ccgo_ts+6355, int32FromInt32(948))
+		b3InternalAssert(tls, __ccgo_ts+6098, __ccgo_ts+6108, int32FromInt32(989))
 	}
 	_ = v7 || bool(int32FromInt32(0) != 0)
 	a11 = AABB{
@@ -4058,7 +4058,7 @@ _165:
 			_424:
 				if v1 > float32FromFloat32(0) {
 					if v7 = !!(count1 <= int32FromInt32(_B3_MESH_STACK_SIZE)-int32FromInt32(1)); !v7 {
-						b3InternalAssert(tls, __ccgo_ts+22483, __ccgo_ts+21558, int32FromInt32(2212))
+						b3InternalAssert(tls, __ccgo_ts+25628, __ccgo_ts+24297, int32FromInt32(3189))
 					}
 					_ = v7 || bool(int32FromInt32(0) != 0)
 					v5 = count1
@@ -4067,7 +4067,7 @@ _165:
 					node = b3GetLeftChild(tls, node)
 				} else {
 					if v7 = !!(count1 <= int32FromInt32(_B3_MESH_STACK_SIZE)-int32FromInt32(1)); !v7 {
-						b3InternalAssert(tls, __ccgo_ts+22483, __ccgo_ts+21558, int32FromInt32(2218))
+						b3InternalAssert(tls, __ccgo_ts+25628, __ccgo_ts+24297, int32FromInt32(3195))
 					}
 					_ = v7 || bool(int32FromInt32(0) != 0)
 					v5 = count1
@@ -4088,6 +4088,598 @@ _165:
 	return bestOutput
 }
 
+// C documentation
+//
+//	// Mesh collision testing interface.
+func b3CollideMeshAndShape(tls *_Stack, manifolds uintptr, capacity int32, mesh uintptr, shapeB uintptr, localBounds AABB, transformBtoA Transform, enableSpeculative uint8, handleGhosts uint8) (r int32) {
+	bp := tls.Alloc(272)
+	defer tls.Free(272)
+	var aligned, clusterCount, count, i, i1, j, manifoldCapacity, triangleCount, v128, v132, v167, v168, v169, v171, v172, v173 int32
+	var b6, c, center, extension, extent, rv, t11, t12, t2, t21, t3, t31, v102, v103, v106, v107, v109, v11, v110, v111, v113, v114, v115, v119, v12, v120, v121, v123, v124, v125, v16, v17, v18, v19, v21, v23, v24, v26, v27, v28, v30, v32, v34, v35, v37, v39, v4, v40, v41, v47, v48, v6, v62, v63, v7, v77, v78, v8, v95, v97, v98, v99 Vec3
+	var cluster, manifold, source, target, triangleCaches, v127, v129 uintptr
+	var m2, matrixB, out1, v105, v44, v46, v92 Matrix3
+	var margin, restOffset, xw, xx, xy, xz, yw, yy, yz, zw, zz, v10, v101, v22, v33, v50, v51, v53, v54, v55, v57, v58, v59, v61, v65, v66, v68, v69, v70, v72, v73, v74, v76, v80, v81, v83, v84, v85, v87, v88, v89, v91 float32
+	var out, transformAtoB, v1, v14 Transform
+	var out2, queryBounds, shapeBounds, v117, v2, v3, v94 AABB
+	var v140, v15, v162, v43 Quat
+	var v194 FeaturePair
+	var v195 uint32_t
+	var _ /* arena at bp+208 */ b3Arena
+	var _ /* clusters at bp+256 */ uintptr
+	var _ /* meshShape at bp+0 */ b3Shape
+	var _ /* queryContext at bp+232 */ b3TriangleQueryContext
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = aligned, b6, c, center, cluster, clusterCount, count, extension, extent, i, i1, j, m2, manifold, manifoldCapacity, margin, matrixB, out, out1, out2, queryBounds, restOffset, rv, shapeBounds, source, t11, t12, t2, t21, t3, t31, target, transformAtoB, triangleCaches, triangleCount, xw, xx, xy, xz, yw, yy, yz, zw, zz, v1, v10, v101, v102, v103, v105, v106, v107, v109, v11, v110, v111, v113, v114, v115, v117, v119, v12, v120, v121, v123, v124, v125, v127, v128, v129, v132, v14, v140, v15, v16, v162, v167, v168, v169, v17, v171, v172, v173, v18, v19, v194, v195, v2, v21, v22, v23, v24, v26, v27, v28, v3, v30, v32, v33, v34, v35, v37, v39, v4, v40, v41, v43, v44, v46, v47, v48, v50, v51, v53, v54, v55, v57, v58, v59, v6, v61, v62, v63, v65, v66, v68, v69, v7, v70, v72, v73, v74, v76, v77, v78, v8, v80, v81, v83, v84, v85, v87, v88, v89, v91, v92, v94, v95, v97, v98, v99
+	if capacity <= 0 {
+		return 0
+	}
+	*(*b3Shape)(unsafe.Pointer(bp)) = b3Shape{}
+	*(*b3ShapeType1)(unsafe.Pointer(bp + 24)) = int32(b3_meshShape)
+	*(*cMesh)(unsafe.Pointer(bp + 176)) = *(*cMesh)(unsafe.Add(nil, mesh))
+	*(*b3Arena)(unsafe.Add(nil, bp+208)) = b3CreateArena(tls, int32FromInt32(64)*int32FromInt32(1024))
+	margin = float32(float32FromFloat32(4) * float32(float32FromFloat32(0.005)*b3GetLengthUnitsPerMeter(tls)))
+	extension = Vec3{
+		X: margin,
+		Y: margin,
+		Z: margin,
+	}
+	v1 = transformBtoA
+	v2 = localBounds
+	v3 = v2
+	v6 = v3.UpperBound
+	v7 = v3.LowerBound
+	v8 = Vec3{
+		X: v6.X + v7.X,
+		Y: v6.Y + v7.Y,
+		Z: v6.Z + v7.Z,
+	}
+	goto _9
+_9:
+	v10 = float32FromFloat32(0.5)
+	v11 = v8
+	v12 = Vec3{
+		X: float32(v10 * v11.X),
+		Y: float32(v10 * v11.Y),
+		Z: float32(v10 * v11.Z),
+	}
+	goto _13
+_13:
+	v4 = v12
+	goto _5
+_5:
+	v14 = v1
+	v15 = v14.Q
+	v16 = v4
+	v17 = v15.V
+	v18 = v16
+	c.X = float32(v17.Y*v18.Z) - float32(v17.Z*v18.Y)
+	c.Y = float32(v17.Z*v18.X) - float32(v17.X*v18.Z)
+	c.Z = float32(v17.X*v18.Y) - float32(v17.Y*v18.X)
+	v19 = c
+	goto _20
+_20:
+	t11 = v19
+	v21 = t11
+	v22 = v15.S
+	v23 = v16
+	v24 = Vec3{
+		X: v21.X + float32(v22*v23.X),
+		Y: v21.Y + float32(v22*v23.Y),
+		Z: v21.Z + float32(v22*v23.Z),
+	}
+	goto _25
+_25:
+	t2 = v24
+	v26 = v15.V
+	v27 = t2
+	c.X = float32(v26.Y*v27.Z) - float32(v26.Z*v27.Y)
+	c.Y = float32(v26.Z*v27.X) - float32(v26.X*v27.Z)
+	c.Z = float32(v26.X*v27.Y) - float32(v26.Y*v27.X)
+	v28 = c
+	goto _29
+_29:
+	t3 = v28
+	v32 = v16
+	v33 = float32FromFloat32(2)
+	v34 = t3
+	v35 = Vec3{
+		X: v32.X + float32(v33*v34.X),
+		Y: v32.Y + float32(v33*v34.Y),
+		Z: v32.Z + float32(v33*v34.Z),
+	}
+	goto _36
+_36:
+	v30 = v35
+	goto _31
+_31:
+	rv = v30
+	v39 = rv
+	v40 = v14.P
+	v41 = Vec3{
+		X: v39.X + v40.X,
+		Y: v39.Y + v40.Y,
+		Z: v39.Z + v40.Z,
+	}
+	goto _42
+_42:
+	v37 = v41
+	goto _38
+_38:
+	center = v37
+	v43 = v1.Q
+	xx = float32(v43.V.X * v43.V.X)
+	yy = float32(v43.V.Y * v43.V.Y)
+	zz = float32(v43.V.Z * v43.V.Z)
+	xy = float32(v43.V.X * v43.V.Y)
+	xz = float32(v43.V.X * v43.V.Z)
+	xw = float32(v43.V.X * v43.S)
+	yz = float32(v43.V.Y * v43.V.Z)
+	yw = float32(v43.V.Y * v43.S)
+	zw = float32(v43.V.Z * v43.S)
+	v44 = Matrix3{
+		Cx: Vec3{
+			X: float32FromFloat32(1) - float32(float32FromFloat32(2)*(yy+zz)),
+			Y: float32(float32FromFloat32(2) * (xy + zw)),
+			Z: float32(float32FromFloat32(2) * (xz - yw)),
+		},
+		Cy: Vec3{
+			X: float32(float32FromFloat32(2) * (xy - zw)),
+			Y: float32FromFloat32(1) - float32(float32FromFloat32(2)*(xx+zz)),
+			Z: float32(float32FromFloat32(2) * (yz + xw)),
+		},
+		Cz: Vec3{
+			X: float32(float32FromFloat32(2) * (xz + yw)),
+			Y: float32(float32FromFloat32(2) * (yz - xw)),
+			Z: float32FromFloat32(1) - float32(float32FromFloat32(2)*(xx+yy)),
+		},
+	}
+	goto _45
+_45:
+	m2 = v44
+	v46 = m2
+	v47 = v46.Cx
+	v50 = v47.X
+	if v50 < float32FromInt32(0) {
+		v53 = -v50
+	} else {
+		v53 = v50
+	}
+	v51 = v53
+	goto _52
+_52:
+	v54 = v47.Y
+	if v54 < float32FromInt32(0) {
+		v57 = -v54
+	} else {
+		v57 = v54
+	}
+	v55 = v57
+	goto _56
+_56:
+	v58 = v47.Z
+	if v58 < float32FromInt32(0) {
+		v61 = -v58
+	} else {
+		v61 = v58
+	}
+	v59 = v61
+	goto _60
+_60:
+	v48 = Vec3{
+		X: v51,
+		Y: v55,
+		Z: v59,
+	}
+	goto _49
+_49:
+	out1.Cx = v48
+	v62 = v46.Cy
+	v65 = v62.X
+	if v65 < float32FromInt32(0) {
+		v68 = -v65
+	} else {
+		v68 = v65
+	}
+	v66 = v68
+	goto _67
+_67:
+	v69 = v62.Y
+	if v69 < float32FromInt32(0) {
+		v72 = -v69
+	} else {
+		v72 = v69
+	}
+	v70 = v72
+	goto _71
+_71:
+	v73 = v62.Z
+	if v73 < float32FromInt32(0) {
+		v76 = -v73
+	} else {
+		v76 = v73
+	}
+	v74 = v76
+	goto _75
+_75:
+	v63 = Vec3{
+		X: v66,
+		Y: v70,
+		Z: v74,
+	}
+	goto _64
+_64:
+	out1.Cy = v63
+	v77 = v46.Cz
+	v80 = v77.X
+	if v80 < float32FromInt32(0) {
+		v83 = -v80
+	} else {
+		v83 = v80
+	}
+	v81 = v83
+	goto _82
+_82:
+	v84 = v77.Y
+	if v84 < float32FromInt32(0) {
+		v87 = -v84
+	} else {
+		v87 = v84
+	}
+	v85 = v87
+	goto _86
+_86:
+	v88 = v77.Z
+	if v88 < float32FromInt32(0) {
+		v91 = -v88
+	} else {
+		v91 = v88
+	}
+	v89 = v91
+	goto _90
+_90:
+	v78 = Vec3{
+		X: v81,
+		Y: v85,
+		Z: v89,
+	}
+	goto _79
+_79:
+	out1.Cz = v78
+	v92 = out1
+	goto _93
+_93:
+	v94 = v2
+	v97 = v94.UpperBound
+	v98 = v94.LowerBound
+	v99 = Vec3{
+		X: v97.X - v98.X,
+		Y: v97.Y - v98.Y,
+		Z: v97.Z - v98.Z,
+	}
+	goto _100
+_100:
+	v101 = float32FromFloat32(0.5)
+	v102 = v99
+	v103 = Vec3{
+		X: float32(v101 * v102.X),
+		Y: float32(v101 * v102.Y),
+		Z: float32(v101 * v102.Z),
+	}
+	goto _104
+_104:
+	v95 = v103
+	goto _96
+_96:
+	v105 = v92
+	v106 = v95
+	b6 = Vec3{
+		X: float32(v105.Cx.X*v106.X) + float32(v105.Cy.X*v106.Y) + float32(v105.Cz.X*v106.Z),
+		Y: float32(v105.Cx.Y*v106.X) + float32(v105.Cy.Y*v106.Y) + float32(v105.Cz.Y*v106.Z),
+		Z: float32(v105.Cx.Z*v106.X) + float32(v105.Cy.Z*v106.Y) + float32(v105.Cz.Z*v106.Z),
+	}
+	v107 = b6
+	goto _108
+_108:
+	extent = v107
+	v109 = center
+	v110 = extent
+	v111 = Vec3{
+		X: v109.X - v110.X,
+		Y: v109.Y - v110.Y,
+		Z: v109.Z - v110.Z,
+	}
+	goto _112
+_112:
+	v113 = center
+	v114 = extent
+	v115 = Vec3{
+		X: v113.X + v114.X,
+		Y: v113.Y + v114.Y,
+		Z: v113.Z + v114.Z,
+	}
+	goto _116
+_116:
+	out2 = AABB{
+		LowerBound: v111,
+		UpperBound: v115,
+	}
+	v117 = out2
+	goto _118
+_118:
+	shapeBounds = v117
+	v119 = shapeBounds.LowerBound
+	v120 = extension
+	v121 = Vec3{
+		X: v119.X - v120.X,
+		Y: v119.Y - v120.Y,
+		Z: v119.Z - v120.Z,
+	}
+	goto _122
+_122:
+	v123 = shapeBounds.UpperBound
+	v124 = extension
+	v125 = Vec3{
+		X: v123.X + v124.X,
+		Y: v123.Y + v124.Y,
+		Z: v123.Z + v124.Z,
+	}
+	goto _126
+_126:
+	queryBounds = AABB{
+		LowerBound: v121,
+		UpperBound: v125,
+	}
+	v127 = bp + 208
+	v128 = int32FromInt32(_B3_INITIAL_TRIANGLE_CAPACITY) * int32FromInt64(4)
+	if v128 == int32FromInt32(0) {
+		v129 = uintptrFromInt32(0)
+		goto _130
+	}
+	aligned = ((*b3Arena)(unsafe.Pointer(v127)).Index + (int32FromInt32(_B3_ARENA_ALIGNMENT) - int32FromInt32(1))) & ^(int32FromInt32(_B3_ARENA_ALIGNMENT) - int32FromInt32(1))
+	if aligned+v128 > (*b3Arena)(unsafe.Pointer(v127)).Capacity {
+		v129 = b3ArenaOverflowAlloc(tls, v127, v128)
+		goto _130
+	}
+	(*b3Arena)(unsafe.Pointer(v127)).Index = aligned + v128
+	if (*b3Arena)(unsafe.Pointer(v127)).Index > (*b3ArenaSharedState)(unsafe.Pointer((*b3Arena)(unsafe.Pointer(v127)).Shared)).MaxIndex {
+		(*b3ArenaSharedState)(unsafe.Pointer((*b3Arena)(unsafe.Pointer(v127)).Shared)).MaxIndex = (*b3Arena)(unsafe.Pointer(v127)).Index
+	}
+	v129 = (*b3Arena)(unsafe.Pointer(v127)).Memory + uintptr(aligned)
+	goto _130
+_130:
+	*(*b3TriangleQueryContext)(unsafe.Add(nil, bp+232)) = b3TriangleQueryContext{
+		Arena:    bp + 208,
+		Indices:  v129,
+		Capacity: int32(_B3_INITIAL_TRIANGLE_CAPACITY),
+	}
+	b3QueryMesh(tls, mesh, queryBounds, __ccgo_fp(b3CollectTriangleIndicesCallback), bp+232)
+	triangleCount = (*(*b3TriangleQueryContext)(unsafe.Add(nil, bp+232))).Count
+	v127 = bp + 208
+	v128 = triangleCount * int32FromInt64(20)
+	if v128 == int32FromInt32(0) {
+		v129 = uintptrFromInt32(0)
+		goto _134
+	}
+	aligned = ((*b3Arena)(unsafe.Pointer(v127)).Index + (int32FromInt32(_B3_ARENA_ALIGNMENT) - int32FromInt32(1))) & ^(int32FromInt32(_B3_ARENA_ALIGNMENT) - int32FromInt32(1))
+	if aligned+v128 > (*b3Arena)(unsafe.Pointer(v127)).Capacity {
+		v129 = b3ArenaOverflowAlloc(tls, v127, v128)
+		goto _134
+	}
+	(*b3Arena)(unsafe.Pointer(v127)).Index = aligned + v128
+	if (*b3Arena)(unsafe.Pointer(v127)).Index > (*b3ArenaSharedState)(unsafe.Pointer((*b3Arena)(unsafe.Pointer(v127)).Shared)).MaxIndex {
+		(*b3ArenaSharedState)(unsafe.Pointer((*b3Arena)(unsafe.Pointer(v127)).Shared)).MaxIndex = (*b3Arena)(unsafe.Pointer(v127)).Index
+	}
+	v129 = (*b3Arena)(unsafe.Pointer(v127)).Memory + uintptr(aligned)
+	goto _134
+_134:
+	triangleCaches = v129
+	i = 0
+	for {
+		if !(i < triangleCount) {
+			break
+		}
+		*(*b3TriangleCache)(unsafe.Add(nil, triangleCaches+uintptr(i)*20)) = b3TriangleCache{
+			TriangleIndex: *(*int32)(unsafe.Add(nil, (*(*b3TriangleQueryContext)(unsafe.Add(nil, bp+232))).Indices+uintptr(i)*4)),
+		}
+		goto _135
+	_135:
+		;
+		i = i + 1
+	}
+	v1 = transformBtoA
+	v4 = v1.P
+	v6 = Vec3{
+		X: -v4.X,
+		Y: -v4.Y,
+		Z: -v4.Z,
+	}
+	goto _139
+_139:
+	v15 = v1.Q
+	v7 = v6
+	v8 = v15.V
+	v11 = v7
+	c.X = float32(v8.Y*v11.Z) - float32(v8.Z*v11.Y)
+	c.Y = float32(v8.Z*v11.X) - float32(v8.X*v11.Z)
+	c.Z = float32(v8.X*v11.Y) - float32(v8.Y*v11.X)
+	v12 = c
+	goto _145
+_145:
+	t12 = v12
+	v16 = t12
+	v10 = v15.S
+	v17 = v7
+	v18 = Vec3{
+		X: v16.X - float32(v10*v17.X),
+		Y: v16.Y - float32(v10*v17.Y),
+		Z: v16.Z - float32(v10*v17.Z),
+	}
+	goto _150
+_150:
+	t21 = v18
+	v19 = v15.V
+	v21 = t21
+	c.X = float32(v19.Y*v21.Z) - float32(v19.Z*v21.Y)
+	c.Y = float32(v19.Z*v21.X) - float32(v19.X*v21.Z)
+	c.Z = float32(v19.X*v21.Y) - float32(v19.Y*v21.X)
+	v23 = c
+	goto _154
+_154:
+	t31 = v23
+	v26 = v7
+	v22 = float32FromFloat32(2)
+	v27 = t31
+	v28 = Vec3{
+		X: v26.X + float32(v22*v27.X),
+		Y: v26.Y + float32(v22*v27.Y),
+		Z: v26.Z + float32(v22*v27.Z),
+	}
+	goto _161
+_161:
+	v24 = v28
+	goto _156
+_156:
+	out.P = v24
+	v43 = v1.Q
+	v140 = Quat{
+		V: Vec3{
+			X: -v43.V.X,
+			Y: -v43.V.Y,
+			Z: -v43.V.Z,
+		},
+		S: v43.S,
+	}
+	goto _164
+_164:
+	out.Q = v140
+	v14 = out
+	goto _166
+_166:
+	transformAtoB = v14
+	v128 = capacity
+	v132 = int32(_B3_MAX_MANIFOLDS)
+	if v128 < v132 {
+		v168 = v128
+	} else {
+		v168 = v132
+	}
+	v167 = v168
+	goto _170
+_170:
+	manifoldCapacity = v167
+	clusterCount = b3CollideMeshTriangles(tls, bp+256, bp, shapeB, transformAtoB, triangleCaches, triangleCount, enableSpeculative, handleGhosts, boolUint8(false1 != 0), manifoldCapacity, uintptrFromInt32(0), bp+208)
+	v169 = clusterCount
+	v171 = capacity
+	if v169 < v171 {
+		v173 = v169
+	} else {
+		v173 = v171
+	}
+	v172 = v173
+	goto _175
+_175:
+	count = v172
+	v162 = transformBtoA.Q
+	xx = float32(v162.V.X * v162.V.X)
+	yy = float32(v162.V.Y * v162.V.Y)
+	zz = float32(v162.V.Z * v162.V.Z)
+	xy = float32(v162.V.X * v162.V.Y)
+	xz = float32(v162.V.X * v162.V.Z)
+	xw = float32(v162.V.X * v162.S)
+	yz = float32(v162.V.Y * v162.V.Z)
+	yw = float32(v162.V.Y * v162.S)
+	zw = float32(v162.V.Z * v162.S)
+	v44 = Matrix3{
+		Cx: Vec3{
+			X: float32FromFloat32(1) - float32(float32FromFloat32(2)*(yy+zz)),
+			Y: float32(float32FromFloat32(2) * (xy + zw)),
+			Z: float32(float32FromFloat32(2) * (xz - yw)),
+		},
+		Cy: Vec3{
+			X: float32(float32FromFloat32(2) * (xy - zw)),
+			Y: float32FromFloat32(1) - float32(float32FromFloat32(2)*(xx+zz)),
+			Z: float32(float32FromFloat32(2) * (yz + xw)),
+		},
+		Cz: Vec3{
+			X: float32(float32FromFloat32(2) * (xz + yw)),
+			Y: float32(float32FromFloat32(2) * (yz - xw)),
+			Z: float32FromFloat32(1) - float32(float32FromFloat32(2)*(xx+yy)),
+		},
+	}
+	goto _179
+_179:
+	matrixB = v44
+	restOffset = float32(float32FromFloat32(1) * float32(float32FromFloat32(0.005)*b3GetLengthUnitsPerMeter(tls)))
+	i1 = 0
+	for {
+		if !(i1 < count) {
+			break
+		}
+		cluster = *(*uintptr)(unsafe.Add(nil, bp+256)) + uintptr(i1)*40
+		manifold = manifolds + uintptr(i1)*268
+		*(*Manifold)(unsafe.Add(nil, manifold)) = Manifold{}
+		v44 = matrixB
+		v4 = (*b3Cluster)(unsafe.Pointer(cluster)).ManifoldNormal
+		b6 = Vec3{
+			X: float32(v44.Cx.X*v4.X) + float32(v44.Cy.X*v4.Y) + float32(v44.Cz.X*v4.Z),
+			Y: float32(v44.Cx.Y*v4.X) + float32(v44.Cy.Y*v4.Y) + float32(v44.Cz.Y*v4.Z),
+			Z: float32(v44.Cx.Z*v4.X) + float32(v44.Cy.Z*v4.Y) + float32(v44.Cz.Z*v4.Z),
+		}
+		v6 = b6
+		goto _184
+	_184:
+		(*Manifold)(unsafe.Pointer(manifold)).Normal = v6
+		(*Manifold)(unsafe.Pointer(manifold)).PointCount = (*b3Cluster)(unsafe.Pointer(cluster)).PointCount
+		j = 0
+		for {
+			if !(j < (*b3Cluster)(unsafe.Pointer(cluster)).PointCount) {
+				break
+			}
+			source = (*b3Cluster)(unsafe.Pointer(cluster)).Points + uintptr(j)*28
+			target = manifold + uintptr(j)*56
+			v44 = matrixB
+			v4 = (*LocalManifoldPoint)(unsafe.Pointer(source)).Point
+			b6 = Vec3{
+				X: float32(v44.Cx.X*v4.X) + float32(v44.Cy.X*v4.Y) + float32(v44.Cz.X*v4.Z),
+				Y: float32(v44.Cx.Y*v4.X) + float32(v44.Cy.Y*v4.Y) + float32(v44.Cz.Y*v4.Z),
+				Z: float32(v44.Cx.Z*v4.X) + float32(v44.Cy.Z*v4.Y) + float32(v44.Cz.Z*v4.Z),
+			}
+			v6 = b6
+			goto _189
+		_189:
+			(*ManifoldPoint)(unsafe.Pointer(target)).AnchorB = v6
+			v4 = (*ManifoldPoint)(unsafe.Pointer(target)).AnchorB
+			v6 = transformBtoA.P
+			v7 = Vec3{
+				X: v4.X + v6.X,
+				Y: v4.Y + v6.Y,
+				Z: v4.Z + v6.Z,
+			}
+			goto _193
+		_193:
+			(*ManifoldPoint)(unsafe.Pointer(target)).AnchorA = v7
+			(*ManifoldPoint)(unsafe.Pointer(target)).Separation = (*LocalManifoldPoint)(unsafe.Pointer(source)).Separation - restOffset
+			v194 = (*LocalManifoldPoint)(unsafe.Pointer(source)).Pair
+			v195 = uint32(v194.Owner1)<<int32FromInt32(24) | uint32(v194.Index1)<<int32FromInt32(16) | uint32(v194.Owner2)<<int32FromInt32(8) | uint32(v194.Index2)
+			goto _196
+		_196:
+			(*ManifoldPoint)(unsafe.Pointer(target)).FeatureId = v195
+			(*ManifoldPoint)(unsafe.Pointer(target)).TriangleIndex = (*LocalManifoldPoint)(unsafe.Pointer(source)).TriangleIndex
+			(*ManifoldPoint)(unsafe.Pointer(target)).TriangleFeature = (*LocalManifoldPoint)(unsafe.Pointer(source)).TriangleFeature
+			(*ManifoldPoint)(unsafe.Pointer(target)).MeshFlags = (*LocalManifoldPoint)(unsafe.Pointer(source)).MeshFlags
+			goto _185
+		_185:
+			;
+			j = j + 1
+		}
+		goto _180
+	_180:
+		;
+		i1 = i1 + 1
+	}
+	b3DestroyArena(tls, bp+208)
+	return count
+}
+
 func b3Shape_IsValid(tls *_Stack, id ShapeId) (r uint8) {
 	var shape, world uintptr
 	var shapeId int32
@@ -4096,7 +4688,7 @@ func b3Shape_IsValid(tls *_Stack, id ShapeId) (r uint8) {
 	if int32(_B3_MAX_WORLDS) <= int32FromUint16(id.World0) {
 		return boolUint8(false1 != 0)
 	}
-	world = uintptr(unsafe.Pointer(&b3_worlds)) + uintptr(id.World0)*5008
+	world = uintptr(unsafe.Pointer(&b3_worlds)) + uintptr(id.World0)*5584
 	if int32FromUint16((*b3World)(unsafe.Pointer(world)).WorldId) != int32FromUint16(id.World0) {
 		// world is free
 		return boolUint8(false1 != 0)
@@ -4111,7 +4703,7 @@ func b3Shape_IsValid(tls *_Stack, id ShapeId) (r uint8) {
 		return boolUint8(false1 != 0)
 	}
 	if v1 = !!((*b3Shape)(unsafe.Pointer(shape)).Id == shapeId); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+25353, __ccgo_ts+24206, int32FromInt32(1912))
+		b3InternalAssert(tls, __ccgo_ts+29696, __ccgo_ts+27658, int32FromInt32(2323))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	return boolUint8(int32FromUint16(id.Generation) == int32FromUint16((*b3Shape)(unsafe.Pointer(shape)).Generation))
@@ -4141,7 +4733,7 @@ func b3ShapeCastCallback(tls *_Stack, input uintptr, proxyId int32, userData uin
 	worldContext = context
 	world = (*_WorldShapeCastContext)(unsafe.Pointer(worldContext)).World
 	if v1 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+1997, __ccgo_ts+24206, int32FromInt32(3170))
+		b3InternalAssert(tls, __ccgo_ts+1980, __ccgo_ts+27658, int32FromInt32(3660))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	shape1 = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(shapeId)*208
@@ -4160,7 +4752,7 @@ _5:
 	*(*cShapeCastInput)(unsafe.Add(nil, bp+56)) = (*_WorldShapeCastContext)(unsafe.Pointer(worldContext)).Input
 	(*(*cShapeCastInput)(unsafe.Add(nil, bp+56))).MaxFraction = (*BoxCastInput)(unsafe.Pointer(input)).MaxFraction
 	if v1 = !!(0 <= (*b3Shape)(unsafe.Pointer(shape1)).BodyId && (*b3Shape)(unsafe.Pointer(shape1)).BodyId < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+25374, __ccgo_ts+24206, int32FromInt32(3185))
+		b3InternalAssert(tls, __ccgo_ts+29717, __ccgo_ts+27658, int32FromInt32(3675))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	// Re-center on the query origin so the per-shape cast stays in float precision far from the origin
@@ -4242,7 +4834,7 @@ func b3RecMakeShapeId(tls *_Stack, rdr uintptr, recorded ShapeId) (r ShapeId) {
 }
 
 func b3RecCheckShapeId(tls *_Stack, rdr uintptr, got ShapeId, rec ShapeId) {
-	b3RecCheckId(tls, rdr, __ccgo_ts+27622, got.Index1, uint32(got.Generation), rec.Index1, uint32(rec.Generation))
+	b3RecCheckId(tls, rdr, __ccgo_ts+32010, got.Index1, uint32(got.Generation), rec.Index1, uint32(rec.Generation))
 }
 
 /**@}*/ // contact
@@ -4254,12 +4846,12 @@ func b3GetShape(tls *_Stack, world uintptr, shapeId ShapeId) (r uintptr) {
 	_, _, _, _ = id, shape, v1, v2
 	id = shapeId.Index1 - int32(1)
 	if v1 = !!(0 <= id && id < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+29547, __ccgo_ts+29595, int32FromInt32(22))
+		b3InternalAssert(tls, __ccgo_ts+34070, __ccgo_ts+34118, int32FromInt32(22))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	shape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(id)*208
 	if v2 = !!((*b3Shape)(unsafe.Pointer(shape)).Id == id && int32FromUint16((*b3Shape)(unsafe.Pointer(shape)).Generation) == int32FromUint16(shapeId.Generation)); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+29618, __ccgo_ts+29595, int32FromInt32(23))
+		b3InternalAssert(tls, __ccgo_ts+34141, __ccgo_ts+34118, int32FromInt32(23))
 	}
 	_ = v2 || bool(int32FromInt32(0) != 0)
 	return shape
@@ -4427,7 +5019,7 @@ func b3CreateShapeInternal(tls *_Stack, world uintptr, body uintptr, bodyTransfo
 	var v16, v17, v19, v20, v21, v23, v24, v25, v27, v31, v32, v33, v38, v39, v40, v42, v43, v44, v45, v47, v48, v49, v50, v52 float32
 	var v73 SurfaceMaterial
 	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = absScale, baked, forcePairCreation, headShape, materialCount, minScale, newCapacity, newCapacity1, newCapacity2, newSize, newSize1, newSize2, oldCapacity, oldSize, oldSize1, oldSize2, proxyType, safeScale, sensor, shape, shapeId, v1, v12, v13, v14, v16, v17, v19, v2, v20, v21, v23, v24, v25, v27, v28, v29, v3, v31, v32, v33, v34, v35, v36, v38, v39, v4, v40, v42, v43, v44, v45, v47, v48, v49, v50, v52, v53, v54, v55, v57, v6, v60, v62, v64, v7, v73
-	shapeId = b3AllocId(tls, world+4264)
+	shapeId = b3AllocId(tls, world+4840)
 	if shapeId == (*b3World)(unsafe.Pointer(world)).Shapes.Count {
 		if (*b3World)(unsafe.Pointer(world)).Shapes.Count >= (*b3World)(unsafe.Pointer(world)).Shapes.Capacity {
 			oldSize1 = int32FromUint64(uint64FromInt32((*b3World)(unsafe.Pointer(world)).Shapes.Capacity) * uint64(208))
@@ -4441,7 +5033,7 @@ func b3CreateShapeInternal(tls *_Stack, world uintptr, body uintptr, bodyTransfo
 			(*b3World)(unsafe.Pointer(world)).Shapes.Data = b3GrowAlloc(tls, (*b3World)(unsafe.Pointer(world)).Shapes.Data, oldSize1, newSize1)
 			(*b3World)(unsafe.Pointer(world)).Shapes.Capacity = newCapacity1
 		}
-		v3 = world + 4288 + 8
+		v3 = world + 4864 + 8
 		v1 = *(*int32)(unsafe.Pointer(v3))
 		*(*int32)(unsafe.Pointer(v3)) = *(*int32)(unsafe.Pointer(v3)) + 1
 		*(*b3Shape)(unsafe.Add(nil, (*b3World)(unsafe.Pointer(world)).Shapes.Data+uintptr(v1)*208)) = b3Shape{}
@@ -4457,22 +5049,22 @@ func b3CreateShapeInternal(tls *_Stack, world uintptr, body uintptr, bodyTransfo
 			(*b3World)(unsafe.Pointer(world)).FatAABBs.Data = b3GrowAlloc(tls, (*b3World)(unsafe.Pointer(world)).FatAABBs.Data, oldSize2, newSize2)
 			(*b3World)(unsafe.Pointer(world)).FatAABBs.Capacity = newCapacity2
 		}
-		v3 = world + 4304 + 8
+		v3 = world + 4880 + 8
 		v1 = *(*int32)(unsafe.Pointer(v3))
 		*(*int32)(unsafe.Pointer(v3)) = *(*int32)(unsafe.Pointer(v3)) + 1
 		*(*AABB)(unsafe.Add(nil, (*b3World)(unsafe.Pointer(world)).FatAABBs.Data+uintptr(v1)*24)) = AABB{}
 	} else {
 		if v7 = !!((*(*b3Shape)(unsafe.Add(nil, (*b3World)(unsafe.Pointer(world)).Shapes.Data+uintptr(shapeId)*208))).Id == -int32FromInt32(1)); !v7 {
-			b3InternalAssert(tls, __ccgo_ts+29677, __ccgo_ts+29595, int32FromInt32(105))
+			b3InternalAssert(tls, __ccgo_ts+34200, __ccgo_ts+34118, int32FromInt32(105))
 		}
 		_ = v7 || bool(int32FromInt32(0) != 0)
 	}
 	if v7 = !!((*b3World)(unsafe.Pointer(world)).FatAABBs.Count == (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v7 {
-		b3InternalAssert(tls, __ccgo_ts+29725, __ccgo_ts+29595, int32FromInt32(108))
+		b3InternalAssert(tls, __ccgo_ts+34248, __ccgo_ts+34118, int32FromInt32(108))
 	}
 	_ = v7 || bool(int32FromInt32(0) != 0)
 	if v7 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v7 {
-		b3InternalAssert(tls, __ccgo_ts+1997, __ccgo_ts+29595, int32FromInt32(110))
+		b3InternalAssert(tls, __ccgo_ts+1980, __ccgo_ts+34118, int32FromInt32(110))
 	}
 	_ = v7 || bool(int32FromInt32(0) != 0)
 	shape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(shapeId)*208
@@ -4482,11 +5074,11 @@ func b3CreateShapeInternal(tls *_Stack, world uintptr, body uintptr, bodyTransfo
 	case int32(b3_compoundShape):
 		// Compounds must be a static and not a sensor
 		if v7 = !!((*b3Body)(unsafe.Pointer(body)).Type1 == int32(b3_staticBody)); !v7 {
-			b3InternalAssert(tls, __ccgo_ts+29770, __ccgo_ts+29595, int32FromInt32(120))
+			b3InternalAssert(tls, __ccgo_ts+34293, __ccgo_ts+34118, int32FromInt32(120))
 		}
 		_ = v7 || bool(int32FromInt32(0) != 0)
 		if v7 = !!(int32FromUint8((*cShapeDef)(unsafe.Pointer(def)).IsSensor) == int32FromInt32(false1)); !v7 {
-			b3InternalAssert(tls, __ccgo_ts+29798, __ccgo_ts+29595, int32FromInt32(121))
+			b3InternalAssert(tls, __ccgo_ts+34321, __ccgo_ts+34118, int32FromInt32(121))
 		}
 		_ = v7 || bool(int32FromInt32(0) != 0)
 		*(*uintptr)(unsafe.Add(unsafe.Pointer(shape), 176)) = geometry
@@ -4498,7 +5090,7 @@ func b3CreateShapeInternal(tls *_Stack, world uintptr, body uintptr, bodyTransfo
 			baked = b3CloneAndTransformHull(tls, geometry, shapeTransform, scale)
 			if baked == uintptrFromInt32(0) {
 				// This can fail to produce a valid hull in extreme cases
-				b3FreeId(tls, world+4264, shapeId)
+				b3FreeId(tls, world+4840, shapeId)
 				(*b3Shape)(unsafe.Pointer(shape)).Id = -int32(1)
 				return uintptrFromInt32(0)
 			}
@@ -4630,7 +5222,7 @@ func b3CreateShapeInternal(tls *_Stack, world uintptr, body uintptr, bodyTransfo
 		*(*uintptr)(unsafe.Add(unsafe.Pointer(shape), 176)) = geometry
 	default:
 		if v7 = bool(!!(int32FromInt32(false1) != 0)); !v7 {
-			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+29595, int32FromInt32(162))
+			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+34118, int32FromInt32(162))
 		}
 		_ = v7 || bool(int32FromInt32(0) != 0)
 		break
@@ -4697,11 +5289,11 @@ func b3CreateShapeInternal(tls *_Stack, world uintptr, body uintptr, bodyTransfo
 		LowerBound: b3Vec3_zero,
 		UpperBound: b3Vec3_zero,
 	}
-	(*b3Shape)(unsafe.Pointer(shape)).NameId = b3AddName(tls, world+4336, (*cShapeDef)(unsafe.Pointer(def)).name)
+	(*b3Shape)(unsafe.Pointer(shape)).NameId = b3AddName(tls, world+4912, (*cShapeDef)(unsafe.Pointer(def)).name)
 	v3 = shape + 172
 	*(*uint16_t)(unsafe.Pointer(v3)) = uint16_t(int32(*(*uint16_t)(unsafe.Pointer(v3))) + int32FromInt32(1))
 	if (*b3Shape)(unsafe.Pointer(shape)).Type1 == int32(b3_compoundShape) {
-		*(*int32)(unsafe.Add(nil, world+4320)) += int32(1)
+		*(*int32)(unsafe.Add(nil, world+4896)) += int32(1)
 		// Own a copy of the compound materials so every shape frees its array the same way. Compounds
 		// are few, so the copy is cheap and avoids aliasing the geometry blob.
 		materialCount = (*CompoundData)(unsafe.Pointer(*(*uintptr)(unsafe.Add(unsafe.Pointer(shape), 176)))).MaterialCount
@@ -4734,7 +5326,7 @@ func b3CreateShapeInternal(tls *_Stack, world uintptr, body uintptr, bodyTransfo
 	// Add to shape doubly linked list
 	if (*b3Body)(unsafe.Pointer(body)).HeadShapeId != -int32(1) {
 		if v7 = !!(0 <= (*b3Body)(unsafe.Pointer(body)).HeadShapeId && (*b3Body)(unsafe.Pointer(body)).HeadShapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v7 {
-			b3InternalAssert(tls, __ccgo_ts+2487, __ccgo_ts+29595, int32FromInt32(225))
+			b3InternalAssert(tls, __ccgo_ts+2470, __ccgo_ts+34118, int32FromInt32(225))
 		}
 		_ = v7 || bool(int32FromInt32(0) != 0)
 		headShape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr((*b3Body)(unsafe.Pointer(body)).HeadShapeId)*208
@@ -4746,9 +5338,9 @@ func b3CreateShapeInternal(tls *_Stack, world uintptr, body uintptr, bodyTransfo
 	*(*int32)(unsafe.Add(nil, body+28)) += int32(1)
 	if (*cShapeDef)(unsafe.Pointer(def)).IsSensor != 0 {
 		(*b3Shape)(unsafe.Pointer(shape)).SensorIndex = (*b3World)(unsafe.Pointer(world)).Sensors.Count
-		v3 = world + 4360
-		v6 = world + 4360 + 8
-		v60 = world + 4360 + 12
+		v3 = world + 4936
+		v6 = world + 4936 + 8
+		v60 = world + 4936 + 12
 		v1 = int32(56)
 		if *(*int32)(unsafe.Add(nil, v6)) >= *(*int32)(unsafe.Add(nil, v60)) {
 			oldCapacity = *(*int32)(unsafe.Add(nil, v60))
@@ -4788,34 +5380,40 @@ func b3CreateShapeInternal(tls *_Stack, world uintptr, body uintptr, bodyTransfo
 }
 
 func b3CreateShape(tls *_Stack, bodyId BodyId, def uintptr, geometry uintptr, shapeType ShapeType, transform Transform, scale Vec3, haveTransform uint8) (r ShapeId) {
+	bp := tls.Alloc(32)
+	defer tls.Free(32)
 	var body, shape, world uintptr
 	var bodyTransform WorldTransform
 	var id ShapeId
 	var v1 bool
 	_, _, _, _, _, _ = body, bodyTransform, id, shape, world, v1
 	if v1 = !!((*cShapeDef)(unsafe.Pointer(def)).InternalValue == int32FromInt32(_B3_SECRET_COOKIE)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+1223, __ccgo_ts+29595, int32FromInt32(256))
+		b3InternalAssert(tls, __ccgo_ts+1232, __ccgo_ts+34118, int32FromInt32(274))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(b3IsValidFloat(tls, (*cShapeDef)(unsafe.Pointer(def)).Density) != 0 && (*cShapeDef)(unsafe.Pointer(def)).Density >= float32FromFloat32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+29821, __ccgo_ts+29595, int32FromInt32(257))
+	if boolInt32(b3IsValidFloat(tls, (*cShapeDef)(unsafe.Pointer(def)).Density) != 0 && (*cShapeDef)(unsafe.Pointer(def)).Density >= float32FromFloat32(0)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+8, __ccgo_ts+34344, uintptr(unsafe.Pointer(&__func__78))))
+		if v1 = !!(b3IsValidFloat(tls, (*cShapeDef)(unsafe.Pointer(def)).Density) != 0 && (*cShapeDef)(unsafe.Pointer(def)).Density >= float32FromFloat32(0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+34344, __ccgo_ts+34118, int32FromInt32(275))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return b3_nullShapeId
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(b3IsValidFloat(tls, (*cShapeDef)(unsafe.Pointer(def)).BaseMaterial.Friction) != 0 && (*cShapeDef)(unsafe.Pointer(def)).BaseMaterial.Friction >= float32FromFloat32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+29876, __ccgo_ts+29595, int32FromInt32(258))
+	if int32FromUint8(b3IsValidMaterial(tls, def+32)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+8, __ccgo_ts+34399, uintptr(unsafe.Pointer(&__func__78))))
+		if v1 = !!(b3IsValidMaterial(tls, def+32) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+34399, __ccgo_ts+34118, int32FromInt32(276))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return b3_nullShapeId
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(b3IsValidFloat(tls, (*cShapeDef)(unsafe.Pointer(def)).BaseMaterial.Restitution) != 0 && (*cShapeDef)(unsafe.Pointer(def)).BaseMaterial.Restitution >= float32FromFloat32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+29959, __ccgo_ts+29595, int32FromInt32(259))
-	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
 	world = b3GetUnlockedWorld(tls, int32FromUint16(bodyId.World0))
 	if world == uintptrFromInt32(0) {
 		return ShapeId{}
 	}
 	if (*b3World)(unsafe.Pointer(world)).Shapes.Count == int32FromInt32(1)<<int32FromInt32(_B3_SHAPE_POWER) && (*b3World)(unsafe.Pointer(world)).ShapeIdPool.FreeArray.Count == 0 {
 		if v1 = bool(!!(int32FromInt32(false1) != 0)); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+29595, int32FromInt32(269))
+			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+34118, int32FromInt32(286))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		return b3_nullShapeId
@@ -4851,12 +5449,21 @@ func b3CreateShape(tls *_Stack, bodyId BodyId, def uintptr, geometry uintptr, sh
 }
 
 func b3CreateSphereShape(tls *_Stack, bodyId BodyId, def uintptr, sphere uintptr) (r ShapeId) {
-	bp := tls.Alloc(144)
-	defer tls.Free(144)
+	bp := tls.Alloc(176)
+	defer tls.Free(176)
 	var shapeId ShapeId
 	var world uintptr
+	var v1 bool
 	var _ /* recCreateArgs at bp+0 */ b3RecArgs_CreateSphereShape
-	_, _ = shapeId, world
+	_, _, _ = shapeId, world, v1
+	if boolInt32(sphere != uintptrFromInt32(0) && b3IsValidSphere(tls, sphere) != 0) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+152, __ccgo_ts+34439, uintptr(unsafe.Pointer(&__func__79))))
+		if v1 = !!(sphere != uintptrFromInt32(0) && b3IsValidSphere(tls, sphere) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+34483, __ccgo_ts+34118, int32FromInt32(331))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return b3_nullShapeId
+	}
 	shapeId = b3CreateShape(tls, bodyId, def, sphere, int32(b3_sphereShape), b3Transform_identity, b3Vec3_one, boolUint8(false1 != 0))
 	if shapeId.Index1 != 0 {
 		world = b3GetUnlockedWorld(tls, int32FromUint16(bodyId.World0))
@@ -4875,45 +5482,53 @@ func b3CreateSphereShape(tls *_Stack, bodyId BodyId, def uintptr, sphere uintptr
 }
 
 func b3CreateCapsuleShape(tls *_Stack, bodyId BodyId, def uintptr, capsule uintptr) (r ShapeId) {
-	bp := tls.Alloc(176)
-	defer tls.Free(176)
-	var c, dv, v1, v2, v5, v6, v9 Vec3
-	var lengthSqr, v3, v7 float32
+	bp := tls.Alloc(208)
+	defer tls.Free(208)
+	var c, dv, v10, v2, v3, v6, v7 Vec3
+	var lengthSqr, v4, v8 float32
 	var shapeId ShapeId
 	var world uintptr
-	var v8 bool
+	var v1 bool
 	var _ /* recCreateArgs at bp+16 */ b3RecArgs_CreateCapsuleShape
 	var _ /* sphere at bp+0 */ Sphere
-	_, _, _, _, _, _, _, _, _, _, _, _, _ = c, dv, lengthSqr, shapeId, world, v1, v2, v3, v5, v6, v7, v8, v9
-	v1 = (*Capsule)(unsafe.Pointer(capsule)).Center1
-	v2 = (*Capsule)(unsafe.Pointer(capsule)).Center2
-	dv = Vec3{
-		X: v2.X - v1.X,
-		Y: v2.Y - v1.Y,
-		Z: v2.Z - v1.Z,
+	_, _, _, _, _, _, _, _, _, _, _, _, _ = c, dv, lengthSqr, shapeId, world, v1, v10, v2, v3, v4, v6, v7, v8
+	if boolInt32(capsule != uintptrFromInt32(0) && b3IsValidCapsule(tls, capsule) != 0) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+184, __ccgo_ts+34533, uintptr(unsafe.Pointer(&__func__211))))
+		if v1 = !!(capsule != uintptrFromInt32(0) && b3IsValidCapsule(tls, capsule) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+34580, __ccgo_ts+34118, int32FromInt32(347))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return b3_nullShapeId
 	}
-	v3 = float32(dv.X*dv.X) + float32(dv.Y*dv.Y) + float32(dv.Z*dv.Z)
-	goto _4
-_4:
-	lengthSqr = v3
+	v2 = (*Capsule)(unsafe.Pointer(capsule)).Center1
+	v3 = (*Capsule)(unsafe.Pointer(capsule)).Center2
+	dv = Vec3{
+		X: v3.X - v2.X,
+		Y: v3.Y - v2.Y,
+		Z: v3.Z - v2.Z,
+	}
+	v4 = float32(dv.X*dv.X) + float32(dv.Y*dv.Y) + float32(dv.Z*dv.Z)
+	goto _5
+_5:
+	lengthSqr = v4
 	if lengthSqr <= float32(float32(float32FromFloat32(0.005)*b3GetLengthUnitsPerMeter(tls))*float32(float32FromFloat32(0.005)*b3GetLengthUnitsPerMeter(tls))) {
-		v5 = (*Capsule)(unsafe.Pointer(capsule)).Center1
-		v6 = (*Capsule)(unsafe.Pointer(capsule)).Center2
-		v7 = float32FromFloat32(0.5)
-		if v8 = !!(float32FromFloat32(0) <= v7 && v7 <= float32FromFloat32(1)); !v8 {
-			b3InternalAssert(tls, __ccgo_ts+9783, __ccgo_ts+6355, int32FromInt32(354))
+		v6 = (*Capsule)(unsafe.Pointer(capsule)).Center1
+		v7 = (*Capsule)(unsafe.Pointer(capsule)).Center2
+		v8 = float32FromFloat32(0.5)
+		if v1 = !!(float32FromFloat32(0) <= v8 && v8 <= float32FromFloat32(1)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+9410, __ccgo_ts+6108, int32FromInt32(395))
 		}
-		_ = v8 || bool(int32FromInt32(0) != 0)
+		_ = v1 || bool(int32FromInt32(0) != 0)
 		c = Vec3{
-			X: float32((float32FromFloat32(1)-v7)*v5.X) + float32(v7*v6.X),
-			Y: float32((float32FromFloat32(1)-v7)*v5.Y) + float32(v7*v6.Y),
-			Z: float32((float32FromFloat32(1)-v7)*v5.Z) + float32(v7*v6.Z),
+			X: float32((float32FromFloat32(1)-v8)*v6.X) + float32(v8*v7.X),
+			Y: float32((float32FromFloat32(1)-v8)*v6.Y) + float32(v8*v7.Y),
+			Z: float32((float32FromFloat32(1)-v8)*v6.Z) + float32(v8*v7.Z),
 		}
-		v9 = c
-		goto _10
-	_10:
+		v10 = c
+		goto _11
+	_11:
 		*(*Sphere)(unsafe.Add(nil, bp)) = Sphere{
-			Center: v9,
+			Center: v10,
 			Radius: (*Capsule)(unsafe.Pointer(capsule)).Radius,
 		}
 		shapeId = b3CreateShape(tls, bodyId, def, bp, int32(b3_sphereShape), b3Transform_identity, b3Vec3_one, boolUint8(false1 != 0))
@@ -4937,23 +5552,36 @@ _4:
 }
 
 func b3CreateHullShape(tls *_Stack, bodyId BodyId, def uintptr, hull uintptr) (r ShapeId) {
-	bp := tls.Alloc(144)
-	defer tls.Free(144)
+	bp := tls.Alloc(160)
+	defer tls.Free(160)
 	var geometryId uint32_t
 	var shapeId ShapeId
 	var world uintptr
 	var v1 bool
 	var _ /* createArgs at bp+0 */ b3RecArgs_CreateHullShape
 	_, _, _, _ = geometryId, shapeId, world, v1
-	if v1 = !!((*HullData)(unsafe.Pointer(hull)).Version == uint64FromUint64(0x6B1E39D4A87C25F3)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+30048, __ccgo_ts+29595, int32FromInt32(353))
+	if boolInt32(hull != uintptrFromInt32(0)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+144, __ccgo_ts+34633, uintptr(unsafe.Pointer(&__func__80))))
+		if v1 = !!(hull != uintptrFromInt32(0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+34646, __ccgo_ts+34118, int32FromInt32(373))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return b3_nullShapeId
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!((*HullData)(unsafe.Pointer(hull)).Hash != uint64FromInt32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+30081, __ccgo_ts+29595, int32FromInt32(354))
+	if boolInt32((*HullData)(unsafe.Pointer(hull)).Version == uint64(0x6B1E39D4A87C25F3)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+144, __ccgo_ts+34665, uintptr(unsafe.Pointer(&__func__80))))
+		if v1 = !!((*HullData)(unsafe.Pointer(hull)).Version == uint64FromUint64(0x6B1E39D4A87C25F3)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+34698, __ccgo_ts+34118, int32FromInt32(375))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return b3_nullShapeId
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if (*HullData)(unsafe.Pointer(hull)).Version != uint64(0x6B1E39D4A87C25F3) {
+	if boolInt32((*HullData)(unsafe.Pointer(hull)).Hash != uint64(0)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+144, __ccgo_ts+34737, uintptr(unsafe.Pointer(&__func__80))))
+		if v1 = !!((*HullData)(unsafe.Pointer(hull)).Hash != uint64FromInt32(0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+34737, __ccgo_ts+34118, int32FromInt32(376))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
 		return b3_nullShapeId
 	}
 	shapeId = b3CreateShape(tls, bodyId, def, hull, int32(b3_hullShape), b3Transform_identity, b3Vec3_one, boolUint8(false1 != 0))
@@ -4973,23 +5601,52 @@ func b3CreateHullShape(tls *_Stack, bodyId BodyId, def uintptr, hull uintptr) (r
 }
 
 func b3CreateTransformedHullShape(tls *_Stack, bodyId BodyId, def uintptr, hull uintptr, transform Transform, scale Vec3) (r ShapeId) {
-	bp := tls.Alloc(144)
-	defer tls.Free(144)
+	bp := tls.Alloc(160)
+	defer tls.Free(160)
 	var geometryId uint32_t
 	var shape, world uintptr
 	var shapeId ShapeId
 	var v1 bool
 	var _ /* createArgs at bp+0 */ b3RecArgs_CreateHullShape
 	_, _, _, _, _ = geometryId, shape, shapeId, world, v1
-	if v1 = !!((*HullData)(unsafe.Pointer(hull)).Version == uint64FromUint64(0x6B1E39D4A87C25F3)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+30048, __ccgo_ts+29595, int32FromInt32(379))
+	if boolInt32(hull != uintptrFromInt32(0)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+144, __ccgo_ts+34633, uintptr(unsafe.Pointer(&__func__82))))
+		if v1 = !!(hull != uintptrFromInt32(0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+34646, __ccgo_ts+34118, int32FromInt32(395))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return b3_nullShapeId
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!((*HullData)(unsafe.Pointer(hull)).Hash != uint64FromInt32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+30081, __ccgo_ts+29595, int32FromInt32(380))
+	if boolInt32((*HullData)(unsafe.Pointer(hull)).Version == uint64(0x6B1E39D4A87C25F3)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+144, __ccgo_ts+34665, uintptr(unsafe.Pointer(&__func__82))))
+		if v1 = !!((*HullData)(unsafe.Pointer(hull)).Version == uint64FromUint64(0x6B1E39D4A87C25F3)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+34698, __ccgo_ts+34118, int32FromInt32(397))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return b3_nullShapeId
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if (*HullData)(unsafe.Pointer(hull)).Version != uint64(0x6B1E39D4A87C25F3) {
+	if boolInt32((*HullData)(unsafe.Pointer(hull)).Hash != uint64(0)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+144, __ccgo_ts+34737, uintptr(unsafe.Pointer(&__func__82))))
+		if v1 = !!((*HullData)(unsafe.Pointer(hull)).Hash != uint64FromInt32(0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+34737, __ccgo_ts+34118, int32FromInt32(398))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return b3_nullShapeId
+	}
+	if int32FromUint8(b3IsValidTransform(tls, transform)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+144, __ccgo_ts+15797, uintptr(unsafe.Pointer(&__func__82))))
+		if v1 = !!(b3IsValidTransform(tls, transform) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+15797, __ccgo_ts+34118, int32FromInt32(399))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return b3_nullShapeId
+	}
+	if int32FromUint8(b3IsValidVec3(tls, scale)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+144, __ccgo_ts+34753, uintptr(unsafe.Pointer(&__func__82))))
+		if v1 = !!(b3IsValidVec3(tls, scale) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+34753, __ccgo_ts+34118, int32FromInt32(400))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
 		return b3_nullShapeId
 	}
 	shapeId = b3CreateShape(tls, bodyId, def, hull, int32(b3_hullShape), transform, scale, boolUint8(true1 != 0))
@@ -4997,7 +5654,7 @@ func b3CreateTransformedHullShape(tls *_Stack, bodyId BodyId, def uintptr, hull 
 		world = b3GetUnlockedWorld(tls, int32FromUint16(bodyId.World0))
 		if world != uintptrFromInt32(0) && (*b3World)(unsafe.Pointer(world)).Recording != uintptrFromInt32(0) {
 			if v1 = !!(0 <= shapeId.Index1-int32(1) && shapeId.Index1-int32(1) < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v1 {
-				b3InternalAssert(tls, __ccgo_ts+30097, __ccgo_ts+29595, int32FromInt32(396))
+				b3InternalAssert(tls, __ccgo_ts+34776, __ccgo_ts+34118, int32FromInt32(411))
 			}
 			_ = v1 || bool(int32FromInt32(0) != 0)
 			// The transform and scale are baked into fresh hull data at create time. Record the baked hull
@@ -5017,23 +5674,44 @@ func b3CreateTransformedHullShape(tls *_Stack, bodyId BodyId, def uintptr, hull 
 }
 
 func b3CreateMeshShape(tls *_Stack, bodyId BodyId, def uintptr, mesh uintptr, scale Vec3) (r ShapeId) {
-	bp := tls.Alloc(144)
-	defer tls.Free(144)
+	bp := tls.Alloc(176)
+	defer tls.Free(176)
 	var geometryId uint32_t
 	var shapeId ShapeId
 	var world uintptr
 	var v1 bool
 	var _ /* createArgs at bp+0 */ b3RecArgs_CreateMeshShape
 	_, _, _, _ = geometryId, shapeId, world, v1
-	if v1 = !!((*MeshData)(unsafe.Pointer(mesh)).Version == uint64FromUint64(0xAAAB9A00F1A8AAF7)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+30177, __ccgo_ts+29595, int32FromInt32(408))
+	if boolInt32(mesh != uintptrFromInt32(0)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+152, __ccgo_ts+34856, uintptr(unsafe.Pointer(&__func__83))))
+		if v1 = !!(mesh != uintptrFromInt32(0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+34869, __ccgo_ts+34118, int32FromInt32(422))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return b3_nullShapeId
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!((*MeshData)(unsafe.Pointer(mesh)).Hash != uint64FromInt32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+30210, __ccgo_ts+29595, int32FromInt32(409))
+	if boolInt32((*MeshData)(unsafe.Pointer(mesh)).Version == uint64(0x24AA0BF74682501D)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+152, __ccgo_ts+34888, uintptr(unsafe.Pointer(&__func__83))))
+		if v1 = !!((*MeshData)(unsafe.Pointer(mesh)).Version == uint64FromUint64(0x24AA0BF74682501D)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+34921, __ccgo_ts+34118, int32FromInt32(424))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return b3_nullShapeId
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if (*MeshData)(unsafe.Pointer(mesh)).Version != uint64(0xAAAB9A00F1A8AAF7) {
+	if boolInt32((*MeshData)(unsafe.Pointer(mesh)).Hash != uint64(0)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+152, __ccgo_ts+34960, uintptr(unsafe.Pointer(&__func__83))))
+		if v1 = !!((*MeshData)(unsafe.Pointer(mesh)).Hash != uint64FromInt32(0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+34960, __ccgo_ts+34118, int32FromInt32(425))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return b3_nullShapeId
+	}
+	if int32FromUint8(b3IsValidVec3(tls, scale)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+152, __ccgo_ts+34753, uintptr(unsafe.Pointer(&__func__83))))
+		if v1 = !!(b3IsValidVec3(tls, scale) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+34753, __ccgo_ts+34118, int32FromInt32(426))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
 		return b3_nullShapeId
 	}
 	shapeId = b3CreateShape(tls, bodyId, def, mesh, int32(b3_meshShape), b3Transform_identity, scale, boolUint8(true1 != 0))
@@ -5054,23 +5732,36 @@ func b3CreateMeshShape(tls *_Stack, bodyId BodyId, def uintptr, mesh uintptr, sc
 }
 
 func b3CreateHeightFieldShape(tls *_Stack, bodyId BodyId, def uintptr, heightField uintptr) (r ShapeId) {
-	bp := tls.Alloc(144)
-	defer tls.Free(144)
+	bp := tls.Alloc(160)
+	defer tls.Free(160)
 	var geometryId uint32_t
 	var shapeId ShapeId
 	var world uintptr
 	var v1 bool
 	var _ /* createArgs at bp+0 */ b3RecArgs_CreateHeightFieldShape
 	_, _, _, _ = geometryId, shapeId, world, v1
-	if v1 = !!((*HeightFieldData)(unsafe.Pointer(heightField)).Version == uint64FromUint64(0x8E41E5FB084848F8)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+30226, __ccgo_ts+29595, int32FromInt32(432))
+	if boolInt32(heightField != uintptrFromInt32(0)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+144, __ccgo_ts+34976, uintptr(unsafe.Pointer(&__func__84))))
+		if v1 = !!(heightField != uintptrFromInt32(0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+34996, __ccgo_ts+34118, int32FromInt32(444))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return b3_nullShapeId
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!((*HeightFieldData)(unsafe.Pointer(heightField)).Hash != uint64FromInt32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+30274, __ccgo_ts+29595, int32FromInt32(433))
+	if boolInt32((*HeightFieldData)(unsafe.Pointer(heightField)).Version == uint64(0x5A69A297D7ACE1CD)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+144, __ccgo_ts+35022, uintptr(unsafe.Pointer(&__func__84))))
+		if v1 = !!((*HeightFieldData)(unsafe.Pointer(heightField)).Version == uint64FromUint64(0x5A69A297D7ACE1CD)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+35070, __ccgo_ts+34118, int32FromInt32(445))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return b3_nullShapeId
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if (*HeightFieldData)(unsafe.Pointer(heightField)).Version != uint64(0x8E41E5FB084848F8) {
+	if boolInt32((*HeightFieldData)(unsafe.Pointer(heightField)).Hash != uint64(0)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+144, __ccgo_ts+35116, uintptr(unsafe.Pointer(&__func__84))))
+		if v1 = !!((*HeightFieldData)(unsafe.Pointer(heightField)).Hash != uint64FromInt32(0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+35116, __ccgo_ts+34118, int32FromInt32(446))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
 		return b3_nullShapeId
 	}
 	shapeId = b3CreateShape(tls, bodyId, def, heightField, int32(b3_heightShape), b3Transform_identity, b3Vec3_one, boolUint8(false1 != 0))
@@ -5090,19 +5781,28 @@ func b3CreateHeightFieldShape(tls *_Stack, bodyId BodyId, def uintptr, heightFie
 }
 
 func b3CreateBakedCompoundShape(tls *_Stack, bodyId BodyId, def uintptr, compound uintptr) (r ShapeId) {
-	bp := tls.Alloc(144)
-	defer tls.Free(144)
+	bp := tls.Alloc(160)
+	defer tls.Free(160)
 	var geometryId uint32_t
 	var shapeId ShapeId
 	var world uintptr
 	var v1 bool
 	var _ /* createArgs at bp+0 */ b3RecArgs_CreateCompoundShape
 	_, _, _, _ = geometryId, shapeId, world, v1
-	if v1 = !!((*CompoundData)(unsafe.Pointer(compound)).Version == uint64FromUint64(0x9E4B17D3A25C68F1)^uint64FromUint64(0xAAAB9A00F1A8AAF7)^uint64FromUint64(0x6B1E39D4A87C25F3)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+30297, __ccgo_ts+29595, int32FromInt32(456))
+	if boolInt32(compound != uintptrFromInt32(0)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+144, __ccgo_ts+35139, uintptr(unsafe.Pointer(&__func__85))))
+		if v1 = !!(compound != uintptrFromInt32(0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+35156, __ccgo_ts+34118, int32FromInt32(464))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return b3_nullShapeId
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if (*CompoundData)(unsafe.Pointer(compound)).Version != uint64FromUint64(0x9E4B17D3A25C68F1)^uint64FromUint64(0xAAAB9A00F1A8AAF7)^uint64FromUint64(0x6B1E39D4A87C25F3) {
+	if boolInt32((*CompoundData)(unsafe.Pointer(compound)).Version == uint64FromUint64(0x9E4B17D3A25C68F1)^uint64FromUint64(0x24AA0BF74682501D)^uint64FromUint64(0x6B1E39D4A87C25F3)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+144, __ccgo_ts+35179, uintptr(unsafe.Pointer(&__func__85))))
+		if v1 = !!((*CompoundData)(unsafe.Pointer(compound)).Version == uint64FromUint64(0x9E4B17D3A25C68F1)^uint64FromUint64(0x24AA0BF74682501D)^uint64FromUint64(0x6B1E39D4A87C25F3)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+35220, __ccgo_ts+34118, int32FromInt32(465))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
 		return b3_nullShapeId
 	}
 	shapeId = b3CreateShape(tls, bodyId, def, compound, int32(b3_compoundShape), b3Transform_identity, b3Vec3_one, boolUint8(false1 != 0))
@@ -5133,15 +5833,15 @@ func b3DestroyShapeInternal(tls *_Stack, world uintptr, shape uintptr, body uint
 	shapeId = (*b3Shape)(unsafe.Pointer(shape)).Id
 	if (*b3Shape)(unsafe.Pointer(shape)).Type1 == int32(b3_compoundShape) {
 		if v1 = !!((*b3World)(unsafe.Pointer(world)).CompoundShapeCount > int32FromInt32(0)); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+2055, __ccgo_ts+29595, int32FromInt32(484))
+			b3InternalAssert(tls, __ccgo_ts+2038, __ccgo_ts+34118, int32FromInt32(488))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
-		*(*int32)(unsafe.Add(nil, world+4320)) -= int32(1)
+		*(*int32)(unsafe.Add(nil, world+4896)) -= int32(1)
 	}
 	// Remove the shape from the body's doubly linked list.
 	if (*b3Shape)(unsafe.Pointer(shape)).PrevShapeId != -int32(1) {
 		if v1 = !!(0 <= (*b3Shape)(unsafe.Pointer(shape)).PrevShapeId && (*b3Shape)(unsafe.Pointer(shape)).PrevShapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+30338, __ccgo_ts+29595, int32FromInt32(491))
+			b3InternalAssert(tls, __ccgo_ts+35315, __ccgo_ts+34118, int32FromInt32(495))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		prevShape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr((*b3Shape)(unsafe.Pointer(shape)).PrevShapeId)*208
@@ -5149,7 +5849,7 @@ func b3DestroyShapeInternal(tls *_Stack, world uintptr, shape uintptr, body uint
 	}
 	if (*b3Shape)(unsafe.Pointer(shape)).NextShapeId != -int32(1) {
 		if v1 = !!(0 <= (*b3Shape)(unsafe.Pointer(shape)).NextShapeId && (*b3Shape)(unsafe.Pointer(shape)).NextShapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+2565, __ccgo_ts+29595, int32FromInt32(497))
+			b3InternalAssert(tls, __ccgo_ts+2548, __ccgo_ts+34118, int32FromInt32(501))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		nextShape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr((*b3Shape)(unsafe.Pointer(shape)).NextShapeId)*208
@@ -5167,7 +5867,7 @@ func b3DestroyShapeInternal(tls *_Stack, world uintptr, shape uintptr, body uint
 		contactId = contactKey >> int32(1)
 		edgeIndex = contactKey & int32(1)
 		if v1 = !!(0 <= contactId && contactId < (*b3World)(unsafe.Pointer(world)).Contacts.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+950, __ccgo_ts+29595, int32FromInt32(518))
+			b3InternalAssert(tls, __ccgo_ts+959, __ccgo_ts+34118, int32FromInt32(522))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		contact = (*b3World)(unsafe.Pointer(world)).Contacts.Data + uintptr(contactId)*216
@@ -5178,7 +5878,7 @@ func b3DestroyShapeInternal(tls *_Stack, world uintptr, shape uintptr, body uint
 	}
 	if (*b3Shape)(unsafe.Pointer(shape)).SensorIndex != -int32(1) {
 		if v1 = !!(0 <= (*b3Shape)(unsafe.Pointer(shape)).SensorIndex && (*b3Shape)(unsafe.Pointer(shape)).SensorIndex < (*b3World)(unsafe.Pointer(world)).Sensors.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+30418, __ccgo_ts+29595, int32FromInt32(529))
+			b3InternalAssert(tls, __ccgo_ts+35395, __ccgo_ts+34118, int32FromInt32(533))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		sensor = (*b3World)(unsafe.Pointer(world)).Sensors.Data + uintptr((*b3Shape)(unsafe.Pointer(shape)).SensorIndex)*56
@@ -5200,22 +5900,22 @@ func b3DestroyShapeInternal(tls *_Stack, world uintptr, shape uintptr, body uint
 					Generation: (*b3Visitor)(unsafe.Pointer(ref)).Generation,
 				},
 			}
-			if (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+4456+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*16))).Count >= (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+4456+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*16))).Capacity {
-				oldSize = int32FromUint64(uint64FromInt32((*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+4456+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*16))).Capacity) * uint64(16))
-				if (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+4456+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*16))).Capacity == 0 {
+			if (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+5032+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*16))).Count >= (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+5032+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*16))).Capacity {
+				oldSize = int32FromUint64(uint64FromInt32((*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+5032+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*16))).Capacity) * uint64(16))
+				if (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+5032+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*16))).Capacity == 0 {
 					v7 = int32(8)
 				} else {
-					v7 = int32(2) * (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+4456+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*16))).Capacity
+					v7 = int32(2) * (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+5032+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*16))).Capacity
 				}
 				newCapacity = v7
 				newSize = int32FromUint64(uint64FromInt32(newCapacity) * uint64(16))
-				(*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+4456+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*16))).Data = b3GrowAlloc(tls, (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+4456+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*16))).Data, oldSize, newSize)
-				(*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+4456+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*16))).Capacity = newCapacity
+				(*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+5032+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*16))).Data = b3GrowAlloc(tls, (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+5032+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*16))).Data, oldSize, newSize)
+				(*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+5032+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*16))).Capacity = newCapacity
 			}
-			v9 = world + 4456 + uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*16 + 8
+			v9 = world + 5032 + uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*16 + 8
 			v7 = *(*int32)(unsafe.Pointer(v9))
 			*(*int32)(unsafe.Pointer(v9)) = *(*int32)(unsafe.Pointer(v9)) + 1
-			*(*SensorEndTouchEvent)(unsafe.Add(nil, (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+4456+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*16))).Data+uintptr(v7)*16)) = event
+			*(*SensorEndTouchEvent)(unsafe.Add(nil, (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+5032+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*16))).Data+uintptr(v7)*16)) = event
 			goto _6
 		_6:
 			;
@@ -5235,11 +5935,11 @@ func b3DestroyShapeInternal(tls *_Stack, world uintptr, shape uintptr, body uint
 		(*b3Sensor)(unsafe.Pointer(sensor)).Overlaps2.Count = 0
 		(*b3Sensor)(unsafe.Pointer(sensor)).Overlaps2.Capacity = 0
 		v9 = (*b3World)(unsafe.Pointer(world)).Sensors.Data
-		v10 = world + 4360 + 8
+		v10 = world + 4936 + 8
 		v7 = (*b3Shape)(unsafe.Pointer(shape)).SensorIndex
 		v8 = int32(56)
-		if v1 = !!(0 <= v7 && v7 < *(*int32)(unsafe.Add(nil, v10)) && bool(__ccgo_ts+2085 != 0)); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+2111, __ccgo_ts+2171, int32FromInt32(163))
+		if v1 = !!(0 <= v7 && v7 < *(*int32)(unsafe.Add(nil, v10)) && bool(__ccgo_ts+2068 != 0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+2094, __ccgo_ts+2154, int32FromInt32(166))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		*(*int32)(unsafe.Add(nil, v10)) = *(*int32)(unsafe.Add(nil, v10)) - 1
@@ -5254,13 +5954,13 @@ func b3DestroyShapeInternal(tls *_Stack, world uintptr, shape uintptr, body uint
 		movedIndex = v12
 		if movedIndex != -int32(1) {
 			if v2 = !!(0 <= (*b3Shape)(unsafe.Pointer(shape)).SensorIndex && (*b3Shape)(unsafe.Pointer(shape)).SensorIndex < (*b3World)(unsafe.Pointer(world)).Sensors.Count); !v2 {
-				b3InternalAssert(tls, __ccgo_ts+30418, __ccgo_ts+29595, int32FromInt32(560))
+				b3InternalAssert(tls, __ccgo_ts+35395, __ccgo_ts+34118, int32FromInt32(564))
 			}
 			_ = v2 || bool(int32FromInt32(0) != 0)
 			// Fixup moved sensor
 			movedSensor = (*b3World)(unsafe.Pointer(world)).Sensors.Data + uintptr((*b3Shape)(unsafe.Pointer(shape)).SensorIndex)*56
 			if v3 = !!(0 <= (*b3Sensor)(unsafe.Pointer(movedSensor)).ShapeId && (*b3Sensor)(unsafe.Pointer(movedSensor)).ShapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v3 {
-				b3InternalAssert(tls, __ccgo_ts+29463, __ccgo_ts+29595, int32FromInt32(561))
+				b3InternalAssert(tls, __ccgo_ts+33986, __ccgo_ts+34118, int32FromInt32(565))
 			}
 			_ = v3 || bool(int32FromInt32(0) != 0)
 			otherSensorShape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr((*b3Sensor)(unsafe.Pointer(movedSensor)).ShapeId)*208
@@ -5270,7 +5970,7 @@ func b3DestroyShapeInternal(tls *_Stack, world uintptr, shape uintptr, body uint
 	// Destroy every shape member from b3Alloc
 	b3DestroyShapeAllocations(tls, world, shape)
 	// Return shape to free list.
-	b3FreeId(tls, world+4264, shapeId)
+	b3FreeId(tls, world+4840, shapeId)
 	(*b3Shape)(unsafe.Pointer(shape)).Id = -int32(1)
 	b3ValidateSolverSets(tls, world)
 }
@@ -5299,7 +5999,7 @@ func b3DestroyShape(tls *_Stack, shapeId ShapeId, updateBodyMass uint8) {
 	// need to wake bodies because this might be a static body
 	wakeBodies = boolUint8(true1 != 0)
 	if v1 = !!(0 <= (*b3Shape)(unsafe.Pointer(shape)).BodyId && (*b3Shape)(unsafe.Pointer(shape)).BodyId < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+25374, __ccgo_ts+29595, int32FromInt32(593))
+		b3InternalAssert(tls, __ccgo_ts+29717, __ccgo_ts+34118, int32FromInt32(597))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	body = (*b3World)(unsafe.Pointer(world)).Bodies.Data + uintptr((*b3Shape)(unsafe.Pointer(shape)).BodyId)*96
@@ -5329,7 +6029,7 @@ func b3ComputeShapeAABB(tls *_Stack, shape uintptr, transform Transform) (r AABB
 		return b3ComputeSphereAABB(tls, shape+176, transform)
 	default:
 		if v1 = bool(!!(int32FromInt32(false1) != 0)); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+29595, int32FromInt32(628))
+			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+34118, int32FromInt32(632))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		empty = AABB{
@@ -5381,7 +6081,7 @@ func b3ComputeSweptShapeAABB(tls *_Stack, shape uintptr, sweep uintptr, time flo
 	var v20, v9 float32
 	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = c, t1, t2, t3, xf1, xf2, v1, v10, v11, v13, v14, v15, v17, v19, v2, v20, v21, v22, v24, v25, v26, v3, v4, v5, v6, v8, v9
 	if v1 = !!(float32FromFloat32(0) <= time && time <= float32FromFloat32(1)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+30499, __ccgo_ts+29595, int32FromInt32(657))
+		b3InternalAssert(tls, __ccgo_ts+35476, __ccgo_ts+34118, int32FromInt32(661))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	v2 = (*Sweep)(unsafe.Pointer(sweep)).Q1
@@ -5451,7 +6151,7 @@ _27:
 		return b3ComputeSweptSphereAABB(tls, shape+176, xf1, xf2)
 	default:
 		if v1 = bool(!!(int32FromInt32(false1) != 0)); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+29595, int32FromInt32(673))
+			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+34118, int32FromInt32(677))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		return AABB{
@@ -5473,7 +6173,7 @@ func b3GetShapeCentroid(tls *_Stack, shape uintptr) (r Vec3) {
 		v2 = (*b3Shape)(unsafe.Pointer(shape)).ｆ__ccgo21_176.Capsule.Center2
 		v3 = float32FromFloat32(0.5)
 		if v4 = !!(float32FromFloat32(0) <= v3 && v3 <= float32FromFloat32(1)); !v4 {
-			b3InternalAssert(tls, __ccgo_ts+9783, __ccgo_ts+6355, int32FromInt32(354))
+			b3InternalAssert(tls, __ccgo_ts+9410, __ccgo_ts+6108, int32FromInt32(395))
 		}
 		_ = v4 || bool(int32FromInt32(0) != 0)
 		c = Vec3{
@@ -6670,7 +7370,7 @@ func b3OverlapShape(tls *_Stack, shape uintptr, transform Transform, proxy uintp
 		return b3OverlapSphere(tls, shape+176, transform, proxy)
 	default:
 		if v1 = bool(!!(int32FromInt32(false1) != 0)); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+29595, int32FromInt32(961))
+			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+34118, int32FromInt32(965))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		return boolUint8(false1 != 0)
@@ -6682,7 +7382,7 @@ func b3CreateShapeProxy(tls *_Stack, world uintptr, shape uintptr, type1 BodyTyp
 	var v1 bool
 	_, _ = fatAABB, v1
 	if v1 = !!((*b3Shape)(unsafe.Pointer(shape)).ProxyKey == -int32FromInt32(1)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+30528, __ccgo_ts+29595, int32FromInt32(1023))
+		b3InternalAssert(tls, __ccgo_ts+35505, __ccgo_ts+34118, int32FromInt32(1027))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	fatAABB = (*b3World)(unsafe.Pointer(world)).FatAABBs.Data + uintptr((*b3Shape)(unsafe.Pointer(shape)).Id)*24
@@ -6690,7 +7390,7 @@ func b3CreateShapeProxy(tls *_Stack, world uintptr, shape uintptr, type1 BodyTyp
 	// Create proxies in the broad-phase.
 	(*b3Shape)(unsafe.Pointer(shape)).ProxyKey = b3BroadPhase_CreateProxy(tls, world+800, type1, *(*AABB)(unsafe.Add(nil, fatAABB)), (*b3Shape)(unsafe.Pointer(shape)).Filter.CategoryBits, (*b3Shape)(unsafe.Pointer(shape)).Id, forcePairCreation)
 	if v1 = !!((*b3Shape)(unsafe.Pointer(shape)).ProxyKey&int32FromInt32(3) < int32(b3_bodyTypeCount)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+30561, __ccgo_ts+29595, int32FromInt32(1031))
+		b3InternalAssert(tls, __ccgo_ts+35538, __ccgo_ts+34118, int32FromInt32(1035))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 }
@@ -6725,7 +7425,7 @@ func b3DestroyShapeAllocations(tls *_Stack, world uintptr, shape uintptr) {
 	b3DestroyShapeAllocationForShapeChange(tls, world, shape)
 	if (*b3Shape)(unsafe.Pointer(shape)).Materials != uintptrFromInt32(0) {
 		if v1 = !!((*b3Shape)(unsafe.Pointer(shape)).MaterialCount > int32FromInt32(0)); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+30613, __ccgo_ts+29595, int32FromInt32(1070))
+			b3InternalAssert(tls, __ccgo_ts+35590, __ccgo_ts+34118, int32FromInt32(1074))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		b3Free(tls, (*b3Shape)(unsafe.Pointer(shape)).Materials, uint64FromInt32((*b3Shape)(unsafe.Pointer(shape)).MaterialCount)*uint64(40))
@@ -6769,7 +7469,7 @@ func b3MakeShapeProxy(tls *_Stack, shape uintptr) (r cShapeProxy) {
 		}
 	default:
 		if v4 = bool(!!(int32FromInt32(false1) != 0)); !v4 {
-			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+29595, int32FromInt32(1098))
+			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+34118, int32FromInt32(1102))
 		}
 		_ = v4 || bool(int32FromInt32(0) != 0)
 		return cShapeProxy{}
@@ -6825,7 +7525,7 @@ func b3Shape_SetName(tls *_Stack, shapeId ShapeId, name uintptr) {
 		b3RecWrite_ShapeSetName(tls, (*b3World)(unsafe.Pointer(world)).Recording, bp)
 	}
 	shape = b3GetShape(tls, world, shapeId)
-	(*b3Shape)(unsafe.Pointer(shape)).NameId = b3AddName(tls, world+4336, name)
+	(*b3Shape)(unsafe.Pointer(shape)).NameId = b3AddName(tls, world+4912, name)
 }
 
 func b3Shape_GetName(tls *_Stack, shapeId ShapeId) (r uintptr) {
@@ -6833,9 +7533,9 @@ func b3Shape_GetName(tls *_Stack, shapeId ShapeId) (r uintptr) {
 	_, _, _, _, _ = name, shape, world, v1, v3
 	world = b3GetWorld(tls, int32FromUint16(shapeId.World0))
 	shape = b3GetShape(tls, world, shapeId)
-	name = b3FindName(tls, world+4336, (*b3Shape)(unsafe.Pointer(shape)).NameId)
+	name = b3FindName(tls, world+4912, (*b3Shape)(unsafe.Pointer(shape)).NameId)
 	if name == uintptrFromInt32(0) {
-		v3 = __ccgo_ts + 3755
+		v3 = __ccgo_ts + 3615
 	} else {
 		v3 = name
 	}
@@ -6857,8 +7557,8 @@ func b3Shape_IsSensor(tls *_Stack, shapeId ShapeId) (r uint8) {
 //
 //	// todo no tests
 func b3Shape_RayCast(tls *_Stack, shapeId ShapeId, origin Pos, translation Vec3) (r1 WorldCastOutput) {
-	bp := tls.Alloc(32)
-	defer tls.Free(32)
+	bp := tls.Alloc(64)
+	defer tls.Free(64)
 	var local CastOutput
 	var output WorldCastOutput
 	var r, transform, v5 Transform
@@ -6869,14 +7569,22 @@ func b3Shape_RayCast(tls *_Stack, shapeId ShapeId, origin Pos, translation Vec3)
 	var v8 Vec3
 	var _ /* input at bp+0 */ RayCastInput
 	_, _, _, _, _, _, _, _, _, _, _, _ = local, output, r, shape, transform, world, v1, v3, v4, v5, v7, v8
-	if v1 = !!(b3IsValidPosition(tls, origin) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+26672, __ccgo_ts+29595, int32FromInt32(1196))
+	if int32FromUint8(b3IsValidPosition(tls, origin)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+40, __ccgo_ts+31067, uintptr(unsafe.Pointer(&__func__212))))
+		if v1 = !!(b3IsValidPosition(tls, origin) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+31067, __ccgo_ts+34118, int32FromInt32(1200))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return WorldCastOutput{}
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(b3IsValidVec3(tls, translation) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+26738, __ccgo_ts+29595, int32FromInt32(1197))
+	if int32FromUint8(b3IsValidVec3(tls, translation)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+40, __ccgo_ts+31133, uintptr(unsafe.Pointer(&__func__212))))
+		if v1 = !!(b3IsValidVec3(tls, translation) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+31133, __ccgo_ts+34118, int32FromInt32(1201))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return WorldCastOutput{}
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
 	world = b3GetWorld(tls, int32FromUint16(shapeId.World0))
 	shape = b3GetShape(tls, world, shapeId)
 	v3 = b3GetBodyTransform(tls, world, (*b3Shape)(unsafe.Pointer(shape)).BodyId)
@@ -6921,16 +7629,20 @@ _10:
 }
 
 func b3Shape_SetDensity(tls *_Stack, shapeId ShapeId, density float32, updateBodyMass uint8) {
-	bp := tls.Alloc(16)
-	defer tls.Free(16)
+	bp := tls.Alloc(48)
+	defer tls.Free(48)
 	var body, shape, world uintptr
 	var v1 bool
 	var _ /* recArgs at bp+0 */ b3RecArgs_ShapeSetDensity
 	_, _, _, _ = body, shape, world, v1
-	if v1 = !!(b3IsValidFloat(tls, density) != 0 && density >= float32FromFloat32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+30638, __ccgo_ts+29595, int32FromInt32(1225))
+	if boolInt32(b3IsValidFloat(tls, density) != 0 && density >= float32FromFloat32(0)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+24, __ccgo_ts+35615, uintptr(unsafe.Pointer(&__func__86))))
+		if v1 = !!(b3IsValidFloat(tls, density) != 0 && density >= float32FromFloat32(0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+35615, __ccgo_ts+34118, int32FromInt32(1229))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
 	world = b3GetUnlockedWorld(tls, int32FromUint16(shapeId.World0))
 	if world == uintptrFromInt32(0) {
 		return
@@ -6951,7 +7663,7 @@ func b3Shape_SetDensity(tls *_Stack, shapeId ShapeId, density float32, updateBod
 	(*b3Shape)(unsafe.Pointer(shape)).Density = density
 	if int32FromUint8(updateBodyMass) == int32(true1) {
 		if v1 = !!(0 <= (*b3Shape)(unsafe.Pointer(shape)).BodyId && (*b3Shape)(unsafe.Pointer(shape)).BodyId < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+25374, __ccgo_ts+29595, int32FromInt32(1246))
+			b3InternalAssert(tls, __ccgo_ts+29717, __ccgo_ts+34118, int32FromInt32(1250))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		body = (*b3World)(unsafe.Pointer(world)).Bodies.Data + uintptr((*b3Shape)(unsafe.Pointer(shape)).BodyId)*96
@@ -6968,16 +7680,20 @@ func b3Shape_GetDensity(tls *_Stack, shapeId ShapeId) (r float32) {
 }
 
 func b3Shape_SetFriction(tls *_Stack, shapeId ShapeId, friction float32) {
-	bp := tls.Alloc(16)
-	defer tls.Free(16)
+	bp := tls.Alloc(48)
+	defer tls.Free(48)
 	var shape1, world, v3, v4, v6 uintptr
 	var v1 bool
 	var _ /* recArgs at bp+0 */ b3RecArgs_ShapeSetFriction
 	_, _, _, _, _, _ = shape1, world, v1, v3, v4, v6
-	if v1 = !!(b3IsValidFloat(tls, friction) != 0 && friction >= float32FromFloat32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+30683, __ccgo_ts+29595, int32FromInt32(1260))
+	if boolInt32(b3IsValidFloat(tls, friction) != 0 && friction >= float32FromFloat32(0)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+24, __ccgo_ts+35660, uintptr(unsafe.Pointer(&__func__122))))
+		if v1 = !!(b3IsValidFloat(tls, friction) != 0 && friction >= float32FromFloat32(0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+35660, __ccgo_ts+34118, int32FromInt32(1283))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
 	world = b3GetWorld(tls, int32FromUint16(shapeId.World0))
 	if (*b3World)(unsafe.Pointer(world)).Recording != uintptrFromInt32(0) {
 		*(*b3RecArgs_ShapeSetFriction)(unsafe.Add(nil, bp)) = b3RecArgs_ShapeSetFriction{
@@ -6988,7 +7704,7 @@ func b3Shape_SetFriction(tls *_Stack, shapeId ShapeId, friction float32) {
 	}
 	shape1 = b3GetShape(tls, world, shapeId)
 	if v1 = !!((*b3Shape)(unsafe.Pointer(shape1)).Type1 != int32(b3_compoundShape)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+3657, __ccgo_ts+29595, int32FromInt32(1264))
+		b3InternalAssert(tls, __ccgo_ts+3517, __ccgo_ts+34118, int32FromInt32(1287))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	v3 = shape1
@@ -7001,6 +7717,7 @@ func b3Shape_SetFriction(tls *_Stack, shapeId ShapeId, friction float32) {
 	goto _5
 _5:
 	(*(*SurfaceMaterial)(unsafe.Add(nil, v4))).Friction = friction
+	b3InvalidateContactRecycling(tls, world, shape1)
 }
 
 func b3Shape_GetFriction(tls *_Stack, shapeId ShapeId) (r float32) {
@@ -7021,16 +7738,20 @@ _3:
 }
 
 func b3Shape_SetRestitution(tls *_Stack, shapeId ShapeId, restitution float32) {
-	bp := tls.Alloc(16)
-	defer tls.Free(16)
+	bp := tls.Alloc(48)
+	defer tls.Free(48)
 	var shape1, world, v3, v4, v6 uintptr
 	var v1 bool
 	var _ /* recArgs at bp+0 */ b3RecArgs_ShapeSetRestitution
 	_, _, _, _, _, _ = shape1, world, v1, v3, v4, v6
-	if v1 = !!(b3IsValidFloat(tls, restitution) != 0 && restitution >= float32FromFloat32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+30730, __ccgo_ts+29595, int32FromInt32(1277))
+	if boolInt32(b3IsValidFloat(tls, restitution) != 0 && restitution >= float32FromFloat32(0)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+24, __ccgo_ts+35707, uintptr(unsafe.Pointer(&__func__123))))
+		if v1 = !!(b3IsValidFloat(tls, restitution) != 0 && restitution >= float32FromFloat32(0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+35707, __ccgo_ts+34118, int32FromInt32(1301))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
 	world = b3GetWorld(tls, int32FromUint16(shapeId.World0))
 	if (*b3World)(unsafe.Pointer(world)).Recording != uintptrFromInt32(0) {
 		*(*b3RecArgs_ShapeSetRestitution)(unsafe.Add(nil, bp)) = b3RecArgs_ShapeSetRestitution{
@@ -7041,7 +7762,7 @@ func b3Shape_SetRestitution(tls *_Stack, shapeId ShapeId, restitution float32) {
 	}
 	shape1 = b3GetShape(tls, world, shapeId)
 	if v1 = !!((*b3Shape)(unsafe.Pointer(shape1)).Type1 != int32(b3_compoundShape)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+3657, __ccgo_ts+29595, int32FromInt32(1281))
+		b3InternalAssert(tls, __ccgo_ts+3517, __ccgo_ts+34118, int32FromInt32(1305))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	v3 = shape1
@@ -7054,6 +7775,7 @@ func b3Shape_SetRestitution(tls *_Stack, shapeId ShapeId, restitution float32) {
 	goto _5
 _5:
 	(*(*SurfaceMaterial)(unsafe.Add(nil, v4))).Restitution = restitution
+	b3InvalidateContactRecycling(tls, world, shape1)
 }
 
 func b3Shape_GetRestitution(tls *_Stack, shapeId ShapeId) (r float32) {
@@ -7073,52 +7795,46 @@ _3:
 	return (*(*SurfaceMaterial)(unsafe.Add(nil, v2))).Restitution
 }
 
-func b3Shape_SetSurfaceMaterial(tls *_Stack, shapeId ShapeId, surfaceMaterial SurfaceMaterial) {
-	bp := tls.Alloc(48)
-	defer tls.Free(48)
-	var shape1, world, v6, v7, v9 uintptr
+func b3Shape_SetSurfaceMaterial(tls *_Stack, shapeId ShapeId, _surfaceMaterial SurfaceMaterial) {
+	bp := tls.Alloc(112)
+	defer tls.Free(112)
+	*(*SurfaceMaterial)(unsafe.Pointer(bp)) = _surfaceMaterial
+	var shape1, world, v3, v4, v6 uintptr
 	var v1 bool
-	var _ /* recArgs at bp+0 */ b3RecArgs_ShapeSetSurfaceMaterial
-	_, _, _, _, _, _ = shape1, world, v1, v6, v7, v9
-	if v1 = !!(b3IsValidFloat(tls, surfaceMaterial.Friction) != 0 && surfaceMaterial.Friction >= float32FromFloat32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+30783, __ccgo_ts+29595, int32FromInt32(1294))
+	var _ /* recArgs at bp+40 */ b3RecArgs_ShapeSetSurfaceMaterial
+	_, _, _, _, _, _ = shape1, world, v1, v3, v4, v6
+	if int32FromUint8(b3IsValidMaterial(tls, bp)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+96, __ccgo_ts+35760, uintptr(unsafe.Pointer(&__func__124))))
+		if v1 = !!(b3IsValidMaterial(tls, bp) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+35760, __ccgo_ts+34118, int32FromInt32(1319))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(b3IsValidFloat(tls, surfaceMaterial.Restitution) != 0 && surfaceMaterial.Restitution >= float32FromFloat32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+30862, __ccgo_ts+29595, int32FromInt32(1295))
-	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(b3IsValidFloat(tls, surfaceMaterial.RollingResistance) != 0 && surfaceMaterial.RollingResistance >= float32FromFloat32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+30947, __ccgo_ts+29595, int32FromInt32(1296))
-	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(b3IsValidVec3(tls, surfaceMaterial.TangentVelocity) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+31044, __ccgo_ts+29595, int32FromInt32(1297))
-	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
 	world = b3GetWorld(tls, int32FromUint16(shapeId.World0))
 	if (*b3World)(unsafe.Pointer(world)).Recording != uintptrFromInt32(0) {
-		*(*b3RecArgs_ShapeSetSurfaceMaterial)(unsafe.Add(nil, bp)) = b3RecArgs_ShapeSetSurfaceMaterial{
+		*(*b3RecArgs_ShapeSetSurfaceMaterial)(unsafe.Add(nil, bp+40)) = b3RecArgs_ShapeSetSurfaceMaterial{
 			Shape:    shapeId,
-			Material: surfaceMaterial,
+			Material: *(*SurfaceMaterial)(unsafe.Add(nil, bp)),
 		}
-		b3RecWrite_ShapeSetSurfaceMaterial(tls, (*b3World)(unsafe.Pointer(world)).Recording, bp)
+		b3RecWrite_ShapeSetSurfaceMaterial(tls, (*b3World)(unsafe.Pointer(world)).Recording, bp+40)
 	}
 	shape1 = b3GetShape(tls, world, shapeId)
 	if v1 = !!((*b3Shape)(unsafe.Pointer(shape1)).Type1 != int32(b3_compoundShape)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+3657, __ccgo_ts+29595, int32FromInt32(1302))
+		b3InternalAssert(tls, __ccgo_ts+3517, __ccgo_ts+34118, int32FromInt32(1324))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
-	v6 = shape1
-	if (*b3Shape)(unsafe.Pointer(v6)).Materials != uintptrFromInt32(0) {
-		v9 = (*b3Shape)(unsafe.Pointer(v6)).Materials
+	v3 = shape1
+	if (*b3Shape)(unsafe.Pointer(v3)).Materials != uintptrFromInt32(0) {
+		v6 = (*b3Shape)(unsafe.Pointer(v3)).Materials
 	} else {
-		v9 = v6 + 80
+		v6 = v3 + 80
 	}
-	v7 = v9
-	goto _8
-_8:
-	*(*SurfaceMaterial)(unsafe.Add(nil, v7)) = surfaceMaterial
+	v4 = v6
+	goto _5
+_5:
+	*(*SurfaceMaterial)(unsafe.Add(nil, v4)) = *(*SurfaceMaterial)(unsafe.Add(nil, bp))
+	b3InvalidateContactRecycling(tls, world, shape1)
 }
 
 func b3Shape_GetSurfaceMaterial(tls *_Stack, shapeId ShapeId) (r SurfaceMaterial) {
@@ -7146,57 +7862,51 @@ func b3Shape_GetMeshMaterialCount(tls *_Stack, shapeId ShapeId) (r int32) {
 	return (*b3Shape)(unsafe.Pointer(shape)).MaterialCount
 }
 
-func b3Shape_SetMeshMaterial(tls *_Stack, shapeId ShapeId, surfaceMaterial SurfaceMaterial, index int32) {
-	bp := tls.Alloc(64)
-	defer tls.Free(64)
-	var shape1, world, v10, v7, v8 uintptr
+func b3Shape_SetMeshMaterial(tls *_Stack, shapeId ShapeId, _surfaceMaterial SurfaceMaterial, index int32) {
+	bp := tls.Alloc(128)
+	defer tls.Free(128)
+	*(*SurfaceMaterial)(unsafe.Pointer(bp)) = _surfaceMaterial
+	var shape1, world, v4, v5, v7 uintptr
 	var v1 bool
-	var _ /* recArgs at bp+0 */ b3RecArgs_ShapeSetMeshMaterial
-	_, _, _, _, _, _ = shape1, world, v1, v10, v7, v8
-	if v1 = !!(b3IsValidFloat(tls, surfaceMaterial.Friction) != 0 && surfaceMaterial.Friction >= float32FromFloat32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+30783, __ccgo_ts+29595, int32FromInt32(1322))
+	var _ /* recArgs at bp+40 */ b3RecArgs_ShapeSetMeshMaterial
+	_, _, _, _, _, _ = shape1, world, v1, v4, v5, v7
+	if int32FromUint8(b3IsValidMaterial(tls, bp)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+104, __ccgo_ts+35760, uintptr(unsafe.Pointer(&__func__125))))
+		if v1 = !!(b3IsValidMaterial(tls, bp) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+35760, __ccgo_ts+34118, int32FromInt32(1345))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(b3IsValidFloat(tls, surfaceMaterial.Restitution) != 0 && surfaceMaterial.Restitution >= float32FromFloat32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+30862, __ccgo_ts+29595, int32FromInt32(1323))
-	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(b3IsValidFloat(tls, surfaceMaterial.RollingResistance) != 0 && surfaceMaterial.RollingResistance >= float32FromFloat32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+30947, __ccgo_ts+29595, int32FromInt32(1324))
-	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(b3IsValidVec3(tls, surfaceMaterial.TangentVelocity) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+31044, __ccgo_ts+29595, int32FromInt32(1325))
-	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
 	world = b3GetWorld(tls, int32FromUint16(shapeId.World0))
 	shape1 = b3GetShape(tls, world, shapeId)
 	if v1 = !!(0 <= index && index < (*b3Shape)(unsafe.Pointer(shape1)).MaterialCount); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+31093, __ccgo_ts+29595, int32FromInt32(1330))
+		b3InternalAssert(tls, __ccgo_ts+35798, __ccgo_ts+34118, int32FromInt32(1350))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	if v1 = !!((*b3Shape)(unsafe.Pointer(shape1)).Type1 != int32(b3_compoundShape)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+3657, __ccgo_ts+29595, int32FromInt32(1331))
+		b3InternalAssert(tls, __ccgo_ts+3517, __ccgo_ts+34118, int32FromInt32(1351))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	if (*b3World)(unsafe.Pointer(world)).Recording != uintptrFromInt32(0) {
-		*(*b3RecArgs_ShapeSetMeshMaterial)(unsafe.Add(nil, bp)) = b3RecArgs_ShapeSetMeshMaterial{
+		*(*b3RecArgs_ShapeSetMeshMaterial)(unsafe.Add(nil, bp+40)) = b3RecArgs_ShapeSetMeshMaterial{
 			Shape:    shapeId,
-			Material: surfaceMaterial,
+			Material: *(*SurfaceMaterial)(unsafe.Add(nil, bp)),
 			Index:    index,
 		}
-		b3RecWrite_ShapeSetMeshMaterial(tls, (*b3World)(unsafe.Pointer(world)).Recording, bp)
+		b3RecWrite_ShapeSetMeshMaterial(tls, (*b3World)(unsafe.Pointer(world)).Recording, bp+40)
 	}
-	v7 = shape1
-	if (*b3Shape)(unsafe.Pointer(v7)).Materials != uintptrFromInt32(0) {
-		v10 = (*b3Shape)(unsafe.Pointer(v7)).Materials
+	v4 = shape1
+	if (*b3Shape)(unsafe.Pointer(v4)).Materials != uintptrFromInt32(0) {
+		v7 = (*b3Shape)(unsafe.Pointer(v4)).Materials
 	} else {
-		v10 = v7 + 80
+		v7 = v4 + 80
 	}
-	v8 = v10
-	goto _9
-_9:
-	*(*SurfaceMaterial)(unsafe.Add(nil, v8+uintptr(index)*40)) = surfaceMaterial
+	v5 = v7
+	goto _6
+_6:
+	*(*SurfaceMaterial)(unsafe.Add(nil, v5+uintptr(index)*40)) = *(*SurfaceMaterial)(unsafe.Add(nil, bp))
+	b3InvalidateContactRecycling(tls, world, shape1)
 }
 
 func b3Shape_GetMeshSurfaceMaterial(tls *_Stack, shapeId ShapeId, index int32) (r SurfaceMaterial) {
@@ -7206,7 +7916,7 @@ func b3Shape_GetMeshSurfaceMaterial(tls *_Stack, shapeId ShapeId, index int32) (
 	world = b3GetWorld(tls, int32FromUint16(shapeId.World0))
 	shape1 = b3GetShape(tls, world, shapeId)
 	if v1 = !!(0 <= index && index < (*b3Shape)(unsafe.Pointer(shape1)).MaterialCount); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+31093, __ccgo_ts+29595, int32FromInt32(1341))
+		b3InternalAssert(tls, __ccgo_ts+35798, __ccgo_ts+34118, int32FromInt32(1362))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	v2 = shape1
@@ -7396,6 +8106,7 @@ func b3Shape_EnableHitEvents(tls *_Stack, shapeId ShapeId, flag uint8) {
 		v1 = int32FromUint8((*b3Shape)(unsafe.Pointer(shape)).Flags) & ^int32(b3_enableHitEvents)
 	}
 	(*b3Shape)(unsafe.Pointer(shape)).Flags = uint8FromInt32(v1)
+	b3InvalidateContactRecycling(tls, world, shape)
 }
 
 func b3Shape_AreHitEventsEnabled(tls *_Stack, shapeId ShapeId) (r uint8) {
@@ -7421,7 +8132,7 @@ func b3Shape_GetSphere(tls *_Stack, shapeId ShapeId) (r Sphere) {
 	world = b3GetWorld(tls, int32FromUint16(shapeId.World0))
 	shape = b3GetShape(tls, world, shapeId)
 	if v1 = !!((*b3Shape)(unsafe.Pointer(shape)).Type1 == int32(b3_sphereShape)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+31136, __ccgo_ts+29595, int32FromInt32(1534))
+		b3InternalAssert(tls, __ccgo_ts+35841, __ccgo_ts+34118, int32FromInt32(1556))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	return *(*Sphere)(unsafe.Add(unsafe.Pointer(shape), 176))
@@ -7434,7 +8145,7 @@ func b3Shape_GetCapsule(tls *_Stack, shapeId ShapeId) (r Capsule) {
 	world = b3GetWorld(tls, int32FromUint16(shapeId.World0))
 	shape = b3GetShape(tls, world, shapeId)
 	if v1 = !!((*b3Shape)(unsafe.Pointer(shape)).Type1 == int32(b3_capsuleShape)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+31166, __ccgo_ts+29595, int32FromInt32(1542))
+		b3InternalAssert(tls, __ccgo_ts+35871, __ccgo_ts+34118, int32FromInt32(1564))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	return (*b3Shape)(unsafe.Pointer(shape)).ｆ__ccgo21_176.Capsule
@@ -7447,7 +8158,7 @@ func b3Shape_GetHull(tls *_Stack, shapeId ShapeId) (r uintptr) {
 	world = b3GetWorld(tls, int32FromUint16(shapeId.World0))
 	shape = b3GetShape(tls, world, shapeId)
 	if v1 = !!((*b3Shape)(unsafe.Pointer(shape)).Type1 == int32(b3_hullShape)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+31197, __ccgo_ts+29595, int32FromInt32(1550))
+		b3InternalAssert(tls, __ccgo_ts+35902, __ccgo_ts+34118, int32FromInt32(1572))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	return *(*uintptr)(unsafe.Add(unsafe.Pointer(shape), 176))
@@ -7460,7 +8171,7 @@ func b3Shape_GetMesh(tls *_Stack, shapeId ShapeId) (r cMesh) {
 	world = b3GetWorld(tls, int32FromUint16(shapeId.World0))
 	shape = b3GetShape(tls, world, shapeId)
 	if v1 = !!((*b3Shape)(unsafe.Pointer(shape)).Type1 == int32(b3_meshShape)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+31225, __ccgo_ts+29595, int32FromInt32(1558))
+		b3InternalAssert(tls, __ccgo_ts+35930, __ccgo_ts+34118, int32FromInt32(1580))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	return *(*cMesh)(unsafe.Add(unsafe.Pointer(shape), 176))
@@ -7473,7 +8184,7 @@ func b3Shape_GetHeightField(tls *_Stack, shapeId ShapeId) (r uintptr) {
 	world = b3GetWorld(tls, int32FromUint16(shapeId.World0))
 	shape = b3GetShape(tls, world, shapeId)
 	if v1 = !!((*b3Shape)(unsafe.Pointer(shape)).Type1 == int32(b3_heightShape)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+31253, __ccgo_ts+29595, int32FromInt32(1566))
+		b3InternalAssert(tls, __ccgo_ts+26059, __ccgo_ts+34118, int32FromInt32(1588))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	return *(*uintptr)(unsafe.Add(unsafe.Pointer(shape), 176))
@@ -7486,19 +8197,28 @@ func b3Shape_GetCompound(tls *_Stack, shapeId ShapeId) (r uintptr) {
 	world = b3GetWorld(tls, int32FromUint16(shapeId.World0))
 	shape = b3GetShape(tls, world, shapeId)
 	if v1 = !!((*b3Shape)(unsafe.Pointer(shape)).Type1 == int32(b3_compoundShape)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+31283, __ccgo_ts+29595, int32FromInt32(1574))
+		b3InternalAssert(tls, __ccgo_ts+35958, __ccgo_ts+34118, int32FromInt32(1596))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	return *(*uintptr)(unsafe.Add(unsafe.Pointer(shape), 176))
 }
 
 func b3Shape_SetSphere(tls *_Stack, shapeId ShapeId, sphere uintptr) {
-	bp := tls.Alloc(32)
-	defer tls.Free(32)
+	bp := tls.Alloc(48)
+	defer tls.Free(48)
 	var destroyProxy, wakeBodies uint8
 	var shape, world uintptr
+	var v1 bool
 	var _ /* recArgs at bp+0 */ b3RecArgs_ShapeSetSphere
-	_, _, _, _ = destroyProxy, shape, wakeBodies, world
+	_, _, _, _, _ = destroyProxy, shape, wakeBodies, world, v1
+	if boolInt32(sphere != uintptrFromInt32(0) && b3IsValidSphere(tls, sphere) != 0) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+32, __ccgo_ts+34439, uintptr(unsafe.Pointer(&__func__87))))
+		if v1 = !!(sphere != uintptrFromInt32(0) && b3IsValidSphere(tls, sphere) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+34483, __ccgo_ts+34118, int32FromInt32(1602))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
+	}
 	world = b3GetUnlockedWorld(tls, int32FromUint16(shapeId.World0))
 	if world == uintptrFromInt32(0) {
 		return
@@ -7515,6 +8235,7 @@ func b3Shape_SetSphere(tls *_Stack, shapeId ShapeId, sphere uintptr) {
 	b3DestroyShapeAllocationForShapeChange(tls, world, shape)
 	*(*Sphere)(unsafe.Add(unsafe.Pointer(shape), 176)) = *(*Sphere)(unsafe.Add(nil, sphere))
 	(*b3Shape)(unsafe.Pointer(shape)).Type1 = int32(b3_sphereShape)
+	(*b3Shape)(unsafe.Pointer(shape)).LocalCentroid = b3GetShapeCentroid(tls, shape)
 	(*b3Shape)(unsafe.Pointer(shape)).AabbMargin = b3ComputeShapeMargin(tls, shape)
 	// need to wake bodies so they can react to the shape change
 	wakeBodies = boolUint8(true1 != 0)
@@ -7524,12 +8245,21 @@ func b3Shape_SetSphere(tls *_Stack, shapeId ShapeId, sphere uintptr) {
 }
 
 func b3Shape_SetCapsule(tls *_Stack, shapeId ShapeId, capsule uintptr) {
-	bp := tls.Alloc(48)
-	defer tls.Free(48)
+	bp := tls.Alloc(64)
+	defer tls.Free(64)
 	var destroyProxy, wakeBodies uint8
 	var shape, world uintptr
+	var v1 bool
 	var _ /* recArgs at bp+0 */ b3RecArgs_ShapeSetCapsule
-	_, _, _, _ = destroyProxy, shape, wakeBodies, world
+	_, _, _, _, _ = destroyProxy, shape, wakeBodies, world, v1
+	if boolInt32(capsule != uintptrFromInt32(0) && b3IsValidCapsule(tls, capsule) != 0) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+48, __ccgo_ts+34533, uintptr(unsafe.Pointer(&__func__88))))
+		if v1 = !!(capsule != uintptrFromInt32(0) && b3IsValidCapsule(tls, capsule) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+34580, __ccgo_ts+34118, int32FromInt32(1633))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
+	}
 	world = b3GetUnlockedWorld(tls, int32FromUint16(shapeId.World0))
 	if world == uintptrFromInt32(0) {
 		return
@@ -7546,6 +8276,7 @@ func b3Shape_SetCapsule(tls *_Stack, shapeId ShapeId, capsule uintptr) {
 	b3DestroyShapeAllocationForShapeChange(tls, world, shape)
 	(*b3Shape)(unsafe.Pointer(shape)).ｆ__ccgo21_176.Capsule = *(*Capsule)(unsafe.Add(nil, capsule))
 	(*b3Shape)(unsafe.Pointer(shape)).Type1 = int32(b3_capsuleShape)
+	(*b3Shape)(unsafe.Pointer(shape)).LocalCentroid = b3GetShapeCentroid(tls, shape)
 	(*b3Shape)(unsafe.Pointer(shape)).AabbMargin = b3ComputeShapeMargin(tls, shape)
 	// need to wake bodies so they can react to the shape change
 	wakeBodies = boolUint8(true1 != 0)
@@ -7555,13 +8286,30 @@ func b3Shape_SetCapsule(tls *_Stack, shapeId ShapeId, capsule uintptr) {
 }
 
 func b3Shape_SetHull(tls *_Stack, shapeId ShapeId, hull uintptr) {
-	bp := tls.Alloc(16)
-	defer tls.Free(16)
+	bp := tls.Alloc(48)
+	defer tls.Free(48)
 	var data, shape, world uintptr
 	var destroyProxy, wakeBodies uint8
 	var geometryId uint32_t
+	var v1 bool
 	var _ /* setArgs at bp+0 */ b3RecArgs_ShapeSetHull
-	_, _, _, _, _, _ = data, destroyProxy, geometryId, shape, wakeBodies, world
+	_, _, _, _, _, _, _ = data, destroyProxy, geometryId, shape, wakeBodies, world, v1
+	if boolInt32(hull != uintptrFromInt32(0)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+24, __ccgo_ts+34633, uintptr(unsafe.Pointer(&__func__89))))
+		if v1 = !!(hull != uintptrFromInt32(0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+34646, __ccgo_ts+34118, int32FromInt32(1664))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
+	}
+	if boolInt32((*HullData)(unsafe.Pointer(hull)).Hash != uint64(0)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+24, __ccgo_ts+34737, uintptr(unsafe.Pointer(&__func__89))))
+		if v1 = !!((*HullData)(unsafe.Pointer(hull)).Hash != uint64FromInt32(0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+34737, __ccgo_ts+34118, int32FromInt32(1666))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
+	}
 	world = b3GetUnlockedWorld(tls, int32FromUint16(shapeId.World0))
 	if world == uintptrFromInt32(0) {
 		return
@@ -7589,6 +8337,7 @@ func b3Shape_SetHull(tls *_Stack, shapeId ShapeId, hull uintptr) {
 	b3DestroyShapeAllocationForShapeChange(tls, world, shape)
 	*(*uintptr)(unsafe.Add(unsafe.Pointer(shape), 176)) = data
 	(*b3Shape)(unsafe.Pointer(shape)).Type1 = int32(b3_hullShape)
+	(*b3Shape)(unsafe.Pointer(shape)).LocalCentroid = b3GetShapeCentroid(tls, shape)
 	(*b3Shape)(unsafe.Pointer(shape)).AabbMargin = b3ComputeShapeMargin(tls, shape)
 	// need to wake bodies so they can react to the shape change
 	wakeBodies = boolUint8(true1 != 0)
@@ -7598,8 +8347,8 @@ func b3Shape_SetHull(tls *_Stack, shapeId ShapeId, hull uintptr) {
 }
 
 func b3Shape_SetMesh(tls *_Stack, shapeId ShapeId, meshData uintptr, scale Vec3) {
-	bp := tls.Alloc(32)
-	defer tls.Free(32)
+	bp := tls.Alloc(48)
+	defer tls.Free(48)
 	var absScale, minScale, safeScale, v19, v20, v25, v26, v27, v3, v4, v44, v45, v46, v48, v5 Vec3
 	var destroyProxy, wakeBodies uint8
 	var geometryId uint32_t
@@ -7608,14 +8357,22 @@ func b3Shape_SetMesh(tls *_Stack, shapeId ShapeId, meshData uintptr, scale Vec3)
 	var v10, v11, v12, v14, v15, v16, v18, v22, v23, v24, v29, v30, v31, v33, v34, v35, v36, v38, v39, v40, v41, v43, v7, v8 float32
 	var _ /* setArgs at bp+0 */ b3RecArgs_ShapeSetMesh
 	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = absScale, destroyProxy, geometryId, minScale, safeScale, shape, wakeBodies, world, v1, v10, v11, v12, v14, v15, v16, v18, v19, v20, v22, v23, v24, v25, v26, v27, v29, v3, v30, v31, v33, v34, v35, v36, v38, v39, v4, v40, v41, v43, v44, v45, v46, v48, v5, v7, v8
-	if v1 = !!(b3IsValidVec3(tls, scale) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+31315, __ccgo_ts+29595, int32FromInt32(1685))
+	if int32FromUint8(b3IsValidVec3(tls, scale)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+32, __ccgo_ts+34753, uintptr(unsafe.Pointer(&__func__710))))
+		if v1 = !!(b3IsValidVec3(tls, scale) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+34753, __ccgo_ts+34118, int32FromInt32(1715))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(meshData != uintptrFromInt32(0) && b3IsValidMesh(tls, meshData) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+31338, __ccgo_ts+29595, int32FromInt32(1686))
+	if boolInt32(meshData != uintptrFromInt32(0) && b3IsValidMesh(tls, meshData) != 0) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+32, __ccgo_ts+35990, uintptr(unsafe.Pointer(&__func__710))))
+		if v1 = !!(meshData != uintptrFromInt32(0) && b3IsValidMesh(tls, meshData) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+36036, __ccgo_ts+34118, int32FromInt32(1716))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
 	world = b3GetUnlockedWorld(tls, int32FromUint16(shapeId.World0))
 	if world == uintptrFromInt32(0) {
 		return
@@ -7752,6 +8509,7 @@ _47:
 _49:
 	(*(*cMesh)(unsafe.Add(unsafe.Pointer(shape), 176))).Scale = v48
 	(*b3Shape)(unsafe.Pointer(shape)).Type1 = int32(b3_meshShape)
+	(*b3Shape)(unsafe.Pointer(shape)).LocalCentroid = b3GetShapeCentroid(tls, shape)
 	(*b3Shape)(unsafe.Pointer(shape)).AabbMargin = b3ComputeShapeMargin(tls, shape)
 	// need to wake bodies so they can react to the shape change
 	wakeBodies = boolUint8(true1 != 0)
@@ -7773,7 +8531,7 @@ func b3Shape_GetContactCapacity(tls *_Stack, shapeId ShapeId) (r int32) {
 		return 0
 	}
 	if v1 = !!(0 <= (*b3Shape)(unsafe.Pointer(shape)).BodyId && (*b3Shape)(unsafe.Pointer(shape)).BodyId < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+25374, __ccgo_ts+29595, int32FromInt32(1734))
+		b3InternalAssert(tls, __ccgo_ts+29717, __ccgo_ts+34118, int32FromInt32(1765))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	body = (*b3World)(unsafe.Pointer(world)).Bodies.Data + uintptr((*b3Shape)(unsafe.Pointer(shape)).BodyId)*96
@@ -7795,7 +8553,7 @@ func b3Shape_GetContactData(tls *_Stack, shapeId ShapeId, contactData uintptr, c
 		return 0
 	}
 	if v1 = !!(0 <= (*b3Shape)(unsafe.Pointer(shape)).BodyId && (*b3Shape)(unsafe.Pointer(shape)).BodyId < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+25374, __ccgo_ts+29595, int32FromInt32(1754))
+		b3InternalAssert(tls, __ccgo_ts+29717, __ccgo_ts+34118, int32FromInt32(1785))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	body = (*b3World)(unsafe.Pointer(world)).Bodies.Data + uintptr((*b3Shape)(unsafe.Pointer(shape)).BodyId)*96
@@ -7805,7 +8563,7 @@ func b3Shape_GetContactData(tls *_Stack, shapeId ShapeId, contactData uintptr, c
 		contactId = contactKey >> int32(1)
 		edgeIndex = contactKey & int32(1)
 		if v2 = !!(0 <= contactId && contactId < (*b3World)(unsafe.Pointer(world)).Contacts.Count); !v2 {
-			b3InternalAssert(tls, __ccgo_ts+950, __ccgo_ts+29595, int32FromInt32(1762))
+			b3InternalAssert(tls, __ccgo_ts+959, __ccgo_ts+34118, int32FromInt32(1793))
 		}
 		_ = v2 || bool(int32FromInt32(0) != 0)
 		contact = (*b3World)(unsafe.Pointer(world)).Contacts.Data + uintptr(contactId)*216
@@ -7835,7 +8593,7 @@ func b3Shape_GetContactData(tls *_Stack, shapeId ShapeId, contactData uintptr, c
 		contactKey = (*(*b3ContactEdge)(unsafe.Add(nil, contact+12+uintptr(edgeIndex)*12))).NextKey
 	}
 	if v1 = !!(index <= capacity); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+2469, __ccgo_ts+29595, int32FromInt32(1782))
+		b3InternalAssert(tls, __ccgo_ts+2452, __ccgo_ts+34118, int32FromInt32(1813))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	return index
@@ -7854,7 +8612,7 @@ func b3Shape_GetSensorCapacity(tls *_Stack, shapeId ShapeId) (r int32) {
 		return 0
 	}
 	if v1 = !!(0 <= (*b3Shape)(unsafe.Pointer(shape)).SensorIndex && (*b3Shape)(unsafe.Pointer(shape)).SensorIndex < (*b3World)(unsafe.Pointer(world)).Sensors.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+30418, __ccgo_ts+29595, int32FromInt32(1801))
+		b3InternalAssert(tls, __ccgo_ts+35395, __ccgo_ts+34118, int32FromInt32(1832))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	sensor = (*b3World)(unsafe.Pointer(world)).Sensors.Data + uintptr((*b3Shape)(unsafe.Pointer(shape)).SensorIndex)*56
@@ -7876,7 +8634,7 @@ func b3Shape_GetSensorData(tls *_Stack, shapeId ShapeId, visitorIds uintptr, cap
 		return 0
 	}
 	if v1 = !!(0 <= (*b3Shape)(unsafe.Pointer(shape)).SensorIndex && (*b3Shape)(unsafe.Pointer(shape)).SensorIndex < (*b3World)(unsafe.Pointer(world)).Sensors.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+30418, __ccgo_ts+29595, int32FromInt32(1819))
+		b3InternalAssert(tls, __ccgo_ts+35395, __ccgo_ts+34118, int32FromInt32(1850))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	sensor = (*b3World)(unsafe.Pointer(world)).Sensors.Data + uintptr((*b3Shape)(unsafe.Pointer(shape)).SensorIndex)*56
@@ -7955,7 +8713,7 @@ func b3Shape_GetClosestPoint(tls *_Stack, shapeId ShapeId, _target Vec3) (r1 Vec
 	}
 	shape = b3GetShape(tls, world, shapeId)
 	if v1 = !!(0 <= (*b3Shape)(unsafe.Pointer(shape)).BodyId && (*b3Shape)(unsafe.Pointer(shape)).BodyId < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+25374, __ccgo_ts+29595, int32FromInt32(1870))
+		b3InternalAssert(tls, __ccgo_ts+29717, __ccgo_ts+34118, int32FromInt32(1901))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	body = (*b3World)(unsafe.Pointer(world)).Bodies.Data + uintptr((*b3Shape)(unsafe.Pointer(shape)).BodyId)*96
@@ -8155,24 +8913,56 @@ _82:
 //	// force = 0.5 * air_density * velocity^2 * area
 //	// https://en.wikipedia.org/wiki/Lift_(force)
 func b3Shape_ApplyWind(tls *_Stack, shapeId ShapeId, wind Vec3, drag float32, lift float32, maxSpeed float32, wake uint8) {
-	bp := tls.Alloc(48)
-	defer tls.Free(48)
-	var airDensity, forceMagnitude, forceMagnitude1, lengthSquared, lengthSquared1, lengthUnits, projectedArea, projectedArea1, projectedArea2, radius, radius1, s, s1, volumeUnits, xw, xx, xy, xz, yw, yy, yz, zw, zz, v18, v29, v42, v50, v51, v52, v54 float32
-	var angularVelocity, b7, c, centerVelocity, centroid, centroid1, d, deltaForce, deltaTorque, direction, direction1, direction2, e, edgeLever, force, lever, lever1, lever2, liftDirection, liftDirection1, linearVelocity, localCenter, localCenterOfMass, localPoint1, localPoint2, localPoint3, normal, normal1, relativeVelocity, relativeVelocity1, relativeVelocity2, shapeVelocity, shapeVelocity1, t1, t2, t3, torque, u, u1, v11, v2, v3, v12, v13, v14, v15, v17, v19, v20, v22, v23, v24, v26, v28, v30, v311, v33, v34, v35, v37, v38, v39, v41, v43, v44, v47, v48, v56, v57, v59, v60, v61, v63, v64, v65, v68, v69, v7, v70, v8, v9 Vec3
-	var body, edge1, edge2, edge3, edges, face, faces, planes, points, shape, sim, state, world, v102, v192, v193, v195, v196, v198, v199, v46 uintptr
+	bp := tls.Alloc(80)
+	defer tls.Free(80)
+	var airDensity, forceMagnitude, forceMagnitude1, lengthSquared, lengthSquared1, lengthUnits, projectedArea, projectedArea1, projectedArea2, radius, radius1, s, s1, volumeUnits, xw, xx, xy, xz, yw, yy, yz, zw, zz, v22, v33, v46, v54, v55, v56, v58 float32
+	var angularVelocity, b7, c, centerVelocity, centroid, centroid1, d, deltaForce, deltaTorque, direction, direction1, direction2, e, edgeLever, force, lever, lever1, lever2, liftDirection, liftDirection1, linearVelocity, localCenter, localCenterOfMass, localPoint1, localPoint2, localPoint3, normal, normal1, relativeVelocity, relativeVelocity1, relativeVelocity2, shapeVelocity, shapeVelocity1, t1, t2, t3, torque, u, u1, v11, v2, v3, v111, v12, v13, v16, v17, v18, v19, v211, v23, v24, v26, v27, v28, v30, v32, v34, v35, v37, v38, v39, v41, v42, v43, v45, v47, v48, v51, v52, v60, v61, v63, v64, v65, v67, v68, v69, v72, v73, v74 Vec3
+	var body, edge1, edge2, edge3, edges, face, faces, planes, points, shape, sim, state, world, v106, v196, v197, v199, v200, v202, v203, v50 uintptr
 	var faceCount, i int32
-	var matrix, v190, v208, v212 Matrix3
-	var r, transform, v5 Transform
+	var matrix, v194, v212, v216 Matrix3
+	var r, transform, v9 Transform
 	var shapeType b3ShapeType1
 	var v1 bool
-	var v111 Quat
-	var v31 WorldTransform
-	var v4 Pos
+	var v15 Quat
+	var v7 WorldTransform
+	var v8 Pos
 	var _ /* recArgs at bp+0 */ b3RecArgs_ShapeApplyWind
 	var _ /* speed at bp+36 */ float32
 	var _ /* speed at bp+40 */ float32
 	var _ /* speed at bp+44 */ float32
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = airDensity, angularVelocity, b7, body, c, centerVelocity, centroid, centroid1, d, deltaForce, deltaTorque, direction, direction1, direction2, e, edge1, edge2, edge3, edgeLever, edges, face, faceCount, faces, force, forceMagnitude, forceMagnitude1, i, lengthSquared, lengthSquared1, lengthUnits, lever, lever1, lever2, liftDirection, liftDirection1, linearVelocity, localCenter, localCenterOfMass, localPoint1, localPoint2, localPoint3, matrix, normal, normal1, planes, points, projectedArea, projectedArea1, projectedArea2, r, radius, radius1, relativeVelocity, relativeVelocity1, relativeVelocity2, s, s1, shape, shapeType, shapeVelocity, shapeVelocity1, sim, state, t1, t2, t3, torque, transform, u, u1, v11, v2, v3, volumeUnits, world, xw, xx, xy, xz, yw, yy, yz, zw, zz, v1, v102, v111, v12, v13, v14, v15, v17, v18, v19, v190, v192, v193, v195, v196, v198, v199, v20, v208, v212, v22, v23, v24, v26, v28, v29, v31, v30, v311, v33, v34, v35, v37, v38, v39, v4, v41, v42, v43, v44, v46, v47, v48, v5, v50, v51, v52, v54, v56, v57, v59, v60, v61, v63, v64, v65, v68, v69, v7, v70, v8, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = airDensity, angularVelocity, b7, body, c, centerVelocity, centroid, centroid1, d, deltaForce, deltaTorque, direction, direction1, direction2, e, edge1, edge2, edge3, edgeLever, edges, face, faceCount, faces, force, forceMagnitude, forceMagnitude1, i, lengthSquared, lengthSquared1, lengthUnits, lever, lever1, lever2, liftDirection, liftDirection1, linearVelocity, localCenter, localCenterOfMass, localPoint1, localPoint2, localPoint3, matrix, normal, normal1, planes, points, projectedArea, projectedArea1, projectedArea2, r, radius, radius1, relativeVelocity, relativeVelocity1, relativeVelocity2, s, s1, shape, shapeType, shapeVelocity, shapeVelocity1, sim, state, t1, t2, t3, torque, transform, u, u1, v11, v2, v3, volumeUnits, world, xw, xx, xy, xz, yw, yy, yz, zw, zz, v1, v106, v111, v12, v13, v15, v16, v17, v18, v19, v194, v196, v197, v199, v200, v202, v203, v211, v212, v216, v22, v23, v24, v26, v27, v28, v30, v32, v33, v34, v35, v37, v38, v39, v41, v42, v43, v45, v46, v47, v48, v50, v51, v52, v54, v55, v56, v58, v60, v61, v63, v64, v65, v67, v68, v69, v7, v72, v73, v74, v8, v9
+	if int32FromUint8(b3IsValidVec3(tls, wind)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+56, __ccgo_ts+36088, uintptr(unsafe.Pointer(&__func__192))))
+		if v1 = !!(b3IsValidVec3(tls, wind) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+36088, __ccgo_ts+34118, int32FromInt32(1926))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
+	}
+	if int32FromUint8(b3IsValidFloat(tls, drag)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+56, __ccgo_ts+36110, uintptr(unsafe.Pointer(&__func__192))))
+		if v1 = !!(b3IsValidFloat(tls, drag) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+36110, __ccgo_ts+34118, int32FromInt32(1927))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
+	}
+	if int32FromUint8(b3IsValidFloat(tls, lift)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+56, __ccgo_ts+36133, uintptr(unsafe.Pointer(&__func__192))))
+		if v1 = !!(b3IsValidFloat(tls, lift) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+36133, __ccgo_ts+34118, int32FromInt32(1928))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
+	}
+	if int32FromUint8(b3IsValidFloat(tls, maxSpeed)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+56, __ccgo_ts+36156, uintptr(unsafe.Pointer(&__func__192))))
+		if v1 = !!(b3IsValidFloat(tls, maxSpeed) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+36156, __ccgo_ts+34118, int32FromInt32(1929))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
+	}
 	world = b3GetWorld(tls, int32FromUint16(shapeId.World0))
 	if world == uintptrFromInt32(0) {
 		return
@@ -8194,7 +8984,7 @@ func b3Shape_ApplyWind(tls *_Stack, shapeId ShapeId, wind Vec3, drag float32, li
 		return
 	}
 	if v1 = !!(0 <= (*b3Shape)(unsafe.Pointer(shape)).BodyId && (*b3Shape)(unsafe.Pointer(shape)).BodyId < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+25374, __ccgo_ts+29595, int32FromInt32(1911))
+		b3InternalAssert(tls, __ccgo_ts+29717, __ccgo_ts+34118, int32FromInt32(1947))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	body = (*b3World)(unsafe.Pointer(world)).Bodies.Data + uintptr((*b3Shape)(unsafe.Pointer(shape)).BodyId)*96
@@ -8207,29 +8997,29 @@ func b3Shape_ApplyWind(tls *_Stack, shapeId ShapeId, wind Vec3, drag float32, li
 	if (*b3Body)(unsafe.Pointer(body)).SetIndex >= int32(b3_firstSleepingSet) && int32FromUint8(wake) == false1 {
 		return
 	}
-	sim = b3GetBodySim(tls, world, body)
 	if (*b3Body)(unsafe.Pointer(body)).SetIndex != int32(b3_awakeSet) {
 		// Must wake for state to exist
 		b3WakeBodyWithLock(tls, world, body)
 	}
 	if v1 = !!((*b3Body)(unsafe.Pointer(body)).SetIndex == int32(b3_awakeSet)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+2822, __ccgo_ts+29595, int32FromInt32(1936))
+		b3InternalAssert(tls, __ccgo_ts+2832, __ccgo_ts+34118, int32FromInt32(1970))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
+	sim = b3GetBodySim(tls, world, body)
 	state = b3GetBodyState(tls, world, body)
-	v31 = (*b3BodySim)(unsafe.Pointer(sim)).Transform
-	v4 = b3Pos_zero
-	r.Q = v31.Q
+	v7 = (*b3BodySim)(unsafe.Pointer(sim)).Transform
+	v8 = b3Pos_zero
+	r.Q = v7.Q
 	r.P = Vec3{
-		X: v31.P.X - v4.X,
-		Y: v31.P.Y - v4.Y,
-		Z: v31.P.Z - v4.Z,
+		X: v7.P.X - v8.X,
+		Y: v7.P.Y - v8.Y,
+		Z: v7.P.Z - v8.Z,
 	}
-	v5 = r
-	goto _6
-_6:
+	v9 = r
+	goto _10
+_10:
 	// Only the rotation is used below, so the demoted world transform is exact
-	transform = v5
+	transform = v9
 	lengthUnits = b3GetLengthUnitsPerMeter(tls)
 	volumeUnits = float32(float32(lengthUnits*lengthUnits) * lengthUnits)
 	airDensity = float32FromFloat32(1.225) / volumeUnits
@@ -8239,378 +9029,370 @@ _6:
 	case int32(b3_sphereShape):
 		radius = (*(*Sphere)(unsafe.Add(unsafe.Pointer(shape), 176))).Radius
 		centroid = (*b3Shape)(unsafe.Pointer(shape)).LocalCentroid
-		v7 = centroid
-		v8 = (*b3BodySim)(unsafe.Pointer(sim)).LocalCenter
-		v9 = Vec3{
-			X: v7.X - v8.X,
-			Y: v7.Y - v8.Y,
-			Z: v7.Z - v8.Z,
+		v111 = centroid
+		v12 = (*b3BodySim)(unsafe.Pointer(sim)).LocalCenter
+		v13 = Vec3{
+			X: v111.X - v12.X,
+			Y: v111.Y - v12.Y,
+			Z: v111.Z - v12.Z,
 		}
-		goto _10
-	_10:
-		v111 = transform.Q
-		v12 = v9
-		v13 = v111.V
-		v14 = v12
-		c.X = float32(v13.Y*v14.Z) - float32(v13.Z*v14.Y)
-		c.Y = float32(v13.Z*v14.X) - float32(v13.X*v14.Z)
-		c.Z = float32(v13.X*v14.Y) - float32(v13.Y*v14.X)
-		v15 = c
-		goto _16
-	_16:
-		t1 = v15
-		v17 = t1
-		v18 = v111.S
-		v19 = v12
-		v20 = Vec3{
-			X: v17.X + float32(v18*v19.X),
-			Y: v17.Y + float32(v18*v19.Y),
-			Z: v17.Z + float32(v18*v19.Z),
+		goto _14
+	_14:
+		v15 = transform.Q
+		v16 = v13
+		v17 = v15.V
+		v18 = v16
+		c.X = float32(v17.Y*v18.Z) - float32(v17.Z*v18.Y)
+		c.Y = float32(v17.Z*v18.X) - float32(v17.X*v18.Z)
+		c.Z = float32(v17.X*v18.Y) - float32(v17.Y*v18.X)
+		v19 = c
+		goto _20
+	_20:
+		t1 = v19
+		v211 = t1
+		v22 = v15.S
+		v23 = v16
+		v24 = Vec3{
+			X: v211.X + float32(v22*v23.X),
+			Y: v211.Y + float32(v22*v23.Y),
+			Z: v211.Z + float32(v22*v23.Z),
 		}
-		goto _21
-	_21:
-		t2 = v20
-		v22 = v111.V
-		v23 = t2
-		c.X = float32(v22.Y*v23.Z) - float32(v22.Z*v23.Y)
-		c.Y = float32(v22.Z*v23.X) - float32(v22.X*v23.Z)
-		c.Z = float32(v22.X*v23.Y) - float32(v22.Y*v23.X)
-		v24 = c
 		goto _25
 	_25:
-		t3 = v24
-		v28 = v12
-		v29 = float32FromFloat32(2)
-		v30 = t3
-		v311 = Vec3{
-			X: v28.X + float32(v29*v30.X),
-			Y: v28.Y + float32(v29*v30.Y),
-			Z: v28.Z + float32(v29*v30.Z),
+		t2 = v24
+		v26 = v15.V
+		v27 = t2
+		c.X = float32(v26.Y*v27.Z) - float32(v26.Z*v27.Y)
+		c.Y = float32(v26.Z*v27.X) - float32(v26.X*v27.Z)
+		c.Z = float32(v26.X*v27.Y) - float32(v26.Y*v27.X)
+		v28 = c
+		goto _29
+	_29:
+		t3 = v28
+		v32 = v16
+		v33 = float32FromFloat32(2)
+		v34 = t3
+		v35 = Vec3{
+			X: v32.X + float32(v33*v34.X),
+			Y: v32.Y + float32(v33*v34.Y),
+			Z: v32.Z + float32(v33*v34.Z),
 		}
-		goto _32
-	_32:
-		v26 = v311
-		goto _27
-	_27:
-		lever = v26
-		v33 = (*b3BodyState)(unsafe.Pointer(state)).AngularVelocity
-		v34 = lever
-		c.X = float32(v33.Y*v34.Z) - float32(v33.Z*v34.Y)
-		c.Y = float32(v33.Z*v34.X) - float32(v33.X*v34.Z)
-		c.Z = float32(v33.X*v34.Y) - float32(v33.Y*v34.X)
-		v35 = c
 		goto _36
 	_36:
-		v37 = (*b3BodyState)(unsafe.Pointer(state)).LinearVelocity
-		v38 = v35
-		v39 = Vec3{
-			X: v37.X + v38.X,
-			Y: v37.Y + v38.Y,
-			Z: v37.Z + v38.Z,
-		}
+		v30 = v35
+		goto _31
+	_31:
+		lever = v30
+		v37 = (*b3BodyState)(unsafe.Pointer(state)).AngularVelocity
+		v38 = lever
+		c.X = float32(v37.Y*v38.Z) - float32(v37.Z*v38.Y)
+		c.Y = float32(v37.Z*v38.X) - float32(v37.X*v38.Z)
+		c.Z = float32(v37.X*v38.Y) - float32(v37.Y*v38.X)
+		v39 = c
 		goto _40
 	_40:
-		shapeVelocity = v39
-		v41 = wind
-		v42 = drag
-		v43 = shapeVelocity
-		v44 = Vec3{
-			X: v41.X - float32(v42*v43.X),
-			Y: v41.Y - float32(v42*v43.Y),
-			Z: v41.Z - float32(v42*v43.Z),
+		v41 = (*b3BodyState)(unsafe.Pointer(state)).LinearVelocity
+		v42 = v39
+		v43 = Vec3{
+			X: v41.X + v42.X,
+			Y: v41.Y + v42.Y,
+			Z: v41.Z + v42.Z,
 		}
-		goto _45
-	_45:
-		relativeVelocity = v44
-		v46 = bp + 36
-		v47 = relativeVelocity
-		lengthSquared1 = float32(v47.X*v47.X) + float32(v47.Y*v47.Y) + float32(v47.Z*v47.Z)
-		if lengthSquared1 > float32(float32FromFloat32(1000)*float32FromFloat32(1.1754943508222875e-38)) {
-			*(*float32)(unsafe.Add(nil, v46)) = sqrtf(tls, lengthSquared1)
-			s1 = float32FromFloat32(1) / *(*float32)(unsafe.Add(nil, v46))
-			u1 = Vec3{
-				X: float32(s1 * v47.X),
-				Y: float32(s1 * v47.Y),
-				Z: float32(s1 * v47.Z),
-			}
-			v48 = u1
-			goto _49
+		goto _44
+	_44:
+		shapeVelocity = v43
+		v45 = wind
+		v46 = drag
+		v47 = shapeVelocity
+		v48 = Vec3{
+			X: v45.X - float32(v46*v47.X),
+			Y: v45.Y - float32(v46*v47.Y),
+			Z: v45.Z - float32(v46*v47.Z),
 		}
-		*(*float32)(unsafe.Add(nil, v46)) = float32FromFloat32(0)
-		v48 = Vec3{}
 		goto _49
 	_49:
-		direction = v48
-		v50 = *(*float32)(unsafe.Add(nil, bp+36))
-		v51 = maxSpeed
-		if v50 < v51 {
-			v54 = v50
-		} else {
-			v54 = v51
+		relativeVelocity = v48
+		v50 = bp + 36
+		v51 = relativeVelocity
+		lengthSquared1 = float32(v51.X*v51.X) + float32(v51.Y*v51.Y) + float32(v51.Z*v51.Z)
+		if lengthSquared1 > float32(float32FromFloat32(1000)*float32FromFloat32(1.1754943508222875e-38)) {
+			*(*float32)(unsafe.Add(nil, v50)) = sqrtf(tls, lengthSquared1)
+			s1 = float32FromFloat32(1) / *(*float32)(unsafe.Add(nil, v50))
+			u1 = Vec3{
+				X: float32(s1 * v51.X),
+				Y: float32(s1 * v51.Y),
+				Z: float32(s1 * v51.Z),
+			}
+			v52 = u1
+			goto _53
 		}
-		v52 = v54
+		*(*float32)(unsafe.Add(nil, v50)) = float32FromFloat32(0)
+		v52 = Vec3{}
 		goto _53
 	_53:
-		*(*float32)(unsafe.Add(nil, bp+36)) = v52
-		projectedArea = float32(float32(float32FromFloat32(3.14159265359)*radius) * radius)
-		v18 = float32(float32(float32(float32(float32FromFloat32(0.5)*airDensity)*projectedArea)**(*float32)(unsafe.Add(nil, bp+36))) * *(*float32)(unsafe.Add(nil, bp+36)))
-		v7 = direction
-		v8 = Vec3{
-			X: float32(v18 * v7.X),
-			Y: float32(v18 * v7.Y),
-			Z: float32(v18 * v7.Z),
+		direction = v52
+		v54 = *(*float32)(unsafe.Add(nil, bp+36))
+		v55 = maxSpeed
+		if v54 < v55 {
+			v58 = v54
+		} else {
+			v58 = v55
 		}
-		goto _58
-	_58:
-		force = v8
-		v7 = lever
-		v8 = force
-		c.X = float32(v7.Y*v8.Z) - float32(v7.Z*v8.Y)
-		c.Y = float32(v7.Z*v8.X) - float32(v7.X*v8.Z)
-		c.Z = float32(v7.X*v8.Y) - float32(v7.Y*v8.X)
-		v9 = c
+		v56 = v58
+		goto _57
+	_57:
+		*(*float32)(unsafe.Add(nil, bp+36)) = v56
+		projectedArea = float32(float32(float32FromFloat32(3.14159265359)*radius) * radius)
+		v22 = float32(float32(float32(float32(float32FromFloat32(0.5)*airDensity)*projectedArea)**(*float32)(unsafe.Add(nil, bp+36))) * *(*float32)(unsafe.Add(nil, bp+36)))
+		v111 = direction
+		v12 = Vec3{
+			X: float32(v22 * v111.X),
+			Y: float32(v22 * v111.Y),
+			Z: float32(v22 * v111.Z),
+		}
 		goto _62
 	_62:
-		torque = v9
-	case int32(b3_capsuleShape):
-		centroid1 = (*b3Shape)(unsafe.Pointer(shape)).LocalCentroid
-		v7 = centroid1
-		v8 = (*b3BodySim)(unsafe.Pointer(sim)).LocalCenter
-		v9 = Vec3{
-			X: v7.X - v8.X,
-			Y: v7.Y - v8.Y,
-			Z: v7.Z - v8.Z,
-		}
+		force = v12
+		v111 = lever
+		v12 = force
+		c.X = float32(v111.Y*v12.Z) - float32(v111.Z*v12.Y)
+		c.Y = float32(v111.Z*v12.X) - float32(v111.X*v12.Z)
+		c.Z = float32(v111.X*v12.Y) - float32(v111.Y*v12.X)
+		v13 = c
 		goto _66
 	_66:
-		v111 = transform.Q
-		v12 = v9
-		v13 = v111.V
-		v14 = v12
-		c.X = float32(v13.Y*v14.Z) - float32(v13.Z*v14.Y)
-		c.Y = float32(v13.Z*v14.X) - float32(v13.X*v14.Z)
-		c.Z = float32(v13.X*v14.Y) - float32(v13.Y*v14.X)
-		v15 = c
-		goto _72
-	_72:
-		t1 = v15
-		v17 = t1
-		v18 = v111.S
-		v19 = v12
-		v20 = Vec3{
-			X: v17.X + float32(v18*v19.X),
-			Y: v17.Y + float32(v18*v19.Y),
-			Z: v17.Z + float32(v18*v19.Z),
+		torque = v13
+	case int32(b3_capsuleShape):
+		centroid1 = (*b3Shape)(unsafe.Pointer(shape)).LocalCentroid
+		v111 = centroid1
+		v12 = (*b3BodySim)(unsafe.Pointer(sim)).LocalCenter
+		v13 = Vec3{
+			X: v111.X - v12.X,
+			Y: v111.Y - v12.Y,
+			Z: v111.Z - v12.Z,
 		}
-		goto _77
-	_77:
-		t2 = v20
-		v22 = v111.V
-		v23 = t2
-		c.X = float32(v22.Y*v23.Z) - float32(v22.Z*v23.Y)
-		c.Y = float32(v22.Z*v23.X) - float32(v22.X*v23.Z)
-		c.Z = float32(v22.X*v23.Y) - float32(v22.Y*v23.X)
-		v24 = c
+		goto _70
+	_70:
+		v15 = transform.Q
+		v16 = v13
+		v17 = v15.V
+		v18 = v16
+		c.X = float32(v17.Y*v18.Z) - float32(v17.Z*v18.Y)
+		c.Y = float32(v17.Z*v18.X) - float32(v17.X*v18.Z)
+		c.Z = float32(v17.X*v18.Y) - float32(v17.Y*v18.X)
+		v19 = c
+		goto _76
+	_76:
+		t1 = v19
+		v211 = t1
+		v22 = v15.S
+		v23 = v16
+		v24 = Vec3{
+			X: v211.X + float32(v22*v23.X),
+			Y: v211.Y + float32(v22*v23.Y),
+			Z: v211.Z + float32(v22*v23.Z),
+		}
 		goto _81
 	_81:
-		t3 = v24
-		v28 = v12
-		v29 = float32FromFloat32(2)
-		v30 = t3
-		v311 = Vec3{
-			X: v28.X + float32(v29*v30.X),
-			Y: v28.Y + float32(v29*v30.Y),
-			Z: v28.Z + float32(v29*v30.Z),
+		t2 = v24
+		v26 = v15.V
+		v27 = t2
+		c.X = float32(v26.Y*v27.Z) - float32(v26.Z*v27.Y)
+		c.Y = float32(v26.Z*v27.X) - float32(v26.X*v27.Z)
+		c.Z = float32(v26.X*v27.Y) - float32(v26.Y*v27.X)
+		v28 = c
+		goto _85
+	_85:
+		t3 = v28
+		v32 = v16
+		v33 = float32FromFloat32(2)
+		v34 = t3
+		v35 = Vec3{
+			X: v32.X + float32(v33*v34.X),
+			Y: v32.Y + float32(v33*v34.Y),
+			Z: v32.Z + float32(v33*v34.Z),
 		}
-		goto _88
-	_88:
-		v26 = v311
-		goto _83
-	_83:
-		lever1 = v26
-		v33 = (*b3BodyState)(unsafe.Pointer(state)).AngularVelocity
-		v34 = lever1
-		c.X = float32(v33.Y*v34.Z) - float32(v33.Z*v34.Y)
-		c.Y = float32(v33.Z*v34.X) - float32(v33.X*v34.Z)
-		c.Z = float32(v33.X*v34.Y) - float32(v33.Y*v34.X)
-		v35 = c
 		goto _92
 	_92:
-		v37 = (*b3BodyState)(unsafe.Pointer(state)).LinearVelocity
-		v38 = v35
-		v39 = Vec3{
-			X: v37.X + v38.X,
-			Y: v37.Y + v38.Y,
-			Z: v37.Z + v38.Z,
-		}
+		v30 = v35
+		goto _87
+	_87:
+		lever1 = v30
+		v37 = (*b3BodyState)(unsafe.Pointer(state)).AngularVelocity
+		v38 = lever1
+		c.X = float32(v37.Y*v38.Z) - float32(v37.Z*v38.Y)
+		c.Y = float32(v37.Z*v38.X) - float32(v37.X*v38.Z)
+		c.Z = float32(v37.X*v38.Y) - float32(v37.Y*v38.X)
+		v39 = c
 		goto _96
 	_96:
-		shapeVelocity1 = v39
-		v41 = wind
-		v42 = drag
-		v43 = shapeVelocity1
-		v44 = Vec3{
-			X: v41.X - float32(v42*v43.X),
-			Y: v41.Y - float32(v42*v43.Y),
-			Z: v41.Z - float32(v42*v43.Z),
+		v41 = (*b3BodyState)(unsafe.Pointer(state)).LinearVelocity
+		v42 = v39
+		v43 = Vec3{
+			X: v41.X + v42.X,
+			Y: v41.Y + v42.Y,
+			Z: v41.Z + v42.Z,
 		}
-		goto _101
-	_101:
-		relativeVelocity1 = v44
-		v46 = bp + 40
-		v47 = relativeVelocity1
-		lengthSquared1 = float32(v47.X*v47.X) + float32(v47.Y*v47.Y) + float32(v47.Z*v47.Z)
-		if lengthSquared1 > float32(float32FromFloat32(1000)*float32FromFloat32(1.1754943508222875e-38)) {
-			*(*float32)(unsafe.Add(nil, v46)) = sqrtf(tls, lengthSquared1)
-			s1 = float32FromFloat32(1) / *(*float32)(unsafe.Add(nil, v46))
-			u1 = Vec3{
-				X: float32(s1 * v47.X),
-				Y: float32(s1 * v47.Y),
-				Z: float32(s1 * v47.Z),
-			}
-			v48 = u1
-			goto _105
+		goto _100
+	_100:
+		shapeVelocity1 = v43
+		v45 = wind
+		v46 = drag
+		v47 = shapeVelocity1
+		v48 = Vec3{
+			X: v45.X - float32(v46*v47.X),
+			Y: v45.Y - float32(v46*v47.Y),
+			Z: v45.Z - float32(v46*v47.Z),
 		}
-		*(*float32)(unsafe.Add(nil, v46)) = float32FromFloat32(0)
-		v48 = Vec3{}
 		goto _105
 	_105:
-		direction1 = v48
-		v50 = *(*float32)(unsafe.Add(nil, bp+40))
-		v51 = maxSpeed
-		if v50 < v51 {
-			v54 = v50
-		} else {
-			v54 = v51
+		relativeVelocity1 = v48
+		v50 = bp + 40
+		v51 = relativeVelocity1
+		lengthSquared1 = float32(v51.X*v51.X) + float32(v51.Y*v51.Y) + float32(v51.Z*v51.Z)
+		if lengthSquared1 > float32(float32FromFloat32(1000)*float32FromFloat32(1.1754943508222875e-38)) {
+			*(*float32)(unsafe.Add(nil, v50)) = sqrtf(tls, lengthSquared1)
+			s1 = float32FromFloat32(1) / *(*float32)(unsafe.Add(nil, v50))
+			u1 = Vec3{
+				X: float32(s1 * v51.X),
+				Y: float32(s1 * v51.Y),
+				Z: float32(s1 * v51.Z),
+			}
+			v52 = u1
+			goto _109
 		}
-		v52 = v54
+		*(*float32)(unsafe.Add(nil, v50)) = float32FromFloat32(0)
+		v52 = Vec3{}
 		goto _109
 	_109:
-		*(*float32)(unsafe.Add(nil, bp+40)) = v52
-		v7 = (*b3Shape)(unsafe.Pointer(shape)).ｆ__ccgo21_176.Capsule.Center2
-		v8 = (*b3Shape)(unsafe.Pointer(shape)).ｆ__ccgo21_176.Capsule.Center1
-		v9 = Vec3{
-			X: v7.X - v8.X,
-			Y: v7.Y - v8.Y,
-			Z: v7.Z - v8.Z,
+		direction1 = v52
+		v54 = *(*float32)(unsafe.Add(nil, bp+40))
+		v55 = maxSpeed
+		if v54 < v55 {
+			v58 = v54
+		} else {
+			v58 = v55
 		}
-		goto _114
-	_114:
-		d = v9
-		v111 = transform.Q
-		v12 = d
-		v13 = v111.V
-		v14 = v12
-		c.X = float32(v13.Y*v14.Z) - float32(v13.Z*v14.Y)
-		c.Y = float32(v13.Z*v14.X) - float32(v13.X*v14.Z)
-		c.Z = float32(v13.X*v14.Y) - float32(v13.Y*v14.X)
-		v15 = c
-		goto _120
-	_120:
-		t1 = v15
-		v17 = t1
-		v18 = v111.S
-		v19 = v12
-		v20 = Vec3{
-			X: v17.X + float32(v18*v19.X),
-			Y: v17.Y + float32(v18*v19.Y),
-			Z: v17.Z + float32(v18*v19.Z),
+		v56 = v58
+		goto _113
+	_113:
+		*(*float32)(unsafe.Add(nil, bp+40)) = v56
+		v111 = (*b3Shape)(unsafe.Pointer(shape)).ｆ__ccgo21_176.Capsule.Center2
+		v12 = (*b3Shape)(unsafe.Pointer(shape)).ｆ__ccgo21_176.Capsule.Center1
+		v13 = Vec3{
+			X: v111.X - v12.X,
+			Y: v111.Y - v12.Y,
+			Z: v111.Z - v12.Z,
 		}
-		goto _125
-	_125:
-		t2 = v20
-		v22 = v111.V
-		v23 = t2
-		c.X = float32(v22.Y*v23.Z) - float32(v22.Z*v23.Y)
-		c.Y = float32(v22.Z*v23.X) - float32(v22.X*v23.Z)
-		c.Z = float32(v22.X*v23.Y) - float32(v22.Y*v23.X)
-		v24 = c
+		goto _118
+	_118:
+		d = v13
+		v15 = transform.Q
+		v16 = d
+		v17 = v15.V
+		v18 = v16
+		c.X = float32(v17.Y*v18.Z) - float32(v17.Z*v18.Y)
+		c.Y = float32(v17.Z*v18.X) - float32(v17.X*v18.Z)
+		c.Z = float32(v17.X*v18.Y) - float32(v17.Y*v18.X)
+		v19 = c
+		goto _124
+	_124:
+		t1 = v19
+		v211 = t1
+		v22 = v15.S
+		v23 = v16
+		v24 = Vec3{
+			X: v211.X + float32(v22*v23.X),
+			Y: v211.Y + float32(v22*v23.Y),
+			Z: v211.Z + float32(v22*v23.Z),
+		}
 		goto _129
 	_129:
-		t3 = v24
-		v28 = v12
-		v29 = float32FromFloat32(2)
-		v30 = t3
-		v311 = Vec3{
-			X: v28.X + float32(v29*v30.X),
-			Y: v28.Y + float32(v29*v30.Y),
-			Z: v28.Z + float32(v29*v30.Z),
+		t2 = v24
+		v26 = v15.V
+		v27 = t2
+		c.X = float32(v26.Y*v27.Z) - float32(v26.Z*v27.Y)
+		c.Y = float32(v26.Z*v27.X) - float32(v26.X*v27.Z)
+		c.Z = float32(v26.X*v27.Y) - float32(v26.Y*v27.X)
+		v28 = c
+		goto _133
+	_133:
+		t3 = v28
+		v32 = v16
+		v33 = float32FromFloat32(2)
+		v34 = t3
+		v35 = Vec3{
+			X: v32.X + float32(v33*v34.X),
+			Y: v32.Y + float32(v33*v34.Y),
+			Z: v32.Z + float32(v33*v34.Z),
 		}
-		goto _136
-	_136:
-		v26 = v311
-		goto _131
-	_131:
-		d = v26
-		radius1 = (*b3Shape)(unsafe.Pointer(shape)).ｆ__ccgo21_176.Capsule.Radius
-		v7 = d
-		v8 = direction1
-		c.X = float32(v7.Y*v8.Z) - float32(v7.Z*v8.Y)
-		c.Y = float32(v7.Z*v8.X) - float32(v7.X*v8.Z)
-		c.Z = float32(v7.X*v8.Y) - float32(v7.Y*v8.X)
-		v9 = c
 		goto _140
 	_140:
-		v12 = v9
-		v13 = v12
-		v14 = v12
-		v29 = float32(v13.X*v14.X) + float32(v13.Y*v14.Y) + float32(v13.Z*v14.Z)
+		v30 = v35
+		goto _135
+	_135:
+		d = v30
+		radius1 = (*b3Shape)(unsafe.Pointer(shape)).ｆ__ccgo21_176.Capsule.Radius
+		v111 = d
+		v12 = direction1
+		c.X = float32(v111.Y*v12.Z) - float32(v111.Z*v12.Y)
+		c.Y = float32(v111.Z*v12.X) - float32(v111.X*v12.Z)
+		c.Z = float32(v111.X*v12.Y) - float32(v111.Y*v12.X)
+		v13 = c
+		goto _144
+	_144:
+		v16 = v13
+		v17 = v16
+		v18 = v16
+		v33 = float32(v17.X*v18.X) + float32(v17.Y*v18.Y) + float32(v17.Z*v18.Z)
+		goto _151
+	_151:
+		v22 = sqrtf(tls, v33)
 		goto _147
 	_147:
-		v18 = sqrtf(tls, v29)
-		goto _143
-	_143:
-		projectedArea1 = float32(float32(float32FromFloat32(3.14159265359)*radius1)*radius1) + float32(float32(float32FromFloat32(2)*radius1)*v18)
-		v15 = d
-		lengthSquared = float32(v15.X*v15.X) + float32(v15.Y*v15.Y) + float32(v15.Z*v15.Z)
+		projectedArea1 = float32(float32(float32FromFloat32(3.14159265359)*radius1)*radius1) + float32(float32(float32FromFloat32(2)*radius1)*v22)
+		v19 = d
+		lengthSquared = float32(v19.X*v19.X) + float32(v19.Y*v19.Y) + float32(v19.Z*v19.Z)
 		if lengthSquared > float32(float32FromFloat32(1000)*float32FromFloat32(1.1754943508222875e-38)) {
 			s = float32FromFloat32(1) / sqrtf(tls, lengthSquared)
 			u = Vec3{
-				X: float32(s * v15.X),
-				Y: float32(s * v15.Y),
-				Z: float32(s * v15.Z),
+				X: float32(s * v19.X),
+				Y: float32(s * v19.Y),
+				Z: float32(s * v19.Z),
 			}
-			v17 = u
-			goto _150
+			v211 = u
+			goto _154
 		}
-		v17 = Vec3{}
-		goto _150
-	_150:
-		// Normal that opposes the wind
-		e = v17
-		v19 = direction1
-		v20 = e
-		v42 = float32(v19.X*v20.X) + float32(v19.Y*v20.Y) + float32(v19.Z*v20.Z)
+		v211 = Vec3{}
 		goto _154
 	_154:
-		v50 = v42
-		v22 = e
-		v23 = Vec3{
-			X: float32(v50 * v22.X),
-			Y: float32(v50 * v22.Y),
-			Z: float32(v50 * v22.Z),
-		}
+		// Normal that opposes the wind
+		e = v211
+		v23 = direction1
+		v24 = e
+		v46 = float32(v23.X*v24.X) + float32(v23.Y*v24.Y) + float32(v23.Z*v24.Z)
 		goto _158
 	_158:
-		v24 = v23
-		v26 = direction1
-		v28 = Vec3{
-			X: v24.X - v26.X,
-			Y: v24.Y - v26.Y,
-			Z: v24.Z - v26.Z,
+		v54 = v46
+		v26 = e
+		v27 = Vec3{
+			X: float32(v54 * v26.X),
+			Y: float32(v54 * v26.Y),
+			Z: float32(v54 * v26.Z),
 		}
 		goto _162
 	_162:
-		normal = v28
-		v30 = normal
-		v311 = direction1
-		c.X = float32(v30.Y*v311.Z) - float32(v30.Z*v311.Y)
-		c.Y = float32(v30.Z*v311.X) - float32(v30.X*v311.Z)
-		c.Z = float32(v30.X*v311.Y) - float32(v30.Y*v311.X)
-		v33 = c
+		v28 = v27
+		v30 = direction1
+		v32 = Vec3{
+			X: v28.X - v30.X,
+			Y: v28.Y - v30.Y,
+			Z: v28.Z - v30.Z,
+		}
 		goto _166
 	_166:
-		v34 = v33
+		normal = v32
+		v34 = normal
 		v35 = direction1
 		c.X = float32(v34.Y*v35.Z) - float32(v34.Z*v35.Y)
 		c.Y = float32(v34.Z*v35.X) - float32(v34.X*v35.Z)
@@ -8618,61 +9400,69 @@ _6:
 		v37 = c
 		goto _170
 	_170:
+		v38 = v37
+		v39 = direction1
+		c.X = float32(v38.Y*v39.Z) - float32(v38.Z*v39.Y)
+		c.Y = float32(v38.Z*v39.X) - float32(v38.X*v39.Z)
+		c.Z = float32(v38.X*v39.Y) - float32(v38.Y*v39.X)
+		v41 = c
+		goto _174
+	_174:
 		// portion of wind that is perpendicular to surface
-		liftDirection = v37
+		liftDirection = v41
 		forceMagnitude = float32(float32(float32(float32(float32FromFloat32(0.5)*airDensity)*projectedArea1)**(*float32)(unsafe.Add(nil, bp+40))) * *(*float32)(unsafe.Add(nil, bp+40)))
-		v38 = direction1
-		v51 = lift
-		v39 = liftDirection
-		v41 = Vec3{
-			X: v38.X + float32(v51*v39.X),
-			Y: v38.Y + float32(v51*v39.Y),
-			Z: v38.Z + float32(v51*v39.Z),
-		}
-		goto _175
-	_175:
-		v52 = forceMagnitude
-		v43 = v41
-		v44 = Vec3{
-			X: float32(v52 * v43.X),
-			Y: float32(v52 * v43.Y),
-			Z: float32(v52 * v43.Z),
+		v42 = direction1
+		v55 = lift
+		v43 = liftDirection
+		v45 = Vec3{
+			X: v42.X + float32(v55*v43.X),
+			Y: v42.Y + float32(v55*v43.Y),
+			Z: v42.Z + float32(v55*v43.Z),
 		}
 		goto _179
 	_179:
-		force = v44
-		v7 = lever1
-		v18 = radius1
-		v8 = normal
-		v9 = Vec3{
-			X: v7.X + float32(v18*v8.X),
-			Y: v7.Y + float32(v18*v8.Y),
-			Z: v7.Z + float32(v18*v8.Z),
+		v56 = forceMagnitude
+		v47 = v45
+		v48 = Vec3{
+			X: float32(v56 * v47.X),
+			Y: float32(v56 * v47.Y),
+			Z: float32(v56 * v47.Z),
 		}
-		goto _184
-	_184:
-		edgeLever = v9
-		v12 = edgeLever
-		v13 = force
-		c.X = float32(v12.Y*v13.Z) - float32(v12.Z*v13.Y)
-		c.Y = float32(v12.Z*v13.X) - float32(v12.X*v13.Z)
-		c.Z = float32(v12.X*v13.Y) - float32(v12.Y*v13.X)
-		v14 = c
+		goto _183
+	_183:
+		force = v48
+		v111 = lever1
+		v22 = radius1
+		v12 = normal
+		v13 = Vec3{
+			X: v111.X + float32(v22*v12.X),
+			Y: v111.Y + float32(v22*v12.Y),
+			Z: v111.Z + float32(v22*v12.Z),
+		}
 		goto _188
 	_188:
-		torque = v14
+		edgeLever = v13
+		v16 = edgeLever
+		v17 = force
+		c.X = float32(v16.Y*v17.Z) - float32(v16.Z*v17.Y)
+		c.Y = float32(v16.Z*v17.X) - float32(v16.X*v17.Z)
+		c.Z = float32(v16.X*v17.Y) - float32(v16.Y*v17.X)
+		v18 = c
+		goto _192
+	_192:
+		torque = v18
 	case int32(b3_hullShape):
-		v111 = transform.Q
-		xx = float32(v111.V.X * v111.V.X)
-		yy = float32(v111.V.Y * v111.V.Y)
-		zz = float32(v111.V.Z * v111.V.Z)
-		xy = float32(v111.V.X * v111.V.Y)
-		xz = float32(v111.V.X * v111.V.Z)
-		xw = float32(v111.V.X * v111.S)
-		yz = float32(v111.V.Y * v111.V.Z)
-		yw = float32(v111.V.Y * v111.S)
-		zw = float32(v111.V.Z * v111.S)
-		v190 = Matrix3{
+		v15 = transform.Q
+		xx = float32(v15.V.X * v15.V.X)
+		yy = float32(v15.V.Y * v15.V.Y)
+		zz = float32(v15.V.Z * v15.V.Z)
+		xy = float32(v15.V.X * v15.V.Y)
+		xz = float32(v15.V.X * v15.V.Z)
+		xw = float32(v15.V.X * v15.S)
+		yz = float32(v15.V.Y * v15.V.Z)
+		yw = float32(v15.V.Y * v15.S)
+		zw = float32(v15.V.Z * v15.S)
+		v194 = Matrix3{
 			Cx: Vec3{
 				X: float32FromFloat32(1) - float32(float32FromFloat32(2)*(yy+zz)),
 				Y: float32(float32FromFloat32(2) * (xy + zw)),
@@ -8689,46 +9479,46 @@ _6:
 				Z: float32FromFloat32(1) - float32(float32FromFloat32(2)*(xx+yy)),
 			},
 		}
-		goto _191
-	_191:
-		matrix = v190
+		goto _195
+	_195:
+		matrix = v194
 		faceCount = (*HullData)(unsafe.Pointer(*(*uintptr)(unsafe.Add(unsafe.Pointer(shape), 176)))).FaceCount
-		v46 = *(*uintptr)(unsafe.Add(unsafe.Pointer(shape), 176))
-		if (*HullData)(unsafe.Pointer(v46)).PointOffset == int32FromInt32(0) {
-			v102 = uintptrFromInt32(0)
-			goto _194
+		v50 = *(*uintptr)(unsafe.Add(unsafe.Pointer(shape), 176))
+		if (*HullData)(unsafe.Pointer(v50)).PointOffset == int32FromInt32(0) {
+			v106 = uintptrFromInt32(0)
+			goto _198
 		}
-		v102 = uintptr(int64(v46) + int64((*HullData)(unsafe.Pointer(v46)).PointOffset))
-		goto _194
-	_194:
-		points = v102
-		v192 = *(*uintptr)(unsafe.Add(unsafe.Pointer(shape), 176))
-		if (*HullData)(unsafe.Pointer(v192)).FaceOffset == int32FromInt32(0) {
-			v193 = uintptrFromInt32(0)
-			goto _197
+		v106 = uintptr(int64(v50) + int64((*HullData)(unsafe.Pointer(v50)).PointOffset))
+		goto _198
+	_198:
+		points = v106
+		v196 = *(*uintptr)(unsafe.Add(unsafe.Pointer(shape), 176))
+		if (*HullData)(unsafe.Pointer(v196)).FaceOffset == int32FromInt32(0) {
+			v197 = uintptrFromInt32(0)
+			goto _201
 		}
-		v193 = uintptr(int64(v192) + int64((*HullData)(unsafe.Pointer(v192)).FaceOffset))
-		goto _197
-	_197:
-		faces = v193
-		v195 = *(*uintptr)(unsafe.Add(unsafe.Pointer(shape), 176))
-		if (*HullData)(unsafe.Pointer(v195)).EdgeOffset == int32FromInt32(0) {
-			v196 = uintptrFromInt32(0)
-			goto _200
+		v197 = uintptr(int64(v196) + int64((*HullData)(unsafe.Pointer(v196)).FaceOffset))
+		goto _201
+	_201:
+		faces = v197
+		v199 = *(*uintptr)(unsafe.Add(unsafe.Pointer(shape), 176))
+		if (*HullData)(unsafe.Pointer(v199)).EdgeOffset == int32FromInt32(0) {
+			v200 = uintptrFromInt32(0)
+			goto _204
 		}
-		v196 = uintptr(int64(v195) + int64((*HullData)(unsafe.Pointer(v195)).EdgeOffset))
-		goto _200
-	_200:
-		edges = v196
-		v198 = *(*uintptr)(unsafe.Add(unsafe.Pointer(shape), 176))
-		if (*HullData)(unsafe.Pointer(v198)).PlaneOffset == int32FromInt32(0) {
-			v199 = uintptrFromInt32(0)
-			goto _203
+		v200 = uintptr(int64(v199) + int64((*HullData)(unsafe.Pointer(v199)).EdgeOffset))
+		goto _204
+	_204:
+		edges = v200
+		v202 = *(*uintptr)(unsafe.Add(unsafe.Pointer(shape), 176))
+		if (*HullData)(unsafe.Pointer(v202)).PlaneOffset == int32FromInt32(0) {
+			v203 = uintptrFromInt32(0)
+			goto _207
 		}
-		v199 = uintptr(int64(v198) + int64((*HullData)(unsafe.Pointer(v198)).PlaneOffset))
-		goto _203
-	_203:
-		planes = v199
+		v203 = uintptr(int64(v202) + int64((*HullData)(unsafe.Pointer(v202)).PlaneOffset))
+		goto _207
+	_207:
+		planes = v203
 		linearVelocity = (*b3BodyState)(unsafe.Pointer(state)).LinearVelocity
 		angularVelocity = (*b3BodyState)(unsafe.Pointer(state)).AngularVelocity
 		localCenterOfMass = (*b3BodySim)(unsafe.Pointer(sim)).LocalCenter
@@ -8742,185 +9532,176 @@ _6:
 			edge2 = edges + uintptr((*HullHalfEdge)(unsafe.Pointer(edge1)).Next)*4
 			edge3 = edges + uintptr((*HullHalfEdge)(unsafe.Pointer(edge2)).Next)*4
 			if v1 = !!(edge1 != edge3); !v1 {
-				b3InternalAssert(tls, __ccgo_ts+15098, __ccgo_ts+29595, int32FromInt32(2020))
+				b3InternalAssert(tls, __ccgo_ts+14967, __ccgo_ts+34118, int32FromInt32(2055))
 			}
 			_ = v1 || bool(int32FromInt32(0) != 0)
 			if v1 = !!(int32FromUint8((*HullHalfEdge)(unsafe.Pointer(edge1)).Origin) < (*HullData)(unsafe.Pointer(*(*uintptr)(unsafe.Add(unsafe.Pointer(shape), 176)))).VertexCount); !v1 {
-				b3InternalAssert(tls, __ccgo_ts+31384, __ccgo_ts+29595, int32FromInt32(2021))
+				b3InternalAssert(tls, __ccgo_ts+36183, __ccgo_ts+34118, int32FromInt32(2056))
 			}
 			_ = v1 || bool(int32FromInt32(0) != 0)
 			if v1 = !!(int32FromUint8((*HullHalfEdge)(unsafe.Pointer(edge2)).Origin) < (*HullData)(unsafe.Pointer(*(*uintptr)(unsafe.Add(unsafe.Pointer(shape), 176)))).VertexCount); !v1 {
-				b3InternalAssert(tls, __ccgo_ts+31425, __ccgo_ts+29595, int32FromInt32(2022))
+				b3InternalAssert(tls, __ccgo_ts+36224, __ccgo_ts+34118, int32FromInt32(2057))
 			}
 			_ = v1 || bool(int32FromInt32(0) != 0)
 			localPoint1 = *(*Vec3)(unsafe.Add(nil, points+uintptr((*HullHalfEdge)(unsafe.Pointer(edge1)).Origin)*12))
 			localPoint2 = *(*Vec3)(unsafe.Add(nil, points+uintptr((*HullHalfEdge)(unsafe.Pointer(edge2)).Origin)*12))
-			v190 = matrix
-			v7 = localPoint1
+			v194 = matrix
+			v111 = localPoint1
 			b7 = Vec3{
-				X: float32(v190.Cx.X*v7.X) + float32(v190.Cy.X*v7.Y) + float32(v190.Cz.X*v7.Z),
-				Y: float32(v190.Cx.Y*v7.X) + float32(v190.Cy.Y*v7.Y) + float32(v190.Cz.Y*v7.Z),
-				Z: float32(v190.Cx.Z*v7.X) + float32(v190.Cy.Z*v7.Y) + float32(v190.Cz.Z*v7.Z),
-			}
-			v8 = b7
-			goto _211
-		_211:
-			v11 = v8
-			v208 = matrix
-			v9 = localPoint2
-			b7 = Vec3{
-				X: float32(v208.Cx.X*v9.X) + float32(v208.Cy.X*v9.Y) + float32(v208.Cz.X*v9.Z),
-				Y: float32(v208.Cx.Y*v9.X) + float32(v208.Cy.Y*v9.Y) + float32(v208.Cz.Y*v9.Z),
-				Z: float32(v208.Cx.Z*v9.X) + float32(v208.Cy.Z*v9.Y) + float32(v208.Cz.Z*v9.Z),
+				X: float32(v194.Cx.X*v111.X) + float32(v194.Cy.X*v111.Y) + float32(v194.Cz.X*v111.Z),
+				Y: float32(v194.Cx.Y*v111.X) + float32(v194.Cy.Y*v111.Y) + float32(v194.Cz.Y*v111.Z),
+				Z: float32(v194.Cx.Z*v111.X) + float32(v194.Cy.Z*v111.Y) + float32(v194.Cz.Z*v111.Z),
 			}
 			v12 = b7
 			goto _215
 		_215:
-			v2 = v12
+			v11 = v12
 			v212 = matrix
-			v13 = (*(*Plane)(unsafe.Add(nil, planes+uintptr(i)*16))).Normal
+			v13 = localPoint2
 			b7 = Vec3{
 				X: float32(v212.Cx.X*v13.X) + float32(v212.Cy.X*v13.Y) + float32(v212.Cz.X*v13.Z),
 				Y: float32(v212.Cx.Y*v13.X) + float32(v212.Cy.Y*v13.Y) + float32(v212.Cz.Y*v13.Z),
 				Z: float32(v212.Cx.Z*v13.X) + float32(v212.Cy.Z*v13.Y) + float32(v212.Cz.Z*v13.Z),
 			}
-			v14 = b7
+			v16 = b7
 			goto _219
 		_219:
-			normal1 = v14
+			v2 = v16
+			v216 = matrix
+			v17 = (*(*Plane)(unsafe.Add(nil, planes+uintptr(i)*16))).Normal
+			b7 = Vec3{
+				X: float32(v216.Cx.X*v17.X) + float32(v216.Cy.X*v17.Y) + float32(v216.Cz.X*v17.Z),
+				Y: float32(v216.Cx.Y*v17.X) + float32(v216.Cy.Y*v17.Y) + float32(v216.Cz.Y*v17.Z),
+				Z: float32(v216.Cx.Z*v17.X) + float32(v216.Cy.Z*v17.Y) + float32(v216.Cz.Z*v17.Z),
+			}
+			v18 = b7
+			goto _223
+		_223:
+			normal1 = v18
 			for cond := true; cond; cond = edge1 != edge3 {
 				if v1 = !!(int32FromUint8((*HullHalfEdge)(unsafe.Pointer(edge3)).Origin) < (*HullData)(unsafe.Pointer(*(*uintptr)(unsafe.Add(unsafe.Pointer(shape), 176)))).VertexCount); !v1 {
-					b3InternalAssert(tls, __ccgo_ts+31466, __ccgo_ts+29595, int32FromInt32(2032))
+					b3InternalAssert(tls, __ccgo_ts+36265, __ccgo_ts+34118, int32FromInt32(2067))
 				}
 				_ = v1 || bool(int32FromInt32(0) != 0)
 				localPoint3 = *(*Vec3)(unsafe.Add(nil, points+uintptr((*HullHalfEdge)(unsafe.Pointer(edge3)).Origin)*12))
-				v190 = matrix
-				v7 = localPoint3
+				v194 = matrix
+				v111 = localPoint3
 				b7 = Vec3{
-					X: float32(v190.Cx.X*v7.X) + float32(v190.Cy.X*v7.Y) + float32(v190.Cz.X*v7.Z),
-					Y: float32(v190.Cx.Y*v7.X) + float32(v190.Cy.Y*v7.Y) + float32(v190.Cz.Y*v7.Z),
-					Z: float32(v190.Cx.Z*v7.X) + float32(v190.Cy.Z*v7.Y) + float32(v190.Cz.Z*v7.Z),
+					X: float32(v194.Cx.X*v111.X) + float32(v194.Cy.X*v111.Y) + float32(v194.Cz.X*v111.Z),
+					Y: float32(v194.Cx.Y*v111.X) + float32(v194.Cy.Y*v111.Y) + float32(v194.Cz.Y*v111.Z),
+					Z: float32(v194.Cx.Z*v111.X) + float32(v194.Cy.Z*v111.Y) + float32(v194.Cz.Z*v111.Z),
 				}
-				v8 = b7
-				goto _224
-			_224:
-				v3 = v8
-				v9 = localPoint2
-				v12 = localPoint3
-				v13 = Vec3{
-					X: v9.X + v12.X,
-					Y: v9.Y + v12.Y,
-					Z: v9.Z + v12.Z,
-				}
+				v12 = b7
 				goto _228
 			_228:
-				v14 = localPoint1
-				v15 = v13
+				v3 = v12
+				v13 = localPoint2
+				v16 = localPoint3
 				v17 = Vec3{
-					X: v14.X + v15.X,
-					Y: v14.Y + v15.Y,
-					Z: v14.Z + v15.Z,
+					X: v13.X + v16.X,
+					Y: v13.Y + v16.Y,
+					Z: v13.Z + v16.Z,
 				}
 				goto _232
 			_232:
-				v18 = float32FromFloat32(0.333333)
+				v18 = localPoint1
 				v19 = v17
-				v20 = Vec3{
-					X: float32(v18 * v19.X),
-					Y: float32(v18 * v19.Y),
-					Z: float32(v18 * v19.Z),
+				v211 = Vec3{
+					X: v18.X + v19.X,
+					Y: v18.Y + v19.Y,
+					Z: v18.Z + v19.Z,
 				}
 				goto _236
 			_236:
-				// Triangle center
-				localCenter = v20
-				v22 = localCenter
-				v23 = localCenterOfMass
+				v22 = float32FromFloat32(0.333333)
+				v23 = v211
 				v24 = Vec3{
-					X: v22.X - v23.X,
-					Y: v22.Y - v23.Y,
-					Z: v22.Z - v23.Z,
+					X: float32(v22 * v23.X),
+					Y: float32(v22 * v23.Y),
+					Z: float32(v22 * v23.Z),
 				}
 				goto _240
 			_240:
-				v208 = matrix
-				v26 = v24
-				b7 = Vec3{
-					X: float32(v208.Cx.X*v26.X) + float32(v208.Cy.X*v26.Y) + float32(v208.Cz.X*v26.Z),
-					Y: float32(v208.Cx.Y*v26.X) + float32(v208.Cy.Y*v26.Y) + float32(v208.Cz.Y*v26.Z),
-					Z: float32(v208.Cx.Z*v26.X) + float32(v208.Cy.Z*v26.Y) + float32(v208.Cz.Z*v26.Z),
+				// Triangle center
+				localCenter = v24
+				v26 = localCenter
+				v27 = localCenterOfMass
+				v28 = Vec3{
+					X: v26.X - v27.X,
+					Y: v26.Y - v27.Y,
+					Z: v26.Z - v27.Z,
 				}
-				v28 = b7
 				goto _244
 			_244:
-				// Lever arm from center of mass to triangle center in world space
-				lever2 = v28
-				v30 = angularVelocity
-				v311 = lever2
-				c.X = float32(v30.Y*v311.Z) - float32(v30.Z*v311.Y)
-				c.Y = float32(v30.Z*v311.X) - float32(v30.X*v311.Z)
-				c.Z = float32(v30.X*v311.Y) - float32(v30.Y*v311.X)
-				v33 = c
+				v212 = matrix
+				v30 = v28
+				b7 = Vec3{
+					X: float32(v212.Cx.X*v30.X) + float32(v212.Cy.X*v30.Y) + float32(v212.Cz.X*v30.Z),
+					Y: float32(v212.Cx.Y*v30.X) + float32(v212.Cy.Y*v30.Y) + float32(v212.Cz.Y*v30.Z),
+					Z: float32(v212.Cx.Z*v30.X) + float32(v212.Cy.Z*v30.Y) + float32(v212.Cz.Z*v30.Z),
+				}
+				v32 = b7
 				goto _248
 			_248:
-				v34 = linearVelocity
-				v35 = v33
-				v37 = Vec3{
-					X: v34.X + v35.X,
-					Y: v34.Y + v35.Y,
-					Z: v34.Z + v35.Z,
-				}
+				// Lever arm from center of mass to triangle center in world space
+				lever2 = v32
+				v34 = angularVelocity
+				v35 = lever2
+				c.X = float32(v34.Y*v35.Z) - float32(v34.Z*v35.Y)
+				c.Y = float32(v34.Z*v35.X) - float32(v34.X*v35.Z)
+				c.Z = float32(v34.X*v35.Y) - float32(v34.Y*v35.X)
+				v37 = c
 				goto _252
 			_252:
-				// Velocity of the triangle center in world space
-				centerVelocity = v37
-				v38 = wind
-				v29 = drag
-				v39 = centerVelocity
+				v38 = linearVelocity
+				v39 = v37
 				v41 = Vec3{
-					X: v38.X - float32(v29*v39.X),
-					Y: v38.Y - float32(v29*v39.Y),
-					Z: v38.Z - float32(v29*v39.Z),
+					X: v38.X + v39.X,
+					Y: v38.Y + v39.Y,
+					Z: v38.Z + v39.Z,
 				}
-				goto _257
-			_257:
-				relativeVelocity2 = v41
-				v46 = bp + 44
-				v43 = relativeVelocity2
-				lengthSquared1 = float32(v43.X*v43.X) + float32(v43.Y*v43.Y) + float32(v43.Z*v43.Z)
-				if lengthSquared1 > float32(float32FromFloat32(1000)*float32FromFloat32(1.1754943508222875e-38)) {
-					*(*float32)(unsafe.Add(nil, v46)) = sqrtf(tls, lengthSquared1)
-					s1 = float32FromFloat32(1) / *(*float32)(unsafe.Add(nil, v46))
-					u1 = Vec3{
-						X: float32(s1 * v43.X),
-						Y: float32(s1 * v43.Y),
-						Z: float32(s1 * v43.Z),
-					}
-					v44 = u1
-					goto _261
+				goto _256
+			_256:
+				// Velocity of the triangle center in world space
+				centerVelocity = v41
+				v42 = wind
+				v33 = drag
+				v43 = centerVelocity
+				v45 = Vec3{
+					X: v42.X - float32(v33*v43.X),
+					Y: v42.Y - float32(v33*v43.Y),
+					Z: v42.Z - float32(v33*v43.Z),
 				}
-				*(*float32)(unsafe.Add(nil, v46)) = float32FromFloat32(0)
-				v44 = Vec3{}
 				goto _261
 			_261:
-				direction2 = v44
-				// Check for back-side
-				v47 = normal1
-				v48 = direction2
-				v42 = float32(v47.X*v48.X) + float32(v47.Y*v48.Y) + float32(v47.Z*v48.Z)
+				relativeVelocity2 = v45
+				v50 = bp + 44
+				v47 = relativeVelocity2
+				lengthSquared1 = float32(v47.X*v47.X) + float32(v47.Y*v47.Y) + float32(v47.Z*v47.Z)
+				if lengthSquared1 > float32(float32FromFloat32(1000)*float32FromFloat32(1.1754943508222875e-38)) {
+					*(*float32)(unsafe.Add(nil, v50)) = sqrtf(tls, lengthSquared1)
+					s1 = float32FromFloat32(1) / *(*float32)(unsafe.Add(nil, v50))
+					u1 = Vec3{
+						X: float32(s1 * v47.X),
+						Y: float32(s1 * v47.Y),
+						Z: float32(s1 * v47.Z),
+					}
+					v48 = u1
+					goto _265
+				}
+				*(*float32)(unsafe.Add(nil, v50)) = float32FromFloat32(0)
+				v48 = Vec3{}
 				goto _265
 			_265:
-				if v42 < -float32FromFloat32(1.1920928955078125e-07) {
-					v56 = v2
-					v57 = v11
-					v59 = Vec3{
-						X: v56.X - v57.X,
-						Y: v56.Y - v57.Y,
-						Z: v56.Z - v57.Z,
-					}
-					goto _269
-				_269:
-					v60 = v3
+				direction2 = v48
+				// Check for back-side
+				v51 = normal1
+				v52 = direction2
+				v46 = float32(v51.X*v52.X) + float32(v51.Y*v52.Y) + float32(v51.Z*v52.Z)
+				goto _269
+			_269:
+				if v46 < -float32FromFloat32(1.1920928955078125e-07) {
+					v60 = v2
 					v61 = v11
 					v63 = Vec3{
 						X: v60.X - v61.X,
@@ -8929,132 +9710,141 @@ _6:
 					}
 					goto _273
 				_273:
-					v64 = v59
-					v65 = v63
-					c.X = float32(v64.Y*v65.Z) - float32(v64.Z*v65.Y)
-					c.Y = float32(v64.Z*v65.X) - float32(v64.X*v65.Z)
-					c.Z = float32(v64.X*v65.Y) - float32(v64.Y*v65.X)
-					v68 = c
+					v64 = v3
+					v65 = v11
+					v67 = Vec3{
+						X: v64.X - v65.X,
+						Y: v64.Y - v65.Y,
+						Z: v64.Z - v65.Z,
+					}
 					goto _277
 				_277:
-					v69 = v68
-					v70 = direction2
-					v50 = float32(v69.X*v70.X) + float32(v69.Y*v70.Y) + float32(v69.Z*v70.Z)
+					v68 = v63
+					v69 = v67
+					c.X = float32(v68.Y*v69.Z) - float32(v68.Z*v69.Y)
+					c.Y = float32(v68.Z*v69.X) - float32(v68.X*v69.Z)
+					c.Z = float32(v68.X*v69.Y) - float32(v68.Y*v69.X)
+					v72 = c
 					goto _281
 				_281:
-					projectedArea2 = float32(-float32FromFloat32(0.5) * v50)
-					v7 = normal1
-					v8 = direction2
-					c.X = float32(v7.Y*v8.Z) - float32(v7.Z*v8.Y)
-					c.Y = float32(v7.Z*v8.X) - float32(v7.X*v8.Z)
-					c.Z = float32(v7.X*v8.Y) - float32(v7.Y*v8.X)
-					v9 = c
+					v73 = v72
+					v74 = direction2
+					v54 = float32(v73.X*v74.X) + float32(v73.Y*v74.Y) + float32(v73.Z*v74.Z)
 					goto _285
 				_285:
-					v12 = v9
-					v13 = direction2
-					c.X = float32(v12.Y*v13.Z) - float32(v12.Z*v13.Y)
-					c.Y = float32(v12.Z*v13.X) - float32(v12.X*v13.Z)
-					c.Z = float32(v12.X*v13.Y) - float32(v12.Y*v13.X)
-					v14 = c
+					projectedArea2 = float32(-float32FromFloat32(0.5) * v54)
+					v111 = normal1
+					v12 = direction2
+					c.X = float32(v111.Y*v12.Z) - float32(v111.Z*v12.Y)
+					c.Y = float32(v111.Z*v12.X) - float32(v111.X*v12.Z)
+					c.Z = float32(v111.X*v12.Y) - float32(v111.Y*v12.X)
+					v13 = c
 					goto _289
 				_289:
-					liftDirection1 = v14
-					v18 = *(*float32)(unsafe.Add(nil, bp+44))
-					v29 = maxSpeed
-					if v18 < v29 {
-						v50 = v18
-					} else {
-						v50 = v29
-					}
-					v42 = v50
+					v16 = v13
+					v17 = direction2
+					c.X = float32(v16.Y*v17.Z) - float32(v16.Z*v17.Y)
+					c.Y = float32(v16.Z*v17.X) - float32(v16.X*v17.Z)
+					c.Z = float32(v16.X*v17.Y) - float32(v16.Y*v17.X)
+					v18 = c
 					goto _293
 				_293:
-					*(*float32)(unsafe.Add(nil, bp+44)) = v42
-					forceMagnitude1 = float32(float32(float32(float32(float32FromFloat32(0.5)*airDensity)*projectedArea2)**(*float32)(unsafe.Add(nil, bp+44))) * *(*float32)(unsafe.Add(nil, bp+44)))
-					v7 = direction2
-					v18 = lift
-					v8 = liftDirection1
-					v9 = Vec3{
-						X: v7.X + float32(v18*v8.X),
-						Y: v7.Y + float32(v18*v8.Y),
-						Z: v7.Z + float32(v18*v8.Z),
+					liftDirection1 = v18
+					v22 = *(*float32)(unsafe.Add(nil, bp+44))
+					v33 = maxSpeed
+					if v22 < v33 {
+						v54 = v22
+					} else {
+						v54 = v33
 					}
-					goto _299
-				_299:
-					v29 = forceMagnitude1
-					v12 = v9
+					v46 = v54
+					goto _297
+				_297:
+					*(*float32)(unsafe.Add(nil, bp+44)) = v46
+					forceMagnitude1 = float32(float32(float32(float32(float32FromFloat32(0.5)*airDensity)*projectedArea2)**(*float32)(unsafe.Add(nil, bp+44))) * *(*float32)(unsafe.Add(nil, bp+44)))
+					v111 = direction2
+					v22 = lift
+					v12 = liftDirection1
 					v13 = Vec3{
-						X: float32(v29 * v12.X),
-						Y: float32(v29 * v12.Y),
-						Z: float32(v29 * v12.Z),
+						X: v111.X + float32(v22*v12.X),
+						Y: v111.Y + float32(v22*v12.Y),
+						Z: v111.Z + float32(v22*v12.Z),
 					}
 					goto _303
 				_303:
-					deltaForce = v13
-					v14 = lever2
-					v15 = deltaForce
-					c.X = float32(v14.Y*v15.Z) - float32(v14.Z*v15.Y)
-					c.Y = float32(v14.Z*v15.X) - float32(v14.X*v15.Z)
-					c.Z = float32(v14.X*v15.Y) - float32(v14.Y*v15.X)
-					v17 = c
+					v33 = forceMagnitude1
+					v16 = v13
+					v17 = Vec3{
+						X: float32(v33 * v16.X),
+						Y: float32(v33 * v16.Y),
+						Z: float32(v33 * v16.Z),
+					}
 					goto _307
 				_307:
-					deltaTorque = v17
-					v19 = force
-					v20 = deltaForce
-					v22 = Vec3{
-						X: v19.X + v20.X,
-						Y: v19.Y + v20.Y,
-						Z: v19.Z + v20.Z,
-					}
+					deltaForce = v17
+					v18 = lever2
+					v19 = deltaForce
+					c.X = float32(v18.Y*v19.Z) - float32(v18.Z*v19.Y)
+					c.Y = float32(v18.Z*v19.X) - float32(v18.X*v19.Z)
+					c.Z = float32(v18.X*v19.Y) - float32(v18.Y*v19.X)
+					v211 = c
 					goto _311
 				_311:
-					force = v22
-					v7 = torque
-					v8 = deltaTorque
-					v9 = Vec3{
-						X: v7.X + v8.X,
-						Y: v7.Y + v8.Y,
-						Z: v7.Z + v8.Z,
+					deltaTorque = v211
+					v23 = force
+					v24 = deltaForce
+					v26 = Vec3{
+						X: v23.X + v24.X,
+						Y: v23.Y + v24.Y,
+						Z: v23.Z + v24.Z,
 					}
 					goto _315
 				_315:
-					torque = v9
+					force = v26
+					v111 = torque
+					v12 = deltaTorque
+					v13 = Vec3{
+						X: v111.X + v12.X,
+						Y: v111.Y + v12.Y,
+						Z: v111.Z + v12.Z,
+					}
+					goto _319
+				_319:
+					torque = v13
 				}
 				edge2 = edge3
 				edge3 = edges + uintptr((*HullHalfEdge)(unsafe.Pointer(edge3)).Next)*4
 				v2 = v3
 				localPoint2 = localPoint3
 			}
-			goto _204
-		_204:
+			goto _208
+		_208:
 			;
 			i = i + 1
 		}
 	default:
 		break
 	}
-	v7 = (*b3BodySim)(unsafe.Pointer(sim)).Force
-	v8 = force
-	v9 = Vec3{
-		X: v7.X + v8.X,
-		Y: v7.Y + v8.Y,
-		Z: v7.Z + v8.Z,
-	}
-	goto _319
-_319:
-	(*b3BodySim)(unsafe.Pointer(sim)).Force = v9
-	v7 = (*b3BodySim)(unsafe.Pointer(sim)).Torque
-	v8 = torque
-	v9 = Vec3{
-		X: v7.X + v8.X,
-		Y: v7.Y + v8.Y,
-		Z: v7.Z + v8.Z,
+	v111 = (*b3BodySim)(unsafe.Pointer(sim)).Force
+	v12 = force
+	v13 = Vec3{
+		X: v111.X + v12.X,
+		Y: v111.Y + v12.Y,
+		Z: v111.Z + v12.Z,
 	}
 	goto _323
 _323:
-	(*b3BodySim)(unsafe.Pointer(sim)).Torque = v9
+	(*b3BodySim)(unsafe.Pointer(sim)).Force = v13
+	v111 = (*b3BodySim)(unsafe.Pointer(sim)).Torque
+	v12 = torque
+	v13 = Vec3{
+		X: v111.X + v12.X,
+		Y: v111.Y + v12.Y,
+		Z: v111.Z + v12.Z,
+	}
+	goto _327
+_327:
+	(*b3BodySim)(unsafe.Pointer(sim)).Torque = v13
 }
 
 func b3ShapeTimeOfImpact(tls *_Stack, shapeA uintptr, shapeB uintptr, sweepA uintptr, sweepB uintptr, maxFraction float32) (r TOIOutput) {
@@ -10255,7 +11045,7 @@ func b3ShapeTimeOfImpact(tls *_Stack, shapeA uintptr, shapeB uintptr, sweepA uin
 		return (*(*b3MeshImpactContext)(unsafe.Add(nil, bp+296))).ToiOutput
 	}
 	if v503 = !!((*b3Shape)(unsafe.Pointer(shapeB)).Type1 != int32(b3_compoundShape) && (*b3Shape)(unsafe.Pointer(shapeB)).Type1 != int32(b3_meshShape) && (*b3Shape)(unsafe.Pointer(shapeB)).Type1 != int32(b3_heightShape)); !v503 {
-		b3InternalAssert(tls, __ccgo_ts+31507, __ccgo_ts+29595, int32FromInt32(2367))
+		b3InternalAssert(tls, __ccgo_ts+36306, __ccgo_ts+34118, int32FromInt32(2402))
 	}
 	_ = v503 || bool(int32FromInt32(0) != 0)
 	(*(*cTOIInput)(unsafe.Add(nil, bp+568))).ProxyA = b3MakeShapeProxy(tls, shapeA)
@@ -10320,7 +11110,7 @@ func b3GetShapeUserMaterialId(tls *_Stack, shape1 uintptr, childIndex int32, tri
 					}
 					meshMaterialIndex = v7
 					if v8 = !!(0 <= meshMaterialIndex && meshMaterialIndex < child.MaterialCount); !v8 {
-						b3InternalAssert(tls, __ccgo_ts+31606, __ccgo_ts+29595, int32FromInt32(2430))
+						b3InternalAssert(tls, __ccgo_ts+36405, __ccgo_ts+34118, int32FromInt32(2465))
 					}
 					_ = v8 || bool(int32FromInt32(0) != 0)
 					materialIndex = int32FromUint16(*(*uint16_t)(unsafe.Add(nil, child.MaterialIndices+uintptr(meshMaterialIndex)*2)))
@@ -10582,7 +11372,7 @@ func b3SerShapes(tls *_Stack, buf uintptr, world uintptr, rec uintptr) {
 			// A live shape must have a known geometry type. Fail loudly rather than emit a shape
 			// with no geometry that would silently lose its collision on restore.
 			if v2 = bool(!!(int32FromInt32(false1) != 0)); !v2 {
-				b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+38093, int32FromInt32(633))
+				b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+42934, int32FromInt32(633))
 			}
 			_ = v2 || bool(int32FromInt32(0) != 0)
 			b3SnapW_I32(tls, buf, -int32(1))
@@ -10651,7 +11441,9 @@ func b3DesShapes(tls *_Stack, r uintptr, world uintptr, rdr uintptr) {
 		(*b3World)(unsafe.Pointer(world)).Shapes.Capacity = count
 	}
 	(*b3World)(unsafe.Pointer(world)).Shapes.Count = count
-	memset(tls, (*b3World)(unsafe.Pointer(world)).Shapes.Data, 0, uint64FromInt32(count)*uint64(208))
+	if count > 0 {
+		memset(tls, (*b3World)(unsafe.Pointer(world)).Shapes.Data, 0, uint64FromInt32(count)*uint64(208))
+	}
 	i1 = 0
 	for {
 		if !(i1 < count && (*b3SnapReader)(unsafe.Pointer(r)).Ok != 0) {

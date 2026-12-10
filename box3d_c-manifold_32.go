@@ -10,6 +10,330 @@ import (
 var _ unsafe.Pointer
 var _ reflect.Type
 
+func b3ResizeContactManifolds(tls *_Stack, world2 uintptr, contact uintptr, count2 int32) {
+	var manifolds, v2, v6 uintptr
+	var oldCount, v3 int32
+	var v1 bool
+	_, _, _, _, _, _ = manifolds, oldCount, v1, v2, v3, v6
+	if v1 = !!(0 <= count2 && count2 <= int32(_B3_MAX_MANIFOLDS)); !v1 {
+		b3InternalAssert(tls, __ccgo_ts+7220, __ccgo_ts+7043, int32FromInt32(146))
+	}
+	_ = v1 || bool(int32FromInt32(0) != 0)
+	oldCount = (*b3Contact)(unsafe.Pointer(contact)).ManifoldCount
+	if oldCount != count2 {
+		// Zeroed by the allocator.
+		v2 = world2
+		v3 = oldCount
+		if v3 == int32FromInt32(0) {
+			goto _4
+		}
+		if v1 = !!(v3 <= int32FromInt32(_B3_MAX_MANIFOLDS)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+7260, __ccgo_ts+608, int32FromInt32(371))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		__builtin_b3LockMutex(tls, (*b3World)(unsafe.Pointer(v2)).ManifoldAllocatorMutex)
+		b3FreeElement(tls, v2+2624+uintptr(v3)*28-uintptr(1)*28, (*b3Contact)(unsafe.Pointer(contact)).Manifolds)
+		__builtin_b3UnlockMutex(tls, (*b3World)(unsafe.Pointer(v2)).ManifoldAllocatorMutex)
+	_4:
+		;
+		v2 = world2
+		v3 = count2
+		if v3 == int32FromInt32(0) {
+			v6 = uintptrFromInt32(0)
+			goto _9
+		}
+		if v1 = !!(v3 <= int32FromInt32(_B3_MAX_MANIFOLDS)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+7260, __ccgo_ts+608, int32FromInt32(354))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		__builtin_b3LockMutex(tls, (*b3World)(unsafe.Pointer(v2)).ManifoldAllocatorMutex)
+		manifolds = b3AllocateElement(tls, v2+2624+uintptr(v3)*28-uintptr(1)*28)
+		__builtin_b3UnlockMutex(tls, (*b3World)(unsafe.Pointer(v2)).ManifoldAllocatorMutex)
+		memset(tls, manifolds, 0, uint32(uint32FromInt32(v3)*uint32(268)))
+		v6 = manifolds
+		goto _9
+	_9:
+		(*b3Contact)(unsafe.Pointer(contact)).Manifolds = v6
+		(*b3Contact)(unsafe.Pointer(contact)).ManifoldCount = count2
+	} else {
+		if count2 > 0 {
+			memset(tls, (*b3Contact)(unsafe.Pointer(contact)).Manifolds, 0, uint32(uint32FromInt32(count2)*uint32(268)))
+		}
+	}
+}
+
+func b3UpdateRecycledManifolds(tls *_Stack, contact uintptr, bodySimA uintptr, bodySimB uintptr) {
+	var b6, c, dc, dp, normal, rA, rB, t1, t2, t3, v10, v12, v13, v15, v17, v18, v20, v21, v31, v32, v33, v35, v37, v38, v40, v42, v43, v45, v46, v59, v6, v64, v65, v68, v69, v7, v71, v72, v73, v75, v76, v77, v79, v8, v80 Vec3
+	var dqA, dqB, q, v1, v2, v24, v26, v27, v29, v30, v4, v49, v5, v51, v54 Quat
+	var manifold, manifolds, mp uintptr
+	var manifoldCount, manifoldIndex, pointCount, pointIndex int32
+	var matrixA, matrixB, v52, v55, v63, v67 Matrix3
+	var xw, xx, xy, xz, yw, yy, yz, zw, zz, v11, v16, v22, v36, v41, v47, v81 float32
+	var v57, v58 Pos
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b6, c, dc, dp, dqA, dqB, manifold, manifoldCount, manifoldIndex, manifolds, matrixA, matrixB, mp, normal, pointCount, pointIndex, q, rA, rB, t1, t2, t3, xw, xx, xy, xz, yw, yy, yz, zw, zz, v1, v10, v11, v12, v13, v15, v16, v17, v18, v2, v20, v21, v22, v24, v26, v27, v29, v30, v31, v32, v33, v35, v36, v37, v38, v4, v40, v41, v42, v43, v45, v46, v47, v49, v5, v51, v52, v54, v55, v57, v58, v59, v6, v63, v64, v65, v67, v68, v69, v7, v71, v72, v73, v75, v76, v77, v79, v8, v80, v81
+	v1 = (*b3Contact)(unsafe.Pointer(contact)).CachedRotationA
+	v2 = Quat{
+		V: Vec3{
+			X: -v1.V.X,
+			Y: -v1.V.Y,
+			Z: -v1.V.Z,
+		},
+		S: v1.S,
+	}
+	goto _3
+_3:
+	v4 = (*b3BodySim)(unsafe.Pointer(bodySimA)).Transform.Q
+	v5 = v2
+	v6 = v4.V
+	v7 = v5.V
+	c.X = float32(v6.Y*v7.Z) - float32(v6.Z*v7.Y)
+	c.Y = float32(v6.Z*v7.X) - float32(v6.X*v7.Z)
+	c.Z = float32(v6.X*v7.Y) - float32(v6.Y*v7.X)
+	v8 = c
+	goto _9
+_9:
+	t1 = v8
+	v10 = t1
+	v11 = v4.S
+	v12 = v5.V
+	v13 = Vec3{
+		X: v10.X + float32(v11*v12.X),
+		Y: v10.Y + float32(v11*v12.Y),
+		Z: v10.Z + float32(v11*v12.Z),
+	}
+	goto _14
+_14:
+	t2 = v13
+	v15 = t2
+	v16 = v5.S
+	v17 = v4.V
+	v18 = Vec3{
+		X: v15.X + float32(v16*v17.X),
+		Y: v15.Y + float32(v16*v17.Y),
+		Z: v15.Z + float32(v16*v17.Z),
+	}
+	goto _19
+_19:
+	t3 = v18
+	v20 = v4.V
+	v21 = v5.V
+	v22 = float32(v20.X*v21.X) + float32(v20.Y*v21.Y) + float32(v20.Z*v21.Z)
+	goto _23
+_23:
+	q = Quat{
+		V: t3,
+		S: float32(v4.S*v5.S) - v22,
+	}
+	v24 = q
+	goto _25
+_25:
+	dqA = v24
+	v26 = (*b3Contact)(unsafe.Pointer(contact)).CachedRotationB
+	v27 = Quat{
+		V: Vec3{
+			X: -v26.V.X,
+			Y: -v26.V.Y,
+			Z: -v26.V.Z,
+		},
+		S: v26.S,
+	}
+	goto _28
+_28:
+	v29 = (*b3BodySim)(unsafe.Pointer(bodySimB)).Transform.Q
+	v30 = v27
+	v31 = v29.V
+	v32 = v30.V
+	c.X = float32(v31.Y*v32.Z) - float32(v31.Z*v32.Y)
+	c.Y = float32(v31.Z*v32.X) - float32(v31.X*v32.Z)
+	c.Z = float32(v31.X*v32.Y) - float32(v31.Y*v32.X)
+	v33 = c
+	goto _34
+_34:
+	t1 = v33
+	v35 = t1
+	v36 = v29.S
+	v37 = v30.V
+	v38 = Vec3{
+		X: v35.X + float32(v36*v37.X),
+		Y: v35.Y + float32(v36*v37.Y),
+		Z: v35.Z + float32(v36*v37.Z),
+	}
+	goto _39
+_39:
+	t2 = v38
+	v40 = t2
+	v41 = v30.S
+	v42 = v29.V
+	v43 = Vec3{
+		X: v40.X + float32(v41*v42.X),
+		Y: v40.Y + float32(v41*v42.Y),
+		Z: v40.Z + float32(v41*v42.Z),
+	}
+	goto _44
+_44:
+	t3 = v43
+	v45 = v29.V
+	v46 = v30.V
+	v47 = float32(v45.X*v46.X) + float32(v45.Y*v46.Y) + float32(v45.Z*v46.Z)
+	goto _48
+_48:
+	q = Quat{
+		V: t3,
+		S: float32(v29.S*v30.S) - v47,
+	}
+	v49 = q
+	goto _50
+_50:
+	dqB = v49
+	v51 = dqA
+	xx = float32(v51.V.X * v51.V.X)
+	yy = float32(v51.V.Y * v51.V.Y)
+	zz = float32(v51.V.Z * v51.V.Z)
+	xy = float32(v51.V.X * v51.V.Y)
+	xz = float32(v51.V.X * v51.V.Z)
+	xw = float32(v51.V.X * v51.S)
+	yz = float32(v51.V.Y * v51.V.Z)
+	yw = float32(v51.V.Y * v51.S)
+	zw = float32(v51.V.Z * v51.S)
+	v52 = Matrix3{
+		Cx: Vec3{
+			X: float32FromFloat32(1) - float32(float32FromFloat32(2)*(yy+zz)),
+			Y: float32(float32FromFloat32(2) * (xy + zw)),
+			Z: float32(float32FromFloat32(2) * (xz - yw)),
+		},
+		Cy: Vec3{
+			X: float32(float32FromFloat32(2) * (xy - zw)),
+			Y: float32FromFloat32(1) - float32(float32FromFloat32(2)*(xx+zz)),
+			Z: float32(float32FromFloat32(2) * (yz + xw)),
+		},
+		Cz: Vec3{
+			X: float32(float32FromFloat32(2) * (xz + yw)),
+			Y: float32(float32FromFloat32(2) * (yz - xw)),
+			Z: float32FromFloat32(1) - float32(float32FromFloat32(2)*(xx+yy)),
+		},
+	}
+	goto _53
+_53:
+	matrixA = v52
+	v54 = dqB
+	xx = float32(v54.V.X * v54.V.X)
+	yy = float32(v54.V.Y * v54.V.Y)
+	zz = float32(v54.V.Z * v54.V.Z)
+	xy = float32(v54.V.X * v54.V.Y)
+	xz = float32(v54.V.X * v54.V.Z)
+	xw = float32(v54.V.X * v54.S)
+	yz = float32(v54.V.Y * v54.V.Z)
+	yw = float32(v54.V.Y * v54.S)
+	zw = float32(v54.V.Z * v54.S)
+	v55 = Matrix3{
+		Cx: Vec3{
+			X: float32FromFloat32(1) - float32(float32FromFloat32(2)*(yy+zz)),
+			Y: float32(float32FromFloat32(2) * (xy + zw)),
+			Z: float32(float32FromFloat32(2) * (xz - yw)),
+		},
+		Cy: Vec3{
+			X: float32(float32FromFloat32(2) * (xy - zw)),
+			Y: float32FromFloat32(1) - float32(float32FromFloat32(2)*(xx+zz)),
+			Z: float32(float32FromFloat32(2) * (yz + xw)),
+		},
+		Cz: Vec3{
+			X: float32(float32FromFloat32(2) * (xz + yw)),
+			Y: float32(float32FromFloat32(2) * (yz - xw)),
+			Z: float32FromFloat32(1) - float32(float32FromFloat32(2)*(xx+yy)),
+		},
+	}
+	goto _56
+_56:
+	matrixB = v55
+	v57 = (*b3BodySim)(unsafe.Pointer(bodySimB)).Center
+	v58 = (*b3BodySim)(unsafe.Pointer(bodySimA)).Center
+	v59 = Vec3{
+		X: v57.X - v58.X,
+		Y: v57.Y - v58.Y,
+		Z: v57.Z - v58.Z,
+	}
+	goto _60
+_60:
+	// Minimize round-off.
+	dc = v59
+	manifoldCount = (*b3Contact)(unsafe.Pointer(contact)).ManifoldCount
+	manifolds = (*b3Contact)(unsafe.Pointer(contact)).Manifolds
+	manifoldIndex = 0
+	for {
+		if !(manifoldIndex < manifoldCount) {
+			break
+		}
+		manifold = manifolds + uintptr(manifoldIndex)*268
+		normal = (*Manifold)(unsafe.Pointer(manifold)).Normal
+		pointCount = (*Manifold)(unsafe.Pointer(manifold)).PointCount
+		pointIndex = 0
+		for {
+			if !(pointIndex < pointCount) {
+				break
+			}
+			// Keep anchors but update separation, same as sub-stepping. This eliminates jitter.
+			mp = manifold + uintptr(pointIndex)*56
+			v63 = matrixA
+			v64 = (*ManifoldPoint)(unsafe.Pointer(mp)).AnchorA
+			b6 = Vec3{
+				X: float32(v63.Cx.X*v64.X) + float32(v63.Cy.X*v64.Y) + float32(v63.Cz.X*v64.Z),
+				Y: float32(v63.Cx.Y*v64.X) + float32(v63.Cy.Y*v64.Y) + float32(v63.Cz.Y*v64.Z),
+				Z: float32(v63.Cx.Z*v64.X) + float32(v63.Cy.Z*v64.Y) + float32(v63.Cz.Z*v64.Z),
+			}
+			v65 = b6
+			goto _66
+		_66:
+			rA = v65
+			v67 = matrixB
+			v68 = (*ManifoldPoint)(unsafe.Pointer(mp)).AnchorB
+			b6 = Vec3{
+				X: float32(v67.Cx.X*v68.X) + float32(v67.Cy.X*v68.Y) + float32(v67.Cz.X*v68.Z),
+				Y: float32(v67.Cx.Y*v68.X) + float32(v67.Cy.Y*v68.Y) + float32(v67.Cz.Y*v68.Z),
+				Z: float32(v67.Cx.Z*v68.X) + float32(v67.Cy.Z*v68.Y) + float32(v67.Cz.Z*v68.Z),
+			}
+			v69 = b6
+			goto _70
+		_70:
+			rB = v69
+			v71 = rB
+			v72 = rA
+			v73 = Vec3{
+				X: v71.X - v72.X,
+				Y: v71.Y - v72.Y,
+				Z: v71.Z - v72.Z,
+			}
+			goto _74
+		_74:
+			v75 = dc
+			v76 = v73
+			v77 = Vec3{
+				X: v75.X + v76.X,
+				Y: v75.Y + v76.Y,
+				Z: v75.Z + v76.Z,
+			}
+			goto _78
+		_78:
+			dp = v77
+			v79 = dp
+			v80 = normal
+			v81 = float32(v79.X*v80.X) + float32(v79.Y*v80.Y) + float32(v79.Z*v80.Z)
+			goto _82
+		_82:
+			(*ManifoldPoint)(unsafe.Pointer(mp)).Separation = (*ManifoldPoint)(unsafe.Pointer(mp)).BaseSeparation + v81
+			(*ManifoldPoint)(unsafe.Pointer(mp)).NormalVelocity = float32FromFloat32(0)
+			(*ManifoldPoint)(unsafe.Pointer(mp)).Persisted = boolUint8(true1 != 0)
+			goto _62
+		_62:
+			;
+			pointIndex = pointIndex + 1
+		}
+		goto _61
+	_61:
+		;
+		manifoldIndex = manifoldIndex + 1
+	}
+}
+
 // C documentation
 //
 //	// Reduce the manifold points to a maximum of 4 points.
@@ -30,7 +354,7 @@ func b3ReduceManifoldPoints(tls *_Stack, manifold uintptr, capacity int32, point
 			if !(i < count) {
 				break
 			}
-			*(*LocalManifoldPoint)(unsafe.Add(nil, (*LocalManifold)(unsafe.Pointer(manifold)).points+uintptr(i)*24)) = *(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(i)*24))
+			*(*LocalManifoldPoint)(unsafe.Add(nil, (*LocalManifold)(unsafe.Pointer(manifold)).points+uintptr(i)*28)) = *(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(i)*28))
 			goto _1
 		_1:
 			;
@@ -105,7 +429,7 @@ _4:
 		if !(index < count) {
 			break
 		}
-		pt = points + uintptr(index)*24
+		pt = points + uintptr(index)*28
 		if (*LocalManifoldPoint)(unsafe.Pointer(pt)).Separation > speculativeDistance {
 			goto _8
 		}
@@ -129,10 +453,10 @@ _4:
 		(*LocalManifold)(unsafe.Pointer(manifold)).PointCount = 0
 		return
 	}
-	*(*LocalManifoldPoint)(unsafe.Add(nil, (*LocalManifold)(unsafe.Pointer(manifold)).points)) = *(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(bestIndex)*24))
+	*(*LocalManifoldPoint)(unsafe.Add(nil, (*LocalManifold)(unsafe.Pointer(manifold)).points)) = *(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(bestIndex)*28))
 	(*LocalManifold)(unsafe.Pointer(manifold)).PointCount = int32(1)
 	// Remove best point from array
-	*(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(bestIndex)*24)) = *(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(count-int32(1))*24))
+	*(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(bestIndex)*28)) = *(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(count-int32(1))*28))
 	count = count - int32(1)
 	a11 = (*(*LocalManifoldPoint)(unsafe.Add(nil, (*LocalManifold)(unsafe.Pointer(manifold)).points))).Point
 	// Step 2: Find farthest point in 2D
@@ -143,7 +467,7 @@ _4:
 		if !(index1 < count) {
 			break
 		}
-		p1 = (*(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(index1)*24))).Point
+		p1 = (*(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(index1)*28))).Point
 		v2 = p1
 		v3 = a11
 		v5 = Vec3{
@@ -176,7 +500,7 @@ _4:
 	_29:
 		distanceSquared = v23
 		v28 = float32FromFloat32(0)
-		v30 = -(*(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(index1)*24))).Separation
+		v30 = -(*(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(index1)*28))).Separation
 		if v28 > v30 {
 			v32 = v28
 		} else {
@@ -200,15 +524,15 @@ _4:
 		return
 	}
 	if v35 = !!(0 <= bestIndex && bestIndex < count); !v35 {
-		b3InternalAssert(tls, __ccgo_ts+9829, __ccgo_ts+9750, int32FromInt32(886))
+		b3InternalAssert(tls, __ccgo_ts+9456, __ccgo_ts+9377, int32FromInt32(886))
 	}
 	_ = v35 || bool(int32FromInt32(0) != 0)
-	*(*LocalManifoldPoint)(unsafe.Add(nil, (*LocalManifold)(unsafe.Pointer(manifold)).points+1*24)) = *(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(bestIndex)*24))
+	*(*LocalManifoldPoint)(unsafe.Add(nil, (*LocalManifold)(unsafe.Pointer(manifold)).points+1*28)) = *(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(bestIndex)*28))
 	(*LocalManifold)(unsafe.Pointer(manifold)).PointCount = int32(2)
 	// Remove best point from array
-	*(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(bestIndex)*24)) = *(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(count-int32(1))*24))
+	*(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(bestIndex)*28)) = *(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(count-int32(1))*28))
 	count = count - int32(1)
-	b7 = (*(*LocalManifoldPoint)(unsafe.Add(nil, (*LocalManifold)(unsafe.Pointer(manifold)).points+1*24))).Point
+	b7 = (*(*LocalManifoldPoint)(unsafe.Add(nil, (*LocalManifold)(unsafe.Pointer(manifold)).points+1*28))).Point
 	// Step 3: Find the point with the maximum triangular area
 	bestScore = tolSqr
 	bestIndex = -int32(1)
@@ -228,7 +552,7 @@ _39:
 		if !(index2 < count) {
 			break
 		}
-		p2 = (*(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(index2)*24))).Point
+		p2 = (*(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(index2)*28))).Point
 		v6 = p2
 		v9 = a11
 		v10 = Vec3{
@@ -276,14 +600,14 @@ _39:
 		return
 	}
 	if v35 = !!(bestIndex != -int32FromInt32(1)); !v35 {
-		b3InternalAssert(tls, __ccgo_ts+9865, __ccgo_ts+9750, int32FromInt32(919))
+		b3InternalAssert(tls, __ccgo_ts+9492, __ccgo_ts+9377, int32FromInt32(919))
 	}
 	_ = v35 || bool(int32FromInt32(0) != 0)
-	*(*LocalManifoldPoint)(unsafe.Add(nil, (*LocalManifold)(unsafe.Pointer(manifold)).points+2*24)) = *(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(bestIndex)*24))
+	*(*LocalManifoldPoint)(unsafe.Add(nil, (*LocalManifold)(unsafe.Pointer(manifold)).points+2*28)) = *(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(bestIndex)*28))
 	(*LocalManifold)(unsafe.Pointer(manifold)).PointCount = int32(3)
-	*(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(bestIndex)*24)) = *(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(count-int32(1))*24))
+	*(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(bestIndex)*28)) = *(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(count-int32(1))*28))
 	count = count - int32(1)
-	c2 = (*(*LocalManifoldPoint)(unsafe.Add(nil, (*LocalManifold)(unsafe.Pointer(manifold)).points+2*24))).Point
+	c2 = (*(*LocalManifoldPoint)(unsafe.Add(nil, (*LocalManifold)(unsafe.Pointer(manifold)).points+2*28))).Point
 	// Step 4: get the point that adds the most area outside the current triangle
 	bestScore = tolSqr
 	bestIndex = -int32(1)
@@ -298,7 +622,7 @@ _39:
 		if !(index3 < count) {
 			break
 		}
-		p3 = (*(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(index3)*24))).Point
+		p3 = (*(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(index3)*28))).Point
 		v2 = p3
 		v3 = a11
 		v5 = Vec3{
@@ -417,7 +741,7 @@ _39:
 		index3 = index3 + 1
 	}
 	if bestIndex != -int32(1) {
-		*(*LocalManifoldPoint)(unsafe.Add(nil, (*LocalManifold)(unsafe.Pointer(manifold)).points+uintptr((*LocalManifold)(unsafe.Pointer(manifold)).PointCount)*24)) = *(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(bestIndex)*24))
+		*(*LocalManifoldPoint)(unsafe.Add(nil, (*LocalManifold)(unsafe.Pointer(manifold)).points+uintptr((*LocalManifold)(unsafe.Pointer(manifold)).PointCount)*28)) = *(*LocalManifoldPoint)(unsafe.Add(nil, points+uintptr(bestIndex)*28))
 		*(*int32)(unsafe.Add(nil, manifold+28)) += int32(1)
 	}
 }

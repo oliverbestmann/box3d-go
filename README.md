@@ -16,7 +16,7 @@ Box3D has no release yet, so this port is built from a commit of its main branch
 
 | box3d-go | Box3D               |
 |----------|---------------------|
-| main     | `3362633` (2026-10-24) |
+| main     | `c49bcc6` (2026-11-30) |
 
 ## API
 
@@ -36,7 +36,10 @@ an index into your own slice. The C pointer fields of the definitions are not ex
 - Body and shape names: call `SetName` after creating the body or shape.
 - Friction, restitution, custom filter and pre-solve callbacks: call the `World.Set...Callback` methods after
   creating the world.
-- Custom task system: not supported, the built-in scheduler runs the workers, see below.
+- Custom task system and the pull model (`b3World_BeginStep`): not supported, the built-in scheduler runs the
+  workers, see below.
+- The `_Static` world queries: not supported. Box3D allows them during `Step`, but all calls in this port share one
+  stack.
 
 Hulls, meshes, height fields and compounds that Box3D creates live in Box3D's heap, which the Go garbage
 collector does not free. The `Create...` and `Clone...` functions return them as `OwnedHull`, `OwnedMesh`, `OwnedHeightField` and

@@ -31,19 +31,33 @@ func b3GetBodyFullId(tls *_Stack, world uintptr, bodyId BodyId) (r uintptr) {
 	return (*b3World)(unsafe.Pointer(world)).Bodies.Data + uintptr(bodyId.Index1-int32FromInt32(1))*96
 }
 
-func b3GetBodyTransformQuick(tls *_Stack, world uintptr, body uintptr) (r WorldTransform) {
-	var bodySim, set uintptr
-	var v1, v2 bool
-	_, _, _, _ = bodySim, set, v1, v2
-	if v1 = !!(0 <= (*b3Body)(unsafe.Pointer(body)).SetIndex && (*b3Body)(unsafe.Pointer(body)).SetIndex < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+494, int32FromInt32(36))
+func b3GetBodyTransformQuick(tls *_Stack, world1 uintptr, body uintptr) (r WorldTransform) {
+	var bodySim, set, v1, v4 uintptr
+	var v2 int32
+	var v3, v6, v7 bool
+	_, _, _, _, _, _, _, _ = bodySim, set, v1, v2, v3, v4, v6, v7
+	v1 = world1
+	v2 = (*b3Body)(unsafe.Pointer(body)).SetIndex
+	if v2 < int32(b3_firstSleepingSet) {
+		if v3 = !!(int32FromInt32(0) <= v2); !v3 {
+			b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+		}
+		_ = v3 || bool(int32FromInt32(0) != 0)
+		v4 = v1 + 4440 + uintptr(v2)*88
+		goto _5
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	set = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr((*b3Body)(unsafe.Pointer(body)).SetIndex)*88
-	if v2 = !!(0 <= (*b3Body)(unsafe.Pointer(body)).LocalIndex && (*b3Body)(unsafe.Pointer(body)).LocalIndex < (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Count); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+670, __ccgo_ts+494, int32FromInt32(37))
+	if v6 = !!(0 <= v2-int32(b3_firstSleepingSet) && v2-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v1)).SleepingSets.Count); !v6 {
+		b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
 	}
-	_ = v2 || bool(int32FromInt32(0) != 0)
+	_ = v6 || bool(int32FromInt32(0) != 0)
+	v4 = (*b3World)(unsafe.Pointer(v1)).SleepingSets.Data + uintptr(v2-int32(b3_firstSleepingSet))*88
+	goto _5
+_5:
+	set = v4
+	if v7 = !!(0 <= (*b3Body)(unsafe.Pointer(body)).LocalIndex && (*b3Body)(unsafe.Pointer(body)).LocalIndex < (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Count); !v7 {
+		b3InternalAssert(tls, __ccgo_ts+749, __ccgo_ts+494, int32FromInt32(37))
+	}
+	_ = v7 || bool(int32FromInt32(0) != 0)
 	bodySim = (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Data + uintptr((*b3Body)(unsafe.Pointer(body)).LocalIndex)*252
 	return (*b3BodySim)(unsafe.Pointer(bodySim)).Transform
 }
@@ -53,7 +67,7 @@ func b3GetBodyTransform(tls *_Stack, world uintptr, bodyId int32) (r WorldTransf
 	var v1 bool
 	_, _ = body, v1
 	if v1 = !!(0 <= bodyId && bodyId < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+746, __ccgo_ts+494, int32FromInt32(43))
+		b3InternalAssert(tls, __ccgo_ts+825, __ccgo_ts+494, int32FromInt32(43))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	body = (*b3World)(unsafe.Pointer(world)).Bodies.Data + uintptr(bodyId)*96
@@ -68,7 +82,7 @@ func b3MakeBodyId(tls *_Stack, world uintptr, bodyId int32) (r BodyId) {
 	var v1 bool
 	_, _ = body, v1
 	if v1 = !!(0 <= bodyId && bodyId < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+746, __ccgo_ts+494, int32FromInt32(50))
+		b3InternalAssert(tls, __ccgo_ts+825, __ccgo_ts+494, int32FromInt32(50))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	body = (*b3World)(unsafe.Pointer(world)).Bodies.Data + uintptr(bodyId)*96
@@ -79,37 +93,65 @@ func b3MakeBodyId(tls *_Stack, world uintptr, bodyId int32) (r BodyId) {
 	}
 }
 
-func b3GetBodySim(tls *_Stack, world uintptr, body uintptr) (r uintptr) {
-	var bodySim, set uintptr
-	var v1, v2 bool
-	_, _, _, _ = bodySim, set, v1, v2
-	if v1 = !!(0 <= (*b3Body)(unsafe.Pointer(body)).SetIndex && (*b3Body)(unsafe.Pointer(body)).SetIndex < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+494, int32FromInt32(56))
+func b3GetBodySim(tls *_Stack, world1 uintptr, body uintptr) (r uintptr) {
+	var bodySim, set, v1, v4 uintptr
+	var v2 int32
+	var v3, v6, v7 bool
+	_, _, _, _, _, _, _, _ = bodySim, set, v1, v2, v3, v4, v6, v7
+	v1 = world1
+	v2 = (*b3Body)(unsafe.Pointer(body)).SetIndex
+	if v2 < int32(b3_firstSleepingSet) {
+		if v3 = !!(int32FromInt32(0) <= v2); !v3 {
+			b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+		}
+		_ = v3 || bool(int32FromInt32(0) != 0)
+		v4 = v1 + 4440 + uintptr(v2)*88
+		goto _5
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	set = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr((*b3Body)(unsafe.Pointer(body)).SetIndex)*88
-	if v2 = !!(0 <= (*b3Body)(unsafe.Pointer(body)).LocalIndex && (*b3Body)(unsafe.Pointer(body)).LocalIndex < (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Count); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+670, __ccgo_ts+494, int32FromInt32(57))
+	if v6 = !!(0 <= v2-int32(b3_firstSleepingSet) && v2-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v1)).SleepingSets.Count); !v6 {
+		b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
 	}
-	_ = v2 || bool(int32FromInt32(0) != 0)
+	_ = v6 || bool(int32FromInt32(0) != 0)
+	v4 = (*b3World)(unsafe.Pointer(v1)).SleepingSets.Data + uintptr(v2-int32(b3_firstSleepingSet))*88
+	goto _5
+_5:
+	set = v4
+	if v7 = !!(0 <= (*b3Body)(unsafe.Pointer(body)).LocalIndex && (*b3Body)(unsafe.Pointer(body)).LocalIndex < (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Count); !v7 {
+		b3InternalAssert(tls, __ccgo_ts+749, __ccgo_ts+494, int32FromInt32(57))
+	}
+	_ = v7 || bool(int32FromInt32(0) != 0)
 	bodySim = (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Data + uintptr((*b3Body)(unsafe.Pointer(body)).LocalIndex)*252
 	return bodySim
 }
 
-func b3GetBodyState(tls *_Stack, world uintptr, body uintptr) (r uintptr) {
-	var set uintptr
-	var v1, v2 bool
-	_, _, _ = set, v1, v2
+func b3GetBodyState(tls *_Stack, world1 uintptr, body uintptr) (r uintptr) {
+	var set, v1, v4 uintptr
+	var v2 int32
+	var v3, v6, v7 bool
+	_, _, _, _, _, _, _ = set, v1, v2, v3, v4, v6, v7
 	if (*b3Body)(unsafe.Pointer(body)).SetIndex == int32(b3_awakeSet) {
-		if v1 = !!(bool(0 <= int32(b3_awakeSet)) && int32(b3_awakeSet) < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+802, __ccgo_ts+494, int32FromInt32(65))
+		v1 = world1
+		v2 = int32(b3_awakeSet)
+		if v2 < int32(b3_firstSleepingSet) {
+			if v3 = !!(int32FromInt32(0) <= v2); !v3 {
+				b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+			}
+			_ = v3 || bool(int32FromInt32(0) != 0)
+			v4 = v1 + 4440 + uintptr(v2)*88
+			goto _5
 		}
-		_ = v1 || bool(int32FromInt32(0) != 0)
-		set = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr(int32(b3_awakeSet))*88
-		if v2 = !!(0 <= (*b3Body)(unsafe.Pointer(body)).LocalIndex && (*b3Body)(unsafe.Pointer(body)).LocalIndex < (*b3SolverSet)(unsafe.Pointer(set)).BodyStates.Count); !v2 {
-			b3InternalAssert(tls, __ccgo_ts+872, __ccgo_ts+494, int32FromInt32(66))
+		if v6 = !!(0 <= v2-int32(b3_firstSleepingSet) && v2-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v1)).SleepingSets.Count); !v6 {
+			b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
 		}
-		_ = v2 || bool(int32FromInt32(0) != 0)
+		_ = v6 || bool(int32FromInt32(0) != 0)
+		v4 = (*b3World)(unsafe.Pointer(v1)).SleepingSets.Data + uintptr(v2-int32(b3_firstSleepingSet))*88
+		goto _5
+	_5:
+		set = v4
+		if v7 = !!(0 <= (*b3Body)(unsafe.Pointer(body)).LocalIndex && (*b3Body)(unsafe.Pointer(body)).LocalIndex < (*b3SolverSet)(unsafe.Pointer(set)).BodyStates.Count); !v7 {
+			b3InternalAssert(tls, __ccgo_ts+881, __ccgo_ts+494, int32FromInt32(66))
+		}
+		_ = v7 || bool(int32FromInt32(0) != 0)
 		return (*b3SolverSet)(unsafe.Pointer(set)).BodyStates.Data + uintptr((*b3Body)(unsafe.Pointer(body)).LocalIndex)*64
 	}
 	return uintptrFromInt32(0)
@@ -138,7 +180,7 @@ _3:
 		edgeIndex = contactKey & int32(1)
 		contactId = contactKey >> int32(1)
 		if v4 = !!(0 <= contactId && contactId < (*b3World)(unsafe.Pointer(world)).Contacts.Count); !v4 {
-			b3InternalAssert(tls, __ccgo_ts+950, __ccgo_ts+494, int32FromInt32(82))
+			b3InternalAssert(tls, __ccgo_ts+959, __ccgo_ts+494, int32FromInt32(82))
 		}
 		_ = v4 || bool(int32FromInt32(0) != 0)
 		contact = (*b3World)(unsafe.Pointer(world)).Contacts.Data + uintptr(contactId)*216
@@ -169,11 +211,11 @@ func b3CreateIslandForBody(tls *_Stack, world uintptr, setIndex int32, body uint
 	var v1 bool
 	_, _, _, _, _, _, _ = island, newCapacity, newSize, oldSize, v1, v3, v5
 	if v1 = !!((*b3Body)(unsafe.Pointer(body)).IslandId == -int32FromInt32(1)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+1014, __ccgo_ts+494, int32FromInt32(112))
+		b3InternalAssert(tls, __ccgo_ts+1023, __ccgo_ts+494, int32FromInt32(112))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	if v1 = !!(setIndex != int32(b3_disabledSet)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+1046, __ccgo_ts+494, int32FromInt32(113))
+		b3InternalAssert(tls, __ccgo_ts+1055, __ccgo_ts+494, int32FromInt32(113))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	island = b3CreateIsland(tls, world, setIndex)
@@ -205,14 +247,14 @@ func b3RemoveBodyFromIsland(tls *_Stack, world uintptr, body uintptr) {
 	_, _, _, _, _ = island, islandId, localIndex, movedBodyId, v1
 	if (*b3Body)(unsafe.Pointer(body)).IslandId == -int32(1) {
 		if v1 = !!((*b3Body)(unsafe.Pointer(body)).IslandIndex == -int32FromInt32(1)); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+1073, __ccgo_ts+494, int32FromInt32(127))
+			b3InternalAssert(tls, __ccgo_ts+1082, __ccgo_ts+494, int32FromInt32(127))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		return
 	}
 	islandId = (*b3Body)(unsafe.Pointer(body)).IslandId
 	if v1 = !!(0 <= islandId && islandId < (*b3World)(unsafe.Pointer(world)).Islands.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+1108, __ccgo_ts+494, int32FromInt32(132))
+		b3InternalAssert(tls, __ccgo_ts+1117, __ccgo_ts+494, int32FromInt32(132))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	island = (*b3World)(unsafe.Pointer(world)).Islands.Data + uintptr(islandId)*64
@@ -224,11 +266,11 @@ func b3RemoveBodyFromIsland(tls *_Stack, world uintptr, body uintptr) {
 	if (*b3Island)(unsafe.Pointer(island)).Bodies.Count == 0 {
 		// Destroy empty island
 		if v1 = !!((*b3Island)(unsafe.Pointer(island)).Contacts.Count == int32FromInt32(0)); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+1169, __ccgo_ts+494, int32FromInt32(145))
+			b3InternalAssert(tls, __ccgo_ts+1178, __ccgo_ts+494, int32FromInt32(145))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		if v1 = !!((*b3Island)(unsafe.Pointer(island)).Joints.Count == int32FromInt32(0)); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+1197, __ccgo_ts+494, int32FromInt32(146))
+			b3InternalAssert(tls, __ccgo_ts+1206, __ccgo_ts+494, int32FromInt32(146))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		// Free the island
@@ -251,7 +293,7 @@ func b3DestroyBodyContacts(tls *_Stack, world uintptr, body uintptr, wakeBodies 
 		contactId = edgeKey >> int32(1)
 		edgeIndex = edgeKey & int32(1)
 		if v1 = !!(0 <= contactId && contactId < (*b3World)(unsafe.Pointer(world)).Contacts.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+950, __ccgo_ts+494, int32FromInt32(169))
+			b3InternalAssert(tls, __ccgo_ts+959, __ccgo_ts+494, int32FromInt32(169))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		contact = (*b3World)(unsafe.Pointer(world)).Contacts.Data + uintptr(contactId)*216
@@ -262,61 +304,97 @@ func b3DestroyBodyContacts(tls *_Stack, world uintptr, body uintptr, wakeBodies 
 }
 
 func b3CreateBody(tls *_Stack, worldId WorldId, def uintptr) (r BodyId) {
-	bp := tls.Alloc(128)
-	defer tls.Free(128)
-	var body, bodySim, bodyState, set, world, v13, v23, v24, v25, v28 uintptr
-	var bodyId, newCapacity, newCapacity1, newCapacity2, newSize, newSize1, newSize2, oldCapacity, oldSize, oldSize1, oldSize2, setId, v11, v12, v16 int32
+	bp := tls.Alloc(144)
+	defer tls.Free(144)
+	var body, bodySim, bodyState, set, world2, v15, v16, v19, v23, v26, v33, v36 uintptr
+	var bodyId, newCapacity, newCapacity1, newCapacity2, newSize, newSize1, newSize2, oldCapacity, oldSize, oldSize1, oldSize2, setId, v11, v13, v14, v17 int32
 	var id BodyId
 	var isAwake uint8
-	var lockFlags uint32_t
-	var v1 bool
+	var v1, v2, v3 bool
+	var v63 Vec3
 	var _ /* recCreateArgs at bp+0 */ b3RecArgs_CreateBody
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = body, bodyId, bodySim, bodyState, id, isAwake, lockFlags, newCapacity, newCapacity1, newCapacity2, newSize, newSize1, newSize2, oldCapacity, oldSize, oldSize1, oldSize2, set, setId, world, v1, v11, v12, v13, v16, v23, v24, v25, v28
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = body, bodyId, bodySim, bodyState, id, isAwake, newCapacity, newCapacity1, newCapacity2, newSize, newSize1, newSize2, oldCapacity, oldSize, oldSize1, oldSize2, set, setId, world2, v1, v11, v13, v14, v15, v16, v17, v19, v2, v23, v26, v3, v33, v36, v63
 	if v1 = !!((*BodyDef)(unsafe.Pointer(def)).InternalValue == int32FromInt32(_B3_SECRET_COOKIE)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+1223, __ccgo_ts+494, int32FromInt32(179))
+		b3InternalAssert(tls, __ccgo_ts+1232, __ccgo_ts+494, int32FromInt32(179))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(b3IsValidPosition(tls, (*BodyDef)(unsafe.Pointer(def)).Position) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+1262, __ccgo_ts+494, int32FromInt32(180))
-	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(b3IsValidQuat(tls, (*BodyDef)(unsafe.Pointer(def)).Rotation) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+1297, __ccgo_ts+494, int32FromInt32(181))
-	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(b3IsValidVec3(tls, (*BodyDef)(unsafe.Pointer(def)).LinearVelocity) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+1328, __ccgo_ts+494, int32FromInt32(182))
-	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(b3IsValidVec3(tls, (*BodyDef)(unsafe.Pointer(def)).AngularVelocity) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+1365, __ccgo_ts+494, int32FromInt32(183))
-	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(b3IsValidFloat(tls, (*BodyDef)(unsafe.Pointer(def)).LinearDamping) != 0 && (*BodyDef)(unsafe.Pointer(def)).LinearDamping >= float32FromFloat32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+1403, __ccgo_ts+494, int32FromInt32(184))
-	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(b3IsValidFloat(tls, (*BodyDef)(unsafe.Pointer(def)).AngularDamping) != 0 && (*BodyDef)(unsafe.Pointer(def)).AngularDamping >= float32FromFloat32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+1470, __ccgo_ts+494, int32FromInt32(185))
-	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(b3IsValidFloat(tls, (*BodyDef)(unsafe.Pointer(def)).SleepThreshold) != 0 && (*BodyDef)(unsafe.Pointer(def)).SleepThreshold >= float32FromFloat32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+1539, __ccgo_ts+494, int32FromInt32(186))
-	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(b3IsValidFloat(tls, (*BodyDef)(unsafe.Pointer(def)).SafetyFactor) != 0 && (*BodyDef)(unsafe.Pointer(def)).SafetyFactor >= float32FromFloat32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+1608, __ccgo_ts+494, int32FromInt32(187))
-	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(b3IsValidFloat(tls, (*BodyDef)(unsafe.Pointer(def)).GravityScale) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+1673, __ccgo_ts+494, int32FromInt32(188))
-	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	world = b3GetUnlockedWorldFromId(tls, worldId)
-	if world == uintptrFromInt32(0) {
+	if int32FromUint8(b3IsValidPosition(tls, (*BodyDef)(unsafe.Pointer(def)).Position)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+128, __ccgo_ts+1296, uintptr(unsafe.Pointer(&__func__3))))
+		if v1 = !!(b3IsValidPosition(tls, (*BodyDef)(unsafe.Pointer(def)).Position) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+1296, __ccgo_ts+494, int32FromInt32(180))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
 		return b3_nullBodyId
 	}
-	(*b3World)(unsafe.Pointer(world)).Locked = boolUint8(true1 != 0)
+	if int32FromUint8(b3IsValidQuat(tls, (*BodyDef)(unsafe.Pointer(def)).Rotation)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+128, __ccgo_ts+1331, uintptr(unsafe.Pointer(&__func__3))))
+		if v1 = !!(b3IsValidQuat(tls, (*BodyDef)(unsafe.Pointer(def)).Rotation) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+1331, __ccgo_ts+494, int32FromInt32(181))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return b3_nullBodyId
+	}
+	if int32FromUint8(b3IsValidVec3(tls, (*BodyDef)(unsafe.Pointer(def)).LinearVelocity)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+128, __ccgo_ts+1362, uintptr(unsafe.Pointer(&__func__3))))
+		if v1 = !!(b3IsValidVec3(tls, (*BodyDef)(unsafe.Pointer(def)).LinearVelocity) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+1362, __ccgo_ts+494, int32FromInt32(182))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return b3_nullBodyId
+	}
+	if int32FromUint8(b3IsValidVec3(tls, (*BodyDef)(unsafe.Pointer(def)).AngularVelocity)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+128, __ccgo_ts+1399, uintptr(unsafe.Pointer(&__func__3))))
+		if v1 = !!(b3IsValidVec3(tls, (*BodyDef)(unsafe.Pointer(def)).AngularVelocity) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+1399, __ccgo_ts+494, int32FromInt32(183))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return b3_nullBodyId
+	}
+	if boolInt32(b3IsValidFloat(tls, (*BodyDef)(unsafe.Pointer(def)).LinearDamping) != 0 && (*BodyDef)(unsafe.Pointer(def)).LinearDamping >= float32FromFloat32(0)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+128, __ccgo_ts+1437, uintptr(unsafe.Pointer(&__func__3))))
+		if v1 = !!(b3IsValidFloat(tls, (*BodyDef)(unsafe.Pointer(def)).LinearDamping) != 0 && (*BodyDef)(unsafe.Pointer(def)).LinearDamping >= float32FromFloat32(0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+1437, __ccgo_ts+494, int32FromInt32(184))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return b3_nullBodyId
+	}
+	if boolInt32(b3IsValidFloat(tls, (*BodyDef)(unsafe.Pointer(def)).AngularDamping) != 0 && (*BodyDef)(unsafe.Pointer(def)).AngularDamping >= float32FromFloat32(0)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+128, __ccgo_ts+1504, uintptr(unsafe.Pointer(&__func__3))))
+		if v1 = !!(b3IsValidFloat(tls, (*BodyDef)(unsafe.Pointer(def)).AngularDamping) != 0 && (*BodyDef)(unsafe.Pointer(def)).AngularDamping >= float32FromFloat32(0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+1504, __ccgo_ts+494, int32FromInt32(185))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return b3_nullBodyId
+	}
+	if boolInt32(b3IsValidFloat(tls, (*BodyDef)(unsafe.Pointer(def)).SleepThreshold) != 0 && (*BodyDef)(unsafe.Pointer(def)).SleepThreshold >= float32FromFloat32(0)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+128, __ccgo_ts+1573, uintptr(unsafe.Pointer(&__func__3))))
+		if v1 = !!(b3IsValidFloat(tls, (*BodyDef)(unsafe.Pointer(def)).SleepThreshold) != 0 && (*BodyDef)(unsafe.Pointer(def)).SleepThreshold >= float32FromFloat32(0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+1573, __ccgo_ts+494, int32FromInt32(186))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return b3_nullBodyId
+	}
+	if boolInt32(b3IsValidFloat(tls, (*BodyDef)(unsafe.Pointer(def)).SafetyFactor) != 0 && (*BodyDef)(unsafe.Pointer(def)).SafetyFactor >= float32FromFloat32(0)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+128, __ccgo_ts+1642, uintptr(unsafe.Pointer(&__func__3))))
+		if v1 = !!(b3IsValidFloat(tls, (*BodyDef)(unsafe.Pointer(def)).SafetyFactor) != 0 && (*BodyDef)(unsafe.Pointer(def)).SafetyFactor >= float32FromFloat32(0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+1642, __ccgo_ts+494, int32FromInt32(187))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return b3_nullBodyId
+	}
+	if int32FromUint8(b3IsValidFloat(tls, (*BodyDef)(unsafe.Pointer(def)).GravityScale)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+128, __ccgo_ts+1707, uintptr(unsafe.Pointer(&__func__3))))
+		if v1 = !!(b3IsValidFloat(tls, (*BodyDef)(unsafe.Pointer(def)).GravityScale) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+1707, __ccgo_ts+494, int32FromInt32(188))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return b3_nullBodyId
+	}
+	world2 = b3GetUnlockedWorldFromId(tls, worldId)
+	if world2 == uintptrFromInt32(0) {
+		return b3_nullBodyId
+	}
+	(*b3World)(unsafe.Pointer(world2)).Locked = boolUint8(true1 != 0)
 	isAwake = boolUint8(((*BodyDef)(unsafe.Pointer(def)).IsAwake != 0 || int32FromUint8((*BodyDef)(unsafe.Pointer(def)).EnableSleep) == false1) && (*BodyDef)(unsafe.Pointer(def)).IsEnabled != 0)
 	if int32FromUint8((*BodyDef)(unsafe.Pointer(def)).IsEnabled) == false1 {
 		// any body type can be disabled
@@ -329,106 +407,125 @@ func b3CreateBody(tls *_Stack, worldId WorldId, def uintptr) (r BodyId) {
 				setId = int32(b3_awakeSet)
 			} else {
 				// new set for a sleeping body in its own island
-				setId = b3AllocId(tls, world+4104)
-				if setId == (*b3World)(unsafe.Pointer(world)).SolverSets.Count {
+				setId = b3AllocId(tls, world2+4416)
+				v11 = int32(b3_firstSleepingSet) + (*b3World)(unsafe.Pointer(world2)).SleepingSets.Count
+				goto _12
+			_12:
+				if setId == v11 {
 					// Create a zero initialized solver set. All sub-arrays are also zero initialized.
-					if (*b3World)(unsafe.Pointer(world)).SolverSets.Count >= (*b3World)(unsafe.Pointer(world)).SolverSets.Capacity {
-						oldSize1 = int32FromUint64(uint64FromInt32((*b3World)(unsafe.Pointer(world)).SolverSets.Capacity) * uint64(88))
-						if (*b3World)(unsafe.Pointer(world)).SolverSets.Capacity == 0 {
-							v11 = int32(8)
+					if (*b3World)(unsafe.Pointer(world2)).SleepingSets.Count >= (*b3World)(unsafe.Pointer(world2)).SleepingSets.Capacity {
+						oldSize1 = int32FromUint64(uint64FromInt32((*b3World)(unsafe.Pointer(world2)).SleepingSets.Capacity) * uint64(88))
+						if (*b3World)(unsafe.Pointer(world2)).SleepingSets.Capacity == 0 {
+							v13 = int32(8)
 						} else {
-							v11 = int32(2) * (*b3World)(unsafe.Pointer(world)).SolverSets.Capacity
+							v13 = int32(2) * (*b3World)(unsafe.Pointer(world2)).SleepingSets.Capacity
 						}
-						newCapacity1 = v11
+						newCapacity1 = v13
 						newSize1 = int32FromUint64(uint64FromInt32(newCapacity1) * uint64(88))
-						(*b3World)(unsafe.Pointer(world)).SolverSets.Data = b3GrowAlloc(tls, (*b3World)(unsafe.Pointer(world)).SolverSets.Data, oldSize1, newSize1)
-						(*b3World)(unsafe.Pointer(world)).SolverSets.Capacity = newCapacity1
+						(*b3World)(unsafe.Pointer(world2)).SleepingSets.Data = b3GrowAlloc(tls, (*b3World)(unsafe.Pointer(world2)).SleepingSets.Data, oldSize1, newSize1)
+						(*b3World)(unsafe.Pointer(world2)).SleepingSets.Capacity = newCapacity1
 					}
-					v13 = world + 4128 + 8
-					v11 = *(*int32)(unsafe.Pointer(v13))
-					*(*int32)(unsafe.Pointer(v13)) = *(*int32)(unsafe.Pointer(v13)) + 1
-					*(*b3SolverSet)(unsafe.Add(nil, (*b3World)(unsafe.Pointer(world)).SolverSets.Data+uintptr(v11)*88)) = b3SolverSet{}
+					v15 = world2 + 4704 + 8
+					v11 = *(*int32)(unsafe.Pointer(v15))
+					*(*int32)(unsafe.Pointer(v15)) = *(*int32)(unsafe.Pointer(v15)) + 1
+					*(*b3SolverSet)(unsafe.Add(nil, (*b3World)(unsafe.Pointer(world2)).SleepingSets.Data+uintptr(v11)*88)) = b3SolverSet{}
 				} else {
-					if v1 = !!((*(*b3SolverSet)(unsafe.Add(nil, (*b3World)(unsafe.Pointer(world)).SolverSets.Data+uintptr(setId)*88))).SetIndex == -int32FromInt32(1)); !v1 {
-						b3InternalAssert(tls, __ccgo_ts+1709, __ccgo_ts+494, int32FromInt32(227))
+					v15 = world2
+					v11 = setId
+					if v11 < int32(b3_firstSleepingSet) {
+						if v1 = !!(int32FromInt32(0) <= v11); !v1 {
+							b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+						}
+						_ = v1 || bool(int32FromInt32(0) != 0)
+						v16 = v15 + 4440 + uintptr(v11)*88
+						goto _20
+					}
+					if v2 = !!(0 <= v11-int32(b3_firstSleepingSet) && v11-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v15)).SleepingSets.Count); !v2 {
+						b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
+					}
+					_ = v2 || bool(int32FromInt32(0) != 0)
+					v16 = (*b3World)(unsafe.Pointer(v15)).SleepingSets.Data + uintptr(v11-int32(b3_firstSleepingSet))*88
+					goto _20
+				_20:
+					;
+					if v3 = !!((*b3SolverSet)(unsafe.Pointer(v16)).SetIndex == -int32FromInt32(1)); !v3 {
+						b3InternalAssert(tls, __ccgo_ts+1743, __ccgo_ts+494, int32FromInt32(227))
+					}
+					_ = v3 || bool(int32FromInt32(0) != 0)
+				}
+				v15 = world2
+				v11 = setId
+				if v11 < int32(b3_firstSleepingSet) {
+					if v1 = !!(int32FromInt32(0) <= v11); !v1 {
+						b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
 					}
 					_ = v1 || bool(int32FromInt32(0) != 0)
+					v16 = v15 + 4440 + uintptr(v11)*88
+					goto _27
 				}
-				(*(*b3SolverSet)(unsafe.Add(nil, (*b3World)(unsafe.Pointer(world)).SolverSets.Data+uintptr(setId)*88))).SetIndex = setId
+				if v2 = !!(0 <= v11-int32(b3_firstSleepingSet) && v11-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v15)).SleepingSets.Count); !v2 {
+					b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
+				}
+				_ = v2 || bool(int32FromInt32(0) != 0)
+				v16 = (*b3World)(unsafe.Pointer(v15)).SleepingSets.Data + uintptr(v11-int32(b3_firstSleepingSet))*88
+				goto _27
+			_27:
+				(*b3SolverSet)(unsafe.Pointer(v16)).SetIndex = setId
 			}
 		}
 	}
-	if v1 = !!(0 <= setId && setId < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+1765, __ccgo_ts+494, int32FromInt32(233))
+	if v1 = 0 <= setId; v1 {
+		v11 = int32(b3_firstSleepingSet) + (*b3World)(unsafe.Pointer(world2)).SleepingSets.Count
+		goto _30
+	_30:
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	bodyId = b3AllocId(tls, world+4064)
-	lockFlags = uint32(0)
-	if (*BodyDef)(unsafe.Pointer(def)).MotionLocks.LinearX != 0 {
-		v11 = int32(b3_lockLinearX)
-	} else {
-		v11 = 0
+	if v2 = !!(v1 && setId < v11); !v2 {
+		b3InternalAssert(tls, __ccgo_ts+1801, __ccgo_ts+494, int32FromInt32(233))
 	}
-	lockFlags = lockFlags | uint32FromInt32(v11)
-	if (*BodyDef)(unsafe.Pointer(def)).MotionLocks.LinearY != 0 {
-		v11 = int32(b3_lockLinearY)
-	} else {
-		v11 = 0
-	}
-	lockFlags = lockFlags | uint32FromInt32(v11)
-	if (*BodyDef)(unsafe.Pointer(def)).MotionLocks.LinearZ != 0 {
-		v11 = int32(b3_lockLinearZ)
-	} else {
-		v11 = 0
-	}
-	lockFlags = lockFlags | uint32FromInt32(v11)
-	if (*BodyDef)(unsafe.Pointer(def)).MotionLocks.AngularX != 0 {
-		v11 = int32(b3_lockAngularX)
-	} else {
-		v11 = 0
-	}
-	lockFlags = lockFlags | uint32FromInt32(v11)
-	if (*BodyDef)(unsafe.Pointer(def)).MotionLocks.AngularY != 0 {
-		v11 = int32(b3_lockAngularY)
-	} else {
-		v11 = 0
-	}
-	lockFlags = lockFlags | uint32FromInt32(v11)
-	if (*BodyDef)(unsafe.Pointer(def)).MotionLocks.AngularZ != 0 {
-		v11 = int32(b3_lockAngularZ)
-	} else {
-		v11 = 0
-	}
-	lockFlags = lockFlags | uint32FromInt32(v11)
-	if v1 = !!(0 <= setId && setId < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+1811, __ccgo_ts+494, int32FromInt32(245))
-	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	set = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr(setId)*88
-	v13 = set
-	v23 = set + 8
-	v24 = set + 12
-	v11 = int32(252)
-	if *(*int32)(unsafe.Add(nil, v23)) >= *(*int32)(unsafe.Add(nil, v24)) {
-		oldCapacity = *(*int32)(unsafe.Add(nil, v24))
-		oldSize = oldCapacity * v11
-		if oldCapacity == 0 {
-			v12 = int32(16)
-		} else {
-			v12 = int32(2) * oldCapacity
+	_ = v2 || bool(int32FromInt32(0) != 0)
+	bodyId = b3AllocId(tls, world2+4376)
+	v15 = world2
+	v11 = setId
+	if v11 < int32(b3_firstSleepingSet) {
+		if v1 = !!(int32FromInt32(0) <= v11); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
 		}
-		newCapacity = v12
-		newSize = newCapacity * v11
-		*(*uintptr)(unsafe.Add(nil, v13)) = b3GrowAlloc(tls, *(*uintptr)(unsafe.Add(nil, v13)), oldSize, newSize)
-		*(*int32)(unsafe.Add(nil, v24)) = newCapacity
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		v16 = v15 + 4440 + uintptr(v11)*88
+		goto _37
 	}
-	v28 = v23
-	v16 = *(*int32)(unsafe.Pointer(v28))
-	*(*int32)(unsafe.Pointer(v28)) = *(*int32)(unsafe.Pointer(v28)) + 1
-	v25 = *(*uintptr)(unsafe.Add(nil, v13)) + uintptr(v16*v11)
-	goto _29
-_29:
-	bodySim = v25
+	if v2 = !!(0 <= v11-int32(b3_firstSleepingSet) && v11-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v15)).SleepingSets.Count); !v2 {
+		b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
+	}
+	_ = v2 || bool(int32FromInt32(0) != 0)
+	v16 = (*b3World)(unsafe.Pointer(v15)).SleepingSets.Data + uintptr(v11-int32(b3_firstSleepingSet))*88
+	goto _37
+_37:
+	set = v16
+	v19 = set
+	v23 = set + 8
+	v26 = set + 12
+	v13 = int32(252)
+	if *(*int32)(unsafe.Add(nil, v23)) >= *(*int32)(unsafe.Add(nil, v26)) {
+		oldCapacity = *(*int32)(unsafe.Add(nil, v26))
+		oldSize = oldCapacity * v13
+		if oldCapacity == 0 {
+			v14 = int32(16)
+		} else {
+			v14 = int32(2) * oldCapacity
+		}
+		newCapacity = v14
+		newSize = newCapacity * v13
+		*(*uintptr)(unsafe.Add(nil, v19)) = b3GrowAlloc(tls, *(*uintptr)(unsafe.Add(nil, v19)), oldSize, newSize)
+		*(*int32)(unsafe.Add(nil, v26)) = newCapacity
+	}
+	v36 = v23
+	v17 = *(*int32)(unsafe.Pointer(v36))
+	*(*int32)(unsafe.Pointer(v36)) = *(*int32)(unsafe.Pointer(v36)) + 1
+	v33 = *(*uintptr)(unsafe.Add(nil, v19)) + uintptr(v17*v13)
+	goto _45
+_45:
+	bodySim = v33
 	*(*b3BodySim)(unsafe.Add(nil, bodySim)) = b3BodySim{}
 	(*b3BodySim)(unsafe.Pointer(bodySim)).Transform.P = (*BodyDef)(unsafe.Pointer(def)).Position
 	(*b3BodySim)(unsafe.Pointer(bodySim)).Transform.Q = (*BodyDef)(unsafe.Pointer(def)).Rotation
@@ -447,7 +544,12 @@ _29:
 	(*b3BodySim)(unsafe.Pointer(bodySim)).AngularDamping = (*BodyDef)(unsafe.Pointer(def)).AngularDamping
 	(*b3BodySim)(unsafe.Pointer(bodySim)).GravityScale = (*BodyDef)(unsafe.Pointer(def)).GravityScale
 	(*b3BodySim)(unsafe.Pointer(bodySim)).BodyId = bodyId
-	(*b3BodySim)(unsafe.Pointer(bodySim)).Flags = lockFlags
+	if (*BodyDef)(unsafe.Pointer(def)).FixedRotation != 0 {
+		v11 = int32(b3_fixedRotation)
+	} else {
+		v11 = 0
+	}
+	(*b3BodySim)(unsafe.Pointer(bodySim)).Flags = uint32FromInt32(v11)
 	if (*BodyDef)(unsafe.Pointer(def)).IsBullet != 0 {
 		v11 = int32(b3_isBullet)
 	} else {
@@ -479,69 +581,74 @@ _29:
 	}
 	*(*uint32_t)(unsafe.Add(nil, bodySim+40)) |= uint32FromInt32(v11)
 	if setId == int32(b3_awakeSet) {
-		v13 = set + 16
-		v23 = set + 16 + 8
-		v24 = set + 16 + 12
+		v15 = set + 16
+		v16 = set + 16 + 8
+		v19 = set + 16 + 12
 		v11 = int32(64)
-		if *(*int32)(unsafe.Add(nil, v23)) >= *(*int32)(unsafe.Add(nil, v24)) {
-			oldCapacity = *(*int32)(unsafe.Add(nil, v24))
+		if *(*int32)(unsafe.Add(nil, v16)) >= *(*int32)(unsafe.Add(nil, v19)) {
+			oldCapacity = *(*int32)(unsafe.Add(nil, v19))
 			oldSize = oldCapacity * v11
 			if oldCapacity == 0 {
-				v12 = int32(16)
+				v13 = int32(16)
 			} else {
-				v12 = int32(2) * oldCapacity
+				v13 = int32(2) * oldCapacity
 			}
-			newCapacity = v12
+			newCapacity = v13
 			newSize = newCapacity * v11
-			*(*uintptr)(unsafe.Add(nil, v13)) = b3GrowAlloc(tls, *(*uintptr)(unsafe.Add(nil, v13)), oldSize, newSize)
-			*(*int32)(unsafe.Add(nil, v24)) = newCapacity
+			*(*uintptr)(unsafe.Add(nil, v15)) = b3GrowAlloc(tls, *(*uintptr)(unsafe.Add(nil, v15)), oldSize, newSize)
+			*(*int32)(unsafe.Add(nil, v19)) = newCapacity
 		}
-		v28 = v23
-		v16 = *(*int32)(unsafe.Pointer(v28))
-		*(*int32)(unsafe.Pointer(v28)) = *(*int32)(unsafe.Pointer(v28)) + 1
-		v25 = *(*uintptr)(unsafe.Add(nil, v13)) + uintptr(v16*v11)
-		goto _43
-	_43:
-		bodyState = v25
+		v26 = v16
+		v14 = *(*int32)(unsafe.Pointer(v26))
+		*(*int32)(unsafe.Pointer(v26)) = *(*int32)(unsafe.Pointer(v26)) + 1
+		v23 = *(*uintptr)(unsafe.Add(nil, v15)) + uintptr(v14*v11)
+		goto _60
+	_60:
+		bodyState = v23
 		*(*b3BodyState)(unsafe.Add(nil, bodyState)) = b3BodyState{}
 		(*b3BodyState)(unsafe.Pointer(bodyState)).LinearVelocity = (*BodyDef)(unsafe.Pointer(def)).LinearVelocity
-		(*b3BodyState)(unsafe.Pointer(bodyState)).AngularVelocity = (*BodyDef)(unsafe.Pointer(def)).AngularVelocity
+		if (*BodyDef)(unsafe.Pointer(def)).FixedRotation != 0 {
+			v63 = b3Vec3_zero
+		} else {
+			v63 = (*BodyDef)(unsafe.Pointer(def)).AngularVelocity
+		}
+		(*b3BodyState)(unsafe.Pointer(bodyState)).AngularVelocity = v63
 		(*b3BodyState)(unsafe.Pointer(bodyState)).DeltaRotation = b3Quat_identity
 		(*b3BodyState)(unsafe.Pointer(bodyState)).Flags = (*b3BodySim)(unsafe.Pointer(bodySim)).Flags
 	}
-	if bodyId == (*b3World)(unsafe.Pointer(world)).Bodies.Count {
-		if (*b3World)(unsafe.Pointer(world)).Bodies.Count >= (*b3World)(unsafe.Pointer(world)).Bodies.Capacity {
-			oldSize2 = int32FromUint64(uint64FromInt32((*b3World)(unsafe.Pointer(world)).Bodies.Capacity) * uint64(96))
-			if (*b3World)(unsafe.Pointer(world)).Bodies.Capacity == 0 {
+	if bodyId == (*b3World)(unsafe.Pointer(world2)).Bodies.Count {
+		if (*b3World)(unsafe.Pointer(world2)).Bodies.Count >= (*b3World)(unsafe.Pointer(world2)).Bodies.Capacity {
+			oldSize2 = int32FromUint64(uint64FromInt32((*b3World)(unsafe.Pointer(world2)).Bodies.Capacity) * uint64(96))
+			if (*b3World)(unsafe.Pointer(world2)).Bodies.Capacity == 0 {
 				v11 = int32(8)
 			} else {
-				v11 = int32(2) * (*b3World)(unsafe.Pointer(world)).Bodies.Capacity
+				v11 = int32(2) * (*b3World)(unsafe.Pointer(world2)).Bodies.Capacity
 			}
 			newCapacity2 = v11
 			newSize2 = int32FromUint64(uint64FromInt32(newCapacity2) * uint64(96))
-			(*b3World)(unsafe.Pointer(world)).Bodies.Data = b3GrowAlloc(tls, (*b3World)(unsafe.Pointer(world)).Bodies.Data, oldSize2, newSize2)
-			(*b3World)(unsafe.Pointer(world)).Bodies.Capacity = newCapacity2
+			(*b3World)(unsafe.Pointer(world2)).Bodies.Data = b3GrowAlloc(tls, (*b3World)(unsafe.Pointer(world2)).Bodies.Data, oldSize2, newSize2)
+			(*b3World)(unsafe.Pointer(world2)).Bodies.Capacity = newCapacity2
 		}
-		v13 = world + 4088 + 8
-		v11 = *(*int32)(unsafe.Pointer(v13))
-		*(*int32)(unsafe.Pointer(v13)) = *(*int32)(unsafe.Pointer(v13)) + 1
-		*(*b3Body)(unsafe.Add(nil, (*b3World)(unsafe.Pointer(world)).Bodies.Data+uintptr(v11)*96)) = b3Body{}
+		v15 = world2 + 4400 + 8
+		v11 = *(*int32)(unsafe.Pointer(v15))
+		*(*int32)(unsafe.Pointer(v15)) = *(*int32)(unsafe.Pointer(v15)) + 1
+		*(*b3Body)(unsafe.Add(nil, (*b3World)(unsafe.Pointer(world2)).Bodies.Data+uintptr(v11)*96)) = b3Body{}
 	} else {
-		if v1 = !!((*(*b3Body)(unsafe.Add(nil, (*b3World)(unsafe.Pointer(world)).Bodies.Data+uintptr(bodyId)*96))).Id == -int32FromInt32(1)); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+1869, __ccgo_ts+494, int32FromInt32(289))
+		if v1 = !!((*(*b3Body)(unsafe.Add(nil, (*b3World)(unsafe.Pointer(world2)).Bodies.Data+uintptr(bodyId)*96))).Id == -int32FromInt32(1)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+1852, __ccgo_ts+494, int32FromInt32(281))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 	}
-	if v1 = !!(0 <= bodyId && bodyId < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+746, __ccgo_ts+494, int32FromInt32(292))
+	if v1 = !!(0 <= bodyId && bodyId < (*b3World)(unsafe.Pointer(world2)).Bodies.Count); !v1 {
+		b3InternalAssert(tls, __ccgo_ts+825, __ccgo_ts+494, int32FromInt32(284))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
-	body = (*b3World)(unsafe.Pointer(world)).Bodies.Data + uintptr(bodyId)*96
+	body = (*b3World)(unsafe.Pointer(world2)).Bodies.Data + uintptr(bodyId)*96
 	(*b3Body)(unsafe.Pointer(body)).UserData = (*BodyDef)(unsafe.Pointer(def)).UserData
 	(*b3Body)(unsafe.Pointer(body)).SetIndex = setId
 	(*b3Body)(unsafe.Pointer(body)).LocalIndex = (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Count - int32(1)
-	v13 = body + 92
-	*(*uint16_t)(unsafe.Pointer(v13)) = uint16_t(int32(*(*uint16_t)(unsafe.Pointer(v13))) + int32FromInt32(1))
+	v15 = body + 92
+	*(*uint16_t)(unsafe.Pointer(v15)) = uint16_t(int32(*(*uint16_t)(unsafe.Pointer(v15))) + int32FromInt32(1))
 	(*b3Body)(unsafe.Pointer(body)).HeadShapeId = -int32(1)
 	(*b3Body)(unsafe.Pointer(body)).ShapeCount = 0
 	(*b3Body)(unsafe.Pointer(body)).HeadChainId = -int32(1)
@@ -558,26 +665,26 @@ _29:
 	(*b3Body)(unsafe.Pointer(body)).SleepVelocity = float32FromFloat32(0)
 	(*b3Body)(unsafe.Pointer(body)).SafetyFactor = (*BodyDef)(unsafe.Pointer(def)).SafetyFactor
 	(*b3Body)(unsafe.Pointer(body)).Mass = float32FromFloat32(0)
-	(*b3Body)(unsafe.Pointer(body)).NameId = b3AddName(tls, world+4336, (*BodyDef)(unsafe.Pointer(def)).name)
+	(*b3Body)(unsafe.Pointer(body)).NameId = b3AddName(tls, world2+4912, (*BodyDef)(unsafe.Pointer(def)).name)
 	(*b3Body)(unsafe.Pointer(body)).Type1 = (*BodyDef)(unsafe.Pointer(def)).Type1
 	(*b3Body)(unsafe.Pointer(body)).Flags = (*b3BodySim)(unsafe.Pointer(bodySim)).Flags
 	// dynamic and kinematic bodies that are enabled need a island
 	if setId >= int32(b3_awakeSet) {
-		b3CreateIslandForBody(tls, world, setId, body)
+		b3CreateIslandForBody(tls, world2, setId, body)
 	}
-	b3ValidateSolverSets(tls, world)
+	b3ValidateSolverSets(tls, world2)
 	id = BodyId{
 		Index1:     bodyId + int32(1),
-		World0:     (*b3World)(unsafe.Pointer(world)).WorldId,
+		World0:     (*b3World)(unsafe.Pointer(world2)).WorldId,
 		Generation: (*b3Body)(unsafe.Pointer(body)).Generation,
 	}
-	(*b3World)(unsafe.Pointer(world)).Locked = boolUint8(false1 != 0)
-	if (*b3World)(unsafe.Pointer(world)).Recording != uintptrFromInt32(0) {
+	(*b3World)(unsafe.Pointer(world2)).Locked = boolUint8(false1 != 0)
+	if (*b3World)(unsafe.Pointer(world2)).Recording != uintptrFromInt32(0) {
 		*(*b3RecArgs_CreateBody)(unsafe.Add(nil, bp)) = b3RecArgs_CreateBody{
 			World: worldId,
 			Def:   *(*BodyDef)(unsafe.Add(nil, def)),
 		}
-		b3RecWriteRet_CreateBody(tls, (*b3World)(unsafe.Pointer(world)).Recording, bp, id)
+		b3RecWriteRet_CreateBody(tls, (*b3World)(unsafe.Pointer(world2)).Recording, bp, id)
 	}
 	return id
 }
@@ -601,7 +708,7 @@ func b3WakeBodyWithLock(tls *_Stack, world uintptr, body uintptr) (r uint8) {
 	var v1 bool
 	_, _ = woke, v1
 	if v1 = !!(int32FromUint8((*b3World)(unsafe.Pointer(world)).Locked) == int32FromInt32(false1)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+1916, __ccgo_ts+494, int32FromInt32(354))
+		b3InternalAssert(tls, __ccgo_ts+1899, __ccgo_ts+494, int32FromInt32(346))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	(*b3World)(unsafe.Pointer(world)).Locked = boolUint8(true1 != 0)
@@ -613,24 +720,24 @@ func b3WakeBodyWithLock(tls *_Stack, world uintptr, body uintptr) (r uint8) {
 func b3DestroyBody(tls *_Stack, bodyId BodyId) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var body, joint, movedBody, movedSim, set, shape, world, v5, v6 uintptr
-	var edgeIndex, edgeKey, jointId, movedId, movedIndex, result, shapeId, v10, v7, v8 int32
+	var body, joint, movedBody, movedSim, set, shape, world1, v10, v11, v4, v7 uintptr
+	var edgeIndex, edgeKey, jointId, movedId, movedIndex, result, shapeId, v12, v13, v15, v5 int32
 	var wakeBodies uint8
-	var v1, v2, v3, v4 bool
+	var v1, v2, v3, v6, v9 bool
 	var _ /* recArgs at bp+0 */ b3RecArgs_DestroyBody
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = body, edgeIndex, edgeKey, joint, jointId, movedBody, movedId, movedIndex, movedSim, result, set, shape, shapeId, wakeBodies, world, v1, v10, v2, v3, v4, v5, v6, v7, v8
-	world = b3GetUnlockedWorld(tls, int32FromUint16(bodyId.World0))
-	if world == uintptrFromInt32(0) {
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = body, edgeIndex, edgeKey, joint, jointId, movedBody, movedId, movedIndex, movedSim, result, set, shape, shapeId, wakeBodies, world1, v1, v10, v11, v12, v13, v15, v2, v3, v4, v5, v6, v7, v9
+	world1 = b3GetUnlockedWorld(tls, int32FromUint16(bodyId.World0))
+	if world1 == uintptrFromInt32(0) {
 		return
 	}
-	if (*b3World)(unsafe.Pointer(world)).Recording != uintptrFromInt32(0) {
+	if (*b3World)(unsafe.Pointer(world1)).Recording != uintptrFromInt32(0) {
 		*(*b3RecArgs_DestroyBody)(unsafe.Add(nil, bp)) = b3RecArgs_DestroyBody{
 			Body: bodyId,
 		}
-		b3RecWrite_DestroyBody(tls, (*b3World)(unsafe.Pointer(world)).Recording, bp)
+		b3RecWrite_DestroyBody(tls, (*b3World)(unsafe.Pointer(world1)).Recording, bp)
 	}
-	(*b3World)(unsafe.Pointer(world)).Locked = boolUint8(true1 != 0)
-	body = b3GetBodyFullId(tls, world, bodyId)
+	(*b3World)(unsafe.Pointer(world1)).Locked = boolUint8(true1 != 0)
+	body = b3GetBodyFullId(tls, world1, bodyId)
 	// Wake bodies attached to this body, even if this body is static.
 	wakeBodies = boolUint8(true1 != 0)
 	// Destroy the attached joints
@@ -638,121 +745,134 @@ func b3DestroyBody(tls *_Stack, bodyId BodyId) {
 	for edgeKey != -int32(1) {
 		jointId = edgeKey >> int32(1)
 		edgeIndex = edgeKey & int32(1)
-		if v1 = !!(0 <= jointId && jointId < (*b3World)(unsafe.Pointer(world)).Joints.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+1939, __ccgo_ts+494, int32FromInt32(385))
+		if v1 = !!(0 <= jointId && jointId < (*b3World)(unsafe.Pointer(world1)).Joints.Count); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+1922, __ccgo_ts+494, int32FromInt32(377))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
-		joint = (*b3World)(unsafe.Pointer(world)).Joints.Data + uintptr(jointId)*72
+		joint = (*b3World)(unsafe.Pointer(world1)).Joints.Data + uintptr(jointId)*72
 		edgeKey = (*(*b3JointEdge)(unsafe.Add(nil, joint+20+uintptr(edgeIndex)*12))).NextKey
 		// Careful because this modifies the list being traversed
-		b3DestroyJointInternal(tls, world, joint, wakeBodies)
+		b3DestroyJointInternal(tls, world1, joint, wakeBodies)
 	}
 	// Destroy all contacts attached to this body.
-	b3DestroyBodyContacts(tls, world, body, wakeBodies)
+	b3DestroyBodyContacts(tls, world1, body, wakeBodies)
 	// Destroy the attached shapes and their broad-phase proxies.
 	shapeId = (*b3Body)(unsafe.Pointer(body)).HeadShapeId
 	for shapeId != -int32(1) {
-		if v1 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+1997, __ccgo_ts+494, int32FromInt32(399))
+		if v1 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world1)).Shapes.Count); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+1980, __ccgo_ts+494, int32FromInt32(391))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
-		shape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(shapeId)*208
+		shape = (*b3World)(unsafe.Pointer(world1)).Shapes.Data + uintptr(shapeId)*208
 		if (*b3Shape)(unsafe.Pointer(shape)).Type1 == int32(b3_compoundShape) {
-			if v2 = !!((*b3World)(unsafe.Pointer(world)).CompoundShapeCount > int32FromInt32(0)); !v2 {
-				b3InternalAssert(tls, __ccgo_ts+2055, __ccgo_ts+494, int32FromInt32(403))
+			if v2 = !!((*b3World)(unsafe.Pointer(world1)).CompoundShapeCount > int32FromInt32(0)); !v2 {
+				b3InternalAssert(tls, __ccgo_ts+2038, __ccgo_ts+494, int32FromInt32(395))
 			}
 			_ = v2 || bool(int32FromInt32(0) != 0)
-			*(*int32)(unsafe.Add(nil, world+4320)) -= int32(1)
+			*(*int32)(unsafe.Add(nil, world1+4896)) -= int32(1)
 		}
 		if (*b3Shape)(unsafe.Pointer(shape)).SensorIndex != -int32(1) {
-			b3DestroySensor(tls, world, shape)
+			b3DestroySensor(tls, world1, shape)
 		}
-		b3DestroyShapeProxy(tls, shape, world+800)
-		b3DestroyShapeAllocations(tls, world, shape)
+		b3DestroyShapeProxy(tls, shape, world1+800)
+		b3DestroyShapeAllocations(tls, world1, shape)
 		// Return shape to free list.
-		b3FreeId(tls, world+4264, shapeId)
+		b3FreeId(tls, world1+4840, shapeId)
 		(*b3Shape)(unsafe.Pointer(shape)).Id = -int32(1)
 		shapeId = (*b3Shape)(unsafe.Pointer(shape)).NextShapeId
 	}
-	b3RemoveBodyFromIsland(tls, world, body)
-	if v1 = !!(0 <= (*b3Body)(unsafe.Pointer(body)).SetIndex && (*b3Body)(unsafe.Pointer(body)).SetIndex < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+494, int32FromInt32(426))
+	b3RemoveBodyFromIsland(tls, world1, body)
+	v4 = world1
+	v5 = (*b3Body)(unsafe.Pointer(body)).SetIndex
+	if v5 < int32(b3_firstSleepingSet) {
+		if v1 = !!(int32FromInt32(0) <= v5); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		v7 = v4 + 4440 + uintptr(v5)*88
+		goto _8
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	// Remove body sim from solver set that owns it
-	set = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr((*b3Body)(unsafe.Pointer(body)).SetIndex)*88
-	v5 = (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Data
-	v6 = set + 8
-	v7 = (*b3Body)(unsafe.Pointer(body)).LocalIndex
-	v8 = int32(252)
-	if v2 = !!(0 <= v7 && v7 < *(*int32)(unsafe.Add(nil, v6)) && bool(__ccgo_ts+2085 != 0)); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+2111, __ccgo_ts+2171, int32FromInt32(163))
+	if v2 = !!(0 <= v5-int32(b3_firstSleepingSet) && v5-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v4)).SleepingSets.Count); !v2 {
+		b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
 	}
 	_ = v2 || bool(int32FromInt32(0) != 0)
-	*(*int32)(unsafe.Add(nil, v6)) = *(*int32)(unsafe.Add(nil, v6)) - 1
-	if v7 != *(*int32)(unsafe.Add(nil, v6)) {
-		memcpy(tls, v5+uintptr(v7*v8), v5+uintptr(*(*int32)(unsafe.Add(nil, v6))*v8), uint64FromInt32(v8))
-		v10 = *(*int32)(unsafe.Add(nil, v6))
-		goto _11
+	v7 = (*b3World)(unsafe.Pointer(v4)).SleepingSets.Data + uintptr(v5-int32(b3_firstSleepingSet))*88
+	goto _8
+_8:
+	// Remove body sim from solver set that owns it
+	set = v7
+	v10 = (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Data
+	v11 = set + 8
+	v12 = (*b3Body)(unsafe.Pointer(body)).LocalIndex
+	v13 = int32(252)
+	if v3 = !!(0 <= v12 && v12 < *(*int32)(unsafe.Add(nil, v11)) && bool(__ccgo_ts+2068 != 0)); !v3 {
+		b3InternalAssert(tls, __ccgo_ts+2094, __ccgo_ts+2154, int32FromInt32(166))
 	}
-	v10 = -int32(1)
-	goto _11
-_11:
-	movedIndex = v10
+	_ = v3 || bool(int32FromInt32(0) != 0)
+	*(*int32)(unsafe.Add(nil, v11)) = *(*int32)(unsafe.Add(nil, v11)) - 1
+	if v12 != *(*int32)(unsafe.Add(nil, v11)) {
+		memcpy(tls, v10+uintptr(v12*v13), v10+uintptr(*(*int32)(unsafe.Add(nil, v11))*v13), uint64FromInt32(v13))
+		v15 = *(*int32)(unsafe.Add(nil, v11))
+		goto _16
+	}
+	v15 = -int32(1)
+	goto _16
+_16:
+	movedIndex = v15
 	if movedIndex != -int32(1) {
 		// Fix moved body index
 		movedSim = (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Data + uintptr((*b3Body)(unsafe.Pointer(body)).LocalIndex)*252
 		movedId = (*b3BodySim)(unsafe.Pointer(movedSim)).BodyId
-		if v3 = !!(0 <= movedId && movedId < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v3 {
-			b3InternalAssert(tls, __ccgo_ts+2198, __ccgo_ts+494, int32FromInt32(433))
+		if v6 = !!(0 <= movedId && movedId < (*b3World)(unsafe.Pointer(world1)).Bodies.Count); !v6 {
+			b3InternalAssert(tls, __ccgo_ts+2181, __ccgo_ts+494, int32FromInt32(425))
 		}
-		_ = v3 || bool(int32FromInt32(0) != 0)
-		movedBody = (*b3World)(unsafe.Pointer(world)).Bodies.Data + uintptr(movedId)*96
-		if v4 = !!((*b3Body)(unsafe.Pointer(movedBody)).LocalIndex == movedIndex); !v4 {
-			b3InternalAssert(tls, __ccgo_ts+2256, __ccgo_ts+494, int32FromInt32(434))
+		_ = v6 || bool(int32FromInt32(0) != 0)
+		movedBody = (*b3World)(unsafe.Pointer(world1)).Bodies.Data + uintptr(movedId)*96
+		if v9 = !!((*b3Body)(unsafe.Pointer(movedBody)).LocalIndex == movedIndex); !v9 {
+			b3InternalAssert(tls, __ccgo_ts+2239, __ccgo_ts+494, int32FromInt32(426))
 		}
-		_ = v4 || bool(int32FromInt32(0) != 0)
+		_ = v9 || bool(int32FromInt32(0) != 0)
 		(*b3Body)(unsafe.Pointer(movedBody)).LocalIndex = (*b3Body)(unsafe.Pointer(body)).LocalIndex
-		b3RefreshBodyContactIndices(tls, world, movedBody)
+		b3RefreshBodyContactIndices(tls, world1, movedBody)
 	}
 	// Remove body state from awake set
 	if (*b3Body)(unsafe.Pointer(body)).SetIndex == int32(b3_awakeSet) {
-		v5 = (*b3SolverSet)(unsafe.Pointer(set)).BodyStates.Data
-		v6 = set + 16 + 8
-		v7 = (*b3Body)(unsafe.Pointer(body)).LocalIndex
-		v8 = int32(64)
-		if v1 = !!(0 <= v7 && v7 < *(*int32)(unsafe.Add(nil, v6)) && bool(__ccgo_ts+2085 != 0)); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+2111, __ccgo_ts+2171, int32FromInt32(163))
+		v4 = (*b3SolverSet)(unsafe.Pointer(set)).BodyStates.Data
+		v7 = set + 16 + 8
+		v5 = (*b3Body)(unsafe.Pointer(body)).LocalIndex
+		v12 = int32(64)
+		if v1 = !!(0 <= v5 && v5 < *(*int32)(unsafe.Add(nil, v7)) && bool(__ccgo_ts+2068 != 0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+2094, __ccgo_ts+2154, int32FromInt32(166))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
-		*(*int32)(unsafe.Add(nil, v6)) = *(*int32)(unsafe.Add(nil, v6)) - 1
-		if v7 != *(*int32)(unsafe.Add(nil, v6)) {
-			memcpy(tls, v5+uintptr(v7*v8), v5+uintptr(*(*int32)(unsafe.Add(nil, v6))*v8), uint64FromInt32(v8))
-			v10 = *(*int32)(unsafe.Add(nil, v6))
-			goto _20
+		*(*int32)(unsafe.Add(nil, v7)) = *(*int32)(unsafe.Add(nil, v7)) - 1
+		if v5 != *(*int32)(unsafe.Add(nil, v7)) {
+			memcpy(tls, v4+uintptr(v5*v12), v4+uintptr(*(*int32)(unsafe.Add(nil, v7))*v12), uint64FromInt32(v12))
+			v13 = *(*int32)(unsafe.Add(nil, v7))
+			goto _25
 		}
-		v10 = -int32(1)
-		goto _20
-	_20:
-		result = v10
+		v13 = -int32(1)
+		goto _25
+	_25:
+		result = v13
 		_ = uint64FromInt64(4)
 		if v1 = !!(result == movedIndex); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+2292, __ccgo_ts+494, int32FromInt32(444))
+			b3InternalAssert(tls, __ccgo_ts+2275, __ccgo_ts+494, int32FromInt32(436))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 	} else {
 		if (*b3SolverSet)(unsafe.Pointer(set)).SetIndex >= int32(b3_firstSleepingSet) && (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Count == 0 {
 			// Remove solver set if it's now an orphan.
-			b3DestroySolverSet(tls, world, (*b3SolverSet)(unsafe.Pointer(set)).SetIndex)
+			b3DestroySolverSet(tls, world1, (*b3SolverSet)(unsafe.Pointer(set)).SetIndex)
 		}
 	}
 	// Free body and id (preserve body revision)
-	b3FreeId(tls, world+4064, (*b3Body)(unsafe.Pointer(body)).Id)
+	b3FreeId(tls, world1+4376, (*b3Body)(unsafe.Pointer(body)).Id)
 	(*b3Body)(unsafe.Pointer(body)).SetIndex = -int32(1)
 	(*b3Body)(unsafe.Pointer(body)).LocalIndex = -int32(1)
 	(*b3Body)(unsafe.Pointer(body)).Id = -int32(1)
-	b3ValidateSolverSets(tls, world)
-	(*b3World)(unsafe.Pointer(world)).Locked = boolUint8(false1 != 0)
+	b3ValidateSolverSets(tls, world1)
+	(*b3World)(unsafe.Pointer(world1)).Locked = boolUint8(false1 != 0)
 }
 
 func b3Body_GetContactCapacity(tls *_Stack, bodyId BodyId) (r int32) {
@@ -783,19 +903,19 @@ func b3Body_GetContactData(tls *_Stack, bodyId BodyId, contactData uintptr, capa
 		contactId = contactKey >> int32(1)
 		edgeIndex = contactKey & int32(1)
 		if v1 = !!(0 <= contactId && contactId < (*b3World)(unsafe.Pointer(world)).Contacts.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+950, __ccgo_ts+494, int32FromInt32(495))
+			b3InternalAssert(tls, __ccgo_ts+959, __ccgo_ts+494, int32FromInt32(487))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		contact = (*b3World)(unsafe.Pointer(world)).Contacts.Data + uintptr(contactId)*216
 		// Is contact touching?
 		if (*b3Contact)(unsafe.Pointer(contact)).Flags&uint32(b3_contactTouchingFlag) != 0 {
 			if v2 = !!(0 <= (*b3Contact)(unsafe.Pointer(contact)).ShapeIdA && (*b3Contact)(unsafe.Pointer(contact)).ShapeIdA < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v2 {
-				b3InternalAssert(tls, __ccgo_ts+2313, __ccgo_ts+494, int32FromInt32(500))
+				b3InternalAssert(tls, __ccgo_ts+2296, __ccgo_ts+494, int32FromInt32(492))
 			}
 			_ = v2 || bool(int32FromInt32(0) != 0)
 			shapeA = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr((*b3Contact)(unsafe.Pointer(contact)).ShapeIdA)*208
 			if v3 = !!(0 <= (*b3Contact)(unsafe.Pointer(contact)).ShapeIdB && (*b3Contact)(unsafe.Pointer(contact)).ShapeIdB < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v3 {
-				b3InternalAssert(tls, __ccgo_ts+2391, __ccgo_ts+494, int32FromInt32(501))
+				b3InternalAssert(tls, __ccgo_ts+2374, __ccgo_ts+494, int32FromInt32(493))
 			}
 			_ = v3 || bool(int32FromInt32(0) != 0)
 			shapeB = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr((*b3Contact)(unsafe.Pointer(contact)).ShapeIdB)*208
@@ -821,7 +941,7 @@ func b3Body_GetContactData(tls *_Stack, bodyId BodyId, contactData uintptr, capa
 		contactKey = (*(*b3ContactEdge)(unsafe.Add(nil, contact+12+uintptr(edgeIndex)*12))).NextKey
 	}
 	if v1 = !!(index <= capacity); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+2469, __ccgo_ts+494, int32FromInt32(514))
+		b3InternalAssert(tls, __ccgo_ts+2452, __ccgo_ts+494, int32FromInt32(507))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	return index
@@ -858,14 +978,14 @@ func b3Body_ComputeAABB(tls *_Stack, bodyId BodyId) (r AABB) {
 		}
 	}
 	if v4 = !!(0 <= (*b3Body)(unsafe.Pointer(body)).HeadShapeId && (*b3Body)(unsafe.Pointer(body)).HeadShapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v4 {
-		b3InternalAssert(tls, __ccgo_ts+2487, __ccgo_ts+494, int32FromInt32(535))
+		b3InternalAssert(tls, __ccgo_ts+2470, __ccgo_ts+494, int32FromInt32(528))
 	}
 	_ = v4 || bool(int32FromInt32(0) != 0)
 	shape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr((*b3Body)(unsafe.Pointer(body)).HeadShapeId)*208
 	aabb = (*b3Shape)(unsafe.Pointer(shape)).Aabb
 	for (*b3Shape)(unsafe.Pointer(shape)).NextShapeId != -int32(1) {
 		if v5 = !!(0 <= (*b3Shape)(unsafe.Pointer(shape)).NextShapeId && (*b3Shape)(unsafe.Pointer(shape)).NextShapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v5 {
-			b3InternalAssert(tls, __ccgo_ts+2565, __ccgo_ts+494, int32FromInt32(539))
+			b3InternalAssert(tls, __ccgo_ts+2548, __ccgo_ts+494, int32FromInt32(532))
 		}
 		_ = v5 || bool(int32FromInt32(0) != 0)
 		shape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr((*b3Shape)(unsafe.Pointer(shape)).NextShapeId)*208
@@ -1008,7 +1128,7 @@ _4:
 	shapeId = (*b3Body)(unsafe.Pointer(body)).HeadShapeId
 	for shapeId != -int32(1) {
 		if v5 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v5 {
-			b3InternalAssert(tls, __ccgo_ts+1997, __ccgo_ts+494, int32FromInt32(572))
+			b3InternalAssert(tls, __ccgo_ts+1980, __ccgo_ts+494, int32FromInt32(565))
 		}
 		_ = v5 || bool(int32FromInt32(0) != 0)
 		shape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(shapeId)*208
@@ -1073,7 +1193,7 @@ _4:
 	shapeId = (*b3Body)(unsafe.Pointer(body)).HeadShapeId
 	for shapeId != -int32(1) {
 		if v5 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v5 {
-			b3InternalAssert(tls, __ccgo_ts+1997, __ccgo_ts+494, int32FromInt32(619))
+			b3InternalAssert(tls, __ccgo_ts+1980, __ccgo_ts+494, int32FromInt32(612))
 		}
 		_ = v5 || bool(int32FromInt32(0) != 0)
 		shape1 = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(shapeId)*208
@@ -1194,7 +1314,7 @@ _4:
 	shapeId = (*b3Body)(unsafe.Pointer(body)).HeadShapeId
 	for shapeId != -int32(1) {
 		if v5 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v5 {
-			b3InternalAssert(tls, __ccgo_ts+1997, __ccgo_ts+494, int32FromInt32(685))
+			b3InternalAssert(tls, __ccgo_ts+1980, __ccgo_ts+494, int32FromInt32(679))
 		}
 		_ = v5 || bool(int32FromInt32(0) != 0)
 		shape1 = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(shapeId)*208
@@ -1303,7 +1423,7 @@ _4:
 	shapeId = (*b3Body)(unsafe.Pointer(body)).HeadShapeId
 	for shapeId != -int32(1) {
 		if v5 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v5 {
-			b3InternalAssert(tls, __ccgo_ts+1997, __ccgo_ts+494, int32FromInt32(742))
+			b3InternalAssert(tls, __ccgo_ts+1980, __ccgo_ts+494, int32FromInt32(736))
 		}
 		_ = v5 || bool(int32FromInt32(0) != 0)
 		shape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(shapeId)*208
@@ -1363,7 +1483,7 @@ _4:
 	shapeId = (*b3Body)(unsafe.Pointer(body)).HeadShapeId
 	for shapeId != -int32(1) {
 		if v5 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v5 {
-			b3InternalAssert(tls, __ccgo_ts+1997, __ccgo_ts+494, int32FromInt32(782))
+			b3InternalAssert(tls, __ccgo_ts+1980, __ccgo_ts+494, int32FromInt32(776))
 		}
 		_ = v5 || bool(int32FromInt32(0) != 0)
 		shape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(shapeId)*208
@@ -1593,7 +1713,7 @@ _62:
 	shapeId = (*b3Body)(unsafe.Pointer(body)).HeadShapeId
 	for shapeId != -int32(1) {
 		if v67 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v67 {
-			b3InternalAssert(tls, __ccgo_ts+1997, __ccgo_ts+494, int32FromInt32(857))
+			b3InternalAssert(tls, __ccgo_ts+1980, __ccgo_ts+494, int32FromInt32(852))
 		}
 		_ = v67 || bool(int32FromInt32(0) != 0)
 		shape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(shapeId)*208
@@ -1638,18 +1758,18 @@ _62:
 }
 
 func b3UpdateBodyMassData(tls *_Stack, world uintptr, body uintptr) {
-	var b9, c, deltaLinear, localCenter, offset, r, t1, t2, t3, v27, v29, v30, v33, v34, v37, v38, v39, v52, v53, v54, v56, v57, v65, v66, v67, v69, v7, v8, v9 Vec3
 	var bodySim, contact, masses, s2, s3, s4, state uintptr
+	var c, deltaLinear, localCenter, offset, r, t1, t2, t3, v27, v29, v30, v33, v34, v37, v38, v39, v51, v52, v53, v7, v8, v9 Vec3
 	var contactId, edgeIndex, edgeKey, shapeCount, shapeId, shapeId1, shapeIndex int32
-	var det, det1, invDet, xw, xx, xy, xz, yw, yy, yz, zw, zz, v11, v12, v13, v15, v16, v17, v18, v2, v20, v3, v4, v6 float32
 	var extent, extent1 b3ShapeExtent
-	var inertia, out, out1, out2, rotationMatrix, v101, v104, v106, v107, v108, v112, v41, v42, v43, v45, v46, v47, v49, v61, v62 Matrix3
+	var inertia, v41, v42, v43, v45, v46, v47 Matrix3
 	var massData, massData1 MassData
-	var oldCenter, v164, v166 Pos
+	var oldCenter, v72, v74 Pos
 	var v1 bool
-	var v103 Quat
-	var v141 WorldTransform
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b9, bodySim, c, contact, contactId, deltaLinear, det, det1, edgeIndex, edgeKey, extent, extent1, inertia, invDet, localCenter, massData, massData1, masses, offset, oldCenter, out, out1, out2, r, rotationMatrix, s2, s3, s4, shapeCount, shapeId, shapeId1, shapeIndex, state, t1, t2, t3, xw, xx, xy, xz, yw, yy, yz, zw, zz, v1, v101, v103, v104, v106, v107, v108, v11, v112, v12, v13, v141, v15, v16, v164, v166, v17, v18, v2, v20, v27, v29, v3, v30, v33, v34, v37, v38, v39, v4, v41, v42, v43, v45, v46, v47, v49, v52, v53, v54, v56, v57, v6, v61, v62, v65, v66, v67, v69, v7, v8, v9
+	var v11, v12, v13, v15, v16, v17, v18, v2, v20, v3, v4, v6 float32
+	var v49 WorldTransform
+	var v50 Quat
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = bodySim, c, contact, contactId, deltaLinear, edgeIndex, edgeKey, extent, extent1, inertia, localCenter, massData, massData1, masses, offset, oldCenter, r, s2, s3, s4, shapeCount, shapeId, shapeId1, shapeIndex, state, t1, t2, t3, v1, v11, v12, v13, v15, v16, v17, v18, v2, v20, v27, v29, v3, v30, v33, v34, v37, v38, v39, v4, v41, v42, v43, v45, v46, v47, v49, v50, v51, v52, v53, v6, v7, v72, v74, v8, v9
 	bodySim = b3GetBodySim(tls, world, body)
 	// Mass is no longer dirty
 	*(*uint32_t)(unsafe.Add(nil, body+80)) &= uint32FromInt32(^int32(b3_dirtyMass))
@@ -1676,7 +1796,7 @@ func b3UpdateBodyMassData(tls *_Stack, world uintptr, body uintptr) {
 			shapeId = (*b3Body)(unsafe.Pointer(body)).HeadShapeId
 			for shapeId != -int32(1) {
 				if v1 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v1 {
-					b3InternalAssert(tls, __ccgo_ts+1997, __ccgo_ts+494, int32FromInt32(962))
+					b3InternalAssert(tls, __ccgo_ts+1980, __ccgo_ts+494, int32FromInt32(979))
 				}
 				_ = v1 || bool(int32FromInt32(0) != 0)
 				s2 = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(shapeId)*208
@@ -1738,14 +1858,14 @@ func b3UpdateBodyMassData(tls *_Stack, world uintptr, body uintptr) {
 		return
 	}
 	shapeCount = (*b3Body)(unsafe.Pointer(body)).ShapeCount
-	masses = b3StackAlloc(tls, world, int32FromUint64(uint64FromInt32(shapeCount)*uint64(52)), __ccgo_ts+2645)
+	masses = b3StackAlloc(tls, world, int32FromUint64(uint64FromInt32(shapeCount)*uint64(52)), __ccgo_ts+2640)
 	// Accumulate mass over all shapes.
 	localCenter = b3Vec3_zero
 	shapeId1 = (*b3Body)(unsafe.Pointer(body)).HeadShapeId
 	shapeIndex = 0
 	for shapeId1 != -int32(1) {
 		if v1 = !!(0 <= shapeId1 && shapeId1 < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+1997, __ccgo_ts+494, int32FromInt32(984))
+			b3InternalAssert(tls, __ccgo_ts+1980, __ccgo_ts+494, int32FromInt32(1001))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		s3 = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(shapeId1)*208
@@ -1857,326 +1977,85 @@ func b3UpdateBodyMassData(tls *_Stack, world uintptr, body uintptr) {
 	}
 	b3StackFree(tls, world, masses)
 	masses = uintptrFromInt32(0)
-	v41 = (*b3BodySim)(unsafe.Pointer(bodySim)).Inertia
-	v7 = v41.Cy
-	v8 = v41.Cz
-	c.X = float32(v7.Y*v8.Z) - float32(v7.Z*v8.Y)
-	c.Y = float32(v7.Z*v8.X) - float32(v7.X*v8.Z)
-	c.Z = float32(v7.X*v8.Y) - float32(v7.Y*v8.X)
-	v9 = c
-	goto _55
-_55:
-	v27 = v41.Cx
-	v29 = v9
-	v3 = float32(v27.X*v29.X) + float32(v27.Y*v29.Y) + float32(v27.Z*v29.Z)
-	goto _59
-_59:
-	v2 = v3
-	goto _51
-_51:
-	det1 = v2
-	if v1 = !!(det1 >= float32FromFloat32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+2655, __ccgo_ts+494, int32FromInt32(1028))
-	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if det1 > float32FromFloat32(0) {
-		// This call is faster than b3Invert
-		v41 = (*b3BodySim)(unsafe.Pointer(bodySim)).Inertia
-		v42 = v41
-		v7 = v42.Cy
-		v8 = v42.Cz
-		c.X = float32(v7.Y*v8.Z) - float32(v7.Z*v8.Y)
-		c.Y = float32(v7.Z*v8.X) - float32(v7.X*v8.Z)
-		c.Z = float32(v7.X*v8.Y) - float32(v7.Y*v8.X)
-		v9 = c
-		goto _68
-	_68:
-		v27 = v42.Cx
-		v29 = v9
-		v3 = float32(v27.X*v29.X) + float32(v27.Y*v29.Y) + float32(v27.Z*v29.Z)
-		goto _72
-	_72:
-		v2 = v3
-		goto _64
-	_64:
-		det = v2
-		v4 = det
-		if v4 < float32FromInt32(0) {
-			v11 = -v4
-		} else {
-			v11 = v4
-		}
-		v6 = v11
-		goto _75
-	_75:
-		if v6 > float32(float32FromFloat32(1000)*float32FromFloat32(1.1754943508222875e-38)) {
-			invDet = float32FromFloat32(1) / det
-			v30 = v41.Cy
-			v33 = v41.Cz
-			c.X = float32(v30.Y*v33.Z) - float32(v30.Z*v33.Y)
-			c.Y = float32(v30.Z*v33.X) - float32(v30.X*v33.Z)
-			c.Z = float32(v30.X*v33.Y) - float32(v30.Y*v33.X)
-			v34 = c
-			goto _80
-		_80:
-			v12 = invDet
-			v37 = v34
-			v38 = Vec3{
-				X: float32(v12 * v37.X),
-				Y: float32(v12 * v37.Y),
-				Z: float32(v12 * v37.Z),
-			}
-			goto _84
-		_84:
-			out2.Cx = v38
-			v39 = v41.Cz
-			v52 = v41.Cx
-			c.X = float32(v39.Y*v52.Z) - float32(v39.Z*v52.Y)
-			c.Y = float32(v39.Z*v52.X) - float32(v39.X*v52.Z)
-			c.Z = float32(v39.X*v52.Y) - float32(v39.Y*v52.X)
-			v53 = c
-			goto _88
-		_88:
-			v13 = invDet
-			v54 = v53
-			v56 = Vec3{
-				X: float32(v13 * v54.X),
-				Y: float32(v13 * v54.Y),
-				Z: float32(v13 * v54.Z),
-			}
-			goto _92
-		_92:
-			out2.Cy = v56
-			v57 = v41.Cx
-			v65 = v41.Cy
-			c.X = float32(v57.Y*v65.Z) - float32(v57.Z*v65.Y)
-			c.Y = float32(v57.Z*v65.X) - float32(v57.X*v65.Z)
-			c.Z = float32(v57.X*v65.Y) - float32(v57.Y*v65.X)
-			v66 = c
-			goto _96
-		_96:
-			v15 = invDet
-			v67 = v66
-			v69 = Vec3{
-				X: float32(v15 * v67.X),
-				Y: float32(v15 * v67.Y),
-				Z: float32(v15 * v67.Z),
-			}
-			goto _100
-		_100:
-			out2.Cz = v69
-			v43 = out2
-			goto _102
-		}
-		v43 = b3Mat3_zero
-		goto _102
-	_102:
-		(*b3BodySim)(unsafe.Pointer(bodySim)).InvInertiaLocal = v43
-		v103 = (*b3BodySim)(unsafe.Pointer(bodySim)).Transform.Q
-		xx = float32(v103.V.X * v103.V.X)
-		yy = float32(v103.V.Y * v103.V.Y)
-		zz = float32(v103.V.Z * v103.V.Z)
-		xy = float32(v103.V.X * v103.V.Y)
-		xz = float32(v103.V.X * v103.V.Z)
-		xw = float32(v103.V.X * v103.S)
-		yz = float32(v103.V.Y * v103.V.Z)
-		yw = float32(v103.V.Y * v103.S)
-		zw = float32(v103.V.Z * v103.S)
-		v41 = Matrix3{
-			Cx: Vec3{
-				X: float32FromFloat32(1) - float32(float32FromFloat32(2)*(yy+zz)),
-				Y: float32(float32FromFloat32(2) * (xy + zw)),
-				Z: float32(float32FromFloat32(2) * (xz - yw)),
-			},
-			Cy: Vec3{
-				X: float32(float32FromFloat32(2) * (xy - zw)),
-				Y: float32FromFloat32(1) - float32(float32FromFloat32(2)*(xx+zz)),
-				Z: float32(float32FromFloat32(2) * (yz + xw)),
-			},
-			Cz: Vec3{
-				X: float32(float32FromFloat32(2) * (xz + yw)),
-				Y: float32(float32FromFloat32(2) * (yz - xw)),
-				Z: float32FromFloat32(1) - float32(float32FromFloat32(2)*(xx+yy)),
-			},
-		}
-		goto _105
-	_105:
-		rotationMatrix = v41
-		v42 = rotationMatrix
-		v43 = (*b3BodySim)(unsafe.Pointer(bodySim)).InvInertiaLocal
-		v45 = v42
-		v7 = v43.Cx
-		b9 = Vec3{
-			X: float32(v45.Cx.X*v7.X) + float32(v45.Cy.X*v7.Y) + float32(v45.Cz.X*v7.Z),
-			Y: float32(v45.Cx.Y*v7.X) + float32(v45.Cy.Y*v7.Y) + float32(v45.Cz.Y*v7.Z),
-			Z: float32(v45.Cx.Z*v7.X) + float32(v45.Cy.Z*v7.Y) + float32(v45.Cz.Z*v7.Z),
-		}
-		v8 = b9
-		goto _111
-	_111:
-		out.Cx = v8
-		v46 = v42
-		v9 = v43.Cy
-		b9 = Vec3{
-			X: float32(v46.Cx.X*v9.X) + float32(v46.Cy.X*v9.Y) + float32(v46.Cz.X*v9.Z),
-			Y: float32(v46.Cx.Y*v9.X) + float32(v46.Cy.Y*v9.Y) + float32(v46.Cz.Y*v9.Z),
-			Z: float32(v46.Cx.Z*v9.X) + float32(v46.Cy.Z*v9.Y) + float32(v46.Cz.Z*v9.Z),
-		}
-		v27 = b9
-		goto _115
-	_115:
-		out.Cy = v27
-		v47 = v42
-		v29 = v43.Cz
-		b9 = Vec3{
-			X: float32(v47.Cx.X*v29.X) + float32(v47.Cy.X*v29.Y) + float32(v47.Cz.X*v29.Z),
-			Y: float32(v47.Cx.Y*v29.X) + float32(v47.Cy.Y*v29.Y) + float32(v47.Cz.Y*v29.Z),
-			Z: float32(v47.Cx.Z*v29.X) + float32(v47.Cy.Z*v29.Y) + float32(v47.Cz.Z*v29.Z),
-		}
-		v30 = b9
-		goto _119
-	_119:
-		out.Cz = v30
-		v49 = out
-		goto _121
-	_121:
-		v61 = rotationMatrix
-		out1.Cx = Vec3{
-			X: v61.Cx.X,
-			Y: v61.Cy.X,
-			Z: v61.Cz.X,
-		}
-		out1.Cy = Vec3{
-			X: v61.Cx.Y,
-			Y: v61.Cy.Y,
-			Z: v61.Cz.Y,
-		}
-		out1.Cz = Vec3{
-			X: v61.Cx.Z,
-			Y: v61.Cy.Z,
-			Z: v61.Cz.Z,
-		}
-		v62 = out1
-		goto _124
-	_124:
-		v101 = v49
-		v104 = v62
-		v106 = v101
-		v33 = v104.Cx
-		b9 = Vec3{
-			X: float32(v106.Cx.X*v33.X) + float32(v106.Cy.X*v33.Y) + float32(v106.Cz.X*v33.Z),
-			Y: float32(v106.Cx.Y*v33.X) + float32(v106.Cy.Y*v33.Y) + float32(v106.Cz.Y*v33.Z),
-			Z: float32(v106.Cx.Z*v33.X) + float32(v106.Cy.Z*v33.Y) + float32(v106.Cz.Z*v33.Z),
-		}
-		v34 = b9
-		goto _130
-	_130:
-		out.Cx = v34
-		v107 = v101
-		v37 = v104.Cy
-		b9 = Vec3{
-			X: float32(v107.Cx.X*v37.X) + float32(v107.Cy.X*v37.Y) + float32(v107.Cz.X*v37.Z),
-			Y: float32(v107.Cx.Y*v37.X) + float32(v107.Cy.Y*v37.Y) + float32(v107.Cz.Y*v37.Z),
-			Z: float32(v107.Cx.Z*v37.X) + float32(v107.Cy.Z*v37.Y) + float32(v107.Cz.Z*v37.Z),
-		}
-		v38 = b9
-		goto _134
-	_134:
-		out.Cy = v38
-		v108 = v101
-		v39 = v104.Cz
-		b9 = Vec3{
-			X: float32(v108.Cx.X*v39.X) + float32(v108.Cy.X*v39.Y) + float32(v108.Cz.X*v39.Z),
-			Y: float32(v108.Cx.Y*v39.X) + float32(v108.Cy.Y*v39.Y) + float32(v108.Cz.Y*v39.Z),
-			Z: float32(v108.Cx.Z*v39.X) + float32(v108.Cy.Z*v39.Y) + float32(v108.Cz.Z*v39.Z),
-		}
-		v52 = b9
-		goto _138
-	_138:
-		out.Cz = v52
-		v112 = out
-		goto _140
-	_140:
-		(*b3BodySim)(unsafe.Pointer(bodySim)).InvInertiaWorld = v112
-	}
+	b3UpdateInverseInertia(tls, bodySim)
 	// Move center of mass.
 	oldCenter = (*b3BodySim)(unsafe.Pointer(bodySim)).Center
 	(*b3BodySim)(unsafe.Pointer(bodySim)).LocalCenter = localCenter
-	v141 = (*b3BodySim)(unsafe.Pointer(bodySim)).Transform
-	v103 = v141.Q
+	v49 = (*b3BodySim)(unsafe.Pointer(bodySim)).Transform
+	v50 = v49.Q
 	v7 = (*b3BodySim)(unsafe.Pointer(bodySim)).LocalCenter
-	v8 = v103.V
+	v8 = v50.V
 	v9 = v7
 	c.X = float32(v8.Y*v9.Z) - float32(v8.Z*v9.Y)
 	c.Y = float32(v8.Z*v9.X) - float32(v8.X*v9.Z)
 	c.Z = float32(v8.X*v9.Y) - float32(v8.Y*v9.X)
 	v27 = c
-	goto _147
-_147:
+	goto _55
+_55:
 	t1 = v27
 	v29 = t1
-	v2 = v103.S
+	v2 = v50.S
 	v30 = v7
 	v33 = Vec3{
 		X: v29.X + float32(v2*v30.X),
 		Y: v29.Y + float32(v2*v30.Y),
 		Z: v29.Z + float32(v2*v30.Z),
 	}
-	goto _152
-_152:
+	goto _60
+_60:
 	t2 = v33
-	v34 = v103.V
+	v34 = v50.V
 	v37 = t2
 	c.X = float32(v34.Y*v37.Z) - float32(v34.Z*v37.Y)
 	c.Y = float32(v34.Z*v37.X) - float32(v34.X*v37.Z)
 	c.Z = float32(v34.X*v37.Y) - float32(v34.Y*v37.X)
 	v38 = c
-	goto _156
-_156:
+	goto _64
+_64:
 	t3 = v38
-	v52 = v7
+	v51 = v7
 	v3 = float32FromFloat32(2)
-	v53 = t3
-	v54 = Vec3{
-		X: v52.X + float32(v3*v53.X),
-		Y: v52.Y + float32(v3*v53.Y),
-		Z: v52.Z + float32(v3*v53.Z),
+	v52 = t3
+	v53 = Vec3{
+		X: v51.X + float32(v3*v52.X),
+		Y: v51.Y + float32(v3*v52.Y),
+		Z: v51.Z + float32(v3*v52.Z),
 	}
-	goto _163
-_163:
-	v39 = v54
-	goto _158
-_158:
+	goto _71
+_71:
+	v39 = v53
+	goto _66
+_66:
 	r = v39
-	v164 = Pos{
-		X: v141.P.X + r.X,
-		Y: v141.P.Y + r.Y,
-		Z: v141.P.Z + r.Z,
+	v72 = Pos{
+		X: v49.P.X + r.X,
+		Y: v49.P.Y + r.Y,
+		Z: v49.P.Z + r.Z,
 	}
-	goto _165
-_165:
-	(*b3BodySim)(unsafe.Pointer(bodySim)).Center = v164
+	goto _73
+_73:
+	(*b3BodySim)(unsafe.Pointer(bodySim)).Center = v72
 	(*b3BodySim)(unsafe.Pointer(bodySim)).Center0 = (*b3BodySim)(unsafe.Pointer(bodySim)).Center
 	// Update center of mass velocity
 	state = b3GetBodyState(tls, world, body)
 	if state != uintptrFromInt32(0) {
-		v164 = (*b3BodySim)(unsafe.Pointer(bodySim)).Center
-		v166 = oldCenter
+		v72 = (*b3BodySim)(unsafe.Pointer(bodySim)).Center
+		v74 = oldCenter
 		v7 = Vec3{
-			X: v164.X - v166.X,
-			Y: v164.Y - v166.Y,
-			Z: v164.Z - v166.Z,
+			X: v72.X - v74.X,
+			Y: v72.Y - v74.Y,
+			Z: v72.Z - v74.Z,
 		}
-		goto _169
-	_169:
+		goto _77
+	_77:
 		v8 = (*b3BodyState)(unsafe.Pointer(state)).AngularVelocity
 		v9 = v7
 		c.X = float32(v8.Y*v9.Z) - float32(v8.Z*v9.Y)
 		c.Y = float32(v8.Z*v9.X) - float32(v8.X*v9.Z)
 		c.Z = float32(v8.X*v9.Y) - float32(v8.Y*v9.X)
 		v27 = c
-		goto _173
-	_173:
+		goto _81
+	_81:
 		deltaLinear = v27
 		v29 = (*b3BodyState)(unsafe.Pointer(state)).LinearVelocity
 		v30 = deltaLinear
@@ -2185,15 +2064,15 @@ _165:
 			Y: v29.Y + v30.Y,
 			Z: v29.Z + v30.Z,
 		}
-		goto _177
-	_177:
+		goto _85
+	_85:
 		(*b3BodyState)(unsafe.Pointer(state)).LinearVelocity = v33
 	}
 	// Compute body extents relative to center of mass
 	shapeId1 = (*b3Body)(unsafe.Pointer(body)).HeadShapeId
 	for shapeId1 != -int32(1) {
 		if v1 = !!(0 <= shapeId1 && shapeId1 < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+1997, __ccgo_ts+494, int32FromInt32(1057))
+			b3InternalAssert(tls, __ccgo_ts+1980, __ccgo_ts+494, int32FromInt32(1064))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		s4 = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(shapeId1)*208
@@ -2206,8 +2085,8 @@ _165:
 			v6 = v3
 		}
 		v4 = v6
-		goto _182
-	_182:
+		goto _90
+	_90:
 		(*b3BodySim)(unsafe.Pointer(bodySim)).MinExtent = v4
 		v7 = (*b3BodySim)(unsafe.Pointer(bodySim)).MaxExtent
 		v8 = extent1.MaxExtent
@@ -2219,8 +2098,8 @@ _165:
 			v6 = v3
 		}
 		v4 = v6
-		goto _191
-	_191:
+		goto _99
+	_99:
 		v11 = v7.Y
 		v12 = v8.Y
 		if v11 > v12 {
@@ -2229,8 +2108,8 @@ _165:
 			v15 = v12
 		}
 		v13 = v15
-		goto _196
-	_196:
+		goto _104
+	_104:
 		v16 = v7.Z
 		v17 = v8.Z
 		if v16 > v17 {
@@ -2239,15 +2118,15 @@ _165:
 			v20 = v17
 		}
 		v18 = v20
-		goto _201
-	_201:
+		goto _109
+	_109:
 		v9 = Vec3{
 			X: v4,
 			Y: v13,
 			Z: v18,
 		}
-		goto _187
-	_187:
+		goto _95
+	_95:
 		(*b3BodySim)(unsafe.Pointer(bodySim)).MaxExtent = v9
 		shapeId1 = (*b3Shape)(unsafe.Pointer(s4)).NextShapeId
 	}
@@ -2257,18 +2136,12 @@ _165:
 		contactId = edgeKey >> int32(1)
 		edgeIndex = edgeKey & int32(1)
 		if v1 = !!(0 <= contactId && contactId < (*b3World)(unsafe.Pointer(world)).Contacts.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+950, __ccgo_ts+494, int32FromInt32(1073))
+			b3InternalAssert(tls, __ccgo_ts+959, __ccgo_ts+494, int32FromInt32(1080))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		contact = (*b3World)(unsafe.Pointer(world)).Contacts.Data + uintptr(contactId)*216
 		*(*uint32_t)(unsafe.Add(nil, contact+68)) &= uint32FromInt32(^int32(b3_relativeTransformValid))
 		edgeKey = (*(*b3ContactEdge)(unsafe.Add(nil, contact+12+uintptr(edgeIndex)*12))).NextKey
-	}
-	// Apply fixed rotation
-	if (*b3BodySim)(unsafe.Pointer(bodySim)).Flags&uint32(b3_fixedRotation) == uint32(b3_fixedRotation) {
-		(*b3BodySim)(unsafe.Pointer(bodySim)).Inertia = b3Mat3_zero
-		(*b3BodySim)(unsafe.Pointer(bodySim)).InvInertiaLocal = b3Mat3_zero
-		(*b3BodySim)(unsafe.Pointer(bodySim)).InvInertiaWorld = b3Mat3_zero
 	}
 	b3UpdateIsotropicInertia(tls, world, body, bodySim)
 }
@@ -2551,8 +2424,8 @@ _17:
 }
 
 func b3Body_SetTransform(tls *_Stack, bodyId BodyId, position Pos, rotation Quat) {
-	bp := tls.Alloc(48)
-	defer tls.Free(48)
+	bp := tls.Alloc(64)
+	defer tls.Free(64)
 	var aabb, fatAABB, out2, v69, v70, v73, v83 AABB
 	var b4, c, r, radius, t1, t2, t3, v10, v12, v14, v15, v17, v18, v19, v21, v23, v25, v26, v7, v8, v9 Vec3
 	var body, bodySim, broadPhase, shape, shapeFatAABB, world uintptr
@@ -2566,21 +2439,29 @@ func b3Body_SetTransform(tls *_Stack, bodyId BodyId, position Pos, rotation Quat
 	var v71 uint8
 	var _ /* recArgs at bp+0 */ b3RecArgs_BodySetTransform
 	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = aabb, b4, body, bodySim, broadPhase, c, fatAABB, out, out1, out2, r, radius, rotationMatrix, shape, shapeFatAABB, shapeId, speculativeDistance, t1, t2, t3, transform, world, xw, xx, xy, xz, yw, yy, yz, zw, zz, v1, v10, v12, v13, v14, v15, v17, v18, v19, v21, v23, v24, v25, v26, v28, v31, v33, v34, v35, v39, v43, v47, v49, v5, v50, v52, v53, v54, v58, v6, v62, v66, v69, v7, v70, v71, v73, v8, v83, v9
-	if v1 = !!(b3IsValidPosition(tls, position) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+2667, __ccgo_ts+494, int32FromInt32(1147))
+	if int32FromUint8(b3IsValidPosition(tls, position)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+48, __ccgo_ts+2650, uintptr(unsafe.Pointer(&__func__12))))
+		if v1 = !!(b3IsValidPosition(tls, position) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+2650, __ccgo_ts+494, int32FromInt32(1146))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(b3IsValidQuat(tls, rotation) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+2697, __ccgo_ts+494, int32FromInt32(1148))
+	if int32FromUint8(b3IsValidQuat(tls, rotation)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+48, __ccgo_ts+2680, uintptr(unsafe.Pointer(&__func__12))))
+		if v1 = !!(b3IsValidQuat(tls, rotation) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+2680, __ccgo_ts+494, int32FromInt32(1147))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
 	if v1 = !!(b3Body_IsValid(tls, bodyId) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+469, __ccgo_ts+494, int32FromInt32(1149))
+		b3InternalAssert(tls, __ccgo_ts+469, __ccgo_ts+494, int32FromInt32(1148))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	world = b3GetWorld(tls, int32FromUint16(bodyId.World0))
 	if v1 = !!(int32FromUint8((*b3World)(unsafe.Pointer(world)).Locked) == int32FromInt32(false1)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+1916, __ccgo_ts+494, int32FromInt32(1151))
+		b3InternalAssert(tls, __ccgo_ts+1899, __ccgo_ts+494, int32FromInt32(1150))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	if (*b3World)(unsafe.Pointer(world)).Recording != uintptrFromInt32(0) {
@@ -2783,7 +2664,7 @@ _67:
 	shapeId = (*b3Body)(unsafe.Pointer(body)).HeadShapeId
 	for shapeId != -int32(1) {
 		if v1 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+1997, __ccgo_ts+494, int32FromInt32(1176))
+			b3InternalAssert(tls, __ccgo_ts+1980, __ccgo_ts+494, int32FromInt32(1176))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		shape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(shapeId)*208
@@ -2874,18 +2755,22 @@ func b3Body_GetAngularVelocity(tls *_Stack, bodyId BodyId) (r Vec3) {
 }
 
 func b3Body_SetLinearVelocity(tls *_Stack, bodyId BodyId, linearVelocity Vec3) {
-	bp := tls.Alloc(32)
-	defer tls.Free(32)
+	bp := tls.Alloc(48)
+	defer tls.Free(48)
 	var body, state, world uintptr
 	var v1 bool
 	var v2 Vec3
 	var v3 float32
 	var _ /* recArgs at bp+0 */ b3RecArgs_BodySetLinearVelocity
 	_, _, _, _, _, _ = body, state, world, v1, v2, v3
-	if v1 = !!(b3IsValidVec3(tls, linearVelocity) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+2723, __ccgo_ts+494, int32FromInt32(1223))
+	if int32FromUint8(b3IsValidVec3(tls, linearVelocity)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+32, __ccgo_ts+2706, uintptr(unsafe.Pointer(&__func__1))))
+		if v1 = !!(b3IsValidVec3(tls, linearVelocity) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+2706, __ccgo_ts+494, int32FromInt32(1223))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
 	world = b3GetWorld(tls, int32FromUint16(bodyId.World0))
 	if (*b3World)(unsafe.Pointer(world)).Recording != uintptrFromInt32(0) {
 		*(*b3RecArgs_BodySetLinearVelocity)(unsafe.Add(nil, bp)) = b3RecArgs_BodySetLinearVelocity{
@@ -2913,18 +2798,22 @@ _4:
 }
 
 func b3Body_SetAngularVelocity(tls *_Stack, bodyId BodyId, angularVelocity Vec3) {
-	bp := tls.Alloc(32)
-	defer tls.Free(32)
+	bp := tls.Alloc(48)
+	defer tls.Free(48)
 	var body, state, world uintptr
-	var w, v5 Vec3
+	var w, v2, v3 Vec3
 	var v1 bool
-	var v2 float32
+	var v4 float32
 	var _ /* recArgs at bp+0 */ b3RecArgs_BodySetAngularVelocity
-	_, _, _, _, _, _, _ = body, state, w, world, v1, v2, v5
-	if v1 = !!(b3IsValidVec3(tls, angularVelocity) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+2755, __ccgo_ts+494, int32FromInt32(1252))
+	_, _, _, _, _, _, _, _ = body, state, w, world, v1, v2, v3, v4
+	if int32FromUint8(b3IsValidVec3(tls, angularVelocity)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+32, __ccgo_ts+2738, uintptr(unsafe.Pointer(&__func__11))))
+		if v1 = !!(b3IsValidVec3(tls, angularVelocity) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+2738, __ccgo_ts+494, int32FromInt32(1252))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
 	world = b3GetWorld(tls, int32FromUint16(bodyId.World0))
 	if (*b3World)(unsafe.Pointer(world)).Recording != uintptrFromInt32(0) {
 		*(*b3RecArgs_BodySetAngularVelocity)(unsafe.Add(nil, bp)) = b3RecArgs_BodySetAngularVelocity{
@@ -2937,29 +2826,17 @@ func b3Body_SetAngularVelocity(tls *_Stack, bodyId BodyId, angularVelocity Vec3)
 	if (*b3Body)(unsafe.Pointer(body)).Type1 == int32(b3_staticBody) {
 		return
 	}
-	if (*b3Body)(unsafe.Pointer(body)).Flags&uint32(b3_lockAngularX) != 0 {
-		v2 = float32FromFloat32(0)
+	if (*b3Body)(unsafe.Pointer(body)).Flags&uint32(b3_fixedRotation) != 0 {
+		v2 = b3Vec3_zero
 	} else {
-		v2 = angularVelocity.X
+		v2 = angularVelocity
 	}
-	w.X = v2
-	if (*b3Body)(unsafe.Pointer(body)).Flags&uint32(b3_lockAngularY) != 0 {
-		v2 = float32FromFloat32(0)
-	} else {
-		v2 = angularVelocity.Y
-	}
-	w.Y = v2
-	if (*b3Body)(unsafe.Pointer(body)).Flags&uint32(b3_lockAngularZ) != 0 {
-		v2 = float32FromFloat32(0)
-	} else {
-		v2 = angularVelocity.Z
-	}
-	w.Z = v2
-	v5 = w
-	v2 = float32(v5.X*v5.X) + float32(v5.Y*v5.Y) + float32(v5.Z*v5.Z)
-	goto _7
-_7:
-	if v2 != float32FromFloat32(0) {
+	w = v2
+	v3 = w
+	v4 = float32(v3.X*v3.X) + float32(v3.Y*v3.Y) + float32(v3.Z*v3.Z)
+	goto _5
+_5:
+	if v4 != float32FromFloat32(0) {
 		b3WakeBodyWithLock(tls, world, body)
 	}
 	state = b3GetBodyState(tls, world, body)
@@ -2970,21 +2847,33 @@ _7:
 }
 
 func b3Body_SetTargetTransform(tls *_Stack, bodyId BodyId, target WorldTransform, timeStep float32, wake uint8) {
-	bp := tls.Alloc(48)
-	defer tls.Free(48)
-	var angularVelocity, c, linearVelocity, r, t1, t11, t2, t21, t3, t31, v11, v12, v14, v15, v16, v18, v20, v22, v23, v29, v32, v33, v4, v42, v43, v44, v5, v51, v52, v53, v55, v57, v6, v7, v9 Vec3
+	bp := tls.Alloc(80)
+	defer tls.Free(80)
+	var angularVelocity, c, linearVelocity, r, t1, t11, t2, t21, t3, t31, v10, v12, v13, v15, v16, v17, v19, v21, v23, v24, v30, v33, v34, v5, v6, v7, v8 Vec3
 	var body, sim, state, world uintptr
-	var center1, center2, v25, v27, v28 Pos
-	var dq, omega, q1, q12, q22, v3, v35, v36, v39, v40 Quat
-	var invTimeStep, maxVelocity, v10, v21, v31, v37, v56, v61, v67, v71 float32
+	var center1, center2, v26, v28, v29 Pos
+	var dq, omega, q1, q12, q22, v36, v37, v4, v40, v41 Quat
+	var invTimeStep, maxVelocity, v11, v22, v32, v38 float32
 	var v1 bool
-	var v2 WorldTransform
+	var v3 WorldTransform
 	var _ /* recArgs at bp+0 */ b3RecArgs_BodySetTargetTransform
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = angularVelocity, body, c, center1, center2, dq, invTimeStep, linearVelocity, maxVelocity, omega, q1, q12, q22, r, sim, state, t1, t11, t2, t21, t3, t31, world, v1, v10, v11, v12, v14, v15, v16, v18, v2, v20, v21, v22, v23, v25, v27, v28, v29, v3, v31, v32, v33, v35, v36, v37, v39, v4, v40, v42, v43, v44, v5, v51, v52, v53, v55, v56, v57, v6, v61, v67, v7, v71, v9
-	if v1 = !!(b3IsValidWorldTransform(tls, target) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+2788, __ccgo_ts+494, int32FromInt32(1287))
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = angularVelocity, body, c, center1, center2, dq, invTimeStep, linearVelocity, maxVelocity, omega, q1, q12, q22, r, sim, state, t1, t11, t2, t21, t3, t31, world, v1, v10, v11, v12, v13, v15, v16, v17, v19, v21, v22, v23, v24, v26, v28, v29, v3, v30, v32, v33, v34, v36, v37, v38, v4, v40, v41, v5, v6, v7, v8
+	if int32FromUint8(b3IsValidWorldTransform(tls, target)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+56, __ccgo_ts+2771, uintptr(unsafe.Pointer(&__func__14))))
+		if v1 = !!(b3IsValidWorldTransform(tls, target) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+2771, __ccgo_ts+494, int32FromInt32(1283))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
+	if int32FromUint8(b3IsValidFloat(tls, timeStep)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+56, __ccgo_ts+2805, uintptr(unsafe.Pointer(&__func__14))))
+		if v1 = !!(b3IsValidFloat(tls, timeStep) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+2805, __ccgo_ts+494, int32FromInt32(1284))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
+	}
 	world = b3GetWorld(tls, int32FromUint16(bodyId.World0))
 	if (*b3World)(unsafe.Pointer(world)).Recording != uintptrFromInt32(0) {
 		*(*b3RecArgs_BodySetTargetTransform)(unsafe.Add(nil, bp)) = b3RecArgs_BodySetTargetTransform{
@@ -3008,80 +2897,80 @@ func b3Body_SetTargetTransform(tls *_Stack, bodyId BodyId, target WorldTransform
 	sim = b3GetBodySim(tls, world, body)
 	// Compute linear velocity. The center difference is taken in world precision then demoted.
 	center1 = (*b3BodySim)(unsafe.Pointer(sim)).Center
-	v2 = target
-	v3 = v2.Q
-	v4 = (*b3BodySim)(unsafe.Pointer(sim)).LocalCenter
-	v5 = v3.V
-	v6 = v4
-	c.X = float32(v5.Y*v6.Z) - float32(v5.Z*v6.Y)
-	c.Y = float32(v5.Z*v6.X) - float32(v5.X*v6.Z)
-	c.Z = float32(v5.X*v6.Y) - float32(v5.Y*v6.X)
-	v7 = c
-	goto _8
-_8:
-	t1 = v7
-	v9 = t1
-	v10 = v3.S
-	v11 = v4
-	v12 = Vec3{
-		X: v9.X + float32(v10*v11.X),
-		Y: v9.Y + float32(v10*v11.Y),
-		Z: v9.Z + float32(v10*v11.Z),
+	v3 = target
+	v4 = v3.Q
+	v5 = (*b3BodySim)(unsafe.Pointer(sim)).LocalCenter
+	v6 = v4.V
+	v7 = v5
+	c.X = float32(v6.Y*v7.Z) - float32(v6.Z*v7.Y)
+	c.Y = float32(v6.Z*v7.X) - float32(v6.X*v7.Z)
+	c.Z = float32(v6.X*v7.Y) - float32(v6.Y*v7.X)
+	v8 = c
+	goto _9
+_9:
+	t1 = v8
+	v10 = t1
+	v11 = v4.S
+	v12 = v5
+	v13 = Vec3{
+		X: v10.X + float32(v11*v12.X),
+		Y: v10.Y + float32(v11*v12.Y),
+		Z: v10.Z + float32(v11*v12.Z),
 	}
-	goto _13
-_13:
-	t2 = v12
-	v14 = v3.V
-	v15 = t2
-	c.X = float32(v14.Y*v15.Z) - float32(v14.Z*v15.Y)
-	c.Y = float32(v14.Z*v15.X) - float32(v14.X*v15.Z)
-	c.Z = float32(v14.X*v15.Y) - float32(v14.Y*v15.X)
-	v16 = c
-	goto _17
-_17:
-	t3 = v16
-	v20 = v4
-	v21 = float32FromFloat32(2)
-	v22 = t3
-	v23 = Vec3{
-		X: v20.X + float32(v21*v22.X),
-		Y: v20.Y + float32(v21*v22.Y),
-		Z: v20.Z + float32(v21*v22.Z),
+	goto _14
+_14:
+	t2 = v13
+	v15 = v4.V
+	v16 = t2
+	c.X = float32(v15.Y*v16.Z) - float32(v15.Z*v16.Y)
+	c.Y = float32(v15.Z*v16.X) - float32(v15.X*v16.Z)
+	c.Z = float32(v15.X*v16.Y) - float32(v15.Y*v16.X)
+	v17 = c
+	goto _18
+_18:
+	t3 = v17
+	v21 = v5
+	v22 = float32FromFloat32(2)
+	v23 = t3
+	v24 = Vec3{
+		X: v21.X + float32(v22*v23.X),
+		Y: v21.Y + float32(v22*v23.Y),
+		Z: v21.Z + float32(v22*v23.Z),
 	}
-	goto _24
-_24:
-	v18 = v23
-	goto _19
-_19:
-	r = v18
-	v25 = Pos{
-		X: v2.P.X + r.X,
-		Y: v2.P.Y + r.Y,
-		Z: v2.P.Z + r.Z,
+	goto _25
+_25:
+	v19 = v24
+	goto _20
+_20:
+	r = v19
+	v26 = Pos{
+		X: v3.P.X + r.X,
+		Y: v3.P.Y + r.Y,
+		Z: v3.P.Z + r.Z,
 	}
-	goto _26
-_26:
-	center2 = v25
+	goto _27
+_27:
+	center2 = v26
 	invTimeStep = float32FromFloat32(1) / timeStep
-	v27 = center2
-	v28 = center1
-	v29 = Vec3{
-		X: v27.X - v28.X,
-		Y: v27.Y - v28.Y,
-		Z: v27.Z - v28.Z,
+	v28 = center2
+	v29 = center1
+	v30 = Vec3{
+		X: v28.X - v29.X,
+		Y: v28.Y - v29.Y,
+		Z: v28.Z - v29.Z,
 	}
-	goto _30
-_30:
-	v31 = invTimeStep
-	v32 = v29
-	v33 = Vec3{
-		X: float32(v31 * v32.X),
-		Y: float32(v31 * v32.Y),
-		Z: float32(v31 * v32.Z),
+	goto _31
+_31:
+	v32 = invTimeStep
+	v33 = v30
+	v34 = Vec3{
+		X: float32(v32 * v33.X),
+		Y: float32(v32 * v33.Y),
+		Z: float32(v32 * v33.Z),
 	}
-	goto _34
-_34:
-	linearVelocity = v33
+	goto _35
+_35:
+	linearVelocity = v34
 	// Compute angular velocity:
 	// q' = 0.5 * w * q
 	// <~> ( q2 - q1 ) / dt =  0.5 * w * q1
@@ -3089,135 +2978,138 @@ _34:
 	q12 = (*b3BodySim)(unsafe.Pointer(sim)).Transform.Q
 	q22 = target.Q
 	// Use the shortest arc quaternion
-	v35 = q12
-	v36 = q22
-	v37 = float32(v35.V.X*v36.V.X) + float32(v35.V.Y*v36.V.Y) + float32(v35.V.Z*v36.V.Z) + float32(v35.S*v36.S)
-	goto _38
-_38:
-	if v37 < float32FromFloat32(0) {
-		v39 = q22
-		v40 = Quat{
+	v36 = q12
+	v37 = q22
+	v38 = float32(v36.V.X*v37.V.X) + float32(v36.V.Y*v37.V.Y) + float32(v36.V.Z*v37.V.Z) + float32(v36.S*v37.S)
+	goto _39
+_39:
+	if v38 < float32FromFloat32(0) {
+		v40 = q22
+		v41 = Quat{
 			V: Vec3{
-				X: -v39.V.X,
-				Y: -v39.V.Y,
-				Z: -v39.V.Z,
+				X: -v40.V.X,
+				Y: -v40.V.Y,
+				Z: -v40.V.Z,
 			},
-			S: -v39.S,
+			S: -v40.S,
 		}
-		goto _41
-	_41:
-		q22 = v40
+		goto _42
+	_42:
+		q22 = v41
 	}
-	v4 = q22.V
-	v5 = q12.V
-	v6 = Vec3{
-		X: v4.X - v5.X,
-		Y: v4.Y - v5.Y,
-		Z: v4.Z - v5.Z,
+	v5 = q22.V
+	v6 = q12.V
+	v7 = Vec3{
+		X: v5.X - v6.X,
+		Y: v5.Y - v6.Y,
+		Z: v5.Z - v6.Z,
 	}
-	goto _45
-_45:
+	goto _46
+_46:
 	dq = Quat{
-		V: v6,
+		V: v7,
 		S: q22.S - q12.S,
 	}
-	v3 = q12
-	v35 = Quat{
+	v4 = q12
+	v36 = Quat{
 		V: Vec3{
-			X: -v3.V.X,
-			Y: -v3.V.Y,
-			Z: -v3.V.Z,
+			X: -v4.V.X,
+			Y: -v4.V.Y,
+			Z: -v4.V.Z,
 		},
-		S: v3.S,
+		S: v4.S,
 	}
-	goto _48
-_48:
-	v36 = dq
-	v39 = v35
-	v7 = v36.V
-	v9 = v39.V
-	c.X = float32(v7.Y*v9.Z) - float32(v7.Z*v9.Y)
-	c.Y = float32(v7.Z*v9.X) - float32(v7.X*v9.Z)
-	c.Z = float32(v7.X*v9.Y) - float32(v7.Y*v9.X)
-	v11 = c
-	goto _54
-_54:
-	t11 = v11
-	v12 = t11
-	v10 = v36.S
-	v14 = v39.V
-	v15 = Vec3{
-		X: v12.X + float32(v10*v14.X),
-		Y: v12.Y + float32(v10*v14.Y),
-		Z: v12.Z + float32(v10*v14.Z),
+	goto _49
+_49:
+	v37 = dq
+	v40 = v36
+	v8 = v37.V
+	v10 = v40.V
+	c.X = float32(v8.Y*v10.Z) - float32(v8.Z*v10.Y)
+	c.Y = float32(v8.Z*v10.X) - float32(v8.X*v10.Z)
+	c.Z = float32(v8.X*v10.Y) - float32(v8.Y*v10.X)
+	v12 = c
+	goto _55
+_55:
+	t11 = v12
+	v13 = t11
+	v11 = v37.S
+	v15 = v40.V
+	v16 = Vec3{
+		X: v13.X + float32(v11*v15.X),
+		Y: v13.Y + float32(v11*v15.Y),
+		Z: v13.Z + float32(v11*v15.Z),
 	}
-	goto _59
-_59:
-	t21 = v15
-	v16 = t21
-	v21 = v39.S
-	v18 = v36.V
-	v20 = Vec3{
-		X: v16.X + float32(v21*v18.X),
-		Y: v16.Y + float32(v21*v18.Y),
-		Z: v16.Z + float32(v21*v18.Z),
+	goto _60
+_60:
+	t21 = v16
+	v17 = t21
+	v22 = v40.S
+	v19 = v37.V
+	v21 = Vec3{
+		X: v17.X + float32(v22*v19.X),
+		Y: v17.Y + float32(v22*v19.Y),
+		Z: v17.Z + float32(v22*v19.Z),
 	}
-	goto _64
-_64:
-	t31 = v20
-	v22 = v36.V
-	v23 = v39.V
-	v31 = float32(v22.X*v23.X) + float32(v22.Y*v23.Y) + float32(v22.Z*v23.Z)
-	goto _68
-_68:
+	goto _65
+_65:
+	t31 = v21
+	v23 = v37.V
+	v24 = v40.V
+	v32 = float32(v23.X*v24.X) + float32(v23.Y*v24.Y) + float32(v23.Z*v24.Z)
+	goto _69
+_69:
 	q1 = Quat{
 		V: t31,
-		S: float32(v36.S*v39.S) - v31,
+		S: float32(v37.S*v40.S) - v32,
 	}
-	v40 = q1
-	goto _70
-_70:
-	omega = v40
-	v37 = float32(float32FromFloat32(2) * invTimeStep)
-	v29 = omega.V
-	v32 = Vec3{
-		X: float32(v37 * v29.X),
-		Y: float32(v37 * v29.Y),
-		Z: float32(v37 * v29.Z),
+	v41 = q1
+	goto _71
+_71:
+	omega = v41
+	v38 = float32(float32FromFloat32(2) * invTimeStep)
+	v30 = omega.V
+	v33 = Vec3{
+		X: float32(v38 * v30.X),
+		Y: float32(v38 * v30.Y),
+		Z: float32(v38 * v30.Z),
 	}
-	goto _74
-_74:
-	angularVelocity = v32
+	goto _75
+_75:
+	angularVelocity = v33
+	if (*b3Body)(unsafe.Pointer(body)).Flags&uint32(b3_fixedRotation) != 0 {
+		angularVelocity = b3Vec3_zero
+	}
 	// Early out if the body is asleep already and the desired movement is small
 	if (*b3Body)(unsafe.Pointer(body)).SetIndex != int32(b3_awakeSet) {
-		v33 = linearVelocity
-		v42 = v33
-		v43 = v33
-		v61 = float32(v42.X*v43.X) + float32(v42.Y*v43.Y) + float32(v42.Z*v43.Z)
-		goto _81
-	_81:
-		v56 = sqrtf(tls, v61)
-		goto _77
-	_77:
-		v44 = angularVelocity
-		v51 = (*b3BodySim)(unsafe.Pointer(sim)).MaxExtent
-		v52 = Vec3{
-			X: float32(v44.X * v51.X),
-			Y: float32(v44.Y * v51.Y),
-			Z: float32(v44.Z * v51.Z),
+		v5 = linearVelocity
+		v6 = v5
+		v7 = v5
+		v22 = float32(v6.X*v7.X) + float32(v6.Y*v7.Y) + float32(v6.Z*v7.Z)
+		goto _82
+	_82:
+		v11 = sqrtf(tls, v22)
+		goto _78
+	_78:
+		v8 = angularVelocity
+		v10 = (*b3BodySim)(unsafe.Pointer(sim)).MaxExtent
+		v12 = Vec3{
+			X: float32(v8.X * v10.X),
+			Y: float32(v8.Y * v10.Y),
+			Z: float32(v8.Z * v10.Z),
 		}
-		goto _85
-	_85:
-		v53 = v52
-		v55 = v53
-		v57 = v53
-		v71 = float32(v55.X*v57.X) + float32(v55.Y*v57.Y) + float32(v55.Z*v57.Z)
-		goto _92
-	_92:
-		v67 = sqrtf(tls, v71)
-		goto _88
-	_88:
-		maxVelocity = v56 + v67
+		goto _86
+	_86:
+		v13 = v12
+		v15 = v13
+		v16 = v13
+		v38 = float32(v15.X*v16.X) + float32(v15.Y*v16.Y) + float32(v15.Z*v16.Z)
+		goto _93
+	_93:
+		v32 = sqrtf(tls, v38)
+		goto _89
+	_89:
+		maxVelocity = v11 + v32
 		// Return if velocity would be sleepy
 		if maxVelocity < (*b3Body)(unsafe.Pointer(body)).SleepThreshold {
 			return
@@ -3226,7 +3118,7 @@ _74:
 		b3WakeBodyWithLock(tls, world, body)
 	}
 	if v1 = !!((*b3Body)(unsafe.Pointer(body)).SetIndex == int32(b3_awakeSet)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+2822, __ccgo_ts+494, int32FromInt32(1350))
+		b3InternalAssert(tls, __ccgo_ts+2832, __ccgo_ts+494, int32FromInt32(1352))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	state = b3GetBodyState(tls, world, body)
@@ -3235,169 +3127,209 @@ _74:
 }
 
 func b3Body_GetLocalPointVelocity(tls *_Stack, bodyId BodyId, localPoint Vec3) (r1 Vec3) {
-	var body, bodySim, set, state, world uintptr
-	var c, r, t1, t2, t3, v1, v10, v111, v13, v15, v16, v18, v19, v20, v22, v24, v26, v27, v29, v3, v30, v31, v33, v34, v35, v4, v5, v8, v9 Vec3
-	var v11, v2 bool
-	var v14, v25 float32
-	var v7 Quat
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = body, bodySim, c, r, set, state, t1, t2, t3, v1, world, v11, v10, v111, v13, v14, v15, v16, v18, v19, v2, v20, v22, v24, v25, v26, v27, v29, v3, v30, v31, v33, v34, v35, v4, v5, v7, v8, v9
-	world = b3GetWorld(tls, int32FromUint16(bodyId.World0))
-	body = b3GetBodyFullId(tls, world, bodyId)
-	state = b3GetBodyState(tls, world, body)
+	var body, bodySim, set, state, world1, v11, v4 uintptr
+	var c, r, t1, t2, t3, v1, v10, v13, v14, v15, v16, v18, v20, v21, v23, v24, v25, v27, v29, v31, v32, v34, v35, v36, v38, v39, v40, v8, v9 Vec3
+	var v12 Quat
+	var v19, v30 float32
+	var v2 int32
+	var v3, v6, v7 bool
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = body, bodySim, c, r, set, state, t1, t2, t3, v1, world1, v11, v10, v12, v13, v14, v15, v16, v18, v19, v2, v20, v21, v23, v24, v25, v27, v29, v3, v30, v31, v32, v34, v35, v36, v38, v39, v4, v40, v6, v7, v8, v9
+	world1 = b3GetWorld(tls, int32FromUint16(bodyId.World0))
+	body = b3GetBodyFullId(tls, world1, bodyId)
+	state = b3GetBodyState(tls, world1, body)
 	if state == uintptrFromInt32(0) {
 		return b3Vec3_zero
 	}
-	if v11 = !!(0 <= (*b3Body)(unsafe.Pointer(body)).SetIndex && (*b3Body)(unsafe.Pointer(body)).SetIndex < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v11 {
-		b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+494, int32FromInt32(1367))
+	v11 = world1
+	v2 = (*b3Body)(unsafe.Pointer(body)).SetIndex
+	if v2 < int32(b3_firstSleepingSet) {
+		if v3 = !!(int32FromInt32(0) <= v2); !v3 {
+			b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+		}
+		_ = v3 || bool(int32FromInt32(0) != 0)
+		v4 = v11 + 4440 + uintptr(v2)*88
+		goto _5
 	}
-	_ = v11 || bool(int32FromInt32(0) != 0)
-	set = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr((*b3Body)(unsafe.Pointer(body)).SetIndex)*88
-	if v2 = !!(0 <= (*b3Body)(unsafe.Pointer(body)).LocalIndex && (*b3Body)(unsafe.Pointer(body)).LocalIndex < (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Count); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+670, __ccgo_ts+494, int32FromInt32(1368))
+	if v6 = !!(0 <= v2-int32(b3_firstSleepingSet) && v2-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v11)).SleepingSets.Count); !v6 {
+		b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
 	}
-	_ = v2 || bool(int32FromInt32(0) != 0)
+	_ = v6 || bool(int32FromInt32(0) != 0)
+	v4 = (*b3World)(unsafe.Pointer(v11)).SleepingSets.Data + uintptr(v2-int32(b3_firstSleepingSet))*88
+	goto _5
+_5:
+	set = v4
+	if v7 = !!(0 <= (*b3Body)(unsafe.Pointer(body)).LocalIndex && (*b3Body)(unsafe.Pointer(body)).LocalIndex < (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Count); !v7 {
+		b3InternalAssert(tls, __ccgo_ts+749, __ccgo_ts+494, int32FromInt32(1370))
+	}
+	_ = v7 || bool(int32FromInt32(0) != 0)
 	bodySim = (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Data + uintptr((*b3Body)(unsafe.Pointer(body)).LocalIndex)*252
-	v3 = localPoint
-	v4 = (*b3BodySim)(unsafe.Pointer(bodySim)).LocalCenter
-	v5 = Vec3{
-		X: v3.X - v4.X,
-		Y: v3.Y - v4.Y,
-		Z: v3.Z - v4.Z,
+	v8 = localPoint
+	v9 = (*b3BodySim)(unsafe.Pointer(bodySim)).LocalCenter
+	v10 = Vec3{
+		X: v8.X - v9.X,
+		Y: v8.Y - v9.Y,
+		Z: v8.Z - v9.Z,
 	}
-	goto _6
-_6:
-	v7 = (*b3BodySim)(unsafe.Pointer(bodySim)).Transform.Q
-	v8 = v5
-	v9 = v7.V
-	v10 = v8
-	c.X = float32(v9.Y*v10.Z) - float32(v9.Z*v10.Y)
-	c.Y = float32(v9.Z*v10.X) - float32(v9.X*v10.Z)
-	c.Z = float32(v9.X*v10.Y) - float32(v9.Y*v10.X)
-	v111 = c
-	goto _12
-_12:
-	t1 = v111
-	v13 = t1
-	v14 = v7.S
-	v15 = v8
-	v16 = Vec3{
-		X: v13.X + float32(v14*v15.X),
-		Y: v13.Y + float32(v14*v15.Y),
-		Z: v13.Z + float32(v14*v15.Z),
-	}
+	goto _11
+_11:
+	v12 = (*b3BodySim)(unsafe.Pointer(bodySim)).Transform.Q
+	v13 = v10
+	v14 = v12.V
+	v15 = v13
+	c.X = float32(v14.Y*v15.Z) - float32(v14.Z*v15.Y)
+	c.Y = float32(v14.Z*v15.X) - float32(v14.X*v15.Z)
+	c.Z = float32(v14.X*v15.Y) - float32(v14.Y*v15.X)
+	v16 = c
 	goto _17
 _17:
-	t2 = v16
-	v18 = v7.V
-	v19 = t2
-	c.X = float32(v18.Y*v19.Z) - float32(v18.Z*v19.Y)
-	c.Y = float32(v18.Z*v19.X) - float32(v18.X*v19.Z)
-	c.Z = float32(v18.X*v19.Y) - float32(v18.Y*v19.X)
-	v20 = c
-	goto _21
-_21:
-	t3 = v20
-	v24 = v8
-	v25 = float32FromFloat32(2)
-	v26 = t3
-	v27 = Vec3{
-		X: v24.X + float32(v25*v26.X),
-		Y: v24.Y + float32(v25*v26.Y),
-		Z: v24.Z + float32(v25*v26.Z),
+	t1 = v16
+	v18 = t1
+	v19 = v12.S
+	v20 = v13
+	v21 = Vec3{
+		X: v18.X + float32(v19*v20.X),
+		Y: v18.Y + float32(v19*v20.Y),
+		Z: v18.Z + float32(v19*v20.Z),
 	}
+	goto _22
+_22:
+	t2 = v21
+	v23 = v12.V
+	v24 = t2
+	c.X = float32(v23.Y*v24.Z) - float32(v23.Z*v24.Y)
+	c.Y = float32(v23.Z*v24.X) - float32(v23.X*v24.Z)
+	c.Z = float32(v23.X*v24.Y) - float32(v23.Y*v24.X)
+	v25 = c
+	goto _26
+_26:
+	t3 = v25
+	v29 = v13
+	v30 = float32FromFloat32(2)
+	v31 = t3
+	v32 = Vec3{
+		X: v29.X + float32(v30*v31.X),
+		Y: v29.Y + float32(v30*v31.Y),
+		Z: v29.Z + float32(v30*v31.Z),
+	}
+	goto _33
+_33:
+	v27 = v32
 	goto _28
 _28:
-	v22 = v27
-	goto _23
-_23:
-	r = v22
-	v29 = (*b3BodyState)(unsafe.Pointer(state)).AngularVelocity
-	v30 = r
-	c.X = float32(v29.Y*v30.Z) - float32(v29.Z*v30.Y)
-	c.Y = float32(v29.Z*v30.X) - float32(v29.X*v30.Z)
-	c.Z = float32(v29.X*v30.Y) - float32(v29.Y*v30.X)
-	v31 = c
-	goto _32
-_32:
-	v33 = (*b3BodyState)(unsafe.Pointer(state)).LinearVelocity
-	v34 = v31
-	v35 = Vec3{
-		X: v33.X + v34.X,
-		Y: v33.Y + v34.Y,
-		Z: v33.Z + v34.Z,
+	r = v27
+	v34 = (*b3BodyState)(unsafe.Pointer(state)).AngularVelocity
+	v35 = r
+	c.X = float32(v34.Y*v35.Z) - float32(v34.Z*v35.Y)
+	c.Y = float32(v34.Z*v35.X) - float32(v34.X*v35.Z)
+	c.Z = float32(v34.X*v35.Y) - float32(v34.Y*v35.X)
+	v36 = c
+	goto _37
+_37:
+	v38 = (*b3BodyState)(unsafe.Pointer(state)).LinearVelocity
+	v39 = v36
+	v40 = Vec3{
+		X: v38.X + v39.X,
+		Y: v38.Y + v39.Y,
+		Z: v38.Z + v39.Z,
 	}
-	goto _36
-_36:
-	v1 = v35
+	goto _41
+_41:
+	v1 = v40
 	return v1
 }
 
 func b3Body_GetWorldPointVelocity(tls *_Stack, bodyId BodyId, worldPoint Pos) (r1 Vec3) {
-	var body, bodySim, set, state, world uintptr
-	var c, r, v, v11, v12, v13, v5, v7, v8, v9 Vec3
-	var v1, v2 bool
-	var v3, v4 Pos
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = body, bodySim, c, r, set, state, v, world, v1, v11, v12, v13, v2, v3, v4, v5, v7, v8, v9
-	world = b3GetWorld(tls, int32FromUint16(bodyId.World0))
-	body = b3GetBodyFullId(tls, world, bodyId)
-	state = b3GetBodyState(tls, world, body)
+	var body, bodySim, set, state, world1, v1, v4 uintptr
+	var c, r, v, v10, v12, v13, v14, v16, v17, v18 Vec3
+	var v2 int32
+	var v3, v6, v7 bool
+	var v8, v9 Pos
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = body, bodySim, c, r, set, state, v, world1, v1, v10, v12, v13, v14, v16, v17, v18, v2, v3, v4, v6, v7, v8, v9
+	world1 = b3GetWorld(tls, int32FromUint16(bodyId.World0))
+	body = b3GetBodyFullId(tls, world1, bodyId)
+	state = b3GetBodyState(tls, world1, body)
 	if state == uintptrFromInt32(0) {
 		return b3Vec3_zero
 	}
-	if v1 = !!(0 <= (*b3Body)(unsafe.Pointer(body)).SetIndex && (*b3Body)(unsafe.Pointer(body)).SetIndex < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+494, int32FromInt32(1385))
+	v1 = world1
+	v2 = (*b3Body)(unsafe.Pointer(body)).SetIndex
+	if v2 < int32(b3_firstSleepingSet) {
+		if v3 = !!(int32FromInt32(0) <= v2); !v3 {
+			b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+		}
+		_ = v3 || bool(int32FromInt32(0) != 0)
+		v4 = v1 + 4440 + uintptr(v2)*88
+		goto _5
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	set = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr((*b3Body)(unsafe.Pointer(body)).SetIndex)*88
-	if v2 = !!(0 <= (*b3Body)(unsafe.Pointer(body)).LocalIndex && (*b3Body)(unsafe.Pointer(body)).LocalIndex < (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Count); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+670, __ccgo_ts+494, int32FromInt32(1386))
+	if v6 = !!(0 <= v2-int32(b3_firstSleepingSet) && v2-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v1)).SleepingSets.Count); !v6 {
+		b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
 	}
-	_ = v2 || bool(int32FromInt32(0) != 0)
+	_ = v6 || bool(int32FromInt32(0) != 0)
+	v4 = (*b3World)(unsafe.Pointer(v1)).SleepingSets.Data + uintptr(v2-int32(b3_firstSleepingSet))*88
+	goto _5
+_5:
+	set = v4
+	if v7 = !!(0 <= (*b3Body)(unsafe.Pointer(body)).LocalIndex && (*b3Body)(unsafe.Pointer(body)).LocalIndex < (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Count); !v7 {
+		b3InternalAssert(tls, __ccgo_ts+749, __ccgo_ts+494, int32FromInt32(1388))
+	}
+	_ = v7 || bool(int32FromInt32(0) != 0)
 	bodySim = (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Data + uintptr((*b3Body)(unsafe.Pointer(body)).LocalIndex)*252
-	v3 = worldPoint
-	v4 = (*b3BodySim)(unsafe.Pointer(bodySim)).Center
-	v5 = Vec3{
-		X: v3.X - v4.X,
-		Y: v3.Y - v4.Y,
-		Z: v3.Z - v4.Z,
+	v8 = worldPoint
+	v9 = (*b3BodySim)(unsafe.Pointer(bodySim)).Center
+	v10 = Vec3{
+		X: v8.X - v9.X,
+		Y: v8.Y - v9.Y,
+		Z: v8.Z - v9.Z,
 	}
-	goto _6
-_6:
-	r = v5
-	v7 = (*b3BodyState)(unsafe.Pointer(state)).AngularVelocity
-	v8 = r
-	c.X = float32(v7.Y*v8.Z) - float32(v7.Z*v8.Y)
-	c.Y = float32(v7.Z*v8.X) - float32(v7.X*v8.Z)
-	c.Z = float32(v7.X*v8.Y) - float32(v7.Y*v8.X)
-	v9 = c
-	goto _10
-_10:
-	v11 = (*b3BodyState)(unsafe.Pointer(state)).LinearVelocity
-	v12 = v9
-	v13 = Vec3{
-		X: v11.X + v12.X,
-		Y: v11.Y + v12.Y,
-		Z: v11.Z + v12.Z,
+	goto _11
+_11:
+	r = v10
+	v12 = (*b3BodyState)(unsafe.Pointer(state)).AngularVelocity
+	v13 = r
+	c.X = float32(v12.Y*v13.Z) - float32(v12.Z*v13.Y)
+	c.Y = float32(v12.Z*v13.X) - float32(v12.X*v13.Z)
+	c.Z = float32(v12.X*v13.Y) - float32(v12.Y*v13.X)
+	v14 = c
+	goto _15
+_15:
+	v16 = (*b3BodyState)(unsafe.Pointer(state)).LinearVelocity
+	v17 = v14
+	v18 = Vec3{
+		X: v16.X + v17.X,
+		Y: v16.Y + v17.Y,
+		Z: v16.Z + v17.Z,
 	}
-	goto _14
-_14:
-	v = v13
+	goto _19
+_19:
+	v = v18
 	return v
 }
 
 func b3Body_ApplyForce(tls *_Stack, bodyId BodyId, force Vec3, point Pos, wake uint8) {
-	bp := tls.Alloc(48)
-	defer tls.Free(48)
+	bp := tls.Alloc(64)
+	defer tls.Free(64)
 	var body, bodySim, world uintptr
-	var c, v10, v11, v12, v2, v3, v4, v8 Vec3
+	var c, v11, v12, v13, v3, v4, v5, v9 Vec3
 	var v1 bool
-	var v6, v7 Pos
+	var v7, v8 Pos
 	var _ /* recArgs at bp+0 */ b3RecArgs_BodyApplyForce
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _ = body, bodySim, c, world, v1, v10, v11, v12, v2, v3, v4, v6, v7, v8
-	if v1 = !!(b3IsValidVec3(tls, force) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+2852, __ccgo_ts+494, int32FromInt32(1395))
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _ = body, bodySim, c, world, v1, v11, v12, v13, v3, v4, v5, v7, v8, v9
+	if int32FromUint8(b3IsValidVec3(tls, force)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+48, __ccgo_ts+2862, uintptr(unsafe.Pointer(&__func__31))))
+		if v1 = !!(b3IsValidVec3(tls, force) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+2862, __ccgo_ts+494, int32FromInt32(1397))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
+	if int32FromUint8(b3IsValidPosition(tls, point)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+48, __ccgo_ts+2885, uintptr(unsafe.Pointer(&__func__31))))
+		if v1 = !!(b3IsValidPosition(tls, point) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+2885, __ccgo_ts+494, int32FromInt32(1398))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
+	}
 	world = b3GetWorld(tls, int32FromUint16(bodyId.World0))
 	if (*b3World)(unsafe.Pointer(world)).Recording != uintptrFromInt32(0) {
 		*(*b3RecArgs_BodyApplyForce)(unsafe.Add(nil, bp)) = b3RecArgs_BodyApplyForce{
@@ -3414,58 +3346,62 @@ func b3Body_ApplyForce(tls *_Stack, bodyId BodyId, force Vec3, point Pos, wake u
 	}
 	if (*b3Body)(unsafe.Pointer(body)).SetIndex == int32(b3_awakeSet) {
 		bodySim = b3GetBodySim(tls, world, body)
-		v2 = (*b3BodySim)(unsafe.Pointer(bodySim)).Force
-		v3 = force
-		v4 = Vec3{
-			X: v2.X + v3.X,
-			Y: v2.Y + v3.Y,
-			Z: v2.Z + v3.Z,
-		}
-		goto _5
-	_5:
-		(*b3BodySim)(unsafe.Pointer(bodySim)).Force = v4
-		v6 = point
-		v7 = (*b3BodySim)(unsafe.Pointer(bodySim)).Center
-		v2 = Vec3{
-			X: v6.X - v7.X,
-			Y: v6.Y - v7.Y,
-			Z: v6.Z - v7.Z,
-		}
-		goto _9
-	_9:
-		v3 = v2
+		v3 = (*b3BodySim)(unsafe.Pointer(bodySim)).Force
 		v4 = force
-		c.X = float32(v3.Y*v4.Z) - float32(v3.Z*v4.Y)
-		c.Y = float32(v3.Z*v4.X) - float32(v3.X*v4.Z)
-		c.Z = float32(v3.X*v4.Y) - float32(v3.Y*v4.X)
-		v8 = c
-		goto _13
-	_13:
-		v10 = (*b3BodySim)(unsafe.Pointer(bodySim)).Torque
-		v11 = v8
-		v12 = Vec3{
-			X: v10.X + v11.X,
-			Y: v10.Y + v11.Y,
-			Z: v10.Z + v11.Z,
+		v5 = Vec3{
+			X: v3.X + v4.X,
+			Y: v3.Y + v4.Y,
+			Z: v3.Z + v4.Z,
 		}
-		goto _17
-	_17:
-		(*b3BodySim)(unsafe.Pointer(bodySim)).Torque = v12
+		goto _6
+	_6:
+		(*b3BodySim)(unsafe.Pointer(bodySim)).Force = v5
+		v7 = point
+		v8 = (*b3BodySim)(unsafe.Pointer(bodySim)).Center
+		v3 = Vec3{
+			X: v7.X - v8.X,
+			Y: v7.Y - v8.Y,
+			Z: v7.Z - v8.Z,
+		}
+		goto _10
+	_10:
+		v4 = v3
+		v5 = force
+		c.X = float32(v4.Y*v5.Z) - float32(v4.Z*v5.Y)
+		c.Y = float32(v4.Z*v5.X) - float32(v4.X*v5.Z)
+		c.Z = float32(v4.X*v5.Y) - float32(v4.Y*v5.X)
+		v9 = c
+		goto _14
+	_14:
+		v11 = (*b3BodySim)(unsafe.Pointer(bodySim)).Torque
+		v12 = v9
+		v13 = Vec3{
+			X: v11.X + v12.X,
+			Y: v11.Y + v12.Y,
+			Z: v11.Z + v12.Z,
+		}
+		goto _18
+	_18:
+		(*b3BodySim)(unsafe.Pointer(bodySim)).Torque = v13
 	}
 }
 
 func b3Body_ApplyForceToCenter(tls *_Stack, bodyId BodyId, force Vec3, wake uint8) {
-	bp := tls.Alloc(32)
-	defer tls.Free(32)
+	bp := tls.Alloc(48)
+	defer tls.Free(48)
 	var body, bodySim, world uintptr
 	var v1 bool
 	var v2, v3, v4 Vec3
 	var _ /* recArgs at bp+0 */ b3RecArgs_BodyApplyForceToCenter
 	_, _, _, _, _, _, _ = body, bodySim, world, v1, v2, v3, v4
-	if v1 = !!(b3IsValidVec3(tls, force) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+2852, __ccgo_ts+494, int32FromInt32(1418))
+	if int32FromUint8(b3IsValidVec3(tls, force)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+32, __ccgo_ts+2862, uintptr(unsafe.Pointer(&__func__13))))
+		if v1 = !!(b3IsValidVec3(tls, force) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+2862, __ccgo_ts+494, int32FromInt32(1421))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
 	world = b3GetWorld(tls, int32FromUint16(bodyId.World0))
 	if (*b3World)(unsafe.Pointer(world)).Recording != uintptrFromInt32(0) {
 		*(*b3RecArgs_BodyApplyForceToCenter)(unsafe.Add(nil, bp)) = b3RecArgs_BodyApplyForceToCenter{
@@ -3495,17 +3431,21 @@ func b3Body_ApplyForceToCenter(tls *_Stack, bodyId BodyId, force Vec3, wake uint
 }
 
 func b3Body_ApplyTorque(tls *_Stack, bodyId BodyId, torque Vec3, wake uint8) {
-	bp := tls.Alloc(32)
-	defer tls.Free(32)
+	bp := tls.Alloc(48)
+	defer tls.Free(48)
 	var body, bodySim, world uintptr
 	var v1 bool
 	var v2, v3, v4 Vec3
 	var _ /* recArgs at bp+0 */ b3RecArgs_BodyApplyTorque
 	_, _, _, _, _, _, _ = body, bodySim, world, v1, v2, v3, v4
-	if v1 = !!(b3IsValidVec3(tls, torque) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+2875, __ccgo_ts+494, int32FromInt32(1440))
+	if int32FromUint8(b3IsValidVec3(tls, torque)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+32, __ccgo_ts+2912, uintptr(unsafe.Pointer(&__func__15))))
+		if v1 = !!(b3IsValidVec3(tls, torque) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+2912, __ccgo_ts+494, int32FromInt32(1443))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
 	world = b3GetWorld(tls, int32FromUint16(bodyId.World0))
 	if (*b3World)(unsafe.Pointer(world)).Recording != uintptrFromInt32(0) {
 		*(*b3RecArgs_BodyApplyTorque)(unsafe.Add(nil, bp)) = b3RecArgs_BodyApplyTorque{
@@ -3535,400 +3475,455 @@ func b3Body_ApplyTorque(tls *_Stack, bodyId BodyId, torque Vec3, wake uint8) {
 }
 
 func b3Body_ApplyLinearImpulse(tls *_Stack, bodyId BodyId, impulse Vec3, point Pos, wake uint8) {
-	bp := tls.Alloc(48)
-	defer tls.Free(48)
-	var b4, c, delta, u, v11, v14, v15, v18, v19, v23, v6, v8, v9 Vec3
-	var body, bodySim, set, state, world uintptr
-	var lengthSquared, maxLinearSpeed, s, v12, v7 float32
-	var localIndex int32
-	var v1, v2, v3 bool
-	var v21, v22 Pos
-	var v29 Matrix3
+	bp := tls.Alloc(64)
+	defer tls.Free(64)
+	var b4, c, delta, u, v11, v13, v14, v16, v19, v20, v23, v24, v28 Vec3
+	var body, bodySim, set, state, world1, v3, v6 uintptr
+	var lengthSquared, maxLinearSpeed, s, v12, v17 float32
+	var localIndex, v4 int32
+	var v1, v2, v5, v8 bool
+	var v26, v27 Pos
+	var v34 Matrix3
 	var _ /* recArgs at bp+0 */ b3RecArgs_BodyApplyLinearImpulse
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b4, body, bodySim, c, delta, lengthSquared, localIndex, maxLinearSpeed, s, set, state, u, world, v1, v11, v12, v14, v15, v18, v19, v2, v21, v22, v23, v29, v3, v6, v7, v8, v9
-	if v1 = !!(b3IsValidVec3(tls, impulse) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+2899, __ccgo_ts+494, int32FromInt32(1462))
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b4, body, bodySim, c, delta, lengthSquared, localIndex, maxLinearSpeed, s, set, state, u, world1, v1, v11, v12, v13, v14, v16, v17, v19, v2, v20, v23, v24, v26, v27, v28, v3, v34, v4, v5, v6, v8
+	if int32FromUint8(b3IsValidVec3(tls, impulse)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+48, __ccgo_ts+2936, uintptr(unsafe.Pointer(&__func__9))))
+		if v1 = !!(b3IsValidVec3(tls, impulse) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+2936, __ccgo_ts+494, int32FromInt32(1465))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(b3IsValidPosition(tls, point) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+2924, __ccgo_ts+494, int32FromInt32(1463))
+	if int32FromUint8(b3IsValidPosition(tls, point)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+48, __ccgo_ts+2885, uintptr(unsafe.Pointer(&__func__9))))
+		if v1 = !!(b3IsValidPosition(tls, point) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+2885, __ccgo_ts+494, int32FromInt32(1466))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	world = b3GetWorld(tls, int32FromUint16(bodyId.World0))
-	if (*b3World)(unsafe.Pointer(world)).Recording != uintptrFromInt32(0) {
+	world1 = b3GetWorld(tls, int32FromUint16(bodyId.World0))
+	if (*b3World)(unsafe.Pointer(world1)).Recording != uintptrFromInt32(0) {
 		*(*b3RecArgs_BodyApplyLinearImpulse)(unsafe.Add(nil, bp)) = b3RecArgs_BodyApplyLinearImpulse{
 			Body:    bodyId,
 			Impulse: impulse,
 			Point:   point,
 			Wake:    wake,
 		}
-		b3RecWrite_BodyApplyLinearImpulse(tls, (*b3World)(unsafe.Pointer(world)).Recording, bp)
+		b3RecWrite_BodyApplyLinearImpulse(tls, (*b3World)(unsafe.Pointer(world1)).Recording, bp)
 	}
-	body = b3GetBodyFullId(tls, world, bodyId)
+	body = b3GetBodyFullId(tls, world1, bodyId)
 	if wake != 0 && (*b3Body)(unsafe.Pointer(body)).SetIndex >= int32(b3_firstSleepingSet) {
-		b3WakeBodyWithLock(tls, world, body)
+		b3WakeBodyWithLock(tls, world1, body)
 	}
 	if (*b3Body)(unsafe.Pointer(body)).SetIndex == int32(b3_awakeSet) {
 		localIndex = (*b3Body)(unsafe.Pointer(body)).LocalIndex
-		if v1 = !!(bool(0 <= int32(b3_awakeSet)) && int32(b3_awakeSet) < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+802, __ccgo_ts+494, int32FromInt32(1479))
+		v3 = world1
+		v4 = int32(b3_awakeSet)
+		if v4 < int32(b3_firstSleepingSet) {
+			if v1 = !!(int32FromInt32(0) <= v4); !v1 {
+				b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+			}
+			_ = v1 || bool(int32FromInt32(0) != 0)
+			v6 = v3 + 4440 + uintptr(v4)*88
+			goto _7
 		}
-		_ = v1 || bool(int32FromInt32(0) != 0)
-		set = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr(int32(b3_awakeSet))*88
-		if v2 = !!(0 <= localIndex && localIndex < (*b3SolverSet)(unsafe.Pointer(set)).BodyStates.Count); !v2 {
-			b3InternalAssert(tls, __ccgo_ts+2951, __ccgo_ts+494, int32FromInt32(1480))
+		if v2 = !!(0 <= v4-int32(b3_firstSleepingSet) && v4-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v3)).SleepingSets.Count); !v2 {
+			b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
 		}
 		_ = v2 || bool(int32FromInt32(0) != 0)
+		v6 = (*b3World)(unsafe.Pointer(v3)).SleepingSets.Data + uintptr(v4-int32(b3_firstSleepingSet))*88
+		goto _7
+	_7:
+		set = v6
+		if v5 = !!(0 <= localIndex && localIndex < (*b3SolverSet)(unsafe.Pointer(set)).BodyStates.Count); !v5 {
+			b3InternalAssert(tls, __ccgo_ts+2961, __ccgo_ts+494, int32FromInt32(1483))
+		}
+		_ = v5 || bool(int32FromInt32(0) != 0)
 		state = (*b3SolverSet)(unsafe.Pointer(set)).BodyStates.Data + uintptr(localIndex)*64
-		if v3 = !!(0 <= localIndex && localIndex < (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Count); !v3 {
-			b3InternalAssert(tls, __ccgo_ts+3017, __ccgo_ts+494, int32FromInt32(1481))
+		if v8 = !!(0 <= localIndex && localIndex < (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Count); !v8 {
+			b3InternalAssert(tls, __ccgo_ts+3027, __ccgo_ts+494, int32FromInt32(1484))
 		}
-		_ = v3 || bool(int32FromInt32(0) != 0)
+		_ = v8 || bool(int32FromInt32(0) != 0)
 		bodySim = (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Data + uintptr(localIndex)*252
-		v6 = (*b3BodyState)(unsafe.Pointer(state)).LinearVelocity
-		v7 = (*b3BodySim)(unsafe.Pointer(bodySim)).InvMass
-		v8 = impulse
-		v9 = Vec3{
-			X: v6.X + float32(v7*v8.X),
-			Y: v6.Y + float32(v7*v8.Y),
-			Z: v6.Z + float32(v7*v8.Z),
+		v11 = (*b3BodyState)(unsafe.Pointer(state)).LinearVelocity
+		v12 = (*b3BodySim)(unsafe.Pointer(bodySim)).InvMass
+		v13 = impulse
+		v14 = Vec3{
+			X: v11.X + float32(v12*v13.X),
+			Y: v11.Y + float32(v12*v13.Y),
+			Z: v11.Z + float32(v12*v13.Z),
 		}
-		goto _10
-	_10:
-		(*b3BodyState)(unsafe.Pointer(state)).LinearVelocity = v9
-		maxLinearSpeed = (*b3World)(unsafe.Pointer(world)).MaxLinearSpeed
-		v6 = (*b3BodyState)(unsafe.Pointer(state)).LinearVelocity
-		v7 = float32(v6.X*v6.X) + float32(v6.Y*v6.Y) + float32(v6.Z*v6.Z)
-		goto _13
-	_13:
-		if v7 > float32(maxLinearSpeed*maxLinearSpeed) {
-			v8 = (*b3BodyState)(unsafe.Pointer(state)).LinearVelocity
-			lengthSquared = float32(v8.X*v8.X) + float32(v8.Y*v8.Y) + float32(v8.Z*v8.Z)
+		goto _15
+	_15:
+		(*b3BodyState)(unsafe.Pointer(state)).LinearVelocity = v14
+		maxLinearSpeed = (*b3World)(unsafe.Pointer(world1)).MaxLinearSpeed
+		v11 = (*b3BodyState)(unsafe.Pointer(state)).LinearVelocity
+		v12 = float32(v11.X*v11.X) + float32(v11.Y*v11.Y) + float32(v11.Z*v11.Z)
+		goto _18
+	_18:
+		if v12 > float32(maxLinearSpeed*maxLinearSpeed) {
+			v13 = (*b3BodyState)(unsafe.Pointer(state)).LinearVelocity
+			lengthSquared = float32(v13.X*v13.X) + float32(v13.Y*v13.Y) + float32(v13.Z*v13.Z)
 			if lengthSquared > float32(float32FromFloat32(1000)*float32FromFloat32(1.1754943508222875e-38)) {
 				s = float32FromFloat32(1) / sqrtf(tls, lengthSquared)
 				u = Vec3{
-					X: float32(s * v8.X),
-					Y: float32(s * v8.Y),
-					Z: float32(s * v8.Z),
+					X: float32(s * v13.X),
+					Y: float32(s * v13.Y),
+					Z: float32(s * v13.Z),
 				}
-				v9 = u
-				goto _16
+				v14 = u
+				goto _21
 			}
-			v9 = Vec3{}
-			goto _16
-		_16:
-			v12 = maxLinearSpeed
-			v11 = v9
-			v14 = Vec3{
-				X: float32(v12 * v11.X),
-				Y: float32(v12 * v11.Y),
-				Z: float32(v12 * v11.Z),
+			v14 = Vec3{}
+			goto _21
+		_21:
+			v17 = maxLinearSpeed
+			v16 = v14
+			v19 = Vec3{
+				X: float32(v17 * v16.X),
+				Y: float32(v17 * v16.Y),
+				Z: float32(v17 * v16.Z),
 			}
-			goto _20
-		_20:
-			(*b3BodyState)(unsafe.Pointer(state)).LinearVelocity = v14
+			goto _25
+		_25:
+			(*b3BodyState)(unsafe.Pointer(state)).LinearVelocity = v19
 		}
-		v21 = point
-		v22 = (*b3BodySim)(unsafe.Pointer(bodySim)).Center
-		v6 = Vec3{
-			X: v21.X - v22.X,
-			Y: v21.Y - v22.Y,
-			Z: v21.Z - v22.Z,
+		v26 = point
+		v27 = (*b3BodySim)(unsafe.Pointer(bodySim)).Center
+		v11 = Vec3{
+			X: v26.X - v27.X,
+			Y: v26.Y - v27.Y,
+			Z: v26.Z - v27.Z,
 		}
-		goto _24
-	_24:
-		v8 = v6
-		v9 = impulse
-		c.X = float32(v8.Y*v9.Z) - float32(v8.Z*v9.Y)
-		c.Y = float32(v8.Z*v9.X) - float32(v8.X*v9.Z)
-		c.Z = float32(v8.X*v9.Y) - float32(v8.Y*v9.X)
-		v11 = c
-		goto _28
-	_28:
-		v29 = (*b3BodySim)(unsafe.Pointer(bodySim)).InvInertiaWorld
-		v14 = v11
+		goto _29
+	_29:
+		v13 = v11
+		v14 = impulse
+		c.X = float32(v13.Y*v14.Z) - float32(v13.Z*v14.Y)
+		c.Y = float32(v13.Z*v14.X) - float32(v13.X*v14.Z)
+		c.Z = float32(v13.X*v14.Y) - float32(v13.Y*v14.X)
+		v16 = c
+		goto _33
+	_33:
+		v34 = (*b3BodySim)(unsafe.Pointer(bodySim)).InvInertiaWorld
+		v19 = v16
 		b4 = Vec3{
-			X: float32(v29.Cx.X*v14.X) + float32(v29.Cy.X*v14.Y) + float32(v29.Cz.X*v14.Z),
-			Y: float32(v29.Cx.Y*v14.X) + float32(v29.Cy.Y*v14.Y) + float32(v29.Cz.Y*v14.Z),
-			Z: float32(v29.Cx.Z*v14.X) + float32(v29.Cy.Z*v14.Y) + float32(v29.Cz.Z*v14.Z),
+			X: float32(v34.Cx.X*v19.X) + float32(v34.Cy.X*v19.Y) + float32(v34.Cz.X*v19.Z),
+			Y: float32(v34.Cx.Y*v19.X) + float32(v34.Cy.Y*v19.Y) + float32(v34.Cz.Y*v19.Z),
+			Z: float32(v34.Cx.Z*v19.X) + float32(v34.Cy.Z*v19.Y) + float32(v34.Cz.Z*v19.Z),
 		}
-		v15 = b4
-		goto _32
-	_32:
-		delta = v15
-		v18 = (*b3BodyState)(unsafe.Pointer(state)).AngularVelocity
-		v19 = delta
-		v23 = Vec3{
-			X: v18.X + v19.X,
-			Y: v18.Y + v19.Y,
-			Z: v18.Z + v19.Z,
+		v20 = b4
+		goto _37
+	_37:
+		delta = v20
+		v23 = (*b3BodyState)(unsafe.Pointer(state)).AngularVelocity
+		v24 = delta
+		v28 = Vec3{
+			X: v23.X + v24.X,
+			Y: v23.Y + v24.Y,
+			Z: v23.Z + v24.Z,
 		}
-		goto _36
-	_36:
-		(*b3BodyState)(unsafe.Pointer(state)).AngularVelocity = v23
+		goto _41
+	_41:
+		(*b3BodyState)(unsafe.Pointer(state)).AngularVelocity = v28
 	}
 }
 
 func b3Body_ApplyLinearImpulseToCenter(tls *_Stack, bodyId BodyId, impulse Vec3, wake uint8) {
-	bp := tls.Alloc(32)
-	defer tls.Free(32)
-	var body, bodySim, set, state, world uintptr
-	var lengthSquared, maxLinearSpeed, s, v11, v6 float32
-	var localIndex int32
-	var u, v10, v13, v5, v7, v8 Vec3
-	var v1, v2, v3 bool
+	bp := tls.Alloc(48)
+	defer tls.Free(48)
+	var body, bodySim, set, state, world1, v2, v5 uintptr
+	var lengthSquared, maxLinearSpeed, s, v11, v16 float32
+	var localIndex, v3 int32
+	var u, v10, v12, v13, v15, v18 Vec3
+	var v1, v4, v7, v8 bool
 	var _ /* recArgs at bp+0 */ b3RecArgs_BodyApplyLinearImpulseToCenter
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = body, bodySim, lengthSquared, localIndex, maxLinearSpeed, s, set, state, u, world, v1, v10, v11, v13, v2, v3, v5, v6, v7, v8
-	if v1 = !!(b3IsValidVec3(tls, impulse) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+2899, __ccgo_ts+494, int32FromInt32(1498))
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = body, bodySim, lengthSquared, localIndex, maxLinearSpeed, s, set, state, u, world1, v1, v10, v11, v12, v13, v15, v16, v18, v2, v3, v4, v5, v7, v8
+	if int32FromUint8(b3IsValidVec3(tls, impulse)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+32, __ccgo_ts+2936, uintptr(unsafe.Pointer(&__func__5))))
+		if v1 = !!(b3IsValidVec3(tls, impulse) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+2936, __ccgo_ts+494, int32FromInt32(1501))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	world = b3GetWorld(tls, int32FromUint16(bodyId.World0))
-	if (*b3World)(unsafe.Pointer(world)).Recording != uintptrFromInt32(0) {
+	world1 = b3GetWorld(tls, int32FromUint16(bodyId.World0))
+	if (*b3World)(unsafe.Pointer(world1)).Recording != uintptrFromInt32(0) {
 		*(*b3RecArgs_BodyApplyLinearImpulseToCenter)(unsafe.Add(nil, bp)) = b3RecArgs_BodyApplyLinearImpulseToCenter{
 			Body:    bodyId,
 			Impulse: impulse,
 			Wake:    wake,
 		}
-		b3RecWrite_BodyApplyLinearImpulseToCenter(tls, (*b3World)(unsafe.Pointer(world)).Recording, bp)
+		b3RecWrite_BodyApplyLinearImpulseToCenter(tls, (*b3World)(unsafe.Pointer(world1)).Recording, bp)
 	}
-	body = b3GetBodyFullId(tls, world, bodyId)
+	body = b3GetBodyFullId(tls, world1, bodyId)
 	if wake != 0 && (*b3Body)(unsafe.Pointer(body)).SetIndex >= int32(b3_firstSleepingSet) {
-		b3WakeBodyWithLock(tls, world, body)
+		b3WakeBodyWithLock(tls, world1, body)
 	}
 	if (*b3Body)(unsafe.Pointer(body)).SetIndex == int32(b3_awakeSet) {
 		localIndex = (*b3Body)(unsafe.Pointer(body)).LocalIndex
-		if v1 = !!(bool(0 <= int32(b3_awakeSet)) && int32(b3_awakeSet) < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+802, __ccgo_ts+494, int32FromInt32(1514))
+		v2 = world1
+		v3 = int32(b3_awakeSet)
+		if v3 < int32(b3_firstSleepingSet) {
+			if v1 = !!(int32FromInt32(0) <= v3); !v1 {
+				b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+			}
+			_ = v1 || bool(int32FromInt32(0) != 0)
+			v5 = v2 + 4440 + uintptr(v3)*88
+			goto _6
 		}
-		_ = v1 || bool(int32FromInt32(0) != 0)
-		set = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr(int32(b3_awakeSet))*88
-		if v2 = !!(0 <= localIndex && localIndex < (*b3SolverSet)(unsafe.Pointer(set)).BodyStates.Count); !v2 {
-			b3InternalAssert(tls, __ccgo_ts+2951, __ccgo_ts+494, int32FromInt32(1515))
+		if v4 = !!(0 <= v3-int32(b3_firstSleepingSet) && v3-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v2)).SleepingSets.Count); !v4 {
+			b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
 		}
-		_ = v2 || bool(int32FromInt32(0) != 0)
+		_ = v4 || bool(int32FromInt32(0) != 0)
+		v5 = (*b3World)(unsafe.Pointer(v2)).SleepingSets.Data + uintptr(v3-int32(b3_firstSleepingSet))*88
+		goto _6
+	_6:
+		set = v5
+		if v7 = !!(0 <= localIndex && localIndex < (*b3SolverSet)(unsafe.Pointer(set)).BodyStates.Count); !v7 {
+			b3InternalAssert(tls, __ccgo_ts+2961, __ccgo_ts+494, int32FromInt32(1518))
+		}
+		_ = v7 || bool(int32FromInt32(0) != 0)
 		state = (*b3SolverSet)(unsafe.Pointer(set)).BodyStates.Data + uintptr(localIndex)*64
-		if v3 = !!(0 <= localIndex && localIndex < (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Count); !v3 {
-			b3InternalAssert(tls, __ccgo_ts+3017, __ccgo_ts+494, int32FromInt32(1516))
+		if v8 = !!(0 <= localIndex && localIndex < (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Count); !v8 {
+			b3InternalAssert(tls, __ccgo_ts+3027, __ccgo_ts+494, int32FromInt32(1519))
 		}
-		_ = v3 || bool(int32FromInt32(0) != 0)
+		_ = v8 || bool(int32FromInt32(0) != 0)
 		bodySim = (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Data + uintptr(localIndex)*252
-		v5 = (*b3BodyState)(unsafe.Pointer(state)).LinearVelocity
-		v6 = (*b3BodySim)(unsafe.Pointer(bodySim)).InvMass
-		v7 = impulse
-		v8 = Vec3{
-			X: v5.X + float32(v6*v7.X),
-			Y: v5.Y + float32(v6*v7.Y),
-			Z: v5.Z + float32(v6*v7.Z),
+		v10 = (*b3BodyState)(unsafe.Pointer(state)).LinearVelocity
+		v11 = (*b3BodySim)(unsafe.Pointer(bodySim)).InvMass
+		v12 = impulse
+		v13 = Vec3{
+			X: v10.X + float32(v11*v12.X),
+			Y: v10.Y + float32(v11*v12.Y),
+			Z: v10.Z + float32(v11*v12.Z),
 		}
-		goto _9
-	_9:
-		(*b3BodyState)(unsafe.Pointer(state)).LinearVelocity = v8
-		maxLinearSpeed = (*b3World)(unsafe.Pointer(world)).MaxLinearSpeed
-		v5 = (*b3BodyState)(unsafe.Pointer(state)).LinearVelocity
-		v6 = float32(v5.X*v5.X) + float32(v5.Y*v5.Y) + float32(v5.Z*v5.Z)
-		goto _12
-	_12:
-		if v6 > float32(maxLinearSpeed*maxLinearSpeed) {
-			v7 = (*b3BodyState)(unsafe.Pointer(state)).LinearVelocity
-			lengthSquared = float32(v7.X*v7.X) + float32(v7.Y*v7.Y) + float32(v7.Z*v7.Z)
+		goto _14
+	_14:
+		(*b3BodyState)(unsafe.Pointer(state)).LinearVelocity = v13
+		maxLinearSpeed = (*b3World)(unsafe.Pointer(world1)).MaxLinearSpeed
+		v10 = (*b3BodyState)(unsafe.Pointer(state)).LinearVelocity
+		v11 = float32(v10.X*v10.X) + float32(v10.Y*v10.Y) + float32(v10.Z*v10.Z)
+		goto _17
+	_17:
+		if v11 > float32(maxLinearSpeed*maxLinearSpeed) {
+			v12 = (*b3BodyState)(unsafe.Pointer(state)).LinearVelocity
+			lengthSquared = float32(v12.X*v12.X) + float32(v12.Y*v12.Y) + float32(v12.Z*v12.Z)
 			if lengthSquared > float32(float32FromFloat32(1000)*float32FromFloat32(1.1754943508222875e-38)) {
 				s = float32FromFloat32(1) / sqrtf(tls, lengthSquared)
 				u = Vec3{
-					X: float32(s * v7.X),
-					Y: float32(s * v7.Y),
-					Z: float32(s * v7.Z),
+					X: float32(s * v12.X),
+					Y: float32(s * v12.Y),
+					Z: float32(s * v12.Z),
 				}
-				v8 = u
-				goto _15
+				v13 = u
+				goto _20
 			}
-			v8 = Vec3{}
-			goto _15
-		_15:
-			v11 = maxLinearSpeed
-			v10 = v8
-			v13 = Vec3{
-				X: float32(v11 * v10.X),
-				Y: float32(v11 * v10.Y),
-				Z: float32(v11 * v10.Z),
+			v13 = Vec3{}
+			goto _20
+		_20:
+			v16 = maxLinearSpeed
+			v15 = v13
+			v18 = Vec3{
+				X: float32(v16 * v15.X),
+				Y: float32(v16 * v15.Y),
+				Z: float32(v16 * v15.Z),
 			}
-			goto _19
-		_19:
-			(*b3BodyState)(unsafe.Pointer(state)).LinearVelocity = v13
+			goto _24
+		_24:
+			(*b3BodyState)(unsafe.Pointer(state)).LinearVelocity = v18
 		}
 	}
 }
 
 func b3Body_ApplyAngularImpulse(tls *_Stack, bodyId BodyId, impulse Vec3, wake uint8) {
-	bp := tls.Alloc(32)
-	defer tls.Free(32)
-	var b4, c, localAngularVelocityDelta, localImpulse, t1, t11, t2, t21, t3, t31, v10, v11, v12, v14, v16, v17, v19, v20, v21, v23, v25, v27, v28, v31, v32, v35, v36, v37, v38, v40, v42, v43, v45, v46, v47, v49, v51, v53, v54, v56, v57, v58, v9 Vec3
-	var body, bodySim, set, state, world uintptr
-	var id, localIndex int32
-	var v1, v2, v3 bool
-	var v15, v26, v41, v52 float32
-	var v30 Matrix3
-	var v34, v8 Quat
+	bp := tls.Alloc(48)
+	defer tls.Free(48)
+	var b4, c, localAngularVelocityDelta, localImpulse, t1, t11, t2, t21, t3, t31, v14, v15, v16, v17, v19, v21, v22, v24, v25, v26, v28, v30, v32, v33, v36, v37, v40, v41, v42, v43, v45, v47, v48, v50, v51, v52, v54, v56, v58, v59, v61, v62, v63 Vec3
+	var body, bodySim, set, state, world1, v5, v8 uintptr
+	var id, localIndex, v6 int32
+	var v1, v2, v3, v4 bool
+	var v13, v39 Quat
+	var v20, v31, v46, v57 float32
+	var v35 Matrix3
 	var _ /* recArgs at bp+0 */ b3RecArgs_BodyApplyAngularImpulse
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b4, body, bodySim, c, id, localAngularVelocityDelta, localImpulse, localIndex, set, state, t1, t11, t2, t21, t3, t31, world, v1, v10, v11, v12, v14, v15, v16, v17, v19, v2, v20, v21, v23, v25, v26, v27, v28, v3, v30, v31, v32, v34, v35, v36, v37, v38, v40, v41, v42, v43, v45, v46, v47, v49, v51, v52, v53, v54, v56, v57, v58, v8, v9
-	if v1 = !!(b3IsValidVec3(tls, impulse) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+2899, __ccgo_ts+494, int32FromInt32(1529))
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b4, body, bodySim, c, id, localAngularVelocityDelta, localImpulse, localIndex, set, state, t1, t11, t2, t21, t3, t31, world1, v1, v13, v14, v15, v16, v17, v19, v2, v20, v21, v22, v24, v25, v26, v28, v3, v30, v31, v32, v33, v35, v36, v37, v39, v4, v40, v41, v42, v43, v45, v46, v47, v48, v5, v50, v51, v52, v54, v56, v57, v58, v59, v6, v61, v62, v63, v8
+	if int32FromUint8(b3IsValidVec3(tls, impulse)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+32, __ccgo_ts+2936, uintptr(unsafe.Pointer(&__func__8))))
+		if v1 = !!(b3IsValidVec3(tls, impulse) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+2936, __ccgo_ts+494, int32FromInt32(1532))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
 	if v1 = !!(b3Body_IsValid(tls, bodyId) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+469, __ccgo_ts+494, int32FromInt32(1530))
+		b3InternalAssert(tls, __ccgo_ts+469, __ccgo_ts+494, int32FromInt32(1533))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
-	world = b3GetWorld(tls, int32FromUint16(bodyId.World0))
-	if (*b3World)(unsafe.Pointer(world)).Recording != uintptrFromInt32(0) {
+	world1 = b3GetWorld(tls, int32FromUint16(bodyId.World0))
+	if (*b3World)(unsafe.Pointer(world1)).Recording != uintptrFromInt32(0) {
 		*(*b3RecArgs_BodyApplyAngularImpulse)(unsafe.Add(nil, bp)) = b3RecArgs_BodyApplyAngularImpulse{
 			Body:    bodyId,
 			Impulse: impulse,
 			Wake:    wake,
 		}
-		b3RecWrite_BodyApplyAngularImpulse(tls, (*b3World)(unsafe.Pointer(world)).Recording, bp)
+		b3RecWrite_BodyApplyAngularImpulse(tls, (*b3World)(unsafe.Pointer(world1)).Recording, bp)
 	}
 	id = bodyId.Index1 - int32(1)
-	if v1 = !!(0 <= id && id < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+3081, __ccgo_ts+494, int32FromInt32(1537))
+	if v1 = !!(0 <= id && id < (*b3World)(unsafe.Pointer(world1)).Bodies.Count); !v1 {
+		b3InternalAssert(tls, __ccgo_ts+3091, __ccgo_ts+494, int32FromInt32(1540))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
-	body = (*b3World)(unsafe.Pointer(world)).Bodies.Data + uintptr(id)*96
+	body = (*b3World)(unsafe.Pointer(world1)).Bodies.Data + uintptr(id)*96
 	if v2 = !!(int32FromUint16((*b3Body)(unsafe.Pointer(body)).Generation) == int32FromUint16(bodyId.Generation)); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+3129, __ccgo_ts+494, int32FromInt32(1538))
+		b3InternalAssert(tls, __ccgo_ts+3139, __ccgo_ts+494, int32FromInt32(1541))
 	}
 	_ = v2 || bool(int32FromInt32(0) != 0)
 	if wake != 0 && (*b3Body)(unsafe.Pointer(body)).SetIndex >= int32(b3_firstSleepingSet) {
 		// this will not invalidate body pointer
-		b3WakeBodyWithLock(tls, world, body)
+		b3WakeBodyWithLock(tls, world1, body)
 	}
 	if (*b3Body)(unsafe.Pointer(body)).SetIndex == int32(b3_awakeSet) {
 		localIndex = (*b3Body)(unsafe.Pointer(body)).LocalIndex
-		if v1 = !!(bool(0 <= int32(b3_awakeSet)) && int32(b3_awakeSet) < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+802, __ccgo_ts+494, int32FromInt32(1549))
+		v5 = world1
+		v6 = int32(b3_awakeSet)
+		if v6 < int32(b3_firstSleepingSet) {
+			if v1 = !!(int32FromInt32(0) <= v6); !v1 {
+				b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+			}
+			_ = v1 || bool(int32FromInt32(0) != 0)
+			v8 = v5 + 4440 + uintptr(v6)*88
+			goto _9
 		}
-		_ = v1 || bool(int32FromInt32(0) != 0)
-		set = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr(int32(b3_awakeSet))*88
-		if v2 = !!(0 <= localIndex && localIndex < (*b3SolverSet)(unsafe.Pointer(set)).BodyStates.Count); !v2 {
-			b3InternalAssert(tls, __ccgo_ts+2951, __ccgo_ts+494, int32FromInt32(1550))
+		if v2 = !!(0 <= v6-int32(b3_firstSleepingSet) && v6-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v5)).SleepingSets.Count); !v2 {
+			b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
 		}
 		_ = v2 || bool(int32FromInt32(0) != 0)
-		state = (*b3SolverSet)(unsafe.Pointer(set)).BodyStates.Data + uintptr(localIndex)*64
-		if v3 = !!(0 <= localIndex && localIndex < (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Count); !v3 {
-			b3InternalAssert(tls, __ccgo_ts+3017, __ccgo_ts+494, int32FromInt32(1551))
+		v8 = (*b3World)(unsafe.Pointer(v5)).SleepingSets.Data + uintptr(v6-int32(b3_firstSleepingSet))*88
+		goto _9
+	_9:
+		set = v8
+		if v3 = !!(0 <= localIndex && localIndex < (*b3SolverSet)(unsafe.Pointer(set)).BodyStates.Count); !v3 {
+			b3InternalAssert(tls, __ccgo_ts+2961, __ccgo_ts+494, int32FromInt32(1553))
 		}
 		_ = v3 || bool(int32FromInt32(0) != 0)
-		bodySim = (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Data + uintptr(localIndex)*252
-		v8 = (*b3BodySim)(unsafe.Pointer(bodySim)).Transform.Q
-		v9 = impulse
-		v10 = v8.V
-		v11 = v9
-		c.X = float32(v10.Y*v11.Z) - float32(v10.Z*v11.Y)
-		c.Y = float32(v10.Z*v11.X) - float32(v10.X*v11.Z)
-		c.Z = float32(v10.X*v11.Y) - float32(v10.Y*v11.X)
-		v12 = c
-		goto _13
-	_13:
-		t11 = v12
-		v14 = t11
-		v15 = v8.S
-		v16 = v9
-		v17 = Vec3{
-			X: v14.X - float32(v15*v16.X),
-			Y: v14.Y - float32(v15*v16.Y),
-			Z: v14.Z - float32(v15*v16.Z),
+		state = (*b3SolverSet)(unsafe.Pointer(set)).BodyStates.Data + uintptr(localIndex)*64
+		if v4 = !!(0 <= localIndex && localIndex < (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Count); !v4 {
+			b3InternalAssert(tls, __ccgo_ts+3027, __ccgo_ts+494, int32FromInt32(1554))
 		}
+		_ = v4 || bool(int32FromInt32(0) != 0)
+		bodySim = (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Data + uintptr(localIndex)*252
+		v13 = (*b3BodySim)(unsafe.Pointer(bodySim)).Transform.Q
+		v14 = impulse
+		v15 = v13.V
+		v16 = v14
+		c.X = float32(v15.Y*v16.Z) - float32(v15.Z*v16.Y)
+		c.Y = float32(v15.Z*v16.X) - float32(v15.X*v16.Z)
+		c.Z = float32(v15.X*v16.Y) - float32(v15.Y*v16.X)
+		v17 = c
 		goto _18
 	_18:
-		t21 = v17
-		v19 = v8.V
-		v20 = t21
-		c.X = float32(v19.Y*v20.Z) - float32(v19.Z*v20.Y)
-		c.Y = float32(v19.Z*v20.X) - float32(v19.X*v20.Z)
-		c.Z = float32(v19.X*v20.Y) - float32(v19.Y*v20.X)
-		v21 = c
-		goto _22
-	_22:
-		t31 = v21
-		v25 = v9
-		v26 = float32FromFloat32(2)
-		v27 = t31
-		v28 = Vec3{
-			X: v25.X + float32(v26*v27.X),
-			Y: v25.Y + float32(v26*v27.Y),
-			Z: v25.Z + float32(v26*v27.Z),
+		t11 = v17
+		v19 = t11
+		v20 = v13.S
+		v21 = v14
+		v22 = Vec3{
+			X: v19.X - float32(v20*v21.X),
+			Y: v19.Y - float32(v20*v21.Y),
+			Z: v19.Z - float32(v20*v21.Z),
 		}
+		goto _23
+	_23:
+		t21 = v22
+		v24 = v13.V
+		v25 = t21
+		c.X = float32(v24.Y*v25.Z) - float32(v24.Z*v25.Y)
+		c.Y = float32(v24.Z*v25.X) - float32(v24.X*v25.Z)
+		c.Z = float32(v24.X*v25.Y) - float32(v24.Y*v25.X)
+		v26 = c
+		goto _27
+	_27:
+		t31 = v26
+		v30 = v14
+		v31 = float32FromFloat32(2)
+		v32 = t31
+		v33 = Vec3{
+			X: v30.X + float32(v31*v32.X),
+			Y: v30.Y + float32(v31*v32.Y),
+			Z: v30.Z + float32(v31*v32.Z),
+		}
+		goto _34
+	_34:
+		v28 = v33
 		goto _29
 	_29:
-		v23 = v28
-		goto _24
-	_24:
-		localImpulse = v23
-		v30 = (*b3BodySim)(unsafe.Pointer(bodySim)).InvInertiaLocal
-		v31 = localImpulse
+		localImpulse = v28
+		v35 = (*b3BodySim)(unsafe.Pointer(bodySim)).InvInertiaLocal
+		v36 = localImpulse
 		b4 = Vec3{
-			X: float32(v30.Cx.X*v31.X) + float32(v30.Cy.X*v31.Y) + float32(v30.Cz.X*v31.Z),
-			Y: float32(v30.Cx.Y*v31.X) + float32(v30.Cy.Y*v31.Y) + float32(v30.Cz.Y*v31.Z),
-			Z: float32(v30.Cx.Z*v31.X) + float32(v30.Cy.Z*v31.Y) + float32(v30.Cz.Z*v31.Z),
+			X: float32(v35.Cx.X*v36.X) + float32(v35.Cy.X*v36.Y) + float32(v35.Cz.X*v36.Z),
+			Y: float32(v35.Cx.Y*v36.X) + float32(v35.Cy.Y*v36.Y) + float32(v35.Cz.Y*v36.Z),
+			Z: float32(v35.Cx.Z*v36.X) + float32(v35.Cy.Z*v36.Y) + float32(v35.Cz.Z*v36.Z),
 		}
-		v32 = b4
-		goto _33
-	_33:
-		localAngularVelocityDelta = v32
-		v34 = (*b3BodySim)(unsafe.Pointer(bodySim)).Transform.Q
-		v35 = localAngularVelocityDelta
-		v36 = v34.V
-		v37 = v35
-		c.X = float32(v36.Y*v37.Z) - float32(v36.Z*v37.Y)
-		c.Y = float32(v36.Z*v37.X) - float32(v36.X*v37.Z)
-		c.Z = float32(v36.X*v37.Y) - float32(v36.Y*v37.X)
-		v38 = c
-		goto _39
-	_39:
-		t1 = v38
-		v40 = t1
-		v41 = v34.S
-		v42 = v35
-		v43 = Vec3{
-			X: v40.X + float32(v41*v42.X),
-			Y: v40.Y + float32(v41*v42.Y),
-			Z: v40.Z + float32(v41*v42.Z),
-		}
+		v37 = b4
+		goto _38
+	_38:
+		localAngularVelocityDelta = v37
+		v39 = (*b3BodySim)(unsafe.Pointer(bodySim)).Transform.Q
+		v40 = localAngularVelocityDelta
+		v41 = v39.V
+		v42 = v40
+		c.X = float32(v41.Y*v42.Z) - float32(v41.Z*v42.Y)
+		c.Y = float32(v41.Z*v42.X) - float32(v41.X*v42.Z)
+		c.Z = float32(v41.X*v42.Y) - float32(v41.Y*v42.X)
+		v43 = c
 		goto _44
 	_44:
-		t2 = v43
-		v45 = v34.V
-		v46 = t2
-		c.X = float32(v45.Y*v46.Z) - float32(v45.Z*v46.Y)
-		c.Y = float32(v45.Z*v46.X) - float32(v45.X*v46.Z)
-		c.Z = float32(v45.X*v46.Y) - float32(v45.Y*v46.X)
-		v47 = c
-		goto _48
-	_48:
-		t3 = v47
-		v51 = v35
-		v52 = float32FromFloat32(2)
-		v53 = t3
-		v54 = Vec3{
-			X: v51.X + float32(v52*v53.X),
-			Y: v51.Y + float32(v52*v53.Y),
-			Z: v51.Z + float32(v52*v53.Z),
+		t1 = v43
+		v45 = t1
+		v46 = v39.S
+		v47 = v40
+		v48 = Vec3{
+			X: v45.X + float32(v46*v47.X),
+			Y: v45.Y + float32(v46*v47.Y),
+			Z: v45.Z + float32(v46*v47.Z),
 		}
+		goto _49
+	_49:
+		t2 = v48
+		v50 = v39.V
+		v51 = t2
+		c.X = float32(v50.Y*v51.Z) - float32(v50.Z*v51.Y)
+		c.Y = float32(v50.Z*v51.X) - float32(v50.X*v51.Z)
+		c.Z = float32(v50.X*v51.Y) - float32(v50.Y*v51.X)
+		v52 = c
+		goto _53
+	_53:
+		t3 = v52
+		v56 = v40
+		v57 = float32FromFloat32(2)
+		v58 = t3
+		v59 = Vec3{
+			X: v56.X + float32(v57*v58.X),
+			Y: v56.Y + float32(v57*v58.Y),
+			Z: v56.Z + float32(v57*v58.Z),
+		}
+		goto _60
+	_60:
+		v54 = v59
 		goto _55
 	_55:
-		v49 = v54
-		goto _50
-	_50:
-		v56 = (*b3BodyState)(unsafe.Pointer(state)).AngularVelocity
-		v57 = v49
-		v58 = Vec3{
-			X: v56.X + v57.X,
-			Y: v56.Y + v57.Y,
-			Z: v56.Z + v57.Z,
+		v61 = (*b3BodyState)(unsafe.Pointer(state)).AngularVelocity
+		v62 = v54
+		v63 = Vec3{
+			X: v61.X + v62.X,
+			Y: v61.Y + v62.Y,
+			Z: v61.Z + v62.Z,
 		}
-		goto _59
-	_59:
-		(*b3BodyState)(unsafe.Pointer(state)).AngularVelocity = v58
+		goto _64
+	_64:
+		(*b3BodyState)(unsafe.Pointer(state)).AngularVelocity = v63
 	}
 }
 
@@ -3972,40 +3967,40 @@ func b3Body_GetType(tls *_Stack, bodyId BodyId) (r BodyType) {
 func b3Body_SetType(tls *_Stack, bodyId BodyId, type1 BodyType) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var awakeSet, body, bodyA, bodyA1, bodyB, bodyB1, joint, joint1, joint2, jointSourceSet, otherBody, shape, shape1, sourceSet, staticSet, targetSet, world, v9 uintptr
-	var edgeIndex, edgeIndex1, edgeIndex2, jointId, jointId1, jointId2, jointKey, otherBodyId, otherEdgeIndex, shapeId, shapeId1 int32
+	var awakeSet, body, bodyA, bodyA1, bodyB, bodyB1, joint, joint1, joint2, jointSourceSet, otherBody, shape, shape1, sourceSet, staticSet, targetSet, world1, v11, v14, v17, v2, v5 uintptr
+	var edgeIndex, edgeIndex1, edgeIndex2, jointId, jointId1, jointId2, jointKey, otherBodyId, otherEdgeIndex, shapeId, shapeId1, v12, v3 int32
 	var forcePairCreation, wakeBodies uint8
 	var originalType b3BodyType1
 	var transform WorldTransform
-	var v1, v2, v3 bool
+	var v1, v4, v7, v8 bool
 	var _ /* recArgs at bp+0 */ b3RecArgs_BodySetType
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = awakeSet, body, bodyA, bodyA1, bodyB, bodyB1, edgeIndex, edgeIndex1, edgeIndex2, forcePairCreation, joint, joint1, joint2, jointId, jointId1, jointId2, jointKey, jointSourceSet, originalType, otherBody, otherBodyId, otherEdgeIndex, shape, shape1, shapeId, shapeId1, sourceSet, staticSet, targetSet, transform, wakeBodies, world, v1, v2, v3, v9
-	world = b3GetUnlockedWorld(tls, int32FromUint16(bodyId.World0))
-	if world == uintptrFromInt32(0) {
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = awakeSet, body, bodyA, bodyA1, bodyB, bodyB1, edgeIndex, edgeIndex1, edgeIndex2, forcePairCreation, joint, joint1, joint2, jointId, jointId1, jointId2, jointKey, jointSourceSet, originalType, otherBody, otherBodyId, otherEdgeIndex, shape, shape1, shapeId, shapeId1, sourceSet, staticSet, targetSet, transform, wakeBodies, world1, v1, v11, v12, v14, v17, v2, v3, v4, v5, v7, v8
+	world1 = b3GetUnlockedWorld(tls, int32FromUint16(bodyId.World0))
+	if world1 == uintptrFromInt32(0) {
 		return
 	}
-	if (*b3World)(unsafe.Pointer(world)).Recording != uintptrFromInt32(0) {
+	if (*b3World)(unsafe.Pointer(world1)).Recording != uintptrFromInt32(0) {
 		*(*b3RecArgs_BodySetType)(unsafe.Add(nil, bp)) = b3RecArgs_BodySetType{
 			Body:  bodyId,
 			Type1: type1,
 		}
-		b3RecWrite_BodySetType(tls, (*b3World)(unsafe.Pointer(world)).Recording, bp)
+		b3RecWrite_BodySetType(tls, (*b3World)(unsafe.Pointer(world1)).Recording, bp)
 	}
-	(*b3World)(unsafe.Pointer(world)).Locked = boolUint8(true1 != 0)
-	body = b3GetBodyFullId(tls, world, bodyId)
+	(*b3World)(unsafe.Pointer(world1)).Locked = boolUint8(true1 != 0)
+	body = b3GetBodyFullId(tls, world1, bodyId)
 	originalType = (*b3Body)(unsafe.Pointer(body)).Type1
 	if originalType == type1 {
-		(*b3World)(unsafe.Pointer(world)).Locked = boolUint8(false1 != 0)
+		(*b3World)(unsafe.Pointer(world1)).Locked = boolUint8(false1 != 0)
 		return
 	}
 	if type1 != int32(b3_staticBody) {
 		shapeId = (*b3Body)(unsafe.Pointer(body)).HeadShapeId
 		for shapeId != -int32(1) {
-			if v1 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v1 {
-				b3InternalAssert(tls, __ccgo_ts+1997, __ccgo_ts+494, int32FromInt32(1619))
+			if v1 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world1)).Shapes.Count); !v1 {
+				b3InternalAssert(tls, __ccgo_ts+1980, __ccgo_ts+494, int32FromInt32(1622))
 			}
 			_ = v1 || bool(int32FromInt32(0) != 0)
-			shape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(shapeId)*208
+			shape = (*b3World)(unsafe.Pointer(world1)).Shapes.Data + uintptr(shapeId)*208
 			if (*b3Shape)(unsafe.Pointer(shape)).Type1 == int32(b3_compoundShape) || (*b3Shape)(unsafe.Pointer(shape)).Type1 == int32(b3_heightShape) {
 				// Setting the body type is not supported for bodies with compound shapes
 				return
@@ -4022,63 +4017,89 @@ func b3Body_SetType(tls *_Stack, bodyId BodyId, type1 BodyType) {
 		} else {
 			*(*uint32_t)(unsafe.Add(nil, body+80)) &= uint32FromInt32(^int32(b3_dynamicFlag))
 		}
-		b3SyncBodyFlags(tls, world, body)
+		b3SyncBodyFlags(tls, world1, body)
 		// Body type affects the mass properties
-		b3UpdateBodyMassData(tls, world, body)
-		(*b3World)(unsafe.Pointer(world)).Locked = boolUint8(false1 != 0)
+		b3UpdateBodyMassData(tls, world1, body)
+		(*b3World)(unsafe.Pointer(world1)).Locked = boolUint8(false1 != 0)
 		return
 	}
 	// Stage 2: destroy all contacts but don't wake bodies (because we don't need to)
 	wakeBodies = boolUint8(false1 != 0)
-	b3DestroyBodyContacts(tls, world, body, wakeBodies)
+	b3DestroyBodyContacts(tls, world1, body, wakeBodies)
 	// Stage 3: wake this body (does nothing if body is static), otherwise it will also wake
 	// all bodies in the same sleeping solver set.
-	b3WakeBody(tls, world, body)
-	if v1 = !!(bool(0 <= int32(b3_staticSet)) && int32(b3_staticSet) < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+3167, __ccgo_ts+494, int32FromInt32(1662))
+	b3WakeBody(tls, world1, body)
+	v2 = world1
+	v3 = int32(b3_staticSet)
+	if v3 < int32(b3_firstSleepingSet) {
+		if v1 = !!(int32FromInt32(0) <= v3); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		v5 = v2 + 4440 + uintptr(v3)*88
+		goto _6
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
+	if v4 = !!(0 <= v3-int32(b3_firstSleepingSet) && v3-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v2)).SleepingSets.Count); !v4 {
+		b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
+	}
+	_ = v4 || bool(int32FromInt32(0) != 0)
+	v5 = (*b3World)(unsafe.Pointer(v2)).SleepingSets.Data + uintptr(v3-int32(b3_firstSleepingSet))*88
+	goto _6
+_6:
 	// Stage 4: move joints to temporary storage
-	staticSet = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr(int32(b3_staticSet))*88
+	staticSet = v5
 	jointKey = (*b3Body)(unsafe.Pointer(body)).HeadJointKey
 	for jointKey != -int32(1) {
 		jointId = jointKey >> int32(1)
 		edgeIndex = jointKey & int32(1)
-		if v2 = !!(0 <= jointId && jointId < (*b3World)(unsafe.Pointer(world)).Joints.Count); !v2 {
-			b3InternalAssert(tls, __ccgo_ts+1939, __ccgo_ts+494, int32FromInt32(1670))
+		if v7 = !!(0 <= jointId && jointId < (*b3World)(unsafe.Pointer(world1)).Joints.Count); !v7 {
+			b3InternalAssert(tls, __ccgo_ts+1922, __ccgo_ts+494, int32FromInt32(1673))
 		}
-		_ = v2 || bool(int32FromInt32(0) != 0)
-		joint = (*b3World)(unsafe.Pointer(world)).Joints.Data + uintptr(jointId)*72
+		_ = v7 || bool(int32FromInt32(0) != 0)
+		joint = (*b3World)(unsafe.Pointer(world1)).Joints.Data + uintptr(jointId)*72
 		jointKey = (*(*b3JointEdge)(unsafe.Add(nil, joint+20+uintptr(edgeIndex)*12))).NextKey
 		// Joint may be disabled by other body
 		if (*b3Joint)(unsafe.Pointer(joint)).SetIndex == int32(b3_disabledSet) {
 			continue
 		}
-		if v1 = !!(0 <= (*(*b3JointEdge)(unsafe.Add(nil, joint+20))).BodyId && (*(*b3JointEdge)(unsafe.Add(nil, joint+20))).BodyId < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+3239, __ccgo_ts+494, int32FromInt32(1682))
+		if v1 = !!(0 <= (*(*b3JointEdge)(unsafe.Add(nil, joint+20))).BodyId && (*(*b3JointEdge)(unsafe.Add(nil, joint+20))).BodyId < (*b3World)(unsafe.Pointer(world1)).Bodies.Count); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+3177, __ccgo_ts+494, int32FromInt32(1685))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		// Wake attached bodies. The b3WakeBody call above does not wake bodies
 		// attached to a static body. But it is necessary because the body may have
 		// no joints.
-		bodyA = (*b3World)(unsafe.Pointer(world)).Bodies.Data + uintptr((*(*b3JointEdge)(unsafe.Add(nil, joint+20))).BodyId)*96
-		if v2 = !!(0 <= (*(*b3JointEdge)(unsafe.Add(nil, joint+20+1*12))).BodyId && (*(*b3JointEdge)(unsafe.Add(nil, joint+20+1*12))).BodyId < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v2 {
-			b3InternalAssert(tls, __ccgo_ts+3327, __ccgo_ts+494, int32FromInt32(1683))
+		bodyA = (*b3World)(unsafe.Pointer(world1)).Bodies.Data + uintptr((*(*b3JointEdge)(unsafe.Add(nil, joint+20))).BodyId)*96
+		if v4 = !!(0 <= (*(*b3JointEdge)(unsafe.Add(nil, joint+20+1*12))).BodyId && (*(*b3JointEdge)(unsafe.Add(nil, joint+20+1*12))).BodyId < (*b3World)(unsafe.Pointer(world1)).Bodies.Count); !v4 {
+			b3InternalAssert(tls, __ccgo_ts+3265, __ccgo_ts+494, int32FromInt32(1686))
 		}
-		_ = v2 || bool(int32FromInt32(0) != 0)
-		bodyB = (*b3World)(unsafe.Pointer(world)).Bodies.Data + uintptr((*(*b3JointEdge)(unsafe.Add(nil, joint+20+1*12))).BodyId)*96
-		b3WakeBody(tls, world, bodyA)
-		b3WakeBody(tls, world, bodyB)
+		_ = v4 || bool(int32FromInt32(0) != 0)
+		bodyB = (*b3World)(unsafe.Pointer(world1)).Bodies.Data + uintptr((*(*b3JointEdge)(unsafe.Add(nil, joint+20+1*12))).BodyId)*96
+		b3WakeBody(tls, world1, bodyA)
+		b3WakeBody(tls, world1, bodyB)
 		// Remove joint from island
-		b3UnlinkJoint(tls, world, joint)
-		if v1 = !!(0 <= (*b3Joint)(unsafe.Pointer(joint)).SetIndex && (*b3Joint)(unsafe.Pointer(joint)).SetIndex < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+3415, __ccgo_ts+494, int32FromInt32(1692))
+		b3UnlinkJoint(tls, world1, joint)
+		v2 = world1
+		v3 = (*b3Joint)(unsafe.Pointer(joint)).SetIndex
+		if v3 < int32(b3_firstSleepingSet) {
+			if v1 = !!(int32FromInt32(0) <= v3); !v1 {
+				b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+			}
+			_ = v1 || bool(int32FromInt32(0) != 0)
+			v5 = v2 + 4440 + uintptr(v3)*88
+			goto _15
 		}
-		_ = v1 || bool(int32FromInt32(0) != 0)
+		if v4 = !!(0 <= v3-int32(b3_firstSleepingSet) && v3-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v2)).SleepingSets.Count); !v4 {
+			b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
+		}
+		_ = v4 || bool(int32FromInt32(0) != 0)
+		v5 = (*b3World)(unsafe.Pointer(v2)).SleepingSets.Data + uintptr(v3-int32(b3_firstSleepingSet))*88
+		goto _15
+	_15:
 		// It is necessary to transfer all joints to the static set
 		// so they can be added to the constraint graph below and acquire consistent colors.
-		jointSourceSet = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr((*b3Joint)(unsafe.Pointer(joint)).SetIndex)*88
-		b3TransferJoint(tls, world, staticSet, jointSourceSet, joint)
+		jointSourceSet = v5
+		b3TransferJoint(tls, world1, staticSet, jointSourceSet, joint)
 	}
 	// Stage 5: change the body type and transfer body
 	(*b3Body)(unsafe.Pointer(body)).Type1 = type1
@@ -4087,32 +4108,58 @@ func b3Body_SetType(tls *_Stack, bodyId BodyId, type1 BodyType) {
 	} else {
 		*(*uint32_t)(unsafe.Add(nil, body+80)) &= uint32FromInt32(^int32(b3_dynamicFlag))
 	}
-	if v1 = !!(bool(0 <= int32(b3_awakeSet)) && int32(b3_awakeSet) < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+802, __ccgo_ts+494, int32FromInt32(1708))
+	v2 = world1
+	v3 = int32(b3_awakeSet)
+	if v3 < int32(b3_firstSleepingSet) {
+		if v1 = !!(int32FromInt32(0) <= v3); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		v5 = v2 + 4440 + uintptr(v3)*88
+		goto _21
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	awakeSet = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr(int32(b3_awakeSet))*88
-	if v2 = !!(0 <= (*b3Body)(unsafe.Pointer(body)).SetIndex && (*b3Body)(unsafe.Pointer(body)).SetIndex < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+494, int32FromInt32(1709))
+	if v4 = !!(0 <= v3-int32(b3_firstSleepingSet) && v3-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v2)).SleepingSets.Count); !v4 {
+		b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
 	}
-	_ = v2 || bool(int32FromInt32(0) != 0)
-	sourceSet = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr((*b3Body)(unsafe.Pointer(body)).SetIndex)*88
+	_ = v4 || bool(int32FromInt32(0) != 0)
+	v5 = (*b3World)(unsafe.Pointer(v2)).SleepingSets.Data + uintptr(v3-int32(b3_firstSleepingSet))*88
+	goto _21
+_21:
+	awakeSet = v5
+	v11 = world1
+	v12 = (*b3Body)(unsafe.Pointer(body)).SetIndex
+	if v12 < int32(b3_firstSleepingSet) {
+		if v7 = !!(int32FromInt32(0) <= v12); !v7 {
+			b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+		}
+		_ = v7 || bool(int32FromInt32(0) != 0)
+		v14 = v11 + 4440 + uintptr(v12)*88
+		goto _27
+	}
+	if v8 = !!(0 <= v12-int32(b3_firstSleepingSet) && v12-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v11)).SleepingSets.Count); !v8 {
+		b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
+	}
+	_ = v8 || bool(int32FromInt32(0) != 0)
+	v14 = (*b3World)(unsafe.Pointer(v11)).SleepingSets.Data + uintptr(v12-int32(b3_firstSleepingSet))*88
+	goto _27
+_27:
+	sourceSet = v14
 	if type1 == int32(b3_staticBody) {
-		v9 = staticSet
+		v17 = staticSet
 	} else {
-		v9 = awakeSet
+		v17 = awakeSet
 	}
-	targetSet = v9
+	targetSet = v17
 	// Transfer body
-	b3TransferBody(tls, world, targetSet, sourceSet, body)
+	b3TransferBody(tls, world1, targetSet, sourceSet, body)
 	// Stage 6: update island participation for the body
 	if originalType == int32(b3_staticBody) {
 		// Create island for body
-		b3CreateIslandForBody(tls, world, int32(b3_awakeSet), body)
+		b3CreateIslandForBody(tls, world1, int32(b3_awakeSet), body)
 	} else {
 		if type1 == int32(b3_staticBody) {
 			// Remove body from island.
-			b3RemoveBodyFromIsland(tls, world, body)
+			b3RemoveBodyFromIsland(tls, world1, body)
 		}
 	}
 	// Stage 7: Transfer joints to the target set
@@ -4120,11 +4167,11 @@ func b3Body_SetType(tls *_Stack, bodyId BodyId, type1 BodyType) {
 	for jointKey != -int32(1) {
 		jointId1 = jointKey >> int32(1)
 		edgeIndex1 = jointKey & int32(1)
-		if v1 = !!(0 <= jointId1 && jointId1 < (*b3World)(unsafe.Pointer(world)).Joints.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+1939, __ccgo_ts+494, int32FromInt32(1734))
+		if v1 = !!(0 <= jointId1 && jointId1 < (*b3World)(unsafe.Pointer(world1)).Joints.Count); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+1922, __ccgo_ts+494, int32FromInt32(1737))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
-		joint1 = (*b3World)(unsafe.Pointer(world)).Joints.Data + uintptr(jointId1)*72
+		joint1 = (*b3World)(unsafe.Pointer(world1)).Joints.Data + uintptr(jointId1)*72
 		jointKey = (*(*b3JointEdge)(unsafe.Add(nil, joint1+20+uintptr(edgeIndex1)*12))).NextKey
 		// Joint may be disabled by other body
 		if (*b3Joint)(unsafe.Pointer(joint1)).SetIndex == int32(b3_disabledSet) {
@@ -4132,82 +4179,82 @@ func b3Body_SetType(tls *_Stack, bodyId BodyId, type1 BodyType) {
 		}
 		// All joints were transferred to the static set in an earlier stage
 		if v1 = !!((*b3Joint)(unsafe.Pointer(joint1)).SetIndex == int32(b3_staticSet)); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+3493, __ccgo_ts+494, int32FromInt32(1745))
+			b3InternalAssert(tls, __ccgo_ts+3353, __ccgo_ts+494, int32FromInt32(1748))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
-		if v1 = !!(0 <= (*(*b3JointEdge)(unsafe.Add(nil, joint1+20))).BodyId && (*(*b3JointEdge)(unsafe.Add(nil, joint1+20))).BodyId < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+3239, __ccgo_ts+494, int32FromInt32(1747))
+		if v1 = !!(0 <= (*(*b3JointEdge)(unsafe.Add(nil, joint1+20))).BodyId && (*(*b3JointEdge)(unsafe.Add(nil, joint1+20))).BodyId < (*b3World)(unsafe.Pointer(world1)).Bodies.Count); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+3177, __ccgo_ts+494, int32FromInt32(1750))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
-		bodyA1 = (*b3World)(unsafe.Pointer(world)).Bodies.Data + uintptr((*(*b3JointEdge)(unsafe.Add(nil, joint1+20))).BodyId)*96
-		if v2 = !!(0 <= (*(*b3JointEdge)(unsafe.Add(nil, joint1+20+1*12))).BodyId && (*(*b3JointEdge)(unsafe.Add(nil, joint1+20+1*12))).BodyId < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v2 {
-			b3InternalAssert(tls, __ccgo_ts+3327, __ccgo_ts+494, int32FromInt32(1748))
+		bodyA1 = (*b3World)(unsafe.Pointer(world1)).Bodies.Data + uintptr((*(*b3JointEdge)(unsafe.Add(nil, joint1+20))).BodyId)*96
+		if v4 = !!(0 <= (*(*b3JointEdge)(unsafe.Add(nil, joint1+20+1*12))).BodyId && (*(*b3JointEdge)(unsafe.Add(nil, joint1+20+1*12))).BodyId < (*b3World)(unsafe.Pointer(world1)).Bodies.Count); !v4 {
+			b3InternalAssert(tls, __ccgo_ts+3265, __ccgo_ts+494, int32FromInt32(1751))
 		}
-		_ = v2 || bool(int32FromInt32(0) != 0)
-		bodyB1 = (*b3World)(unsafe.Pointer(world)).Bodies.Data + uintptr((*(*b3JointEdge)(unsafe.Add(nil, joint1+20+1*12))).BodyId)*96
-		if v3 = !!((*b3Body)(unsafe.Pointer(bodyA1)).SetIndex == int32(b3_staticSet) || (*b3Body)(unsafe.Pointer(bodyA1)).SetIndex == int32(b3_awakeSet)); !v3 {
-			b3InternalAssert(tls, __ccgo_ts+3525, __ccgo_ts+494, int32FromInt32(1749))
+		_ = v4 || bool(int32FromInt32(0) != 0)
+		bodyB1 = (*b3World)(unsafe.Pointer(world1)).Bodies.Data + uintptr((*(*b3JointEdge)(unsafe.Add(nil, joint1+20+1*12))).BodyId)*96
+		if v7 = !!((*b3Body)(unsafe.Pointer(bodyA1)).SetIndex == int32(b3_staticSet) || (*b3Body)(unsafe.Pointer(bodyA1)).SetIndex == int32(b3_awakeSet)); !v7 {
+			b3InternalAssert(tls, __ccgo_ts+3385, __ccgo_ts+494, int32FromInt32(1752))
 		}
-		_ = v3 || bool(int32FromInt32(0) != 0)
+		_ = v7 || bool(int32FromInt32(0) != 0)
 		if v1 = !!((*b3Body)(unsafe.Pointer(bodyB1)).SetIndex == int32(b3_staticSet) || (*b3Body)(unsafe.Pointer(bodyB1)).SetIndex == int32(b3_awakeSet)); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+3591, __ccgo_ts+494, int32FromInt32(1750))
+			b3InternalAssert(tls, __ccgo_ts+3451, __ccgo_ts+494, int32FromInt32(1753))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		if (*b3Body)(unsafe.Pointer(bodyA1)).Type1 == int32(b3_dynamicBody) || (*b3Body)(unsafe.Pointer(bodyB1)).Type1 == int32(b3_dynamicBody) {
-			b3TransferJoint(tls, world, awakeSet, staticSet, joint1)
+			b3TransferJoint(tls, world1, awakeSet, staticSet, joint1)
 		}
 	}
 	// Recreate shape proxies in broadphase
-	transform = b3GetBodyTransformQuick(tls, world, body)
+	transform = b3GetBodyTransformQuick(tls, world1, body)
 	shapeId1 = (*b3Body)(unsafe.Pointer(body)).HeadShapeId
 	for shapeId1 != -int32(1) {
-		if v1 = !!(0 <= shapeId1 && shapeId1 < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+1997, __ccgo_ts+494, int32FromInt32(1763))
+		if v1 = !!(0 <= shapeId1 && shapeId1 < (*b3World)(unsafe.Pointer(world1)).Shapes.Count); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+1980, __ccgo_ts+494, int32FromInt32(1766))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
-		shape1 = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(shapeId1)*208
+		shape1 = (*b3World)(unsafe.Pointer(world1)).Shapes.Data + uintptr(shapeId1)*208
 		// Setting the body type is not supported for bodies with compound shapes
-		if v2 = !!((*b3Shape)(unsafe.Pointer(shape1)).Type1 != int32(b3_compoundShape)); !v2 {
-			b3InternalAssert(tls, __ccgo_ts+3657, __ccgo_ts+494, int32FromInt32(1766))
+		if v4 = !!((*b3Shape)(unsafe.Pointer(shape1)).Type1 != int32(b3_compoundShape)); !v4 {
+			b3InternalAssert(tls, __ccgo_ts+3517, __ccgo_ts+494, int32FromInt32(1769))
 		}
-		_ = v2 || bool(int32FromInt32(0) != 0)
+		_ = v4 || bool(int32FromInt32(0) != 0)
 		shapeId1 = (*b3Shape)(unsafe.Pointer(shape1)).NextShapeId
-		b3DestroyShapeProxy(tls, shape1, world+800)
+		b3DestroyShapeProxy(tls, shape1, world1+800)
 		forcePairCreation = boolUint8(true1 != 0)
-		b3CreateShapeProxy(tls, world, shape1, type1, transform, forcePairCreation)
+		b3CreateShapeProxy(tls, world1, shape1, type1, transform, forcePairCreation)
 	}
 	// Relink all joints
 	jointKey = (*b3Body)(unsafe.Pointer(body)).HeadJointKey
 	for jointKey != -int32(1) {
 		jointId2 = jointKey >> int32(1)
 		edgeIndex2 = jointKey & int32(1)
-		if v1 = !!(0 <= jointId2 && jointId2 < (*b3World)(unsafe.Pointer(world)).Joints.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+1939, __ccgo_ts+494, int32FromInt32(1781))
+		if v1 = !!(0 <= jointId2 && jointId2 < (*b3World)(unsafe.Pointer(world1)).Joints.Count); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+1922, __ccgo_ts+494, int32FromInt32(1784))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
-		joint2 = (*b3World)(unsafe.Pointer(world)).Joints.Data + uintptr(jointId2)*72
+		joint2 = (*b3World)(unsafe.Pointer(world1)).Joints.Data + uintptr(jointId2)*72
 		jointKey = (*(*b3JointEdge)(unsafe.Add(nil, joint2+20+uintptr(edgeIndex2)*12))).NextKey
 		otherEdgeIndex = edgeIndex2 ^ int32(1)
 		otherBodyId = (*(*b3JointEdge)(unsafe.Add(nil, joint2+20+uintptr(otherEdgeIndex)*12))).BodyId
-		if v1 = !!(0 <= otherBodyId && otherBodyId < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+3689, __ccgo_ts+494, int32FromInt32(1786))
+		if v1 = !!(0 <= otherBodyId && otherBodyId < (*b3World)(unsafe.Pointer(world1)).Bodies.Count); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+3549, __ccgo_ts+494, int32FromInt32(1789))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
-		otherBody = (*b3World)(unsafe.Pointer(world)).Bodies.Data + uintptr(otherBodyId)*96
+		otherBody = (*b3World)(unsafe.Pointer(world1)).Bodies.Data + uintptr(otherBodyId)*96
 		if (*b3Body)(unsafe.Pointer(otherBody)).SetIndex == int32(b3_disabledSet) {
 			continue
 		}
 		if (*b3Body)(unsafe.Pointer(body)).Type1 != int32(b3_dynamicBody) && (*b3Body)(unsafe.Pointer(otherBody)).Type1 != int32(b3_dynamicBody) {
 			continue
 		}
-		b3LinkJoint(tls, world, joint2)
+		b3LinkJoint(tls, world1, joint2)
 	}
-	b3SyncBodyFlags(tls, world, body)
+	b3SyncBodyFlags(tls, world1, body)
 	// Body type affects the mass
-	b3UpdateBodyMassData(tls, world, body)
-	b3ValidateSolverSets(tls, world)
-	b3ValidateIsland(tls, world, (*b3Body)(unsafe.Pointer(body)).IslandId)
-	(*b3World)(unsafe.Pointer(world)).Locked = boolUint8(false1 != 0)
+	b3UpdateBodyMassData(tls, world1, body)
+	b3ValidateSolverSets(tls, world1)
+	b3ValidateIsland(tls, world1, (*b3Body)(unsafe.Pointer(body)).IslandId)
+	(*b3World)(unsafe.Pointer(world1)).Locked = boolUint8(false1 != 0)
 }
 
 func b3Body_SetName(tls *_Stack, bodyId BodyId, name uintptr) {
@@ -4225,7 +4272,7 @@ func b3Body_SetName(tls *_Stack, bodyId BodyId, name uintptr) {
 		b3RecWrite_BodySetName(tls, (*b3World)(unsafe.Pointer(world)).Recording, bp)
 	}
 	body = b3GetBodyFullId(tls, world, bodyId)
-	(*b3Body)(unsafe.Pointer(body)).NameId = b3AddName(tls, world+4336, name)
+	(*b3Body)(unsafe.Pointer(body)).NameId = b3AddName(tls, world+4912, name)
 }
 
 func b3Body_GetName(tls *_Stack, bodyId BodyId) (r uintptr) {
@@ -4233,9 +4280,9 @@ func b3Body_GetName(tls *_Stack, bodyId BodyId) (r uintptr) {
 	_, _, _, _, _ = body, name, world, v1, v3
 	world = b3GetWorld(tls, int32FromUint16(bodyId.World0))
 	body = b3GetBodyFullId(tls, world, bodyId)
-	name = b3FindName(tls, world+4336, (*b3Body)(unsafe.Pointer(body)).NameId)
+	name = b3FindName(tls, world+4912, (*b3Body)(unsafe.Pointer(body)).NameId)
 	if name == uintptrFromInt32(0) {
-		v3 = __ccgo_ts + 3755
+		v3 = __ccgo_ts + 3615
 	} else {
 		v3 = name
 	}
@@ -4315,32 +4362,43 @@ func b3Body_GetWorldCenter(tls *_Stack, bodyId BodyId) (r Pos) {
 }
 
 func b3Body_SetMassData(tls *_Stack, bodyId BodyId, massData MassData) {
-	bp := tls.Alloc(64)
-	defer tls.Free(64)
-	var b8, c, deltaLinear, r, t1, t2, t3, v11, v13, v14, v16, v17, v18, v20, v22, v24, v25, v32, v34, v35, v36, v38, v39, v6, v7, v8, v9 Vec3
-	var body, bodySim, contact, s2, state, world uintptr
+	bp := tls.Alloc(96)
+	defer tls.Free(96)
+	var body, bodySim, contact, s1, state, world uintptr
+	var c, deltaLinear, r, t1, t2, t3, v11, v13, v14, v16, v17, v18, v20, v22, v24, v25, v6, v7, v8, v9 Vec3
 	var center, oldCenter, v27, v30 Pos
 	var contactId, edgeIndex, edgeKey, shapeId int32
-	var det, det1, invDet, xw, xx, xy, xz, yw, yy, yz, zw, zz, v12, v23, v29, v43, v51, v56, v64, v66, v67, v69, v74, v82 float32
 	var extent b3ShapeExtent
-	var out, out1, out2, rotationMatrix, v100, v101, v105, v109, v113, v115, v116, v118, v119, v42, v54, v55, v94, v97, v99 Matrix3
 	var v1 bool
+	var v12, v23, v29, v43, v44, v45, v47, v52, v53, v54, v56, v57 float32
 	var v4 WorldTransform
 	var v5 Quat
 	var _ /* recArgs at bp+0 */ b3RecArgs_BodySetMassData
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b8, body, bodySim, c, center, contact, contactId, deltaLinear, det, det1, edgeIndex, edgeKey, extent, invDet, oldCenter, out, out1, out2, r, rotationMatrix, s2, shapeId, state, t1, t2, t3, world, xw, xx, xy, xz, yw, yy, yz, zw, zz, v1, v100, v101, v105, v109, v11, v113, v115, v116, v118, v119, v12, v13, v14, v16, v17, v18, v20, v22, v23, v24, v25, v27, v29, v30, v32, v34, v35, v36, v38, v39, v4, v42, v43, v5, v51, v54, v55, v56, v6, v64, v66, v67, v69, v7, v74, v8, v82, v9, v94, v97, v99
-	if v1 = !!(b3IsValidFloat(tls, massData.Mass) != 0 && massData.Mass >= float32FromFloat32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+3756, __ccgo_ts+494, int32FromInt32(1892))
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = body, bodySim, c, center, contact, contactId, deltaLinear, edgeIndex, edgeKey, extent, oldCenter, r, s1, shapeId, state, t1, t2, t3, world, v1, v11, v12, v13, v14, v16, v17, v18, v20, v22, v23, v24, v25, v27, v29, v30, v4, v43, v44, v45, v47, v5, v52, v53, v54, v56, v57, v6, v7, v8, v9
+	if boolInt32(b3IsValidFloat(tls, massData.Mass) != 0 && massData.Mass >= float32FromFloat32(0)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+72, __ccgo_ts+3616, uintptr(unsafe.Pointer(&__func__91))))
+		if v1 = !!(b3IsValidFloat(tls, massData.Mass) != 0 && massData.Mass >= float32FromFloat32(0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+3616, __ccgo_ts+494, int32FromInt32(1895))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(b3IsValidMatrix3(tls, massData.Inertia) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+3813, __ccgo_ts+494, int32FromInt32(1893))
+	if int32FromUint8(b3IsValidMatrix3(tls, massData.Inertia)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+72, __ccgo_ts+3673, uintptr(unsafe.Pointer(&__func__91))))
+		if v1 = !!(b3IsValidMatrix3(tls, massData.Inertia) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+3673, __ccgo_ts+494, int32FromInt32(1896))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(b3IsValidVec3(tls, massData.Center) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+3850, __ccgo_ts+494, int32FromInt32(1894))
+	if int32FromUint8(b3IsValidVec3(tls, massData.Center)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+72, __ccgo_ts+3710, uintptr(unsafe.Pointer(&__func__91))))
+		if v1 = !!(b3IsValidVec3(tls, massData.Center) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+3710, __ccgo_ts+494, int32FromInt32(1897))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
 	world = b3GetUnlockedWorld(tls, int32FromUint16(bodyId.World0))
 	if world == uintptrFromInt32(0) {
 		return
@@ -4455,257 +4513,7 @@ _28:
 	_41:
 		(*b3BodyState)(unsafe.Pointer(state)).LinearVelocity = v14
 	}
-	v42 = (*b3BodySim)(unsafe.Pointer(bodySim)).Inertia
-	v6 = v42.Cy
-	v7 = v42.Cz
-	c.X = float32(v6.Y*v7.Z) - float32(v6.Z*v7.Y)
-	c.Y = float32(v6.Z*v7.X) - float32(v6.X*v7.Z)
-	c.Z = float32(v6.X*v7.Y) - float32(v6.Y*v7.X)
-	v8 = c
-	goto _48
-_48:
-	v9 = v42.Cx
-	v11 = v8
-	v23 = float32(v9.X*v11.X) + float32(v9.Y*v11.Y) + float32(v9.Z*v11.Z)
-	goto _52
-_52:
-	v12 = v23
-	goto _44
-_44:
-	det1 = v12
-	if v1 = !!(det1 >= float32FromFloat32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+2655, __ccgo_ts+494, int32FromInt32(1930))
-	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	if det1 > float32FromFloat32(0) {
-		// This call is faster than b3Invert
-		v42 = (*b3BodySim)(unsafe.Pointer(bodySim)).Inertia
-		v54 = v42
-		v6 = v54.Cy
-		v7 = v54.Cz
-		c.X = float32(v6.Y*v7.Z) - float32(v6.Z*v7.Y)
-		c.Y = float32(v6.Z*v7.X) - float32(v6.X*v7.Z)
-		c.Z = float32(v6.X*v7.Y) - float32(v6.Y*v7.X)
-		v8 = c
-		goto _61
-	_61:
-		v9 = v54.Cx
-		v11 = v8
-		v23 = float32(v9.X*v11.X) + float32(v9.Y*v11.Y) + float32(v9.Z*v11.Z)
-		goto _65
-	_65:
-		v12 = v23
-		goto _57
-	_57:
-		det = v12
-		v29 = det
-		if v29 < float32FromInt32(0) {
-			v51 = -v29
-		} else {
-			v51 = v29
-		}
-		v43 = v51
-		goto _68
-	_68:
-		if v43 > float32(float32FromFloat32(1000)*float32FromFloat32(1.1754943508222875e-38)) {
-			invDet = float32FromFloat32(1) / det
-			v13 = v42.Cy
-			v14 = v42.Cz
-			c.X = float32(v13.Y*v14.Z) - float32(v13.Z*v14.Y)
-			c.Y = float32(v13.Z*v14.X) - float32(v13.X*v14.Z)
-			c.Z = float32(v13.X*v14.Y) - float32(v13.Y*v14.X)
-			v16 = c
-			goto _73
-		_73:
-			v56 = invDet
-			v17 = v16
-			v18 = Vec3{
-				X: float32(v56 * v17.X),
-				Y: float32(v56 * v17.Y),
-				Z: float32(v56 * v17.Z),
-			}
-			goto _77
-		_77:
-			out2.Cx = v18
-			v20 = v42.Cz
-			v22 = v42.Cx
-			c.X = float32(v20.Y*v22.Z) - float32(v20.Z*v22.Y)
-			c.Y = float32(v20.Z*v22.X) - float32(v20.X*v22.Z)
-			c.Z = float32(v20.X*v22.Y) - float32(v20.Y*v22.X)
-			v24 = c
-			goto _81
-		_81:
-			v64 = invDet
-			v25 = v24
-			v32 = Vec3{
-				X: float32(v64 * v25.X),
-				Y: float32(v64 * v25.Y),
-				Z: float32(v64 * v25.Z),
-			}
-			goto _85
-		_85:
-			out2.Cy = v32
-			v34 = v42.Cx
-			v35 = v42.Cy
-			c.X = float32(v34.Y*v35.Z) - float32(v34.Z*v35.Y)
-			c.Y = float32(v34.Z*v35.X) - float32(v34.X*v35.Z)
-			c.Z = float32(v34.X*v35.Y) - float32(v34.Y*v35.X)
-			v36 = c
-			goto _89
-		_89:
-			v66 = invDet
-			v38 = v36
-			v39 = Vec3{
-				X: float32(v66 * v38.X),
-				Y: float32(v66 * v38.Y),
-				Z: float32(v66 * v38.Z),
-			}
-			goto _93
-		_93:
-			out2.Cz = v39
-			v55 = out2
-			goto _95
-		}
-		v55 = b3Mat3_zero
-		goto _95
-	_95:
-		(*b3BodySim)(unsafe.Pointer(bodySim)).InvInertiaLocal = v55
-		v5 = (*b3BodySim)(unsafe.Pointer(bodySim)).Transform.Q
-		xx = float32(v5.V.X * v5.V.X)
-		yy = float32(v5.V.Y * v5.V.Y)
-		zz = float32(v5.V.Z * v5.V.Z)
-		xy = float32(v5.V.X * v5.V.Y)
-		xz = float32(v5.V.X * v5.V.Z)
-		xw = float32(v5.V.X * v5.S)
-		yz = float32(v5.V.Y * v5.V.Z)
-		yw = float32(v5.V.Y * v5.S)
-		zw = float32(v5.V.Z * v5.S)
-		v42 = Matrix3{
-			Cx: Vec3{
-				X: float32FromFloat32(1) - float32(float32FromFloat32(2)*(yy+zz)),
-				Y: float32(float32FromFloat32(2) * (xy + zw)),
-				Z: float32(float32FromFloat32(2) * (xz - yw)),
-			},
-			Cy: Vec3{
-				X: float32(float32FromFloat32(2) * (xy - zw)),
-				Y: float32FromFloat32(1) - float32(float32FromFloat32(2)*(xx+zz)),
-				Z: float32(float32FromFloat32(2) * (yz + xw)),
-			},
-			Cz: Vec3{
-				X: float32(float32FromFloat32(2) * (xz + yw)),
-				Y: float32(float32FromFloat32(2) * (yz - xw)),
-				Z: float32FromFloat32(1) - float32(float32FromFloat32(2)*(xx+yy)),
-			},
-		}
-		goto _98
-	_98:
-		rotationMatrix = v42
-		v54 = rotationMatrix
-		v55 = (*b3BodySim)(unsafe.Pointer(bodySim)).InvInertiaLocal
-		v94 = v54
-		v6 = v55.Cx
-		b8 = Vec3{
-			X: float32(v94.Cx.X*v6.X) + float32(v94.Cy.X*v6.Y) + float32(v94.Cz.X*v6.Z),
-			Y: float32(v94.Cx.Y*v6.X) + float32(v94.Cy.Y*v6.Y) + float32(v94.Cz.Y*v6.Z),
-			Z: float32(v94.Cx.Z*v6.X) + float32(v94.Cy.Z*v6.Y) + float32(v94.Cz.Z*v6.Z),
-		}
-		v7 = b8
-		goto _104
-	_104:
-		out.Cx = v7
-		v97 = v54
-		v8 = v55.Cy
-		b8 = Vec3{
-			X: float32(v97.Cx.X*v8.X) + float32(v97.Cy.X*v8.Y) + float32(v97.Cz.X*v8.Z),
-			Y: float32(v97.Cx.Y*v8.X) + float32(v97.Cy.Y*v8.Y) + float32(v97.Cz.Y*v8.Z),
-			Z: float32(v97.Cx.Z*v8.X) + float32(v97.Cy.Z*v8.Y) + float32(v97.Cz.Z*v8.Z),
-		}
-		v9 = b8
-		goto _108
-	_108:
-		out.Cy = v9
-		v99 = v54
-		v11 = v55.Cz
-		b8 = Vec3{
-			X: float32(v99.Cx.X*v11.X) + float32(v99.Cy.X*v11.Y) + float32(v99.Cz.X*v11.Z),
-			Y: float32(v99.Cx.Y*v11.X) + float32(v99.Cy.Y*v11.Y) + float32(v99.Cz.Y*v11.Z),
-			Z: float32(v99.Cx.Z*v11.X) + float32(v99.Cy.Z*v11.Y) + float32(v99.Cz.Z*v11.Z),
-		}
-		v13 = b8
-		goto _112
-	_112:
-		out.Cz = v13
-		v100 = out
-		goto _114
-	_114:
-		v101 = rotationMatrix
-		out1.Cx = Vec3{
-			X: v101.Cx.X,
-			Y: v101.Cy.X,
-			Z: v101.Cz.X,
-		}
-		out1.Cy = Vec3{
-			X: v101.Cx.Y,
-			Y: v101.Cy.Y,
-			Z: v101.Cz.Y,
-		}
-		out1.Cz = Vec3{
-			X: v101.Cx.Z,
-			Y: v101.Cy.Z,
-			Z: v101.Cz.Z,
-		}
-		v105 = out1
-		goto _117
-	_117:
-		v109 = v100
-		v113 = v105
-		v115 = v109
-		v14 = v113.Cx
-		b8 = Vec3{
-			X: float32(v115.Cx.X*v14.X) + float32(v115.Cy.X*v14.Y) + float32(v115.Cz.X*v14.Z),
-			Y: float32(v115.Cx.Y*v14.X) + float32(v115.Cy.Y*v14.Y) + float32(v115.Cz.Y*v14.Z),
-			Z: float32(v115.Cx.Z*v14.X) + float32(v115.Cy.Z*v14.Y) + float32(v115.Cz.Z*v14.Z),
-		}
-		v16 = b8
-		goto _123
-	_123:
-		out.Cx = v16
-		v116 = v109
-		v17 = v113.Cy
-		b8 = Vec3{
-			X: float32(v116.Cx.X*v17.X) + float32(v116.Cy.X*v17.Y) + float32(v116.Cz.X*v17.Z),
-			Y: float32(v116.Cx.Y*v17.X) + float32(v116.Cy.Y*v17.Y) + float32(v116.Cz.Y*v17.Z),
-			Z: float32(v116.Cx.Z*v17.X) + float32(v116.Cy.Z*v17.Y) + float32(v116.Cz.Z*v17.Z),
-		}
-		v18 = b8
-		goto _127
-	_127:
-		out.Cy = v18
-		v118 = v109
-		v20 = v113.Cz
-		b8 = Vec3{
-			X: float32(v118.Cx.X*v20.X) + float32(v118.Cy.X*v20.Y) + float32(v118.Cz.X*v20.Z),
-			Y: float32(v118.Cx.Y*v20.X) + float32(v118.Cy.Y*v20.Y) + float32(v118.Cz.Y*v20.Z),
-			Z: float32(v118.Cx.Z*v20.X) + float32(v118.Cy.Z*v20.Y) + float32(v118.Cz.Z*v20.Z),
-		}
-		v22 = b8
-		goto _131
-	_131:
-		out.Cz = v22
-		v119 = out
-		goto _133
-	_133:
-		(*b3BodySim)(unsafe.Pointer(bodySim)).InvInertiaWorld = v119
-	} else {
-		(*b3BodySim)(unsafe.Pointer(bodySim)).InvInertiaLocal = b3Mat3_zero
-		(*b3BodySim)(unsafe.Pointer(bodySim)).InvInertiaWorld = b3Mat3_zero
-	}
-	// Apply fixed rotation
-	if (*b3BodySim)(unsafe.Pointer(bodySim)).Flags&uint32(b3_fixedRotation) == uint32(b3_fixedRotation) {
-		(*b3BodySim)(unsafe.Pointer(bodySim)).Inertia = b3Mat3_zero
-		(*b3BodySim)(unsafe.Pointer(bodySim)).InvInertiaLocal = b3Mat3_zero
-		(*b3BodySim)(unsafe.Pointer(bodySim)).InvInertiaWorld = b3Mat3_zero
-	}
+	b3UpdateInverseInertia(tls, bodySim)
 	b3UpdateIsotropicInertia(tls, world, body, bodySim)
 	// Update extents using supplied mass center.
 	(*b3BodySim)(unsafe.Pointer(bodySim)).MinExtent = float32(float32FromFloat32(100000) * b3GetLengthUnitsPerMeter(tls))
@@ -4713,11 +4521,11 @@ _44:
 	shapeId = (*b3Body)(unsafe.Pointer(body)).HeadShapeId
 	for shapeId != -int32(1) {
 		if v1 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+1997, __ccgo_ts+494, int32FromInt32(1962))
+			b3InternalAssert(tls, __ccgo_ts+1980, __ccgo_ts+494, int32FromInt32(1941))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
-		s2 = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(shapeId)*208
-		extent = b3ComputeShapeExtent(tls, s2, massData.Center)
+		s1 = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(shapeId)*208
+		extent = b3ComputeShapeExtent(tls, s1, massData.Center)
 		v12 = (*b3BodySim)(unsafe.Pointer(bodySim)).MinExtent
 		v23 = extent.MinExtent
 		if v12 < v23 {
@@ -4726,8 +4534,8 @@ _44:
 			v43 = v23
 		}
 		v29 = v43
-		goto _138
-	_138:
+		goto _46
+	_46:
 		(*b3BodySim)(unsafe.Pointer(bodySim)).MinExtent = v29
 		v6 = (*b3BodySim)(unsafe.Pointer(bodySim)).MaxExtent
 		v7 = extent.MaxExtent
@@ -4739,37 +4547,37 @@ _44:
 			v43 = v23
 		}
 		v29 = v43
-		goto _147
-	_147:
-		v51 = v6.Y
-		v56 = v7.Y
-		if v51 > v56 {
-			v66 = v51
+		goto _55
+	_55:
+		v44 = v6.Y
+		v45 = v7.Y
+		if v44 > v45 {
+			v52 = v44
 		} else {
-			v66 = v56
+			v52 = v45
 		}
-		v64 = v66
-		goto _152
-	_152:
-		v67 = v6.Z
-		v69 = v7.Z
-		if v67 > v69 {
-			v82 = v67
+		v47 = v52
+		goto _60
+	_60:
+		v53 = v6.Z
+		v54 = v7.Z
+		if v53 > v54 {
+			v57 = v53
 		} else {
-			v82 = v69
+			v57 = v54
 		}
-		v74 = v82
-		goto _157
-	_157:
+		v56 = v57
+		goto _65
+	_65:
 		v8 = Vec3{
 			X: v29,
-			Y: v64,
-			Z: v74,
+			Y: v47,
+			Z: v56,
 		}
-		goto _143
-	_143:
+		goto _51
+	_51:
 		(*b3BodySim)(unsafe.Pointer(bodySim)).MaxExtent = v8
-		shapeId = (*b3Shape)(unsafe.Pointer(s2)).NextShapeId
+		shapeId = (*b3Shape)(unsafe.Pointer(s1)).NextShapeId
 	}
 	// When the center of mass changes, any cached contact manifold becomes invalid.
 	edgeKey = (*b3Body)(unsafe.Pointer(body)).HeadContactKey
@@ -4777,7 +4585,7 @@ _44:
 		contactId = edgeKey >> int32(1)
 		edgeIndex = edgeKey & int32(1)
 		if v1 = !!(0 <= contactId && contactId < (*b3World)(unsafe.Pointer(world)).Contacts.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+950, __ccgo_ts+494, int32FromInt32(1976))
+			b3InternalAssert(tls, __ccgo_ts+959, __ccgo_ts+494, int32FromInt32(1955))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		contact = (*b3World)(unsafe.Pointer(world)).Contacts.Data + uintptr(contactId)*216
@@ -4822,16 +4630,20 @@ func b3Body_ApplyMassFromShapes(tls *_Stack, bodyId BodyId) {
 }
 
 func b3Body_SetLinearDamping(tls *_Stack, bodyId BodyId, linearDamping float32) {
-	bp := tls.Alloc(16)
-	defer tls.Free(16)
+	bp := tls.Alloc(48)
+	defer tls.Free(48)
 	var body, bodySim, world uintptr
 	var v1 bool
 	var _ /* recArgs at bp+0 */ b3RecArgs_BodySetLinearDamping
 	_, _, _, _ = body, bodySim, world, v1
-	if v1 = !!(b3IsValidFloat(tls, linearDamping) != 0 && linearDamping >= float32FromFloat32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+3883, __ccgo_ts+494, int32FromInt32(2008))
+	if boolInt32(b3IsValidFloat(tls, linearDamping) != 0 && linearDamping >= float32FromFloat32(0)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+24, __ccgo_ts+3743, uintptr(unsafe.Pointer(&__func__))))
+		if v1 = !!(b3IsValidFloat(tls, linearDamping) != 0 && linearDamping >= float32FromFloat32(0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+3743, __ccgo_ts+494, int32FromInt32(1987))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
 	world = b3GetUnlockedWorld(tls, int32FromUint16(bodyId.World0))
 	if world == uintptrFromInt32(0) {
 		return
@@ -4858,16 +4670,20 @@ func b3Body_GetLinearDamping(tls *_Stack, bodyId BodyId) (r float32) {
 }
 
 func b3Body_SetAngularDamping(tls *_Stack, bodyId BodyId, angularDamping float32) {
-	bp := tls.Alloc(16)
-	defer tls.Free(16)
+	bp := tls.Alloc(48)
+	defer tls.Free(48)
 	var body, bodySim, world uintptr
 	var v1 bool
 	var _ /* recArgs at bp+0 */ b3RecArgs_BodySetAngularDamping
 	_, _, _, _ = body, bodySim, world, v1
-	if v1 = !!(b3IsValidFloat(tls, angularDamping) != 0 && angularDamping >= float32FromFloat32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+3940, __ccgo_ts+494, int32FromInt32(2033))
+	if boolInt32(b3IsValidFloat(tls, angularDamping) != 0 && angularDamping >= float32FromFloat32(0)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+24, __ccgo_ts+3800, uintptr(unsafe.Pointer(&__func__2))))
+		if v1 = !!(b3IsValidFloat(tls, angularDamping) != 0 && angularDamping >= float32FromFloat32(0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+3800, __ccgo_ts+494, int32FromInt32(2012))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
 	world = b3GetUnlockedWorld(tls, int32FromUint16(bodyId.World0))
 	if world == uintptrFromInt32(0) {
 		return
@@ -4894,20 +4710,24 @@ func b3Body_GetAngularDamping(tls *_Stack, bodyId BodyId) (r float32) {
 }
 
 func b3Body_SetGravityScale(tls *_Stack, bodyId BodyId, gravityScale float32) {
-	bp := tls.Alloc(16)
-	defer tls.Free(16)
+	bp := tls.Alloc(48)
+	defer tls.Free(48)
 	var body, bodySim, world uintptr
 	var v1 bool
 	var _ /* recArgs at bp+0 */ b3RecArgs_BodySetGravityScale
 	_, _, _, _ = body, bodySim, world, v1
 	if v1 = !!(b3Body_IsValid(tls, bodyId) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+469, __ccgo_ts+494, int32FromInt32(2058))
+		b3InternalAssert(tls, __ccgo_ts+469, __ccgo_ts+494, int32FromInt32(2037))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(b3IsValidFloat(tls, gravityScale) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+3999, __ccgo_ts+494, int32FromInt32(2059))
+	if int32FromUint8(b3IsValidFloat(tls, gravityScale)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+24, __ccgo_ts+3859, uintptr(unsafe.Pointer(&__func__4))))
+		if v1 = !!(b3IsValidFloat(tls, gravityScale) != 0); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+3859, __ccgo_ts+494, int32FromInt32(2038))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
 	world = b3GetUnlockedWorld(tls, int32FromUint16(bodyId.World0))
 	if world == uintptrFromInt32(0) {
 		return
@@ -4929,7 +4749,7 @@ func b3Body_GetGravityScale(tls *_Stack, bodyId BodyId) (r float32) {
 	var v1 bool
 	_, _, _, _ = body, bodySim, world, v1
 	if v1 = !!(b3Body_IsValid(tls, bodyId) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+469, __ccgo_ts+494, int32FromInt32(2076))
+		b3InternalAssert(tls, __ccgo_ts+469, __ccgo_ts+494, int32FromInt32(2055))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	world = b3GetWorld(tls, int32FromUint16(bodyId.World0))
@@ -4971,7 +4791,7 @@ func b3Body_SetAwake(tls *_Stack, bodyId BodyId, awake uint8) {
 	} else {
 		if int32FromUint8(awake) == false1 && (*b3Body)(unsafe.Pointer(body)).SetIndex == int32(b3_awakeSet) {
 			if v1 = !!(0 <= (*b3Body)(unsafe.Pointer(body)).IslandId && (*b3Body)(unsafe.Pointer(body)).IslandId < (*b3World)(unsafe.Pointer(world)).Islands.Count); !v1 {
-				b3InternalAssert(tls, __ccgo_ts+4030, __ccgo_ts+494, int32FromInt32(2110))
+				b3InternalAssert(tls, __ccgo_ts+3890, __ccgo_ts+494, int32FromInt32(2089))
 			}
 			_ = v1 || bool(int32FromInt32(0) != 0)
 			island = (*b3World)(unsafe.Pointer(world)).Islands.Data + uintptr((*b3Body)(unsafe.Pointer(body)).IslandId)*64
@@ -5002,11 +4822,20 @@ func b3Body_IsSleepEnabled(tls *_Stack, bodyId BodyId) (r uint8) {
 }
 
 func b3Body_SetSleepThreshold(tls *_Stack, bodyId BodyId, sleepThreshold float32) {
-	bp := tls.Alloc(16)
-	defer tls.Free(16)
+	bp := tls.Alloc(48)
+	defer tls.Free(48)
 	var body, world uintptr
+	var v1 bool
 	var _ /* recArgs at bp+0 */ b3RecArgs_BodySetSleepThreshold
-	_, _ = body, world
+	_, _, _ = body, world, v1
+	if boolInt32(b3IsValidFloat(tls, sleepThreshold) != 0 && sleepThreshold >= float32FromFloat32(0)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+24, __ccgo_ts+3963, uintptr(unsafe.Pointer(&__func__6))))
+		if v1 = !!(b3IsValidFloat(tls, sleepThreshold) != 0 && sleepThreshold >= float32FromFloat32(0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+3963, __ccgo_ts+494, int32FromInt32(2118))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
+	}
 	world = b3GetWorld(tls, int32FromUint16(bodyId.World0))
 	if (*b3World)(unsafe.Pointer(world)).Recording != uintptrFromInt32(0) {
 		*(*b3RecArgs_BodySetSleepThreshold)(unsafe.Add(nil, bp)) = b3RecArgs_BodySetSleepThreshold{
@@ -5028,16 +4857,20 @@ func b3Body_GetSleepThreshold(tls *_Stack, bodyId BodyId) (r float32) {
 }
 
 func b3Body_SetSafetyFactor(tls *_Stack, bodyId BodyId, safetyFactor float32) {
-	bp := tls.Alloc(16)
-	defer tls.Free(16)
+	bp := tls.Alloc(48)
+	defer tls.Free(48)
 	var body, world uintptr
 	var v1 bool
 	var _ /* recArgs at bp+0 */ b3RecArgs_BodySetSafetyFactor
 	_, _, _ = body, world, v1
-	if v1 = !!(b3IsValidFloat(tls, safetyFactor) != 0 && safetyFactor >= float32FromFloat32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+4103, __ccgo_ts+494, int32FromInt32(2156))
+	if boolInt32(b3IsValidFloat(tls, safetyFactor) != 0 && safetyFactor >= float32FromFloat32(0)) == false1 {
+		b3Log(tls, __ccgo_ts+1271, vaList(bp+24, __ccgo_ts+4022, uintptr(unsafe.Pointer(&__func__7))))
+		if v1 = !!(b3IsValidFloat(tls, safetyFactor) != 0 && safetyFactor >= float32FromFloat32(0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+4022, __ccgo_ts+494, int32FromInt32(2137))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		return
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
 	world = b3GetUnlockedWorld(tls, int32FromUint16(bodyId.World0))
 	if world == uintptrFromInt32(0) {
 		return
@@ -5106,151 +4939,216 @@ func b3Body_EnableSleep(tls *_Stack, bodyId BodyId, enableSleep uint8) {
 func b3Body_Disable(tls *_Stack, bodyId BodyId) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var body, disabledSet, joint, jointSet, set, shape, world uintptr
-	var edgeIndex, jointId, jointKey, shapeId int32
+	var body, disabledSet, joint, jointSet, set, shape, world1, v1, v10, v4, v7 uintptr
+	var edgeIndex, jointId, jointKey, shapeId, v2, v8 int32
 	var wakeBodies uint8
-	var v1, v2, v3 bool
+	var v12, v13, v3, v6, v9 bool
 	var _ /* recArgs at bp+0 */ b3RecArgs_BodyDisable
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = body, disabledSet, edgeIndex, joint, jointId, jointKey, jointSet, set, shape, shapeId, wakeBodies, world, v1, v2, v3
-	world = b3GetUnlockedWorld(tls, int32FromUint16(bodyId.World0))
-	if world == uintptrFromInt32(0) {
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = body, disabledSet, edgeIndex, joint, jointId, jointKey, jointSet, set, shape, shapeId, wakeBodies, world1, v1, v10, v12, v13, v2, v3, v4, v6, v7, v8, v9
+	world1 = b3GetUnlockedWorld(tls, int32FromUint16(bodyId.World0))
+	if world1 == uintptrFromInt32(0) {
 		return
 	}
-	if (*b3World)(unsafe.Pointer(world)).Recording != uintptrFromInt32(0) {
+	if (*b3World)(unsafe.Pointer(world1)).Recording != uintptrFromInt32(0) {
 		*(*b3RecArgs_BodyDisable)(unsafe.Add(nil, bp)) = b3RecArgs_BodyDisable{
 			Body: bodyId,
 		}
-		b3RecWrite_BodyDisable(tls, (*b3World)(unsafe.Pointer(world)).Recording, bp)
+		b3RecWrite_BodyDisable(tls, (*b3World)(unsafe.Pointer(world1)).Recording, bp)
 	}
-	(*b3World)(unsafe.Pointer(world)).Locked = boolUint8(true1 != 0)
-	body = b3GetBodyFullId(tls, world, bodyId)
+	(*b3World)(unsafe.Pointer(world1)).Locked = boolUint8(true1 != 0)
+	body = b3GetBodyFullId(tls, world1, bodyId)
 	if (*b3Body)(unsafe.Pointer(body)).SetIndex == int32(b3_disabledSet) {
-		(*b3World)(unsafe.Pointer(world)).Locked = boolUint8(false1 != 0)
+		(*b3World)(unsafe.Pointer(world1)).Locked = boolUint8(false1 != 0)
 		return
 	}
 	// Destroy contacts and wake bodies touching this body. This avoid floating bodies.
 	// This is necessary even for static bodies.
 	wakeBodies = boolUint8(true1 != 0)
-	b3DestroyBodyContacts(tls, world, body, wakeBodies)
-	if v1 = !!(0 <= (*b3Body)(unsafe.Pointer(body)).SetIndex && (*b3Body)(unsafe.Pointer(body)).SetIndex < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+494, int32FromInt32(2235))
+	b3DestroyBodyContacts(tls, world1, body, wakeBodies)
+	v1 = world1
+	v2 = (*b3Body)(unsafe.Pointer(body)).SetIndex
+	if v2 < int32(b3_firstSleepingSet) {
+		if v3 = !!(int32FromInt32(0) <= v2); !v3 {
+			b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+		}
+		_ = v3 || bool(int32FromInt32(0) != 0)
+		v4 = v1 + 4440 + uintptr(v2)*88
+		goto _5
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
+	if v6 = !!(0 <= v2-int32(b3_firstSleepingSet) && v2-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v1)).SleepingSets.Count); !v6 {
+		b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
+	}
+	_ = v6 || bool(int32FromInt32(0) != 0)
+	v4 = (*b3World)(unsafe.Pointer(v1)).SleepingSets.Data + uintptr(v2-int32(b3_firstSleepingSet))*88
+	goto _5
+_5:
 	// The current solver set of the body
-	set = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr((*b3Body)(unsafe.Pointer(body)).SetIndex)*88
-	if v2 = !!(bool(0 <= int32(b3_disabledSet)) && int32(b3_disabledSet) < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+4158, __ccgo_ts+494, int32FromInt32(2238))
+	set = v4
+	v7 = world1
+	v8 = int32(b3_disabledSet)
+	if v8 < int32(b3_firstSleepingSet) {
+		if v9 = !!(int32FromInt32(0) <= v8); !v9 {
+			b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+		}
+		_ = v9 || bool(int32FromInt32(0) != 0)
+		v10 = v7 + 4440 + uintptr(v8)*88
+		goto _11
 	}
-	_ = v2 || bool(int32FromInt32(0) != 0)
+	if v12 = !!(0 <= v8-int32(b3_firstSleepingSet) && v8-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v7)).SleepingSets.Count); !v12 {
+		b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
+	}
+	_ = v12 || bool(int32FromInt32(0) != 0)
+	v10 = (*b3World)(unsafe.Pointer(v7)).SleepingSets.Data + uintptr(v8-int32(b3_firstSleepingSet))*88
+	goto _11
+_11:
 	// Disabled bodies and connected joints are moved to the disabled set
-	disabledSet = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr(int32(b3_disabledSet))*88
+	disabledSet = v10
 	// Unlink joints and transfer them to the disabled set
 	jointKey = (*b3Body)(unsafe.Pointer(body)).HeadJointKey
 	for jointKey != -int32(1) {
 		jointId = jointKey >> int32(1)
 		edgeIndex = jointKey & int32(1)
-		if v3 = !!(0 <= jointId && jointId < (*b3World)(unsafe.Pointer(world)).Joints.Count); !v3 {
-			b3InternalAssert(tls, __ccgo_ts+1939, __ccgo_ts+494, int32FromInt32(2247))
+		if v13 = !!(0 <= jointId && jointId < (*b3World)(unsafe.Pointer(world1)).Joints.Count); !v13 {
+			b3InternalAssert(tls, __ccgo_ts+1922, __ccgo_ts+494, int32FromInt32(2228))
 		}
-		_ = v3 || bool(int32FromInt32(0) != 0)
-		joint = (*b3World)(unsafe.Pointer(world)).Joints.Data + uintptr(jointId)*72
+		_ = v13 || bool(int32FromInt32(0) != 0)
+		joint = (*b3World)(unsafe.Pointer(world1)).Joints.Data + uintptr(jointId)*72
 		jointKey = (*(*b3JointEdge)(unsafe.Add(nil, joint+20+uintptr(edgeIndex)*12))).NextKey
 		// joint may already be disabled by other body
 		if (*b3Joint)(unsafe.Pointer(joint)).SetIndex == int32(b3_disabledSet) {
 			continue
 		}
-		if v1 = !!((*b3Joint)(unsafe.Pointer(joint)).SetIndex == (*b3SolverSet)(unsafe.Pointer(set)).SetIndex || (*b3SolverSet)(unsafe.Pointer(set)).SetIndex == int32(b3_staticSet) || (*b3Joint)(unsafe.Pointer(joint)).SetIndex == int32(b3_staticSet)); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+4234, __ccgo_ts+494, int32FromInt32(2256))
+		if v3 = !!((*b3Joint)(unsafe.Pointer(joint)).SetIndex == (*b3SolverSet)(unsafe.Pointer(set)).SetIndex || (*b3SolverSet)(unsafe.Pointer(set)).SetIndex == int32(b3_staticSet) || (*b3Joint)(unsafe.Pointer(joint)).SetIndex == int32(b3_staticSet)); !v3 {
+			b3InternalAssert(tls, __ccgo_ts+4077, __ccgo_ts+494, int32FromInt32(2237))
 		}
-		_ = v1 || bool(int32FromInt32(0) != 0)
+		_ = v3 || bool(int32FromInt32(0) != 0)
 		// Remove joint from island
-		b3UnlinkJoint(tls, world, joint)
-		if v1 = !!(0 <= (*b3Joint)(unsafe.Pointer(joint)).SetIndex && (*b3Joint)(unsafe.Pointer(joint)).SetIndex < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+3415, __ccgo_ts+494, int32FromInt32(2262))
+		b3UnlinkJoint(tls, world1, joint)
+		v1 = world1
+		v2 = (*b3Joint)(unsafe.Pointer(joint)).SetIndex
+		if v2 < int32(b3_firstSleepingSet) {
+			if v3 = !!(int32FromInt32(0) <= v2); !v3 {
+				b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+			}
+			_ = v3 || bool(int32FromInt32(0) != 0)
+			v4 = v1 + 4440 + uintptr(v2)*88
+			goto _19
 		}
-		_ = v1 || bool(int32FromInt32(0) != 0)
+		if v6 = !!(0 <= v2-int32(b3_firstSleepingSet) && v2-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v1)).SleepingSets.Count); !v6 {
+			b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
+		}
+		_ = v6 || bool(int32FromInt32(0) != 0)
+		v4 = (*b3World)(unsafe.Pointer(v1)).SleepingSets.Data + uintptr(v2-int32(b3_firstSleepingSet))*88
+		goto _19
+	_19:
 		// Transfer joint to disabled set
-		jointSet = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr((*b3Joint)(unsafe.Pointer(joint)).SetIndex)*88
-		b3TransferJoint(tls, world, disabledSet, jointSet, joint)
+		jointSet = v4
+		b3TransferJoint(tls, world1, disabledSet, jointSet, joint)
 	}
 	// Remove shapes from broad-phase
 	shapeId = (*b3Body)(unsafe.Pointer(body)).HeadShapeId
 	for shapeId != -int32(1) {
-		if v1 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+1997, __ccgo_ts+494, int32FromInt32(2270))
+		if v3 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world1)).Shapes.Count); !v3 {
+			b3InternalAssert(tls, __ccgo_ts+1980, __ccgo_ts+494, int32FromInt32(2252))
 		}
-		_ = v1 || bool(int32FromInt32(0) != 0)
-		shape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(shapeId)*208
+		_ = v3 || bool(int32FromInt32(0) != 0)
+		shape = (*b3World)(unsafe.Pointer(world1)).Shapes.Data + uintptr(shapeId)*208
 		shapeId = (*b3Shape)(unsafe.Pointer(shape)).NextShapeId
-		b3DestroyShapeProxy(tls, shape, world+800)
+		b3DestroyShapeProxy(tls, shape, world1+800)
 	}
 	// Disabled bodies are not in an island. If the island becomes empty it will be destroyed.
-	b3RemoveBodyFromIsland(tls, world, body)
+	b3RemoveBodyFromIsland(tls, world1, body)
 	// Transfer body sim
-	b3TransferBody(tls, world, disabledSet, set, body)
-	b3ValidateConnectivity(tls, world)
-	b3ValidateSolverSets(tls, world)
-	(*b3World)(unsafe.Pointer(world)).Locked = boolUint8(false1 != 0)
+	b3TransferBody(tls, world1, disabledSet, set, body)
+	b3ValidateConnectivity(tls, world1)
+	b3ValidateSolverSets(tls, world1)
+	(*b3World)(unsafe.Pointer(world1)).Locked = boolUint8(false1 != 0)
 }
 
 func b3Body_Enable(tls *_Stack, bodyId BodyId) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var body, bodyA, bodyB, disabledSet, joint, jointSet, shape, targetSet, world uintptr
-	var edgeIndex, jointId, jointKey, jointSetId, setId, shapeId, v2 int32
+	var body, bodyA, bodyB, disabledSet, joint, jointSet, shape, targetSet, world1, v1, v11, v4, v8 uintptr
+	var edgeIndex, jointId, jointKey, jointSetId, setId, shapeId, v2, v7, v9 int32
 	var forcePairCreation uint8
 	var proxyType b3BodyType1
 	var transform WorldTransform
-	var v1, v3 bool
+	var v10, v13, v3, v6 bool
 	var _ /* recArgs at bp+0 */ b3RecArgs_BodyEnable
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = body, bodyA, bodyB, disabledSet, edgeIndex, forcePairCreation, joint, jointId, jointKey, jointSet, jointSetId, proxyType, setId, shape, shapeId, targetSet, transform, world, v1, v2, v3
-	world = b3GetUnlockedWorld(tls, int32FromUint16(bodyId.World0))
-	if world == uintptrFromInt32(0) {
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = body, bodyA, bodyB, disabledSet, edgeIndex, forcePairCreation, joint, jointId, jointKey, jointSet, jointSetId, proxyType, setId, shape, shapeId, targetSet, transform, world1, v1, v10, v11, v13, v2, v3, v4, v6, v7, v8, v9
+	world1 = b3GetUnlockedWorld(tls, int32FromUint16(bodyId.World0))
+	if world1 == uintptrFromInt32(0) {
 		return
 	}
-	if (*b3World)(unsafe.Pointer(world)).Recording != uintptrFromInt32(0) {
+	if (*b3World)(unsafe.Pointer(world1)).Recording != uintptrFromInt32(0) {
 		*(*b3RecArgs_BodyEnable)(unsafe.Add(nil, bp)) = b3RecArgs_BodyEnable{
 			Body: bodyId,
 		}
-		b3RecWrite_BodyEnable(tls, (*b3World)(unsafe.Pointer(world)).Recording, bp)
+		b3RecWrite_BodyEnable(tls, (*b3World)(unsafe.Pointer(world1)).Recording, bp)
 	}
-	body = b3GetBodyFullId(tls, world, bodyId)
+	body = b3GetBodyFullId(tls, world1, bodyId)
 	if (*b3Body)(unsafe.Pointer(body)).SetIndex != int32(b3_disabledSet) {
 		return
 	}
-	if v1 = !!(bool(0 <= int32(b3_disabledSet)) && int32(b3_disabledSet) < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+4158, __ccgo_ts+494, int32FromInt32(2303))
+	v1 = world1
+	v2 = int32(b3_disabledSet)
+	if v2 < int32(b3_firstSleepingSet) {
+		if v3 = !!(int32FromInt32(0) <= v2); !v3 {
+			b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+		}
+		_ = v3 || bool(int32FromInt32(0) != 0)
+		v4 = v1 + 4440 + uintptr(v2)*88
+		goto _5
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	disabledSet = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr(int32(b3_disabledSet))*88
+	if v6 = !!(0 <= v2-int32(b3_firstSleepingSet) && v2-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v1)).SleepingSets.Count); !v6 {
+		b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
+	}
+	_ = v6 || bool(int32FromInt32(0) != 0)
+	v4 = (*b3World)(unsafe.Pointer(v1)).SleepingSets.Data + uintptr(v2-int32(b3_firstSleepingSet))*88
+	goto _5
+_5:
+	disabledSet = v4
 	if (*b3Body)(unsafe.Pointer(body)).Type1 == int32(b3_staticBody) {
-		v2 = int32(b3_staticSet)
+		v7 = int32(b3_staticSet)
 	} else {
-		v2 = int32(b3_awakeSet)
+		v7 = int32(b3_awakeSet)
 	}
-	setId = v2
-	if v3 = !!(0 <= setId && setId < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v3 {
-		b3InternalAssert(tls, __ccgo_ts+1811, __ccgo_ts+494, int32FromInt32(2305))
+	setId = v7
+	v8 = world1
+	v9 = setId
+	if v9 < int32(b3_firstSleepingSet) {
+		if v10 = !!(int32FromInt32(0) <= v9); !v10 {
+			b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+		}
+		_ = v10 || bool(int32FromInt32(0) != 0)
+		v11 = v8 + 4440 + uintptr(v9)*88
+		goto _12
 	}
-	_ = v3 || bool(int32FromInt32(0) != 0)
-	targetSet = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr(setId)*88
-	b3TransferBody(tls, world, targetSet, disabledSet, body)
-	transform = b3GetBodyTransformQuick(tls, world, body)
+	if v13 = !!(0 <= v9-int32(b3_firstSleepingSet) && v9-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v8)).SleepingSets.Count); !v13 {
+		b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
+	}
+	_ = v13 || bool(int32FromInt32(0) != 0)
+	v11 = (*b3World)(unsafe.Pointer(v8)).SleepingSets.Data + uintptr(v9-int32(b3_firstSleepingSet))*88
+	goto _12
+_12:
+	targetSet = v11
+	b3TransferBody(tls, world1, targetSet, disabledSet, body)
+	transform = b3GetBodyTransformQuick(tls, world1, body)
 	// Add shapes to broad-phase
 	proxyType = (*b3Body)(unsafe.Pointer(body)).Type1
 	forcePairCreation = boolUint8(true1 != 0)
 	shapeId = (*b3Body)(unsafe.Pointer(body)).HeadShapeId
 	for shapeId != -int32(1) {
-		if v1 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+1997, __ccgo_ts+494, int32FromInt32(2317))
+		if v3 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world1)).Shapes.Count); !v3 {
+			b3InternalAssert(tls, __ccgo_ts+1980, __ccgo_ts+494, int32FromInt32(2299))
 		}
-		_ = v1 || bool(int32FromInt32(0) != 0)
-		shape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(shapeId)*208
+		_ = v3 || bool(int32FromInt32(0) != 0)
+		shape = (*b3World)(unsafe.Pointer(world1)).Shapes.Data + uintptr(shapeId)*208
 		shapeId = (*b3Shape)(unsafe.Pointer(shape)).NextShapeId
-		b3CreateShapeProxy(tls, world, shape, proxyType, transform, forcePairCreation)
+		b3CreateShapeProxy(tls, world1, shape, proxyType, transform, forcePairCreation)
 	}
 	if setId != int32(b3_staticSet) {
-		b3CreateIslandForBody(tls, world, setId, body)
+		b3CreateIslandForBody(tls, world1, setId, body)
 	}
 	// Transfer joints. If the other body is disabled, don't transfer.
 	// If the other body is sleeping, wake it.
@@ -5258,30 +5156,30 @@ func b3Body_Enable(tls *_Stack, bodyId BodyId) {
 	for jointKey != -int32(1) {
 		jointId = jointKey >> int32(1)
 		edgeIndex = jointKey & int32(1)
-		if v1 = !!(0 <= jointId && jointId < (*b3World)(unsafe.Pointer(world)).Joints.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+1939, __ccgo_ts+494, int32FromInt32(2336))
-		}
-		_ = v1 || bool(int32FromInt32(0) != 0)
-		joint = (*b3World)(unsafe.Pointer(world)).Joints.Data + uintptr(jointId)*72
-		if v3 = !!((*b3Joint)(unsafe.Pointer(joint)).SetIndex == int32(b3_disabledSet)); !v3 {
-			b3InternalAssert(tls, __ccgo_ts+4335, __ccgo_ts+494, int32FromInt32(2337))
+		if v3 = !!(0 <= jointId && jointId < (*b3World)(unsafe.Pointer(world1)).Joints.Count); !v3 {
+			b3InternalAssert(tls, __ccgo_ts+1922, __ccgo_ts+494, int32FromInt32(2318))
 		}
 		_ = v3 || bool(int32FromInt32(0) != 0)
-		if v1 = !!((*b3Joint)(unsafe.Pointer(joint)).IslandId == -int32FromInt32(1)); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+4369, __ccgo_ts+494, int32FromInt32(2338))
+		joint = (*b3World)(unsafe.Pointer(world1)).Joints.Data + uintptr(jointId)*72
+		if v6 = !!((*b3Joint)(unsafe.Pointer(joint)).SetIndex == int32(b3_disabledSet)); !v6 {
+			b3InternalAssert(tls, __ccgo_ts+4178, __ccgo_ts+494, int32FromInt32(2319))
 		}
-		_ = v1 || bool(int32FromInt32(0) != 0)
+		_ = v6 || bool(int32FromInt32(0) != 0)
+		if v3 = !!((*b3Joint)(unsafe.Pointer(joint)).IslandId == -int32FromInt32(1)); !v3 {
+			b3InternalAssert(tls, __ccgo_ts+4212, __ccgo_ts+494, int32FromInt32(2320))
+		}
+		_ = v3 || bool(int32FromInt32(0) != 0)
 		jointKey = (*(*b3JointEdge)(unsafe.Add(nil, joint+20+uintptr(edgeIndex)*12))).NextKey
-		if v1 = !!(0 <= (*(*b3JointEdge)(unsafe.Add(nil, joint+20))).BodyId && (*(*b3JointEdge)(unsafe.Add(nil, joint+20))).BodyId < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+3239, __ccgo_ts+494, int32FromInt32(2342))
-		}
-		_ = v1 || bool(int32FromInt32(0) != 0)
-		bodyA = (*b3World)(unsafe.Pointer(world)).Bodies.Data + uintptr((*(*b3JointEdge)(unsafe.Add(nil, joint+20))).BodyId)*96
-		if v3 = !!(0 <= (*(*b3JointEdge)(unsafe.Add(nil, joint+20+1*12))).BodyId && (*(*b3JointEdge)(unsafe.Add(nil, joint+20+1*12))).BodyId < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v3 {
-			b3InternalAssert(tls, __ccgo_ts+3327, __ccgo_ts+494, int32FromInt32(2343))
+		if v3 = !!(0 <= (*(*b3JointEdge)(unsafe.Add(nil, joint+20))).BodyId && (*(*b3JointEdge)(unsafe.Add(nil, joint+20))).BodyId < (*b3World)(unsafe.Pointer(world1)).Bodies.Count); !v3 {
+			b3InternalAssert(tls, __ccgo_ts+3177, __ccgo_ts+494, int32FromInt32(2324))
 		}
 		_ = v3 || bool(int32FromInt32(0) != 0)
-		bodyB = (*b3World)(unsafe.Pointer(world)).Bodies.Data + uintptr((*(*b3JointEdge)(unsafe.Add(nil, joint+20+1*12))).BodyId)*96
+		bodyA = (*b3World)(unsafe.Pointer(world1)).Bodies.Data + uintptr((*(*b3JointEdge)(unsafe.Add(nil, joint+20))).BodyId)*96
+		if v6 = !!(0 <= (*(*b3JointEdge)(unsafe.Add(nil, joint+20+1*12))).BodyId && (*(*b3JointEdge)(unsafe.Add(nil, joint+20+1*12))).BodyId < (*b3World)(unsafe.Pointer(world1)).Bodies.Count); !v6 {
+			b3InternalAssert(tls, __ccgo_ts+3265, __ccgo_ts+494, int32FromInt32(2325))
+		}
+		_ = v6 || bool(int32FromInt32(0) != 0)
+		bodyB = (*b3World)(unsafe.Pointer(world1)).Bodies.Data + uintptr((*(*b3JointEdge)(unsafe.Add(nil, joint+20+1*12))).BodyId)*96
 		if (*b3Body)(unsafe.Pointer(bodyA)).SetIndex == int32(b3_disabledSet) || (*b3Body)(unsafe.Pointer(bodyB)).SetIndex == int32(b3_disabledSet) {
 			// one body is still disabled
 			continue
@@ -5295,125 +5193,77 @@ func b3Body_Enable(tls *_Stack, bodyId BodyId) {
 				jointSetId = (*b3Body)(unsafe.Pointer(bodyA)).SetIndex
 			}
 		}
-		if v1 = !!(0 <= jointSetId && jointSetId < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+4402, __ccgo_ts+494, int32FromInt32(2366))
+		v1 = world1
+		v2 = jointSetId
+		if v2 < int32(b3_firstSleepingSet) {
+			if v3 = !!(int32FromInt32(0) <= v2); !v3 {
+				b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+			}
+			_ = v3 || bool(int32FromInt32(0) != 0)
+			v4 = v1 + 4440 + uintptr(v2)*88
+			goto _24
 		}
-		_ = v1 || bool(int32FromInt32(0) != 0)
-		jointSet = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr(jointSetId)*88
-		b3TransferJoint(tls, world, jointSet, disabledSet, joint)
+		if v6 = !!(0 <= v2-int32(b3_firstSleepingSet) && v2-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v1)).SleepingSets.Count); !v6 {
+			b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
+		}
+		_ = v6 || bool(int32FromInt32(0) != 0)
+		v4 = (*b3World)(unsafe.Pointer(v1)).SleepingSets.Data + uintptr(v2-int32(b3_firstSleepingSet))*88
+		goto _24
+	_24:
+		jointSet = v4
+		b3TransferJoint(tls, world1, jointSet, disabledSet, joint)
 		// Now that the joint is in the correct set, I can link the joint in the island.
 		if jointSetId != int32(b3_staticSet) {
-			b3LinkJoint(tls, world, joint)
+			b3LinkJoint(tls, world1, joint)
 		}
 	}
-	b3ValidateSolverSets(tls, world)
+	b3ValidateSolverSets(tls, world1)
 }
 
-func b3Body_SetMotionLocks(tls *_Stack, bodyId BodyId, locks MotionLocks) {
+func b3Body_SetFixedRotation(tls *_Stack, bodyId BodyId, flag uint8) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
-	var body, state, world uintptr
-	var fixedRotation1, fixedRotation2 uint8
-	var newLocks uint32_t
-	var v1 int32
-	var _ /* recArgs at bp+0 */ b3RecArgs_BodySetMotionLocks
-	_, _, _, _, _, _, _ = body, fixedRotation1, fixedRotation2, newLocks, state, world, v1
+	var body, bodySim, state, world uintptr
+	var fixedRotation uint8
+	var _ /* recArgs at bp+0 */ b3RecArgs_BodySetFixedRotation
+	_, _, _, _, _ = body, bodySim, fixedRotation, state, world
 	world = b3GetUnlockedWorld(tls, int32FromUint16(bodyId.World0))
 	if world == uintptrFromInt32(0) {
 		return
 	}
 	if (*b3World)(unsafe.Pointer(world)).Recording != uintptrFromInt32(0) {
-		*(*b3RecArgs_BodySetMotionLocks)(unsafe.Add(nil, bp)) = b3RecArgs_BodySetMotionLocks{
-			Body:  bodyId,
-			Locks: locks,
+		*(*b3RecArgs_BodySetFixedRotation)(unsafe.Add(nil, bp)) = b3RecArgs_BodySetFixedRotation{
+			Body: bodyId,
+			Flag: flag,
 		}
-		b3RecWrite_BodySetMotionLocks(tls, (*b3World)(unsafe.Pointer(world)).Recording, bp)
+		b3RecWrite_BodySetFixedRotation(tls, (*b3World)(unsafe.Pointer(world)).Recording, bp)
 	}
-	newLocks = uint32(0)
-	if locks.LinearX != 0 {
-		v1 = int32(b3_lockLinearX)
-	} else {
-		v1 = 0
-	}
-	newLocks = newLocks | uint32FromInt32(v1)
-	if locks.LinearY != 0 {
-		v1 = int32(b3_lockLinearY)
-	} else {
-		v1 = 0
-	}
-	newLocks = newLocks | uint32FromInt32(v1)
-	if locks.LinearZ != 0 {
-		v1 = int32(b3_lockLinearZ)
-	} else {
-		v1 = 0
-	}
-	newLocks = newLocks | uint32FromInt32(v1)
-	if locks.AngularX != 0 {
-		v1 = int32(b3_lockAngularX)
-	} else {
-		v1 = 0
-	}
-	newLocks = newLocks | uint32FromInt32(v1)
-	if locks.AngularY != 0 {
-		v1 = int32(b3_lockAngularY)
-	} else {
-		v1 = 0
-	}
-	newLocks = newLocks | uint32FromInt32(v1)
-	if locks.AngularZ != 0 {
-		v1 = int32(b3_lockAngularZ)
-	} else {
-		v1 = 0
-	}
-	newLocks = newLocks | uint32FromInt32(v1)
 	body = b3GetBodyFullId(tls, world, bodyId)
-	if (*b3Body)(unsafe.Pointer(body)).Flags&uint32(b3_allLocks) == newLocks {
+	fixedRotation = boolUint8((*b3Body)(unsafe.Pointer(body)).Flags&uint32(b3_fixedRotation) != uint32(0))
+	if int32FromUint8(fixedRotation) == int32FromUint8(flag) {
 		return
 	}
-	fixedRotation1 = boolUint8((*b3Body)(unsafe.Pointer(body)).Flags&uint32(b3_fixedRotation) == uint32(b3_fixedRotation))
-	fixedRotation2 = boolUint8(newLocks&uint32(b3_fixedRotation) == uint32(b3_fixedRotation))
-	*(*uint32_t)(unsafe.Add(nil, body+80)) &= uint32FromInt32(^int32(b3_allLocks))
-	*(*uint32_t)(unsafe.Add(nil, body+80)) |= newLocks
+	if flag != 0 {
+		*(*uint32_t)(unsafe.Add(nil, body+80)) |= uint32(b3_fixedRotation)
+	} else {
+		*(*uint32_t)(unsafe.Add(nil, body+80)) &= uint32FromInt32(^int32(b3_fixedRotation))
+	}
 	b3SyncBodyFlags(tls, world, body)
 	state = b3GetBodyState(tls, world, body)
-	if state != uintptrFromInt32(0) {
-		if locks.LinearX != 0 {
-			(*b3BodyState)(unsafe.Pointer(state)).LinearVelocity.X = float32FromFloat32(0)
-		}
-		if locks.LinearY != 0 {
-			(*b3BodyState)(unsafe.Pointer(state)).LinearVelocity.Y = float32FromFloat32(0)
-		}
-		if locks.LinearZ != 0 {
-			(*b3BodyState)(unsafe.Pointer(state)).LinearVelocity.Z = float32FromFloat32(0)
-		}
-		if locks.AngularX != 0 {
-			(*b3BodyState)(unsafe.Pointer(state)).AngularVelocity.X = float32FromFloat32(0)
-		}
-		if locks.AngularY != 0 {
-			(*b3BodyState)(unsafe.Pointer(state)).AngularVelocity.Y = float32FromFloat32(0)
-		}
-		if locks.AngularZ != 0 {
-			(*b3BodyState)(unsafe.Pointer(state)).AngularVelocity.Z = float32FromFloat32(0)
-		}
+	if state != uintptrFromInt32(0) && flag != 0 {
+		(*b3BodyState)(unsafe.Pointer(state)).AngularVelocity = b3Vec3_zero
 	}
-	if int32FromUint8(fixedRotation1) != int32FromUint8(fixedRotation2) {
-		b3UpdateBodyMassData(tls, world, body)
-	}
+	bodySim = b3GetBodySim(tls, world, body)
+	b3UpdateInverseInertia(tls, bodySim)
+	b3UpdateIsotropicInertia(tls, world, body, bodySim)
 }
 
-func b3Body_GetMotionLocks(tls *_Stack, bodyId BodyId) (r MotionLocks) {
+func b3Body_IsFixedRotation(tls *_Stack, bodyId BodyId) (r uint8) {
 	var body, world uintptr
-	var locks MotionLocks
-	_, _, _ = body, locks, world
+	_, _ = body, world
 	world = b3GetWorld(tls, int32FromUint16(bodyId.World0))
 	body = b3GetBodyFullId(tls, world, bodyId)
-	locks.LinearX = uint8(boolUint32((*b3Body)(unsafe.Pointer(body)).Flags&uint32(b3_lockLinearX) != 0))
-	locks.LinearY = uint8(boolUint32((*b3Body)(unsafe.Pointer(body)).Flags&uint32(b3_lockLinearY) != 0))
-	locks.LinearZ = uint8(boolUint32((*b3Body)(unsafe.Pointer(body)).Flags&uint32(b3_lockLinearZ) != 0))
-	locks.AngularX = uint8(boolUint32((*b3Body)(unsafe.Pointer(body)).Flags&uint32(b3_lockAngularX) != 0))
-	locks.AngularY = uint8(boolUint32((*b3Body)(unsafe.Pointer(body)).Flags&uint32(b3_lockAngularY) != 0))
-	locks.AngularZ = uint8(boolUint32((*b3Body)(unsafe.Pointer(body)).Flags&uint32(b3_lockAngularZ) != 0))
-	return locks
+	return boolUint8((*b3Body)(unsafe.Pointer(body)).Flags&uint32(b3_fixedRotation) != uint32(0))
 }
 
 func b3Body_SetBullet(tls *_Stack, bodyId BodyId, flag uint8) {
@@ -5562,7 +5412,7 @@ func b3Body_EnableHitEvents(tls *_Stack, bodyId BodyId, flag uint8) {
 	shapeId = (*b3Body)(unsafe.Pointer(body)).HeadShapeId
 	for shapeId != -int32(1) {
 		if v1 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+1997, __ccgo_ts+494, int32FromInt32(2570))
+			b3InternalAssert(tls, __ccgo_ts+1980, __ccgo_ts+494, int32FromInt32(2510))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		shape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(shapeId)*208
@@ -5606,7 +5456,7 @@ func b3Body_GetShapes(tls *_Stack, bodyId BodyId, shapeArray uintptr, capacity i
 	shapeCount = 0
 	for shapeId != -int32(1) && shapeCount < capacity {
 		if v1 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+1997, __ccgo_ts+494, int32FromInt32(2597))
+			b3InternalAssert(tls, __ccgo_ts+1980, __ccgo_ts+494, int32FromInt32(2537))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		shape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(shapeId)*208
@@ -5644,7 +5494,7 @@ func b3Body_GetJoints(tls *_Stack, bodyId BodyId, jointArray uintptr, capacity i
 		jointId = jointKey >> int32(1)
 		edgeIndex = jointKey & int32(1)
 		if v1 = !!(0 <= jointId && jointId < (*b3World)(unsafe.Pointer(world)).Joints.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+1939, __ccgo_ts+494, int32FromInt32(2627))
+			b3InternalAssert(tls, __ccgo_ts+1922, __ccgo_ts+494, int32FromInt32(2567))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		joint = (*b3World)(unsafe.Pointer(world)).Joints.Data + uintptr(jointId)*72
@@ -5733,11 +5583,12 @@ _19:
 	return v18
 }
 
-func b3ResolveContactBodySim(tls *_Stack, world uintptr, awakeSims uintptr, staticSims uintptr, encodedIndex int32, bodyId int32) (r uintptr) {
-	var body, set uintptr
+func b3ResolveContactBodySim(tls *_Stack, world1 uintptr, awakeSims uintptr, staticSims uintptr, encodedIndex int32, bodyId int32) (r uintptr) {
+	var body, set, v4, v7 uintptr
 	var v1 uint8
-	var v3, v4, v5 bool
-	_, _, _, _, _, _ = body, set, v1, v3, v4, v5
+	var v10, v3, v6, v9 bool
+	var v5 int32
+	_, _, _, _, _, _, _, _, _, _ = body, set, v1, v10, v3, v4, v5, v6, v7, v9
 	if encodedIndex >= 0 {
 		return awakeSims + uintptr(encodedIndex)*252
 	}
@@ -5747,20 +5598,33 @@ _2:
 	if v1 != 0 {
 		return staticSims - uintptr(encodedIndex)*252 - uintptr(2)*252
 	}
-	if v3 = !!(0 <= bodyId && bodyId < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v3 {
-		b3InternalAssert(tls, __ccgo_ts+746, __ccgo_ts+24206, int32FromInt32(579))
+	if v3 = !!(0 <= bodyId && bodyId < (*b3World)(unsafe.Pointer(world1)).Bodies.Count); !v3 {
+		b3InternalAssert(tls, __ccgo_ts+825, __ccgo_ts+27658, int32FromInt32(638))
 	}
 	_ = v3 || bool(int32FromInt32(0) != 0)
-	body = (*b3World)(unsafe.Pointer(world)).Bodies.Data + uintptr(bodyId)*96
-	if v4 = !!(0 <= (*b3Body)(unsafe.Pointer(body)).SetIndex && (*b3Body)(unsafe.Pointer(body)).SetIndex < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v4 {
-		b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+24206, int32FromInt32(580))
+	body = (*b3World)(unsafe.Pointer(world1)).Bodies.Data + uintptr(bodyId)*96
+	v4 = world1
+	v5 = (*b3Body)(unsafe.Pointer(body)).SetIndex
+	if v5 < int32(b3_firstSleepingSet) {
+		if v6 = !!(int32FromInt32(0) <= v5); !v6 {
+			b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+		}
+		_ = v6 || bool(int32FromInt32(0) != 0)
+		v7 = v4 + 4440 + uintptr(v5)*88
+		goto _8
 	}
-	_ = v4 || bool(int32FromInt32(0) != 0)
-	set = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr((*b3Body)(unsafe.Pointer(body)).SetIndex)*88
-	if v5 = !!(0 <= (*b3Body)(unsafe.Pointer(body)).LocalIndex && (*b3Body)(unsafe.Pointer(body)).LocalIndex < (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Count); !v5 {
-		b3InternalAssert(tls, __ccgo_ts+670, __ccgo_ts+24206, int32FromInt32(581))
+	if v9 = !!(0 <= v5-int32(b3_firstSleepingSet) && v5-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v4)).SleepingSets.Count); !v9 {
+		b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
 	}
-	_ = v5 || bool(int32FromInt32(0) != 0)
+	_ = v9 || bool(int32FromInt32(0) != 0)
+	v7 = (*b3World)(unsafe.Pointer(v4)).SleepingSets.Data + uintptr(v5-int32(b3_firstSleepingSet))*88
+	goto _8
+_8:
+	set = v7
+	if v10 = !!(0 <= (*b3Body)(unsafe.Pointer(body)).LocalIndex && (*b3Body)(unsafe.Pointer(body)).LocalIndex < (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Count); !v10 {
+		b3InternalAssert(tls, __ccgo_ts+749, __ccgo_ts+27658, int32FromInt32(640))
+	}
+	_ = v10 || bool(int32FromInt32(0) != 0)
 	return (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Data + uintptr((*b3Body)(unsafe.Pointer(body)).LocalIndex)*252
 }
 
@@ -5772,7 +5636,7 @@ func b3Body_IsValid(tls *_Stack, id BodyId) (r uint8) {
 		// invalid world
 		return boolUint8(false1 != 0)
 	}
-	world = uintptr(unsafe.Pointer(&b3_worlds)) + uintptr(id.World0)*5008
+	world = uintptr(unsafe.Pointer(&b3_worlds)) + uintptr(id.World0)*5584
 	if int32FromUint16((*b3World)(unsafe.Pointer(world)).WorldId) != int32FromUint16(id.World0) {
 		// world is free
 		return boolUint8(false1 != 0)
@@ -5787,7 +5651,7 @@ func b3Body_IsValid(tls *_Stack, id BodyId) (r uint8) {
 		return boolUint8(false1 != 0)
 	}
 	if v1 = !!((*b3Body)(unsafe.Pointer(body)).LocalIndex != -int32FromInt32(1)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+25804, __ccgo_ts+24206, int32FromInt32(1874))
+		b3InternalAssert(tls, __ccgo_ts+30147, __ccgo_ts+27658, int32FromInt32(2285))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	if int32FromUint16((*b3Body)(unsafe.Pointer(body)).Generation) != int32FromUint16(id.Generation) {
@@ -5809,7 +5673,7 @@ func b3RecMakeBodyId(tls *_Stack, rdr uintptr, recorded BodyId) (r BodyId) {
 }
 
 func b3RecCheckBodyId(tls *_Stack, rdr uintptr, got BodyId, rec BodyId) {
-	b3RecCheckId(tls, rdr, __ccgo_ts+27617, got.Index1, uint32(got.Generation), rec.Index1, uint32(rec.Generation))
+	b3RecCheckId(tls, rdr, __ccgo_ts+32005, got.Index1, uint32(got.Generation), rec.Index1, uint32(rec.Generation))
 }
 
 // C documentation
@@ -5893,12 +5757,12 @@ func b3BulletBodyTask(tls *_Stack, startIndex int32, endIndex int32, workerIndex
 	_, _, _, _, _, _ = i, simIndex, stepContext, taskContext, v1, v2
 	stepContext = context
 	if v1 = !!(0 <= workerIndex && workerIndex < (*b3World)(unsafe.Pointer((*b3StepContext)(unsafe.Pointer(stepContext)).World)).TaskContexts.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+33299, __ccgo_ts+31805, int32FromInt32(1446))
+		b3InternalAssert(tls, __ccgo_ts+38098, __ccgo_ts+36604, int32FromInt32(1425))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	taskContext = (*b3World)(unsafe.Pointer((*b3StepContext)(unsafe.Pointer(stepContext)).World)).TaskContexts.Data + uintptr(workerIndex)*3848
 	if v2 = !!(startIndex <= endIndex); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+33384, __ccgo_ts+31805, int32FromInt32(1448))
+		b3InternalAssert(tls, __ccgo_ts+38183, __ccgo_ts+36604, int32FromInt32(1427))
 	}
 	_ = v2 || bool(int32FromInt32(0) != 0)
 	i = startIndex
@@ -5921,7 +5785,7 @@ func b3TransferBody(tls *_Stack, world uintptr, targetSet uintptr, sourceSet uin
 	var v1, v16, v2 bool
 	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = movedBody, movedId, movedIndex, movedSim, newCapacity, newSize, oldCapacity, oldSize, sourceIndex, sourceSim, state, targetIndex, targetSim, v1, v10, v11, v16, v2, v3, v4, v5, v6, v7, v8
 	if v1 = !!((*b3Body)(unsafe.Pointer(body)).HeadContactKey == -int32FromInt32(1)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+36378, __ccgo_ts+34469, int32FromInt32(569))
+		b3InternalAssert(tls, __ccgo_ts+40826, __ccgo_ts+39315, int32FromInt32(573))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	if targetSet == sourceSet {
@@ -5929,7 +5793,7 @@ func b3TransferBody(tls *_Stack, world uintptr, targetSet uintptr, sourceSet uin
 	}
 	sourceIndex = (*b3Body)(unsafe.Pointer(body)).LocalIndex
 	if v1 = !!(0 <= sourceIndex && sourceIndex < (*b3SolverSet)(unsafe.Pointer(sourceSet)).BodySims.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+36416, __ccgo_ts+34469, int32FromInt32(577))
+		b3InternalAssert(tls, __ccgo_ts+40864, __ccgo_ts+39315, int32FromInt32(581))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	sourceSim = (*b3SolverSet)(unsafe.Pointer(sourceSet)).BodySims.Data + uintptr(sourceIndex)*252
@@ -5966,8 +5830,8 @@ _9:
 	v4 = sourceSet + 8
 	v6 = sourceIndex
 	v7 = int32(252)
-	if v1 = !!(0 <= v6 && v6 < *(*int32)(unsafe.Add(nil, v4)) && bool(__ccgo_ts+2085 != 0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+2111, __ccgo_ts+2171, int32FromInt32(163))
+	if v1 = !!(0 <= v6 && v6 < *(*int32)(unsafe.Add(nil, v4)) && bool(__ccgo_ts+2068 != 0)); !v1 {
+		b3InternalAssert(tls, __ccgo_ts+2094, __ccgo_ts+2154, int32FromInt32(166))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	*(*int32)(unsafe.Add(nil, v4)) = *(*int32)(unsafe.Add(nil, v4)) - 1
@@ -5986,12 +5850,12 @@ _18:
 		movedSim = (*b3SolverSet)(unsafe.Pointer(sourceSet)).BodySims.Data + uintptr(sourceIndex)*252
 		movedId = (*b3BodySim)(unsafe.Pointer(movedSim)).BodyId
 		if v2 = !!(0 <= movedId && movedId < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v2 {
-			b3InternalAssert(tls, __ccgo_ts+2198, __ccgo_ts+34469, int32FromInt32(594))
+			b3InternalAssert(tls, __ccgo_ts+2181, __ccgo_ts+39315, int32FromInt32(598))
 		}
 		_ = v2 || bool(int32FromInt32(0) != 0)
 		movedBody = (*b3World)(unsafe.Pointer(world)).Bodies.Data + uintptr(movedId)*96
 		if v16 = !!((*b3Body)(unsafe.Pointer(movedBody)).LocalIndex == movedIndex); !v16 {
-			b3InternalAssert(tls, __ccgo_ts+2256, __ccgo_ts+34469, int32FromInt32(595))
+			b3InternalAssert(tls, __ccgo_ts+2239, __ccgo_ts+39315, int32FromInt32(599))
 		}
 		_ = v16 || bool(int32FromInt32(0) != 0)
 		(*b3Body)(unsafe.Pointer(movedBody)).LocalIndex = sourceIndex
@@ -6002,8 +5866,8 @@ _18:
 		v4 = sourceSet + 16 + 8
 		v6 = sourceIndex
 		v7 = int32(64)
-		if v1 = !!(0 <= v6 && v6 < *(*int32)(unsafe.Add(nil, v4)) && bool(__ccgo_ts+2085 != 0)); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+2111, __ccgo_ts+2171, int32FromInt32(163))
+		if v1 = !!(0 <= v6 && v6 < *(*int32)(unsafe.Add(nil, v4)) && bool(__ccgo_ts+2068 != 0)); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+2094, __ccgo_ts+2154, int32FromInt32(166))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		*(*int32)(unsafe.Add(nil, v4)) = *(*int32)(unsafe.Add(nil, v4)) - 1

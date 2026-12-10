@@ -128,7 +128,7 @@ func b3DynamicTree_DestroyProxy(tls *_Stack, tree uintptr, proxyId int32) {
 	var v1 bool
 	_ = v1
 	if v1 = !!(0 <= proxyId && proxyId < (*b3DynamicTree)(unsafe.Pointer(tree)).ProxyCapacity); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+12150, __ccgo_ts+12080, int32FromInt32(596))
+		b3InternalAssert(tls, __ccgo_ts+11868, __ccgo_ts+11798, int32FromInt32(596))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	b3RemoveLeaf(tls, tree, proxyId)
@@ -144,7 +144,7 @@ func b3DynamicTree_MoveProxyInternal(tls *_Stack, tree uintptr, proxyId int32, a
 	var v1 bool
 	_, _ = shouldRotate, v1
 	if v1 = !!(0 <= proxyId && proxyId < (*b3DynamicTree)(unsafe.Pointer(tree)).ProxyCapacity); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+12150, __ccgo_ts+12080, int32FromInt32(613))
+		b3InternalAssert(tls, __ccgo_ts+11868, __ccgo_ts+11798, int32FromInt32(613))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	b3RemoveLeaf(tls, tree, proxyId)
@@ -164,7 +164,7 @@ func b3DynamicTree_EnlargeProxy(tls *_Stack, tree uintptr, proxyId int32, aabb A
 	var v6 AABB
 	_, _, _, _, _, _, _, _, _, _ = changed, changed1, index, node1, nodes, parents, v1, v2, v5, v6
 	if v1 = !!(0 <= proxyId && proxyId < (*b3DynamicTree)(unsafe.Pointer(tree)).ProxyCapacity); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+12150, __ccgo_ts+12080, int32FromInt32(632))
+		b3InternalAssert(tls, __ccgo_ts+11868, __ccgo_ts+11798, int32FromInt32(632))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	nodes = (*b3DynamicTree)(unsafe.Pointer(tree)).Nodes
@@ -176,7 +176,7 @@ func b3DynamicTree_EnlargeProxy(tls *_Stack, tree uintptr, proxyId int32, aabb A
 _3:
 	;
 	if v1 = !!(v2 != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+12384, __ccgo_ts+12080, int32FromInt32(639))
+		b3InternalAssert(tls, __ccgo_ts+12102, __ccgo_ts+11798, int32FromInt32(639))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	// Caller must ensure this
@@ -239,7 +239,7 @@ func b3DynamicTree_SetCategoryBits(tls *_Stack, tree uintptr, proxyId int32, cat
 	var v1 bool
 	_ = v1
 	if v1 = !!(0 <= proxyId && proxyId < (*b3DynamicTree)(unsafe.Pointer(tree)).ProxyCapacity); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+12150, __ccgo_ts+12080, int32FromInt32(681))
+		b3InternalAssert(tls, __ccgo_ts+11868, __ccgo_ts+11798, int32FromInt32(681))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	(*(*b3TreeProxy)(unsafe.Add(nil, (*b3DynamicTree)(unsafe.Pointer(tree)).Proxies+uintptr(proxyId)*24))).CategoryBits = categoryBits
@@ -249,7 +249,7 @@ func b3DynamicTree_GetCategoryBits(tls *_Stack, tree uintptr, proxyId int32) (r 
 	var v1 bool
 	_ = v1
 	if v1 = !!(0 <= proxyId && proxyId < (*b3DynamicTree)(unsafe.Pointer(tree)).ProxyCapacity); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+12150, __ccgo_ts+12080, int32FromInt32(687))
+		b3InternalAssert(tls, __ccgo_ts+11868, __ccgo_ts+11798, int32FromInt32(687))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	return (*(*b3TreeProxy)(unsafe.Add(nil, (*b3DynamicTree)(unsafe.Pointer(tree)).Proxies+uintptr(proxyId)*24))).CategoryBits
@@ -362,7 +362,7 @@ func b3DynamicTree_GetByteCount(tls *_Stack, tree uintptr) (r int32) {
 	return int32FromUint64(size)
 }
 
-func b3DynamicTree_Query(tls *_Stack, tree1 uintptr, aabb AABB, maskBits uint64, requireAllBits uint8, __ccgo_fp_callback uintptr, context uintptr) (r TreeStats) {
+func b3QueryDynamicTree(tls *_Stack, tree1 uintptr, aabb AABB, maskBits uint64, requireAllBits uint8, __ccgo_fp_callback uintptr, context uintptr, relaxedFlags uint8) (r TreeStats) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
 	var view, v2 b3TreeView
@@ -381,7 +381,15 @@ func b3DynamicTree_Query(tls *_Stack, tree1 uintptr, aabb AABB, maskBits uint64,
 	goto _3
 _3:
 	*(*b3TreeView)(unsafe.Add(nil, bp)) = v2
-	return b3QueryTreeView(tls, bp, aabb, maskBits, requireAllBits, __ccgo_fp_callback, context, boolUint8(true1 != 0))
+	return b3QueryTreeView(tls, bp, aabb, maskBits, requireAllBits, __ccgo_fp_callback, context, boolUint8(true1 != 0), relaxedFlags)
+}
+
+func b3DynamicTree_Query(tls *_Stack, tree uintptr, aabb AABB, maskBits uint64, requireAllBits uint8, __ccgo_fp_callback uintptr, context uintptr) (r TreeStats) {
+	return b3QueryDynamicTree(tls, tree, aabb, maskBits, requireAllBits, __ccgo_fp_callback, context, boolUint8(false1 != 0))
+}
+
+func b3DynamicTree_QueryRelaxed(tls *_Stack, tree uintptr, aabb AABB, maskBits uint64, requireAllBits uint8, __ccgo_fp_callback uintptr, context uintptr) (r TreeStats) {
+	return b3QueryDynamicTree(tls, tree, aabb, maskBits, requireAllBits, __ccgo_fp_callback, context, boolUint8(true1 != 0))
 }
 
 func b3DynamicTree_QueryClosest(tls *_Stack, tree1 uintptr, point Vec3, maskBits uint64, requireAllBits uint8, __ccgo_fp_callback uintptr, context uintptr, minDistanceSqr uintptr) (r TreeStats) {
@@ -406,7 +414,7 @@ _3:
 	return b3QueryClosestTreeView(tls, bp, point, maskBits, requireAllBits, __ccgo_fp_callback, context, minDistanceSqr, boolUint8(true1 != 0))
 }
 
-func b3DynamicTree_RayCast(tls *_Stack, tree1 uintptr, input uintptr, maskBits uint64, requireAllBits uint8, __ccgo_fp_callback uintptr, context uintptr) (r TreeStats) {
+func b3RayCastDynamicTree(tls *_Stack, tree1 uintptr, input uintptr, maskBits uint64, requireAllBits uint8, __ccgo_fp_callback uintptr, context uintptr, relaxedFlags uint8) (r TreeStats) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
 	var view, v2 b3TreeView
@@ -425,10 +433,18 @@ func b3DynamicTree_RayCast(tls *_Stack, tree1 uintptr, input uintptr, maskBits u
 	goto _3
 _3:
 	*(*b3TreeView)(unsafe.Add(nil, bp)) = v2
-	return b3RayCastTreeView(tls, bp, input, maskBits, requireAllBits, __ccgo_fp_callback, context, boolUint8(true1 != 0))
+	return b3RayCastTreeView(tls, bp, input, maskBits, requireAllBits, __ccgo_fp_callback, context, boolUint8(true1 != 0), relaxedFlags)
 }
 
-func b3DynamicTree_BoxCast(tls *_Stack, tree1 uintptr, input uintptr, maskBits uint64, requireAllBits uint8, __ccgo_fp_callback uintptr, context uintptr) (r TreeStats) {
+func b3DynamicTree_RayCast(tls *_Stack, tree uintptr, input uintptr, maskBits uint64, requireAllBits uint8, __ccgo_fp_callback uintptr, context uintptr) (r TreeStats) {
+	return b3RayCastDynamicTree(tls, tree, input, maskBits, requireAllBits, __ccgo_fp_callback, context, boolUint8(false1 != 0))
+}
+
+func b3DynamicTree_RayCastRelaxed(tls *_Stack, tree uintptr, input uintptr, maskBits uint64, requireAllBits uint8, __ccgo_fp_callback uintptr, context uintptr) (r TreeStats) {
+	return b3RayCastDynamicTree(tls, tree, input, maskBits, requireAllBits, __ccgo_fp_callback, context, boolUint8(true1 != 0))
+}
+
+func b3BoxCastDynamicTree(tls *_Stack, tree1 uintptr, input uintptr, maskBits uint64, requireAllBits uint8, __ccgo_fp_callback uintptr, context uintptr, relaxedFlags uint8) (r TreeStats) {
 	bp := tls.Alloc(16)
 	defer tls.Free(16)
 	var view, v2 b3TreeView
@@ -447,7 +463,15 @@ func b3DynamicTree_BoxCast(tls *_Stack, tree1 uintptr, input uintptr, maskBits u
 	goto _3
 _3:
 	*(*b3TreeView)(unsafe.Add(nil, bp)) = v2
-	return b3BoxCastTreeView(tls, bp, input, maskBits, requireAllBits, __ccgo_fp_callback, context, boolUint8(true1 != 0))
+	return b3BoxCastTreeView(tls, bp, input, maskBits, requireAllBits, __ccgo_fp_callback, context, boolUint8(true1 != 0), relaxedFlags)
+}
+
+func b3DynamicTree_BoxCast(tls *_Stack, tree uintptr, input uintptr, maskBits uint64, requireAllBits uint8, __ccgo_fp_callback uintptr, context uintptr) (r TreeStats) {
+	return b3BoxCastDynamicTree(tls, tree, input, maskBits, requireAllBits, __ccgo_fp_callback, context, boolUint8(false1 != 0))
+}
+
+func b3DynamicTree_BoxCastRelaxed(tls *_Stack, tree uintptr, input uintptr, maskBits uint64, requireAllBits uint8, __ccgo_fp_callback uintptr, context uintptr) (r TreeStats) {
+	return b3BoxCastDynamicTree(tls, tree, input, maskBits, requireAllBits, __ccgo_fp_callback, context, boolUint8(true1 != 0))
 }
 
 // C documentation
@@ -582,7 +606,7 @@ _5:
 			if v8 && (v3 || v4 != 0) {
 				// todo fail gracefully if the stack runs out in release
 				if v9 = !!(stackCount < int32FromInt32(_B3_TREE_STACK_SIZE)); !v9 {
-					b3InternalAssert(tls, __ccgo_ts+4974, __ccgo_ts+12080, int32FromInt32(2069))
+					b3InternalAssert(tls, __ccgo_ts+4749, __ccgo_ts+11798, int32FromInt32(2126))
 				}
 				_ = v9 || bool(int32FromInt32(0) != 0)
 				v10 = stackCount
@@ -629,7 +653,7 @@ _5:
 		}
 	}
 	if v3 = !!(0 < leafCount && leafCount <= proxyCount); !v3 {
-		b3InternalAssert(tls, __ccgo_ts+12543, __ccgo_ts+12080, int32FromInt32(2089))
+		b3InternalAssert(tls, __ccgo_ts+12261, __ccgo_ts+11798, int32FromInt32(2146))
 	}
 	_ = v3 || bool(int32FromInt32(0) != 0)
 	b3BuildTree(tls, tree, leafCount)
@@ -718,7 +742,7 @@ _2:
 	if int32FromUint8(v1) == false1 {
 		return
 	}
-	*(*uint32_t)(unsafe.Add(nil, root+24)) &= ^(uint32FromUint32(1) << int32FromInt32(30))
+	atomicStoreNUint32(root+24, (*b3TreeNode)(unsafe.Pointer(root)).FlagIndex & ^(uint32FromUint32(1)<<int32FromInt32(30)), int32FromInt32(__ATOMIC_RELAXED))
 	v1 = boolUint8((*b3TreeNode)(unsafe.Pointer(root)).FlagIndex&(uint32FromUint32(1)<<int32FromInt32(31)) == uint32FromUint32(1)<<int32FromInt32(31))
 	goto _4
 _4:
@@ -743,7 +767,7 @@ _7:
 			}
 			node3 = nodes + uintptr(pair)*32 + uintptr(i)*32
 			if (*b3TreeNode)(unsafe.Pointer(node3)).FlagIndex&(uint32FromUint32(1)<<int32FromInt32(30)) != 0 {
-				*(*uint32_t)(unsafe.Add(nil, node3+24)) &= ^(uint32FromUint32(1) << int32FromInt32(30))
+				atomicStoreNUint32(node3+24, (*b3TreeNode)(unsafe.Pointer(node3)).FlagIndex & ^(uint32FromUint32(1)<<int32FromInt32(30)), int32FromInt32(__ATOMIC_RELAXED))
 				v1 = boolUint8((*b3TreeNode)(unsafe.Pointer(node3)).FlagIndex&(uint32FromUint32(1)<<int32FromInt32(31)) == uint32FromUint32(1)<<int32FromInt32(31))
 				goto _11
 			_11:
@@ -758,7 +782,7 @@ _7:
 					} else {
 						// Bad stuff will happen if the moved flags don't get cleared.
 						if v15 = !!(stackCount < int32FromInt32(_B3_TREE_STACK_SIZE)); !v15 {
-							b3InternalAssert(tls, __ccgo_ts+4974, __ccgo_ts+12080, int32FromInt32(2207))
+							b3InternalAssert(tls, __ccgo_ts+4749, __ccgo_ts+11798, int32FromInt32(2264))
 						}
 						_ = v15 || bool(int32FromInt32(0) != 0)
 					}
@@ -841,7 +865,7 @@ _9:
 					stack[v5] = v7
 				} else {
 					if v22 = !!(stackCount < int32FromInt32(_B3_TREE_STACK_SIZE)); !v22 {
-						b3InternalAssert(tls, __ccgo_ts+4974, __ccgo_ts+12080, int32FromInt32(2258))
+						b3InternalAssert(tls, __ccgo_ts+4749, __ccgo_ts+11798, int32FromInt32(2315))
 					}
 					_ = v22 || bool(int32FromInt32(0) != 0)
 				}
@@ -925,7 +949,7 @@ func b3DynamicTree_Save(tls *_Stack, tree uintptr, fileName uintptr) {
 	if (*b3DynamicTree)(unsafe.Pointer(tree)).Nodes == uintptrFromInt32(0) || (*b3DynamicTree)(unsafe.Pointer(tree)).Parents == uintptrFromInt32(0) || (*b3DynamicTree)(unsafe.Pointer(tree)).Proxies == uintptrFromInt32(0) {
 		return
 	}
-	file = b3OpenTreeFile(tls, fileName, __ccgo_ts+12621)
+	file = b3OpenTreeFile(tls, fileName, __ccgo_ts+12339)
 	if file == uintptrFromInt32(0) {
 		return
 	}
@@ -965,7 +989,7 @@ func b3DynamicTree_Load(tls *_Stack, fileName uintptr, scale float32) (r b3Dynam
 	var _ /* tree at bp+0 */ b3DynamicTree
 	_, _, _, _, _, _, _, _, _ = file, i, node1, ok, readCount, v2, v4, v5, v6
 	*(*b3DynamicTree)(unsafe.Add(nil, bp)) = b3DynamicTree{}
-	file = b3OpenTreeFile(tls, fileName, __ccgo_ts+12624)
+	file = b3OpenTreeFile(tls, fileName, __ccgo_ts+12342)
 	if file == uintptrFromInt32(0) {
 		return *(*b3DynamicTree)(unsafe.Add(nil, bp))
 	}

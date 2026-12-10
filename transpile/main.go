@@ -650,8 +650,9 @@ func createWrappers(decls *[]dst.Decl, api API) Visitor {
 			for _, name := range param.Names {
 				paramIdx++
 
+				// ccgo prefixes parameters whose address is taken with an underscore
+				name = dst.NewIdent(strings.TrimPrefix(name.Name, "_"))
 				var arg dst.Expr = dst.NewIdent(name.Name)
-				name = dst.NewIdent(name.Name)
 
 				paramType := renameApiIdent(param, api.ExposedTypes)
 
@@ -1233,6 +1234,8 @@ func readAPI() API {
 		"b3CollideTriangleAndCapsule",
 		"b3CollideTriangleAndHull",
 		"b3CollideTriangleAndSphere",
+		"b3CollideMeshAndHull",
+		"b3CollideMeshAndSphere",
 
 		// callbacks, wrapped by hand in box3d.go
 		"b3World_CollideMover",
@@ -1246,6 +1249,16 @@ func readAPI() API {
 		"b3World_SetCustomFilterCallback",
 		"b3World_SetPreSolveCallback",
 		"b3World_DumpMemoryStats",
+
+		// meant to run concurrently with b3World_Step, but all calls share theStack
+		"b3World_OverlapAABB_Static",
+		"b3World_OverlapShape_Static",
+		"b3World_CastRay_Static",
+		"b3World_CastShape_Static",
+
+		// pull model tasking: the caller would run box3d function pointers on its own goroutines
+		"b3World_BeginStep",
+		"b3World_ContinueStep",
 
 		// sets the debug shape callbacks and releases the callbacks of the world in box3d.go
 		"b3CreateWorld",
@@ -1271,7 +1284,7 @@ func readAPI() API {
 		api.Exposed[name] = false
 	}
 
-	for _, name := range []string{"b3DebugDraw", "b3DebugShape", "b3BodyEvents", "b3SensorEvents", "b3ContactEvents", "b3JointEvents"} {
+	for _, name := range []string{"b3DebugDraw", "b3DebugShape", "b3BodyEvents", "b3SensorEvents", "b3ContactEvents", "b3JointEvents", "b3Task", "b3TaskBatch"} {
 		api.ExposedTypes[name] = false
 	}
 
@@ -1366,6 +1379,8 @@ var classTypes = []ClassTypes{
 	{Name: "WheelJoint", Extends: "Joint", IdType: "JointId", FnPrefix: "b3WheelJoint_"},
 	{Name: "MoverJoint", Extends: "Joint", IdType: "JointId", FnPrefix: "b3MoverJoint_"},
 	{Name: "PogoJoint", Extends: "Joint", IdType: "JointId", FnPrefix: "b3PogoJoint_"},
+	{Name: "MotionLockJoint", Extends: "Joint", IdType: "JointId", FnPrefix: "b3MotionLockJoint_"},
+	{Name: "TireJoint", Extends: "Joint", IdType: "JointId", FnPrefix: "b3TireJoint_"},
 }
 
 func getClassTypeById(idType string) *ClassTypes {

@@ -115,9 +115,14 @@ func BenchmarkUpstream(b *testing.B) {
 	}
 }
 
-// malloc is used by the translated benchmarks of box3d's shared/benchmarks.c
+// malloc and calloc are used by the translated benchmarks of box3d's shared/benchmarks.c
 func malloc(tls *_Stack, size size_t) uintptr {
 	return __builtin_aligned_alloc(tls, 16, size)
+}
+
+// calloc relies on __builtin_aligned_alloc returning zeroed memory.
+func calloc(tls *_Stack, count, size size_t) uintptr {
+	return __builtin_aligned_alloc(tls, 16, count*size)
 }
 
 // BenchmarkShapeDistance measures a wrapper call that copies its input to the box3d stack.

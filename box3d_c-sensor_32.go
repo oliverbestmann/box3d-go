@@ -10,6 +10,12 @@ import (
 var _ unsafe.Pointer
 var _ reflect.Type
 
+func b3EnterSensors(tls *_Stack, world uintptr, context uintptr) {
+	(*b3StepContext)(unsafe.Pointer(context)).Phase = int32(b3_stepSensors)
+	(*b3StepContext)(unsafe.Pointer(context)).SensorTicks = b3GetTicks(tls)
+	b3BeginSensors(tls, world)
+}
+
 func b3OverlapSensor(tls *_Stack, sensorShape uintptr, sensorTransform Transform, visitorShape uintptr, visitorTransform Transform) (r uint8) {
 	bp := tls.Alloc(1552)
 	defer tls.Free(1552)
@@ -230,7 +236,7 @@ _56:
 		return b3OverlapSphere(tls, sensorShape+176, b3Transform_identity, bp+1536)
 	default:
 		if v88 = bool(!!(int32FromInt32(false1) != 0)); !v88 {
-			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+29041, int32FromInt32(71))
+			b3InternalAssert(tls, __ccgo_ts+47, __ccgo_ts+33572, int32FromInt32(70))
 		}
 		_ = v88 || bool(int32FromInt32(0) != 0)
 		return boolUint8(false1 != 0)
@@ -275,7 +281,7 @@ func b3SensorQueryCallback(tls *_Stack, proxyId int32, userData uint64, context 
 	}
 	world = (*b3SensorQueryContext)(unsafe.Pointer(queryContext)).World
 	if v1 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+1997, __ccgo_ts+29041, int32FromInt32(108))
+		b3InternalAssert(tls, __ccgo_ts+1980, __ccgo_ts+33572, int32FromInt32(107))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	otherShape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(shapeId)*208
@@ -380,23 +386,29 @@ func b3SensorTask(tls *_Stack, startIndex int32, endIndex int32, workerIndex int
 	defer tls.Free(48)
 	var _n, count1, count2, i, i1, newCapacity, newSize, oldSize, overlapCount, req, sensorIndex, uniqueCount, v6 int32
 	var blockIndex, v9 uint32_t
-	var body, overlapData, s1, s2, sensor, sensorShape, taskContext, trees, world, v8 uintptr
+	var body, overlapData, s1, s2, sensor, sensorShape, taskContext, trees, visitors, world, v8 uintptr
+	var q_i, q_i1, q_j, q_j1, q_l, q_m, q_r, q_sp uint32
+	var q_st [32]struct {
+		Q_l uint32
+		Q_r uint32
+	}
 	var queryBounds AABB
 	var r, transform, v13 Transform
 	var temp b3DynamicArray_b3Visitor
+	var tmp_, tmp_1, tmp_2, tmp_3, tmp_4, tmp_5, tmp_6, tmp_7, tmp_8 b3Visitor
 	var v1, v2 bool
 	var v11 WorldTransform
 	var v12 Pos
 	var _ /* queryContext at bp+0 */ b3SensorQueryContext
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = _n, blockIndex, body, count1, count2, i, i1, newCapacity, newSize, oldSize, overlapCount, overlapData, queryBounds, r, req, s1, s2, sensor, sensorIndex, sensorShape, taskContext, temp, transform, trees, uniqueCount, world, v1, v11, v12, v13, v2, v6, v8, v9
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = _n, blockIndex, body, count1, count2, i, i1, newCapacity, newSize, oldSize, overlapCount, overlapData, q_i, q_i1, q_j, q_j1, q_l, q_m, q_r, q_sp, q_st, queryBounds, r, req, s1, s2, sensor, sensorIndex, sensorShape, taskContext, temp, tmp_, tmp_1, tmp_2, tmp_3, tmp_4, tmp_5, tmp_6, tmp_7, tmp_8, transform, trees, uniqueCount, visitors, world, v1, v11, v12, v13, v2, v6, v8, v9
 	world = context
 	if v1 = !!(workerIndex < (*b3World)(unsafe.Pointer(world)).WorkerCount); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+29065, __ccgo_ts+29041, int32FromInt32(185))
+		b3InternalAssert(tls, __ccgo_ts+33596, __ccgo_ts+33572, int32FromInt32(171))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	taskContext = (*b3World)(unsafe.Pointer(world)).SensorTaskContexts.Data + uintptr(workerIndex)*12
 	if v1 = !!(startIndex < endIndex); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+24826, __ccgo_ts+29041, int32FromInt32(188))
+		b3InternalAssert(tls, __ccgo_ts+28671, __ccgo_ts+33572, int32FromInt32(174))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	trees = world + 536
@@ -406,12 +418,12 @@ func b3SensorTask(tls *_Stack, startIndex int32, endIndex int32, workerIndex int
 			break
 		}
 		if v1 = !!(0 <= sensorIndex && sensorIndex < (*b3World)(unsafe.Pointer(world)).Sensors.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+29103, __ccgo_ts+29041, int32FromInt32(193))
+			b3InternalAssert(tls, __ccgo_ts+33634, __ccgo_ts+33572, int32FromInt32(179))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		sensor = (*b3World)(unsafe.Pointer(world)).Sensors.Data + uintptr(sensorIndex)*40
 		if v2 = !!(0 <= (*b3Sensor)(unsafe.Pointer(sensor)).ShapeId && (*b3Sensor)(unsafe.Pointer(sensor)).ShapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v2 {
-			b3InternalAssert(tls, __ccgo_ts+29170, __ccgo_ts+29041, int32FromInt32(194))
+			b3InternalAssert(tls, __ccgo_ts+33701, __ccgo_ts+33572, int32FromInt32(180))
 		}
 		_ = v2 || bool(int32FromInt32(0) != 0)
 		sensorShape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr((*b3Sensor)(unsafe.Pointer(sensor)).ShapeId)*208
@@ -435,12 +447,14 @@ func b3SensorTask(tls *_Stack, startIndex int32, endIndex int32, workerIndex int
 			(*b3Sensor)(unsafe.Pointer(sensor)).Overlaps2.Data = b3GrowAlloc(tls, (*b3Sensor)(unsafe.Pointer(sensor)).Overlaps2.Data, oldSize, newSize)
 			(*b3Sensor)(unsafe.Pointer(sensor)).Overlaps2.Capacity = newCapacity
 		}
-		memcpy(tls, (*b3Sensor)(unsafe.Pointer(sensor)).Overlaps2.Data+uintptr((*b3Sensor)(unsafe.Pointer(sensor)).Overlaps2.Count)*8, (*b3Sensor)(unsafe.Pointer(sensor)).Hits.Data, uint32(uint32FromInt32(_n)*uint32(8)))
-		(*b3Sensor)(unsafe.Pointer(sensor)).Overlaps2.Count += _n
+		if _n > 0 {
+			memcpy(tls, (*b3Sensor)(unsafe.Pointer(sensor)).Overlaps2.Data+uintptr((*b3Sensor)(unsafe.Pointer(sensor)).Overlaps2.Count)*8, (*b3Sensor)(unsafe.Pointer(sensor)).Hits.Data, uint32(uint32FromInt32(_n)*uint32(8)))
+			(*b3Sensor)(unsafe.Pointer(sensor)).Overlaps2.Count += _n
+		}
 		// Clear the hits
 		(*b3Sensor)(unsafe.Pointer(sensor)).Hits.Count = 0
 		if v1 = !!(0 <= (*b3Shape)(unsafe.Pointer(sensorShape)).BodyId && (*b3Shape)(unsafe.Pointer(sensorShape)).BodyId < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+29244, __ccgo_ts+29041, int32FromInt32(208))
+			b3InternalAssert(tls, __ccgo_ts+33775, __ccgo_ts+33572, int32FromInt32(194))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		body = (*b3World)(unsafe.Pointer(world)).Bodies.Data + uintptr((*b3Shape)(unsafe.Pointer(sensorShape)).BodyId)*96
@@ -451,7 +465,7 @@ func b3SensorTask(tls *_Stack, startIndex int32, endIndex int32, workerIndex int
 				v9 = uint32FromInt32(sensorIndex)
 				blockIndex = v9 / uint32(64)
 				if v2 = !!(blockIndex < (*b3BitSet)(unsafe.Pointer(v8)).BlockCount); !v2 {
-					b3InternalAssert(tls, __ccgo_ts+9611, __ccgo_ts+9643, int32FromInt32(30))
+					b3InternalAssert(tls, __ccgo_ts+9274, __ccgo_ts+9306, int32FromInt32(30))
 				}
 				_ = v2 || bool(int32FromInt32(0) != 0)
 				*(*uint64_t)(unsafe.Add(nil, (*b3BitSet)(unsafe.Pointer(v8)).Bits+uintptr(blockIndex)*8)) |= uint64FromInt32(1) << (v9 % uint32FromInt32(64))
@@ -478,7 +492,7 @@ func b3SensorTask(tls *_Stack, startIndex int32, endIndex int32, workerIndex int
 			Transform:   transform,
 		}
 		if v1 = !!((*b3Shape)(unsafe.Pointer(sensorShape)).SensorIndex == sensorIndex); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+29326, __ccgo_ts+29041, int32FromInt32(229))
+			b3InternalAssert(tls, __ccgo_ts+33857, __ccgo_ts+33572, int32FromInt32(215))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		queryBounds = (*b3Shape)(unsafe.Pointer(sensorShape)).Aabb
@@ -487,7 +501,117 @@ func b3SensorTask(tls *_Stack, startIndex int32, endIndex int32, workerIndex int
 		b3DynamicTree_Query(tls, trees+uintptr(1)*80, queryBounds, (*b3Shape)(unsafe.Pointer(sensorShape)).Filter.MaskBits, boolUint8(false1 != 0), __ccgo_fp(b3SensorQueryCallback), bp)
 		b3DynamicTree_Query(tls, trees+uintptr(2)*80, queryBounds, (*b3Shape)(unsafe.Pointer(sensorShape)).Filter.MaskBits, boolUint8(false1 != 0), __ccgo_fp(b3SensorQueryCallback), bp)
 		// Sort the overlaps to enable finding begin and end events.
-		qsort(tls, (*b3Sensor)(unsafe.Pointer(sensor)).Overlaps2.Data, uint32FromInt32((*b3Sensor)(unsafe.Pointer(sensor)).Overlaps2.Count), uint32(8), b3CompareVisitors)
+		visitors = (*b3Sensor)(unsafe.Pointer(sensor)).Overlaps2.Data
+		if (*b3Sensor)(unsafe.Pointer(sensor)).Overlaps2.Count > int32(1) {
+			q_l = uint32(0)
+			q_r = uint32FromInt32((*b3Sensor)(unsafe.Pointer(sensor)).Overlaps2.Count - int32(1))
+			q_sp = uint32(0)
+			for int32(1) != 0 {
+				if q_r-q_l+uint32(1) >= uint32(_Q_THRESH) {
+					q_m = q_l + (q_r-q_l)>>int32(1)
+					if (*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_m))*8))).ShapeId < (*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_l+uint32FromInt32(1)))*8))).ShapeId {
+						if (*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_r))*8))).ShapeId < (*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_m))*8))).ShapeId {
+							tmp_ = *(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_l+uint32FromInt32(1)))*8))
+							*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_l+uint32FromInt32(1)))*8)) = *(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_r))*8))
+							*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_r))*8)) = tmp_
+						} else {
+							tmp_1 = *(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_l+uint32FromInt32(1)))*8))
+							*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_l+uint32FromInt32(1)))*8)) = *(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_m))*8))
+							*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_m))*8)) = tmp_1
+							if (*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_r))*8))).ShapeId < (*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_m))*8))).ShapeId {
+								tmp_2 = *(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_m))*8))
+								*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_m))*8)) = *(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_r))*8))
+								*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_r))*8)) = tmp_2
+							}
+						}
+					} else {
+						if (*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_r))*8))).ShapeId < (*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_m))*8))).ShapeId {
+							tmp_3 = *(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_m))*8))
+							*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_m))*8)) = *(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_r))*8))
+							*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_r))*8)) = tmp_3
+							if (*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_m))*8))).ShapeId < (*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_l+uint32FromInt32(1)))*8))).ShapeId {
+								tmp_4 = *(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_l+uint32FromInt32(1)))*8))
+								*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_l+uint32FromInt32(1)))*8)) = *(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_m))*8))
+								*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_m))*8)) = tmp_4
+							}
+						}
+					}
+					tmp_5 = *(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_l))*8))
+					*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_l))*8)) = *(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_m))*8))
+					*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_m))*8)) = tmp_5
+					q_i = q_l + uint32(1)
+					q_j = q_r
+					for int32(1) != 0 {
+						for cond := true; cond; cond = (*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_i))*8))).ShapeId < (*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_l))*8))).ShapeId {
+							q_i = q_i + 1
+						}
+						for cond := true; cond; cond = (*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_l))*8))).ShapeId < (*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_j))*8))).ShapeId {
+							q_j = q_j - 1
+						}
+						if q_i >= q_j {
+							break
+						}
+						tmp_6 = *(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_i))*8))
+						*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_i))*8)) = *(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_j))*8))
+						*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_j))*8)) = tmp_6
+					}
+					q_i = q_j + uint32(1)
+					tmp_7 = *(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_l))*8))
+					*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_l))*8)) = *(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_j))*8))
+					*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_j))*8)) = tmp_7
+					q_j = q_j - 1           /* Now have two subfiles: [q_l,q_j] and [q_i,q_r].			     * Dealing with them depends on which one is bigger. */
+					if q_j-q_l >= q_r-q_i { /* If the second subfile is only a single element, it needs		     * no further processing.  The first subfile will be processed	     * on the next iteration (both subfiles cannot be only a single	     * element, due to Q_THRESH). */
+						if q_i == q_r {
+							q_r = q_j
+						} else { /* Otherwise, both subfiles need processing.				 * Push the larger subfile onto the stack. */
+							q_st[q_sp].Q_l = q_l
+							q_st[q_sp].Q_r = q_j
+							q_sp = q_sp + 1 /* Process the smaller subfile on the next iteration. */
+							q_l = q_i
+						}
+					} else { /* If the second subfile is only a single element, it needs		     * no further processing.  The first subfile will be processed	     * on the next iteration (both subfiles cannot be only a single	     * element, due to Q_THRESH). */
+						if q_l == q_j {
+							q_l = q_i
+						} else { /* Otherwise, both subfiles need processing.				 * Push the larger subfile onto the stack. */
+							q_st[q_sp].Q_l = q_i
+							q_st[q_sp].Q_r = q_r
+							q_sp = q_sp + 1 /* Process the smaller subfile on the next iteration. */
+							q_r = q_j
+						}
+					}
+				} else { /* For each item starting with the second... */
+					q_i1 = q_l + uint32(1)
+					for {
+						if !(q_i1 <= q_r) {
+							break
+						} /* move it down the array so that the first part is sorted. */
+						q_j1 = q_i1
+						for {
+							if !(q_j1 > q_l && (*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_j1))*8))).ShapeId < (*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_j1-uint32FromInt32(1)))*8))).ShapeId) {
+								break
+							}
+							tmp_8 = *(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_j1))*8))
+							*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_j1))*8)) = *(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_j1-uint32FromInt32(1)))*8))
+							*(*b3Visitor)(unsafe.Add(nil, visitors+uintptr(int32FromUint32(q_j1-uint32FromInt32(1)))*8)) = tmp_8
+							goto _17
+						_17:
+							;
+							q_j1 = q_j1 - 1
+						}
+						goto _16
+					_16:
+						;
+						q_i1 = q_i1 + 1
+					} /* Pop subfiles from the stack, until it gets empty. */
+					if q_sp == uint32(0) {
+						break
+					}
+					q_sp = q_sp - 1
+					q_l = q_st[q_sp].Q_l
+					q_r = q_st[q_sp].Q_r
+				}
+			}
+		}
 		// Remove duplicates from overlaps2 (sorted). Duplicates are possible due to the hit events appended earlier.
 		uniqueCount = 0
 		overlapCount = (*b3Sensor)(unsafe.Pointer(sensor)).Overlaps2.Count
@@ -501,8 +625,8 @@ func b3SensorTask(tls *_Stack, startIndex int32, endIndex int32, workerIndex int
 				*(*b3Visitor)(unsafe.Add(nil, overlapData+uintptr(uniqueCount)*8)) = *(*b3Visitor)(unsafe.Add(nil, overlapData+uintptr(i)*8))
 				uniqueCount = uniqueCount + int32(1)
 			}
-			goto _16
-		_16:
+			goto _18
+		_18:
 			;
 			i = i + 1
 		}
@@ -515,7 +639,7 @@ func b3SensorTask(tls *_Stack, startIndex int32, endIndex int32, workerIndex int
 			v9 = uint32FromInt32(sensorIndex)
 			blockIndex = v9 / uint32(64)
 			if v1 = !!(blockIndex < (*b3BitSet)(unsafe.Pointer(v8)).BlockCount); !v1 {
-				b3InternalAssert(tls, __ccgo_ts+9611, __ccgo_ts+9643, int32FromInt32(30))
+				b3InternalAssert(tls, __ccgo_ts+9274, __ccgo_ts+9306, int32FromInt32(30))
 			}
 			_ = v1 || bool(int32FromInt32(0) != 0)
 			*(*uint64_t)(unsafe.Add(nil, (*b3BitSet)(unsafe.Pointer(v8)).Bits+uintptr(blockIndex)*8)) |= uint64FromInt32(1) << (v9 % uint32FromInt32(64))
@@ -533,14 +657,14 @@ func b3SensorTask(tls *_Stack, startIndex int32, endIndex int32, workerIndex int
 					v9 = uint32FromInt32(sensorIndex)
 					blockIndex = v9 / uint32(64)
 					if v1 = !!(blockIndex < (*b3BitSet)(unsafe.Pointer(v8)).BlockCount); !v1 {
-						b3InternalAssert(tls, __ccgo_ts+9611, __ccgo_ts+9643, int32FromInt32(30))
+						b3InternalAssert(tls, __ccgo_ts+9274, __ccgo_ts+9306, int32FromInt32(30))
 					}
 					_ = v1 || bool(int32FromInt32(0) != 0)
 					*(*uint64_t)(unsafe.Add(nil, (*b3BitSet)(unsafe.Pointer(v8)).Bits+uintptr(blockIndex)*8)) |= uint64FromInt32(1) << (v9 % uint32FromInt32(64))
 					break
 				}
-				goto _20
-			_20:
+				goto _22
+			_22:
 				;
 				i1 = i1 + 1
 			}
@@ -552,22 +676,16 @@ func b3SensorTask(tls *_Stack, startIndex int32, endIndex int32, workerIndex int
 	}
 }
 
-func b3OverlapSensors(tls *_Stack, world uintptr) {
-	var bitSet, bits, r1, r11, r2, r21, refs1, refs2, sensor, sensorShape, v11 uintptr
-	var blockCount, ctz, k, v5 uint32_t
-	var count1, count2, i, i1, index1, index2, minRange, newCapacity, newCapacity1, newCapacity2, newCapacity3, newCapacity4, newCapacity5, newSize, newSize1, newSize2, newSize3, newSize4, newSize5, oldSize, oldSize1, oldSize2, oldSize3, oldSize4, oldSize5, sensorCount, sensorIndex, v9 int32
-	var event, event2, event4 SensorEndTouchEvent
-	var event1, event3, event5 SensorBeginTouchEvent
-	var sensorId, visitorId, visitorId1, visitorId2, visitorId3, visitorId4, visitorId5 ShapeId
-	var word uint64_t
-	var v1, v7 bool
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = bitSet, bits, blockCount, count1, count2, ctz, event, event1, event2, event3, event4, event5, i, i1, index1, index2, k, minRange, newCapacity, newCapacity1, newCapacity2, newCapacity3, newCapacity4, newCapacity5, newSize, newSize1, newSize2, newSize3, newSize4, newSize5, oldSize, oldSize1, oldSize2, oldSize3, oldSize4, oldSize5, r1, r11, r2, r21, refs1, refs2, sensor, sensorCount, sensorId, sensorIndex, sensorShape, visitorId, visitorId1, visitorId2, visitorId3, visitorId4, visitorId5, word, v1, v11, v5, v7, v9
+func b3BeginSensors(tls *_Stack, world uintptr) {
+	var i, minRange, sensorCount int32
+	var v1 bool
+	_, _, _, _ = i, minRange, sensorCount, v1
 	sensorCount = (*b3World)(unsafe.Pointer(world)).Sensors.Count
 	if sensorCount == 0 {
 		return
 	}
 	if v1 = !!((*b3World)(unsafe.Pointer(world)).WorkerCount > int32FromInt32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+25154, __ccgo_ts+29041, int32FromInt32(289))
+		b3InternalAssert(tls, __ccgo_ts+28999, __ccgo_ts+33572, int32FromInt32(294))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	i = 0
@@ -583,18 +701,34 @@ func b3OverlapSensors(tls *_Stack, world uintptr) {
 	}
 	// Parallel-for sensors overlaps
 	minRange = int32(16)
-	b3ParallelFor(tls, world, __ccgo_fp(b3SensorTask), sensorCount, minRange, world, __ccgo_ts+29366)
+	b3StageParallelFor(tls, world, int32(b3_taskSensors), __ccgo_fp(b3SensorTask), sensorCount, minRange, world)
+}
+
+func b3EndSensors(tls *_Stack, world uintptr) {
+	var bitSet, bits, r1, r11, r2, r21, refs1, refs2, sensor, sensorShape, v9 uintptr
+	var blockCount, ctz, k, v3 uint32_t
+	var count1, count2, i, index1, index2, newCapacity, newCapacity1, newCapacity2, newCapacity3, newCapacity4, newCapacity5, newSize, newSize1, newSize2, newSize3, newSize4, newSize5, oldSize, oldSize1, oldSize2, oldSize3, oldSize4, oldSize5, sensorCount, sensorIndex, v7 int32
+	var event, event2, event4 SensorEndTouchEvent
+	var event1, event3, event5 SensorBeginTouchEvent
+	var sensorId, visitorId, visitorId1, visitorId2, visitorId3, visitorId4, visitorId5 ShapeId
+	var word uint64_t
+	var v5, v6 bool
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = bitSet, bits, blockCount, count1, count2, ctz, event, event1, event2, event3, event4, event5, i, index1, index2, k, newCapacity, newCapacity1, newCapacity2, newCapacity3, newCapacity4, newCapacity5, newSize, newSize1, newSize2, newSize3, newSize4, newSize5, oldSize, oldSize1, oldSize2, oldSize3, oldSize4, oldSize5, r1, r11, r2, r21, refs1, refs2, sensor, sensorCount, sensorId, sensorIndex, sensorShape, visitorId, visitorId1, visitorId2, visitorId3, visitorId4, visitorId5, word, v3, v5, v6, v7, v9
+	sensorCount = (*b3World)(unsafe.Pointer(world)).Sensors.Count
+	if sensorCount == 0 {
+		return
+	}
 	bitSet = (*b3World)(unsafe.Pointer(world)).SensorTaskContexts.Data
-	i1 = int32(1)
+	i = int32(1)
 	for {
-		if !(i1 < (*b3World)(unsafe.Pointer(world)).WorkerCount) {
+		if !(i < (*b3World)(unsafe.Pointer(world)).WorkerCount) {
 			break
 		}
-		b3InPlaceUnion(tls, bitSet, (*b3World)(unsafe.Pointer(world)).SensorTaskContexts.Data+uintptr(i1)*12)
-		goto _3
-	_3:
+		b3InPlaceUnion(tls, bitSet, (*b3World)(unsafe.Pointer(world)).SensorTaskContexts.Data+uintptr(i)*12)
+		goto _1
+	_1:
 		;
-		i1 = i1 + 1
+		i = i + 1
 	}
 	// Iterate sensors bits and publish events
 	// Process sensor state changes. Iterate over set bits
@@ -607,20 +741,20 @@ func b3OverlapSensors(tls *_Stack, world uintptr) {
 		}
 		word = *(*uint64_t)(unsafe.Add(nil, bits+uintptr(k)*8))
 		for word != uint64(0) {
-			v5 = uint32FromInt32(__builtin_ctzll(tls, word))
-			goto _6
-		_6:
-			ctz = v5
+			v3 = uint32FromInt32(__builtin_ctzll(tls, word))
+			goto _4
+		_4:
+			ctz = v3
 			sensorIndex = int32FromUint32(uint32FromInt32(64)*k + ctz)
-			if v1 = !!(0 <= sensorIndex && sensorIndex < (*b3World)(unsafe.Pointer(world)).Sensors.Count); !v1 {
-				b3InternalAssert(tls, __ccgo_ts+29103, __ccgo_ts+29041, int32FromInt32(323))
+			if v5 = !!(0 <= sensorIndex && sensorIndex < (*b3World)(unsafe.Pointer(world)).Sensors.Count); !v5 {
+				b3InternalAssert(tls, __ccgo_ts+33634, __ccgo_ts+33572, int32FromInt32(335))
 			}
-			_ = v1 || bool(int32FromInt32(0) != 0)
+			_ = v5 || bool(int32FromInt32(0) != 0)
 			sensor = (*b3World)(unsafe.Pointer(world)).Sensors.Data + uintptr(sensorIndex)*40
-			if v7 = !!(0 <= (*b3Sensor)(unsafe.Pointer(sensor)).ShapeId && (*b3Sensor)(unsafe.Pointer(sensor)).ShapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v7 {
-				b3InternalAssert(tls, __ccgo_ts+29170, __ccgo_ts+29041, int32FromInt32(324))
+			if v6 = !!(0 <= (*b3Sensor)(unsafe.Pointer(sensor)).ShapeId && (*b3Sensor)(unsafe.Pointer(sensor)).ShapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v6 {
+				b3InternalAssert(tls, __ccgo_ts+33701, __ccgo_ts+33572, int32FromInt32(336))
 			}
-			_ = v7 || bool(int32FromInt32(0) != 0)
+			_ = v6 || bool(int32FromInt32(0) != 0)
 			sensorShape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr((*b3Sensor)(unsafe.Pointer(sensor)).ShapeId)*208
 			sensorId = ShapeId{
 				Index1:     (*b3Sensor)(unsafe.Pointer(sensor)).ShapeId + int32(1),
@@ -650,22 +784,22 @@ func b3OverlapSensors(tls *_Stack, world uintptr) {
 							SensorShapeId:  sensorId,
 							VisitorShapeId: visitorId,
 						}
-						if (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Count >= (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity {
-							oldSize = int32FromUint32(uint32FromInt32((*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity) * uint32(16))
-							if (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity == 0 {
-								v9 = int32(8)
+						if (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Count >= (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity {
+							oldSize = int32FromUint32(uint32FromInt32((*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity) * uint32(16))
+							if (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity == 0 {
+								v7 = int32(8)
 							} else {
-								v9 = int32(2) * (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity
+								v7 = int32(2) * (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity
 							}
-							newCapacity = v9
+							newCapacity = v7
 							newSize = int32FromUint32(uint32FromInt32(newCapacity) * uint32(16))
-							(*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Data = b3GrowAlloc(tls, (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Data, oldSize, newSize)
-							(*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity = newCapacity
+							(*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Data = b3GrowAlloc(tls, (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Data, oldSize, newSize)
+							(*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity = newCapacity
 						}
-						v11 = world + 2908 + uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12 + 4
-						v9 = *(*int32)(unsafe.Pointer(v11))
-						*(*int32)(unsafe.Pointer(v11)) = *(*int32)(unsafe.Pointer(v11)) + 1
-						*(*SensorEndTouchEvent)(unsafe.Add(nil, (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Data+uintptr(v9)*16)) = event
+						v9 = world + 3320 + uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12 + 4
+						v7 = *(*int32)(unsafe.Pointer(v9))
+						*(*int32)(unsafe.Pointer(v9)) = *(*int32)(unsafe.Pointer(v9)) + 1
+						*(*SensorEndTouchEvent)(unsafe.Add(nil, (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Data+uintptr(v7)*16)) = event
 						index1 = index1 + int32(1)
 					} else {
 						if int32FromUint16((*b3Visitor)(unsafe.Pointer(r1)).Generation) > int32FromUint16((*b3Visitor)(unsafe.Pointer(r2)).Generation) {
@@ -682,19 +816,19 @@ func b3OverlapSensors(tls *_Stack, world uintptr) {
 							if (*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Count >= (*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Capacity {
 								oldSize1 = int32FromUint32(uint32FromInt32((*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Capacity) * uint32(16))
 								if (*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Capacity == 0 {
-									v9 = int32(8)
+									v7 = int32(8)
 								} else {
-									v9 = int32(2) * (*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Capacity
+									v7 = int32(2) * (*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Capacity
 								}
-								newCapacity1 = v9
+								newCapacity1 = v7
 								newSize1 = int32FromUint32(uint32FromInt32(newCapacity1) * uint32(16))
 								(*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Data = b3GrowAlloc(tls, (*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Data, oldSize1, newSize1)
 								(*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Capacity = newCapacity1
 							}
-							v11 = world + 2884 + 4
-							v9 = *(*int32)(unsafe.Pointer(v11))
-							*(*int32)(unsafe.Pointer(v11)) = *(*int32)(unsafe.Pointer(v11)) + 1
-							*(*SensorBeginTouchEvent)(unsafe.Add(nil, (*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Data+uintptr(v9)*16)) = event1
+							v9 = world + 3296 + 4
+							v7 = *(*int32)(unsafe.Pointer(v9))
+							*(*int32)(unsafe.Pointer(v9)) = *(*int32)(unsafe.Pointer(v9)) + 1
+							*(*SensorBeginTouchEvent)(unsafe.Add(nil, (*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Data+uintptr(v7)*16)) = event1
 							index2 = index2 + int32(1)
 						} else {
 							// persisted
@@ -714,22 +848,22 @@ func b3OverlapSensors(tls *_Stack, world uintptr) {
 							SensorShapeId:  sensorId,
 							VisitorShapeId: visitorId2,
 						}
-						if (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Count >= (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity {
-							oldSize2 = int32FromUint32(uint32FromInt32((*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity) * uint32(16))
-							if (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity == 0 {
-								v9 = int32(8)
+						if (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Count >= (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity {
+							oldSize2 = int32FromUint32(uint32FromInt32((*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity) * uint32(16))
+							if (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity == 0 {
+								v7 = int32(8)
 							} else {
-								v9 = int32(2) * (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity
+								v7 = int32(2) * (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity
 							}
-							newCapacity2 = v9
+							newCapacity2 = v7
 							newSize2 = int32FromUint32(uint32FromInt32(newCapacity2) * uint32(16))
-							(*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Data = b3GrowAlloc(tls, (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Data, oldSize2, newSize2)
-							(*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity = newCapacity2
+							(*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Data = b3GrowAlloc(tls, (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Data, oldSize2, newSize2)
+							(*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity = newCapacity2
 						}
-						v11 = world + 2908 + uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12 + 4
-						v9 = *(*int32)(unsafe.Pointer(v11))
-						*(*int32)(unsafe.Pointer(v11)) = *(*int32)(unsafe.Pointer(v11)) + 1
-						*(*SensorEndTouchEvent)(unsafe.Add(nil, (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Data+uintptr(v9)*16)) = event2
+						v9 = world + 3320 + uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12 + 4
+						v7 = *(*int32)(unsafe.Pointer(v9))
+						*(*int32)(unsafe.Pointer(v9)) = *(*int32)(unsafe.Pointer(v9)) + 1
+						*(*SensorEndTouchEvent)(unsafe.Add(nil, (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Data+uintptr(v7)*16)) = event2
 						index1 = index1 + int32(1)
 					} else {
 						// begin
@@ -745,19 +879,19 @@ func b3OverlapSensors(tls *_Stack, world uintptr) {
 						if (*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Count >= (*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Capacity {
 							oldSize3 = int32FromUint32(uint32FromInt32((*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Capacity) * uint32(16))
 							if (*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Capacity == 0 {
-								v9 = int32(8)
+								v7 = int32(8)
 							} else {
-								v9 = int32(2) * (*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Capacity
+								v7 = int32(2) * (*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Capacity
 							}
-							newCapacity3 = v9
+							newCapacity3 = v7
 							newSize3 = int32FromUint32(uint32FromInt32(newCapacity3) * uint32(16))
 							(*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Data = b3GrowAlloc(tls, (*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Data, oldSize3, newSize3)
 							(*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Capacity = newCapacity3
 						}
-						v11 = world + 2884 + 4
-						v9 = *(*int32)(unsafe.Pointer(v11))
-						*(*int32)(unsafe.Pointer(v11)) = *(*int32)(unsafe.Pointer(v11)) + 1
-						*(*SensorBeginTouchEvent)(unsafe.Add(nil, (*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Data+uintptr(v9)*16)) = event3
+						v9 = world + 3296 + 4
+						v7 = *(*int32)(unsafe.Pointer(v9))
+						*(*int32)(unsafe.Pointer(v9)) = *(*int32)(unsafe.Pointer(v9)) + 1
+						*(*SensorBeginTouchEvent)(unsafe.Add(nil, (*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Data+uintptr(v7)*16)) = event3
 						index2 = index2 + int32(1)
 					}
 				}
@@ -774,22 +908,22 @@ func b3OverlapSensors(tls *_Stack, world uintptr) {
 					SensorShapeId:  sensorId,
 					VisitorShapeId: visitorId4,
 				}
-				if (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Count >= (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity {
-					oldSize4 = int32FromUint32(uint32FromInt32((*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity) * uint32(16))
-					if (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity == 0 {
-						v9 = int32(8)
+				if (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Count >= (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity {
+					oldSize4 = int32FromUint32(uint32FromInt32((*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity) * uint32(16))
+					if (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity == 0 {
+						v7 = int32(8)
 					} else {
-						v9 = int32(2) * (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity
+						v7 = int32(2) * (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity
 					}
-					newCapacity4 = v9
+					newCapacity4 = v7
 					newSize4 = int32FromUint32(uint32FromInt32(newCapacity4) * uint32(16))
-					(*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Data = b3GrowAlloc(tls, (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Data, oldSize4, newSize4)
-					(*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity = newCapacity4
+					(*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Data = b3GrowAlloc(tls, (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Data, oldSize4, newSize4)
+					(*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity = newCapacity4
 				}
-				v11 = world + 2908 + uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12 + 4
-				v9 = *(*int32)(unsafe.Pointer(v11))
-				*(*int32)(unsafe.Pointer(v11)) = *(*int32)(unsafe.Pointer(v11)) + 1
-				*(*SensorEndTouchEvent)(unsafe.Add(nil, (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Data+uintptr(v9)*16)) = event4
+				v9 = world + 3320 + uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12 + 4
+				v7 = *(*int32)(unsafe.Pointer(v9))
+				*(*int32)(unsafe.Pointer(v9)) = *(*int32)(unsafe.Pointer(v9)) + 1
+				*(*SensorEndTouchEvent)(unsafe.Add(nil, (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Data+uintptr(v7)*16)) = event4
 				index1 = index1 + int32(1)
 			}
 			for index2 < count2 {
@@ -807,26 +941,26 @@ func b3OverlapSensors(tls *_Stack, world uintptr) {
 				if (*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Count >= (*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Capacity {
 					oldSize5 = int32FromUint32(uint32FromInt32((*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Capacity) * uint32(16))
 					if (*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Capacity == 0 {
-						v9 = int32(8)
+						v7 = int32(8)
 					} else {
-						v9 = int32(2) * (*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Capacity
+						v7 = int32(2) * (*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Capacity
 					}
-					newCapacity5 = v9
+					newCapacity5 = v7
 					newSize5 = int32FromUint32(uint32FromInt32(newCapacity5) * uint32(16))
 					(*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Data = b3GrowAlloc(tls, (*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Data, oldSize5, newSize5)
 					(*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Capacity = newCapacity5
 				}
-				v11 = world + 2884 + 4
-				v9 = *(*int32)(unsafe.Pointer(v11))
-				*(*int32)(unsafe.Pointer(v11)) = *(*int32)(unsafe.Pointer(v11)) + 1
-				*(*SensorBeginTouchEvent)(unsafe.Add(nil, (*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Data+uintptr(v9)*16)) = event5
+				v9 = world + 3296 + 4
+				v7 = *(*int32)(unsafe.Pointer(v9))
+				*(*int32)(unsafe.Pointer(v9)) = *(*int32)(unsafe.Pointer(v9)) + 1
+				*(*SensorBeginTouchEvent)(unsafe.Add(nil, (*b3World)(unsafe.Pointer(world)).SensorBeginEvents.Data+uintptr(v7)*16)) = event5
 				index2 = index2 + int32(1)
 			}
 			// Clear the smallest set bit
 			word = word & (word - uint64(1))
 		}
-		goto _4
-	_4:
+		goto _2
+	_2:
 		;
 		k = k + 1
 	}
@@ -839,7 +973,7 @@ func b3DestroySensor(tls *_Stack, world uintptr, sensorShape uintptr) {
 	var v1, v10, v13 bool
 	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = event, i, movedIndex, movedSensor, newCapacity, newSize, oldSize, otherSensorShape, ref, sensor, v1, v10, v13, v3, v4, v5, v6, v8
 	if v1 = !!(0 <= (*b3Shape)(unsafe.Pointer(sensorShape)).SensorIndex && (*b3Shape)(unsafe.Pointer(sensorShape)).SensorIndex < (*b3World)(unsafe.Pointer(world)).Sensors.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+29374, __ccgo_ts+29041, int32FromInt32(416))
+		b3InternalAssert(tls, __ccgo_ts+33897, __ccgo_ts+33572, int32FromInt32(427))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	sensor = (*b3World)(unsafe.Pointer(world)).Sensors.Data + uintptr((*b3Shape)(unsafe.Pointer(sensorShape)).SensorIndex)*40
@@ -861,22 +995,22 @@ func b3DestroySensor(tls *_Stack, world uintptr, sensorShape uintptr) {
 				Generation: (*b3Visitor)(unsafe.Pointer(ref)).Generation,
 			},
 		}
-		if (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Count >= (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity {
-			oldSize = int32FromUint32(uint32FromInt32((*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity) * uint32(16))
-			if (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity == 0 {
+		if (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Count >= (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity {
+			oldSize = int32FromUint32(uint32FromInt32((*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity) * uint32(16))
+			if (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity == 0 {
 				v3 = int32(8)
 			} else {
-				v3 = int32(2) * (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity
+				v3 = int32(2) * (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity
 			}
 			newCapacity = v3
 			newSize = int32FromUint32(uint32FromInt32(newCapacity) * uint32(16))
-			(*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Data = b3GrowAlloc(tls, (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Data, oldSize, newSize)
-			(*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity = newCapacity
+			(*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Data = b3GrowAlloc(tls, (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Data, oldSize, newSize)
+			(*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Capacity = newCapacity
 		}
-		v5 = world + 2908 + uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12 + 4
+		v5 = world + 3320 + uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12 + 4
 		v3 = *(*int32)(unsafe.Pointer(v5))
 		*(*int32)(unsafe.Pointer(v5)) = *(*int32)(unsafe.Pointer(v5)) + 1
-		*(*SensorEndTouchEvent)(unsafe.Add(nil, (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+2908+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Data+uintptr(v3)*16)) = event
+		*(*SensorEndTouchEvent)(unsafe.Add(nil, (*(*b3DynamicArray_b3SensorEndTouchEvent)(unsafe.Add(nil, world+3320+uintptr((*b3World)(unsafe.Pointer(world)).EndEventArrayIndex)*12))).Data+uintptr(v3)*16)) = event
 		goto _2
 	_2:
 		;
@@ -896,11 +1030,11 @@ func b3DestroySensor(tls *_Stack, world uintptr, sensorShape uintptr) {
 	(*b3Sensor)(unsafe.Pointer(sensor)).Overlaps2.Count = 0
 	(*b3Sensor)(unsafe.Pointer(sensor)).Overlaps2.Capacity = 0
 	v5 = (*b3World)(unsafe.Pointer(world)).Sensors.Data
-	v6 = world + 2836 + 4
+	v6 = world + 3248 + 4
 	v3 = (*b3Shape)(unsafe.Pointer(sensorShape)).SensorIndex
 	v4 = int32(40)
-	if v1 = !!(0 <= v3 && v3 < *(*int32)(unsafe.Add(nil, v6)) && bool(__ccgo_ts+2085 != 0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+2111, __ccgo_ts+2171, int32FromInt32(163))
+	if v1 = !!(0 <= v3 && v3 < *(*int32)(unsafe.Add(nil, v6)) && bool(__ccgo_ts+2068 != 0)); !v1 {
+		b3InternalAssert(tls, __ccgo_ts+2094, __ccgo_ts+2154, int32FromInt32(166))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	*(*int32)(unsafe.Add(nil, v6)) = *(*int32)(unsafe.Add(nil, v6)) - 1
@@ -915,13 +1049,13 @@ _12:
 	movedIndex = v8
 	if movedIndex != -int32(1) {
 		if v10 = !!(0 <= (*b3Shape)(unsafe.Pointer(sensorShape)).SensorIndex && (*b3Shape)(unsafe.Pointer(sensorShape)).SensorIndex < (*b3World)(unsafe.Pointer(world)).Sensors.Count); !v10 {
-			b3InternalAssert(tls, __ccgo_ts+29374, __ccgo_ts+29041, int32FromInt32(447))
+			b3InternalAssert(tls, __ccgo_ts+33897, __ccgo_ts+33572, int32FromInt32(458))
 		}
 		_ = v10 || bool(int32FromInt32(0) != 0)
 		// Fixup moved sensor
 		movedSensor = (*b3World)(unsafe.Pointer(world)).Sensors.Data + uintptr((*b3Shape)(unsafe.Pointer(sensorShape)).SensorIndex)*40
 		if v13 = !!(0 <= (*b3Sensor)(unsafe.Pointer(movedSensor)).ShapeId && (*b3Sensor)(unsafe.Pointer(movedSensor)).ShapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v13 {
-			b3InternalAssert(tls, __ccgo_ts+29467, __ccgo_ts+29041, int32FromInt32(448))
+			b3InternalAssert(tls, __ccgo_ts+33990, __ccgo_ts+33572, int32FromInt32(459))
 		}
 		_ = v13 || bool(int32FromInt32(0) != 0)
 		otherSensorShape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr((*b3Sensor)(unsafe.Pointer(movedSensor)).ShapeId)*208

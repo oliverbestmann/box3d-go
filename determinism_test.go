@@ -59,7 +59,7 @@ func TestDeterminismFallingRagdolls(t *testing.T) {
 		r := runScene(t, workers, 500, _CreateFallingRagdolls, _UpdateFallingRagdolls, _DestroyFallingRagdolls,
 			func(d *_FallingRagdollData) sceneResult { return sceneResult{SleepStep: d.SleepStep, Hash: d.Hash} })
 
-		assert.Equal(t, sceneResult{SleepStep: 291, Hash: 0xFF4C605B}, r, "workers=%d hash=%#x", workers, r.Hash)
+		assert.Equal(t, sceneResult{SleepStep: 306, Hash: 0xACFD7F3B}, r, "workers=%d hash=%#x", workers, r.Hash)
 	}
 }
 
@@ -68,7 +68,7 @@ func TestDeterminismWavePile(t *testing.T) {
 		r := runScene(t, workers, 500, _CreateWavePile, _UpdateWavePile, _DestroyWavePile,
 			func(d *_WavePileData) sceneResult { return sceneResult{SleepStep: d.SleepStep, Hash: d.Hash} })
 
-		assert.Equal(t, sceneResult{SleepStep: 272, Hash: 0x266F83B0}, r, "workers=%d hash=%#x", workers, r.Hash)
+		assert.Equal(t, sceneResult{SleepStep: 300, Hash: 0x3155DA54}, r, "workers=%d hash=%#x", workers, r.Hash)
 	}
 }
 
@@ -97,7 +97,7 @@ func TestDeterminismMeshDrop(t *testing.T) {
 		r := runScene(t, workers, 400, createMeshDrop, _UpdateMeshDrop, _DestroyMeshDrop,
 			func(d *_MeshDropData) sceneResult { return sceneResult{SleepStep: d.SleepStep, Hash: d.Hash} })
 
-		assert.Equal(t, sceneResult{SleepStep: 226, Hash: 0xD2FF069D}, r, "workers=%d hash=%#x", workers, r.Hash)
+		assert.Equal(t, sceneResult{SleepStep: 221, Hash: 0xD1421FCF}, r, "workers=%d hash=%#x", workers, r.Hash)
 	}
 }
 

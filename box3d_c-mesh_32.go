@@ -17,7 +17,7 @@ func b3GetCompoundMesh(tls *_Stack, compound uintptr, index int32) (r cCompoundM
 	var v1 bool
 	_, _, _, _ = meshInstances, meshOffset, result, v1
 	if v1 = !!(0 <= index && index < (*CompoundData)(unsafe.Pointer(compound)).MeshCount && (*CompoundData)(unsafe.Pointer(compound)).MeshOffset > 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+5503, __ccgo_ts+5323, int32FromInt32(100))
+		b3InternalAssert(tls, __ccgo_ts+5256, __ccgo_ts+5076, int32FromInt32(100))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	result = cCompoundMesh{}
@@ -27,7 +27,7 @@ func b3GetCompoundMesh(tls *_Stack, compound uintptr, index int32) (r cCompoundM
 	meshInstances = uintptr(int32(compound) + (*CompoundData)(unsafe.Pointer(compound)).MeshOffset)
 	meshOffset = (*(*b3MeshInstance)(unsafe.Add(nil, meshInstances+uintptr(index)*52))).MeshOffset
 	if v1 = !!(meshOffset >= uint32FromInt32((*CompoundData)(unsafe.Pointer(compound)).MeshOffset)+uint32FromInt32((*CompoundData)(unsafe.Pointer(compound)).MeshCount)*uint32FromInt64(36)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+5573, __ccgo_ts+5323, int32FromInt32(110))
+		b3InternalAssert(tls, __ccgo_ts+5326, __ccgo_ts+5076, int32FromInt32(110))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	result.MeshData = uintptr(uint32FromInt32(int32(compound)) + meshOffset)
@@ -358,14 +358,28 @@ func b3GetMeshFlagsWrite(tls *_Stack, mesh uintptr) (r uintptr) {
 	return uintptr(int32(mesh) + (*MeshData)(unsafe.Pointer(mesh)).FlagsOffset)
 }
 
+func b3GetMeshEdgeAnglesWrite(tls *_Stack, mesh uintptr) (r uintptr) {
+	if (*MeshData)(unsafe.Pointer(mesh)).EdgeAngleOffset == 0 {
+		return uintptrFromInt32(0)
+	}
+	return uintptr(int32(mesh) + (*MeshData)(unsafe.Pointer(mesh)).EdgeAngleOffset)
+}
+
+func b3GetMeshVertexFlagsWrite(tls *_Stack, mesh uintptr) (r uintptr) {
+	if (*MeshData)(unsafe.Pointer(mesh)).VertexFlagOffset == 0 {
+		return uintptrFromInt32(0)
+	}
+	return uintptr(int32(mesh) + (*MeshData)(unsafe.Pointer(mesh)).VertexFlagOffset)
+}
+
 func b3IsValidMesh(tls *_Stack, meshData uintptr) (r uint8) {
 	if meshData == uintptrFromInt32(0) {
 		return boolUint8(false1 != 0)
 	}
-	if (*MeshData)(unsafe.Pointer(meshData)).Version != uint64(0xAAAB9A00F1A8AAF7) {
+	if (*MeshData)(unsafe.Pointer(meshData)).Version != uint64(0x24AA0BF74682501D) {
 		return boolUint8(false1 != 0)
 	}
-	if (*MeshData)(unsafe.Pointer(meshData)).ByteCount < int32FromInt64(96) {
+	if (*MeshData)(unsafe.Pointer(meshData)).ByteCount < int32FromInt64(104) {
 		return boolUint8(false1 != 0)
 	}
 	return boolUint8(true1 != 0)
@@ -470,15 +484,15 @@ func b3SortMeshTriangles(tls *_Stack, mesh uintptr) (r uint8) {
 		}
 	}
 	if v14 = !!(offset == (*(*b3DynamicArray_b3MeshTriangle)(unsafe.Add(nil, bp))).Count); !v14 {
-		b3InternalAssert(tls, __ccgo_ts+21950, __ccgo_ts+21558, int32FromInt32(1010))
+		b3InternalAssert(tls, __ccgo_ts+24765, __ccgo_ts+24297, int32FromInt32(1097))
 	}
 	_ = v14 || bool(int32FromInt32(0) != 0)
 	if v14 = !!((*(*b3DynamicArray_b3MeshTriangle)(unsafe.Add(nil, bp))).Count == (*MeshData)(unsafe.Pointer(mesh)).TriangleCount); !v14 {
-		b3InternalAssert(tls, __ccgo_ts+21980, __ccgo_ts+21558, int32FromInt32(1011))
+		b3InternalAssert(tls, __ccgo_ts+24795, __ccgo_ts+24297, int32FromInt32(1098))
 	}
 	_ = v14 || bool(int32FromInt32(0) != 0)
 	if v14 = !!((*(*b3DynamicArray_uint8_t)(unsafe.Add(nil, bp+12))).Count == (*MeshData)(unsafe.Pointer(mesh)).TriangleCount); !v14 {
-		b3InternalAssert(tls, __ccgo_ts+22023, __ccgo_ts+21558, int32FromInt32(1012))
+		b3InternalAssert(tls, __ccgo_ts+24838, __ccgo_ts+24297, int32FromInt32(1099))
 	}
 	_ = v14 || bool(int32FromInt32(0) != 0)
 	// Copy sorted triangle array back to tree
@@ -495,6 +509,606 @@ func b3SortMeshTriangles(tls *_Stack, mesh uintptr) (r uint8) {
 	return boolUint8(true1 != 0)
 }
 
+func b3GetMeshNeighborNormal(tls *_Stack, mesh3 uintptr, triangleIndex int32, edgeIndex int32, normal uintptr) (r uint8) {
+	var a8, absScale, b4, c, c1, invScale, n, outward, scale, u, unscaled, v12, v13, v14, v16, v17, v18, v20, v21, v22, v24, v25, v27, v28, v29, v31, v32, v34, v35, v36, v39, v40, v43, v44, v46, v47, v48, v50, v51 Vec3
+	var cs CosSin
+	var data, edgeAngles, triangles, vertices, v3, v4, v6, v7 uintptr
+	var indices [3]int32
+	var lengthSquared, s, v38, v42, v53, v54, v56, v57, v58, v60, v61, v62, v64, v65, v66, v67 float32
+	var quantized int8_t
+	var triangle MeshTriangle
+	var v1 bool
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = a8, absScale, b4, c, c1, cs, data, edgeAngles, indices, invScale, lengthSquared, n, outward, quantized, s, scale, triangle, triangles, u, unscaled, vertices, v1, v12, v13, v14, v16, v17, v18, v20, v21, v22, v24, v25, v27, v28, v29, v3, v31, v32, v34, v35, v36, v38, v39, v4, v40, v42, v43, v44, v46, v47, v48, v50, v51, v53, v54, v56, v57, v58, v6, v60, v61, v62, v64, v65, v66, v67, v7
+	data = (*cMesh)(unsafe.Pointer(mesh3)).Data
+	if v1 = !!(0 <= triangleIndex && triangleIndex < (*MeshData)(unsafe.Pointer(data)).TriangleCount); !v1 {
+		b3InternalAssert(tls, __ccgo_ts+24974, __ccgo_ts+24297, int32FromInt32(1511))
+	}
+	_ = v1 || bool(int32FromInt32(0) != 0)
+	if v1 = !!(0 <= edgeIndex && edgeIndex < int32(3)); !v1 {
+		b3InternalAssert(tls, __ccgo_ts+13238, __ccgo_ts+24297, int32FromInt32(1512))
+	}
+	_ = v1 || bool(int32FromInt32(0) != 0)
+	v3 = data
+	if (*MeshData)(unsafe.Pointer(v3)).EdgeAngleOffset == int32FromInt32(0) {
+		v4 = uintptrFromInt32(0)
+		goto _5
+	}
+	v4 = uintptr(int32(v3) + (*MeshData)(unsafe.Pointer(v3)).EdgeAngleOffset)
+	goto _5
+_5:
+	edgeAngles = v4
+	if edgeAngles == uintptrFromInt32(0) {
+		return boolUint8(false1 != 0)
+	}
+	scale = (*cMesh)(unsafe.Pointer(mesh3)).Scale
+	if float32(float32(scale.X*scale.Y)*scale.Z) < float32FromFloat32(0) {
+		// Reflected mesh.
+		edgeIndex = int32(2) - edgeIndex
+	}
+	quantized = *(*int8_t)(unsafe.Add(nil, edgeAngles+uintptr(int32(3)*triangleIndex+edgeIndex)))
+	if int32(quantized) == -int32(128) {
+		return boolUint8(false1 != 0)
+	}
+	v3 = data
+	if (*MeshData)(unsafe.Pointer(v3)).TriangleOffset == int32FromInt32(0) {
+		v4 = uintptrFromInt32(0)
+		goto _8
+	}
+	v4 = uintptr(int32(v3) + (*MeshData)(unsafe.Pointer(v3)).TriangleOffset)
+	goto _8
+_8:
+	triangles = v4
+	v6 = data
+	if (*MeshData)(unsafe.Pointer(v6)).VertexOffset == int32FromInt32(0) {
+		v7 = uintptrFromInt32(0)
+		goto _11
+	}
+	v7 = uintptr(int32(v6) + (*MeshData)(unsafe.Pointer(v6)).VertexOffset)
+	goto _11
+_11:
+	vertices = v7
+	triangle = *(*MeshTriangle)(unsafe.Add(nil, triangles+uintptr(triangleIndex)*12))
+	indices = [3]int32{
+		0: triangle.Index1,
+		1: triangle.Index2,
+		2: triangle.Index3,
+	}
+	a8 = *(*Vec3)(unsafe.Add(nil, vertices+uintptr(indices[edgeIndex])*12))
+	b4 = *(*Vec3)(unsafe.Add(nil, vertices+uintptr(indices[(edgeIndex+int32(1))%int32(3)])*12))
+	c1 = *(*Vec3)(unsafe.Add(nil, vertices+uintptr(indices[(edgeIndex+int32(2))%int32(3)])*12))
+	v12 = b4
+	v13 = a8
+	v14 = Vec3{
+		X: v12.X - v13.X,
+		Y: v12.Y - v13.Y,
+		Z: v12.Z - v13.Z,
+	}
+	goto _15
+_15:
+	v16 = c1
+	v17 = a8
+	v18 = Vec3{
+		X: v16.X - v17.X,
+		Y: v16.Y - v17.Y,
+		Z: v16.Z - v17.Z,
+	}
+	goto _19
+_19:
+	v20 = v14
+	v21 = v18
+	c.X = float32(v20.Y*v21.Z) - float32(v20.Z*v21.Y)
+	c.Y = float32(v20.Z*v21.X) - float32(v20.X*v21.Z)
+	c.Z = float32(v20.X*v21.Y) - float32(v20.Y*v21.X)
+	v22 = c
+	goto _23
+_23:
+	v24 = v22
+	lengthSquared = float32(v24.X*v24.X) + float32(v24.Y*v24.Y) + float32(v24.Z*v24.Z)
+	if lengthSquared > float32(float32FromFloat32(1000)*float32FromFloat32(1.1754943508222875e-38)) {
+		s = float32FromFloat32(1) / sqrtf(tls, lengthSquared)
+		u = Vec3{
+			X: float32(s * v24.X),
+			Y: float32(s * v24.Y),
+			Z: float32(s * v24.Z),
+		}
+		v25 = u
+		goto _26
+	}
+	v25 = Vec3{}
+	goto _26
+_26:
+	n = v25
+	v27 = b4
+	v28 = a8
+	v29 = Vec3{
+		X: v27.X - v28.X,
+		Y: v27.Y - v28.Y,
+		Z: v27.Z - v28.Z,
+	}
+	goto _30
+_30:
+	v31 = v29
+	lengthSquared = float32(v31.X*v31.X) + float32(v31.Y*v31.Y) + float32(v31.Z*v31.Z)
+	if lengthSquared > float32(float32FromFloat32(1000)*float32FromFloat32(1.1754943508222875e-38)) {
+		s = float32FromFloat32(1) / sqrtf(tls, lengthSquared)
+		u = Vec3{
+			X: float32(s * v31.X),
+			Y: float32(s * v31.Y),
+			Z: float32(s * v31.Z),
+		}
+		v32 = u
+		goto _33
+	}
+	v32 = Vec3{}
+	goto _33
+_33:
+	v34 = v32
+	v35 = n
+	c.X = float32(v34.Y*v35.Z) - float32(v34.Z*v35.Y)
+	c.Y = float32(v34.Z*v35.X) - float32(v34.X*v35.Z)
+	c.Z = float32(v34.X*v35.Y) - float32(v34.Y*v35.X)
+	v36 = c
+	goto _37
+_37:
+	outward = v36
+	cs = b3GetQuantizedCosSin(tls, int32(2)*int32(quantized))
+	v38 = cs.Cosine
+	v39 = n
+	v40 = Vec3{
+		X: float32(v38 * v39.X),
+		Y: float32(v38 * v39.Y),
+		Z: float32(v38 * v39.Z),
+	}
+	goto _41
+_41:
+	v42 = cs.Sine
+	v43 = outward
+	v44 = Vec3{
+		X: float32(v42 * v43.X),
+		Y: float32(v42 * v43.Y),
+		Z: float32(v42 * v43.Z),
+	}
+	goto _45
+_45:
+	v46 = v40
+	v47 = v44
+	v48 = Vec3{
+		X: v46.X + v47.X,
+		Y: v46.Y + v47.Y,
+		Z: v46.Z + v47.Z,
+	}
+	goto _49
+_49:
+	unscaled = v48
+	v50 = scale
+	v53 = v50.X
+	if v53 < float32FromInt32(0) {
+		v56 = -v53
+	} else {
+		v56 = v53
+	}
+	v54 = v56
+	goto _55
+_55:
+	v57 = v50.Y
+	if v57 < float32FromInt32(0) {
+		v60 = -v57
+	} else {
+		v60 = v57
+	}
+	v58 = v60
+	goto _59
+_59:
+	v61 = v50.Z
+	if v61 < float32FromInt32(0) {
+		v64 = -v61
+	} else {
+		v64 = v61
+	}
+	v62 = v64
+	goto _63
+_63:
+	v51 = Vec3{
+		X: v54,
+		Y: v58,
+		Z: v62,
+	}
+	goto _52
+_52:
+	absScale = v51
+	if absScale.Y == absScale.X && absScale.Z == absScale.X {
+		// Shortcut for uniform scale. Common case.
+		if scale.X < float32FromFloat32(0) {
+			v65 = -unscaled.X
+		} else {
+			v65 = unscaled.X
+		}
+		if scale.Y < float32FromFloat32(0) {
+			v66 = -unscaled.Y
+		} else {
+			v66 = unscaled.Y
+		}
+		if scale.Z < float32FromFloat32(0) {
+			v67 = -unscaled.Z
+		} else {
+			v67 = unscaled.Z
+		}
+		*(*Vec3)(unsafe.Add(nil, normal)) = Vec3{
+			X: v65,
+			Y: v66,
+			Z: v67,
+		}
+		return boolUint8(true1 != 0)
+	}
+	// Handle non-uniform scale.
+	invScale = Vec3{
+		X: float32FromFloat32(1) / scale.X,
+		Y: float32FromFloat32(1) / scale.Y,
+		Z: float32FromFloat32(1) / scale.Z,
+	}
+	v12 = invScale
+	v13 = unscaled
+	v14 = Vec3{
+		X: float32(v12.X * v13.X),
+		Y: float32(v12.Y * v13.Y),
+		Z: float32(v12.Z * v13.Z),
+	}
+	goto _71
+_71:
+	v16 = v14
+	lengthSquared = float32(v16.X*v16.X) + float32(v16.Y*v16.Y) + float32(v16.Z*v16.Z)
+	if lengthSquared > float32(float32FromFloat32(1000)*float32FromFloat32(1.1754943508222875e-38)) {
+		s = float32FromFloat32(1) / sqrtf(tls, lengthSquared)
+		u = Vec3{
+			X: float32(s * v16.X),
+			Y: float32(s * v16.Y),
+			Z: float32(s * v16.Z),
+		}
+		v17 = u
+		goto _74
+	}
+	v17 = Vec3{}
+	goto _74
+_74:
+	*(*Vec3)(unsafe.Add(nil, normal)) = v17
+	return boolUint8(true1 != 0)
+}
+
+func b3GetMeshVertexIndex(tls *_Stack, mesh uintptr, triangle MeshTriangle, vertexIndex int32) (r int32) {
+	var indices [3]int32
+	var scale Vec3
+	_, _ = indices, scale
+	scale = (*cMesh)(unsafe.Pointer(mesh)).Scale
+	if float32(float32(scale.X*scale.Y)*scale.Z) < float32FromFloat32(0) {
+		// Handle reflection.
+		vertexIndex = (int32(3) - vertexIndex) % int32(3)
+	}
+	indices = [3]int32{
+		0: triangle.Index1,
+		1: triangle.Index2,
+		2: triangle.Index3,
+	}
+	return indices[vertexIndex]
+}
+
+func b3GetMeshVertexFlag(tls *_Stack, mesh2 uintptr, triangleIndex int32, vertexIndex int32) (r int32) {
+	var data, vertexFlags, v3, v4 uintptr
+	var index int32
+	var triangle MeshTriangle
+	var v1 bool
+	_, _, _, _, _, _, _ = data, index, triangle, vertexFlags, v1, v3, v4
+	data = (*cMesh)(unsafe.Pointer(mesh2)).Data
+	if v1 = !!(0 <= triangleIndex && triangleIndex < (*MeshData)(unsafe.Pointer(data)).TriangleCount); !v1 {
+		b3InternalAssert(tls, __ccgo_ts+24974, __ccgo_ts+24297, int32FromInt32(1581))
+	}
+	_ = v1 || bool(int32FromInt32(0) != 0)
+	if v1 = !!(0 <= vertexIndex && vertexIndex < int32(3)); !v1 {
+		b3InternalAssert(tls, __ccgo_ts+13270, __ccgo_ts+24297, int32FromInt32(1582))
+	}
+	_ = v1 || bool(int32FromInt32(0) != 0)
+	v3 = data
+	if (*MeshData)(unsafe.Pointer(v3)).VertexFlagOffset == int32FromInt32(0) {
+		v4 = uintptrFromInt32(0)
+		goto _5
+	}
+	v4 = uintptr(int32(v3) + (*MeshData)(unsafe.Pointer(v3)).VertexFlagOffset)
+	goto _5
+_5:
+	vertexFlags = v4
+	if vertexFlags == uintptrFromInt32(0) {
+		return int32(b3_flatVertex)
+	}
+	v3 = data
+	if (*MeshData)(unsafe.Pointer(v3)).TriangleOffset == int32FromInt32(0) {
+		v4 = uintptrFromInt32(0)
+		goto _8
+	}
+	v4 = uintptr(int32(v3) + (*MeshData)(unsafe.Pointer(v3)).TriangleOffset)
+	goto _8
+_8:
+	triangle = *(*MeshTriangle)(unsafe.Add(nil, v4+uintptr(triangleIndex)*12))
+	index = b3GetMeshVertexIndex(tls, mesh2, triangle, vertexIndex)
+	return int32FromUint8(*(*uint8_t)(unsafe.Add(nil, vertexFlags+uintptr(index))))
+}
+
+// C documentation
+//
+//	// Is the candidate manifold normal in vertex Voronoi region?
+func b3IsInMeshVertexRing(tls *_Stack, mesh2 uintptr, triangleIndex int32, vertexIndex int32, normal1 Vec3, tolerance float32) (r uint8) {
+	var absScale, c, cliffNormal, cliffScale, direction, edgeNormal, edgeScale, faceNormal, normal, scale, u, v27, v28, v29, v30, v32, v33, v34, v36, v37, v38, v40, v42, v43, v45, v46, v47, v6, v7 Vec3
+	var byteCount, edgeCount, entryCount, i, vertex int32
+	var cosAngle, lean, lengthSquared, limit, s, v10, v12, v13, v14, v16, v17, v18, v20, v21, v22, v23, v9 float32
+	var data, entries, ring, starts, triangles, vertices, v3, v4 uintptr
+	var isCliff, uniform uint8
+	var triangle MeshTriangle
+	var v1 bool
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = absScale, byteCount, c, cliffNormal, cliffScale, cosAngle, data, direction, edgeCount, edgeNormal, edgeScale, entries, entryCount, faceNormal, i, isCliff, lean, lengthSquared, limit, normal, ring, s, scale, starts, triangle, triangles, u, uniform, vertex, vertices, v1, v10, v12, v13, v14, v16, v17, v18, v20, v21, v22, v23, v27, v28, v29, v3, v30, v32, v33, v34, v36, v37, v38, v4, v40, v42, v43, v45, v46, v47, v6, v7, v9
+	data = (*cMesh)(unsafe.Pointer(mesh2)).Data
+	if v1 = !!(0 <= triangleIndex && triangleIndex < (*MeshData)(unsafe.Pointer(data)).TriangleCount); !v1 {
+		b3InternalAssert(tls, __ccgo_ts+24974, __ccgo_ts+24297, int32FromInt32(1599))
+	}
+	_ = v1 || bool(int32FromInt32(0) != 0)
+	if v1 = !!(0 <= vertexIndex && vertexIndex < int32(3)); !v1 {
+		b3InternalAssert(tls, __ccgo_ts+13270, __ccgo_ts+24297, int32FromInt32(1600))
+	}
+	_ = v1 || bool(int32FromInt32(0) != 0)
+	if (*MeshData)(unsafe.Pointer(data)).VertexRingOffset == 0 {
+		return boolUint8(true1 != 0)
+	}
+	v3 = data
+	if (*MeshData)(unsafe.Pointer(v3)).TriangleOffset == int32FromInt32(0) {
+		v4 = uintptrFromInt32(0)
+		goto _5
+	}
+	v4 = uintptr(int32(v3) + (*MeshData)(unsafe.Pointer(v3)).TriangleOffset)
+	goto _5
+_5:
+	triangles = v4
+	triangle = *(*MeshTriangle)(unsafe.Add(nil, triangles+uintptr(triangleIndex)*12))
+	vertex = b3GetMeshVertexIndex(tls, mesh2, triangle, vertexIndex)
+	// Account for the mesh scale, including reflection. The cliff scale is separate
+	// to maintain the 90 degree angle that all cliffs use.
+	scale = (*cMesh)(unsafe.Pointer(mesh2)).Scale
+	v6 = scale
+	v9 = v6.X
+	if v9 < float32FromInt32(0) {
+		v12 = -v9
+	} else {
+		v12 = v9
+	}
+	v10 = v12
+	goto _11
+_11:
+	v13 = v6.Y
+	if v13 < float32FromInt32(0) {
+		v16 = -v13
+	} else {
+		v16 = v13
+	}
+	v14 = v16
+	goto _15
+_15:
+	v17 = v6.Z
+	if v17 < float32FromInt32(0) {
+		v20 = -v17
+	} else {
+		v20 = v17
+	}
+	v18 = v20
+	goto _19
+_19:
+	v7 = Vec3{
+		X: v10,
+		Y: v14,
+		Z: v18,
+	}
+	goto _8
+_8:
+	absScale = v7
+	uniform = boolUint8(absScale.Y == absScale.X && absScale.Z == absScale.X)
+	if uniform != 0 {
+		if scale.X < float32FromFloat32(0) {
+			v21 = -float32FromFloat32(1)
+		} else {
+			v21 = float32FromFloat32(1)
+		}
+		if scale.Y < float32FromFloat32(0) {
+			v22 = -float32FromFloat32(1)
+		} else {
+			v22 = float32FromFloat32(1)
+		}
+		if scale.Z < float32FromFloat32(0) {
+			v23 = -float32FromFloat32(1)
+		} else {
+			v23 = float32FromFloat32(1)
+		}
+		edgeScale = Vec3{
+			X: v21,
+			Y: v22,
+			Z: v23,
+		}
+		cliffScale = edgeScale
+	} else {
+		edgeScale = scale
+		cliffScale = Vec3{
+			X: float32FromFloat32(1) / scale.X,
+			Y: float32FromFloat32(1) / scale.Y,
+			Z: float32FromFloat32(1) / scale.Z,
+		}
+	}
+	starts = uintptr(int32(data) + (*MeshData)(unsafe.Pointer(data)).VertexRingOffset)
+	byteCount = *(*int32)(unsafe.Add(nil, starts+uintptr(vertex+int32(1))*4)) - *(*int32)(unsafe.Add(nil, starts+uintptr(vertex)*4))
+	if byteCount == 0 {
+		v3 = data
+		if (*MeshData)(unsafe.Pointer(v3)).VertexOffset == int32FromInt32(0) {
+			v4 = uintptrFromInt32(0)
+			goto _26
+		}
+		v4 = uintptr(int32(v3) + (*MeshData)(unsafe.Pointer(v3)).VertexOffset)
+		goto _26
+	_26:
+		// Flat vertex
+		vertices = v4
+		v6 = *(*Vec3)(unsafe.Add(nil, vertices+uintptr(triangle.Index1)*12))
+		v7 = *(*Vec3)(unsafe.Add(nil, vertices+uintptr(triangle.Index2)*12))
+		v27 = v6
+		v28 = Vec3{
+			X: v7.X - v27.X,
+			Y: v7.Y - v27.Y,
+			Z: v7.Z - v27.Z,
+		}
+		goto _31
+	_31:
+		v29 = *(*Vec3)(unsafe.Add(nil, vertices+uintptr(triangle.Index3)*12))
+		v30 = v6
+		v32 = Vec3{
+			X: v29.X - v30.X,
+			Y: v29.Y - v30.Y,
+			Z: v29.Z - v30.Z,
+		}
+		goto _35
+	_35:
+		v33 = v28
+		v34 = v32
+		c.X = float32(v33.Y*v34.Z) - float32(v33.Z*v34.Y)
+		c.Y = float32(v33.Z*v34.X) - float32(v33.X*v34.Z)
+		c.Z = float32(v33.X*v34.Y) - float32(v33.Y*v34.X)
+		v36 = c
+		goto _39
+	_39:
+		normal = v36
+		v38 = normal
+		lengthSquared = float32(v38.X*v38.X) + float32(v38.Y*v38.Y) + float32(v38.Z*v38.Z)
+		if lengthSquared > float32(float32FromFloat32(1000)*float32FromFloat32(1.1754943508222875e-38)) {
+			s = float32FromFloat32(1) / sqrtf(tls, lengthSquared)
+			u = Vec3{
+				X: float32(s * v38.X),
+				Y: float32(s * v38.Y),
+				Z: float32(s * v38.Z),
+			}
+			v40 = u
+			goto _44
+		}
+		v40 = Vec3{}
+		goto _44
+	_44:
+		v37 = v40
+		goto _41
+	_41:
+		faceNormal = v37
+		v42 = cliffScale
+		v43 = faceNormal
+		v45 = Vec3{
+			X: float32(v42.X * v43.X),
+			Y: float32(v42.Y * v43.Y),
+			Z: float32(v42.Z * v43.Z),
+		}
+		goto _48
+	_48:
+		v46 = v45
+		lengthSquared = float32(v46.X*v46.X) + float32(v46.Y*v46.Y) + float32(v46.Z*v46.Z)
+		if lengthSquared > float32(float32FromFloat32(1000)*float32FromFloat32(1.1754943508222875e-38)) {
+			s = float32FromFloat32(1) / sqrtf(tls, lengthSquared)
+			u = Vec3{
+				X: float32(s * v46.X),
+				Y: float32(s * v46.Y),
+				Z: float32(s * v46.Z),
+			}
+			v47 = u
+			goto _51
+		}
+		v47 = Vec3{}
+		goto _51
+	_51:
+		faceNormal = v47
+		v6 = normal1
+		v7 = faceNormal
+		v9 = float32(v6.X*v7.X) + float32(v6.Y*v7.Y) + float32(v6.Z*v7.Z)
+		goto _55
+	_55:
+		cosAngle = v9
+		return boolUint8(cosAngle > float32FromFloat32(0) && float32(cosAngle*cosAngle) >= float32FromFloat32(1)-float32(tolerance*tolerance))
+	}
+	ring = uintptr(int32(data) + *(*int32)(unsafe.Add(nil, starts+uintptr(vertex)*4)))
+	entries = ring + uintptrFromInt32(1)*2
+	entryCount = (byteCount - int32FromInt64(2)) / int32FromInt64(2)
+	edgeCount = entryCount - int32FromUint16((*b3VertexRing)(unsafe.Pointer(ring)).CliffCount)
+	v6 = edgeScale
+	v7 = normal1
+	v27 = Vec3{
+		X: float32(v6.X * v7.X),
+		Y: float32(v6.Y * v7.Y),
+		Z: float32(v6.Z * v7.Z),
+	}
+	goto _59
+_59:
+	edgeNormal = v27
+	v28 = cliffScale
+	v29 = normal1
+	v30 = Vec3{
+		X: float32(v28.X * v29.X),
+		Y: float32(v28.Y * v29.Y),
+		Z: float32(v28.Z * v29.Z),
+	}
+	goto _63
+_63:
+	cliffNormal = v30
+	i = 0
+	for {
+		if !(i < entryCount) {
+			break
+		}
+		isCliff = boolUint8(i >= edgeCount)
+		direction = b3DecodeRingDirection(tls, (*(*b3VertexRingEntry)(unsafe.Add(nil, entries+uintptr(i)*2))).Code)
+		if isCliff != 0 {
+			v32 = cliffNormal
+		} else {
+			v32 = edgeNormal
+		}
+		v33 = v32
+		v34 = direction
+		v9 = float32(v33.X*v34.X) + float32(v33.Y*v34.Y) + float32(v33.Z*v34.Z)
+		goto _69
+	_69:
+		lean = v9
+		limit = tolerance
+		if int32FromUint8(uniform) == false1 {
+			if isCliff != 0 {
+				v36 = cliffScale
+			} else {
+				v36 = edgeScale
+			}
+			v37 = v36
+			v38 = direction
+			v40 = Vec3{
+				X: float32(v37.X * v38.X),
+				Y: float32(v37.Y * v38.Y),
+				Z: float32(v37.Z * v38.Z),
+			}
+			goto _74
+		_74:
+			v42 = v40
+			v43 = v42
+			v45 = v42
+			v12 = float32(v43.X*v45.X) + float32(v43.Y*v45.Y) + float32(v43.Z*v45.Z)
+			goto _81
+		_81:
+			v10 = sqrtf(tls, v12)
+			goto _77
+		_77:
+			limit = float32(limit * v10)
+		}
+		if lean > limit {
+			return boolUint8(false1 != 0)
+		}
+		goto _64
+	_64:
+		;
+		i = i + 1
+	}
+	return boolUint8(true1 != 0)
+}
+
 func b3CreateGridMesh(tls *_Stack, xCount int32, zCount int32, cellWidth float32, materialCount int32, identifyEdges uint8) (r uintptr) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
@@ -508,7 +1122,7 @@ func b3CreateGridMesh(tls *_Stack, xCount int32, zCount int32, cellWidth float32
 	var _ /* def at bp+0 */ MeshDef
 	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = index, index1, index2, index3, index4, indices, ix, ix1, iz, iz1, materialIndex, materialIndices, meshData, newSize, newSize1, newSize2, oldSize, oldSize1, oldSize2, triangleCount, vertexCount, vertices, x, xWidth, z, zWidth, v1, v12
 	if v1 = !!(0 <= materialCount && materialCount <= int32(_UINT8_MAX5)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+22145, __ccgo_ts+21558, int32FromInt32(1229))
+		b3InternalAssert(tls, __ccgo_ts+25290, __ccgo_ts+24297, int32FromInt32(2186))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	// Create vertices
@@ -554,7 +1168,7 @@ func b3CreateGridMesh(tls *_Stack, xCount int32, zCount int32, cellWidth float32
 		ix = ix + 1
 	}
 	if v1 = !!(index == vertexCount); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+22194, __ccgo_ts+21558, int32FromInt32(1253))
+		b3InternalAssert(tls, __ccgo_ts+25339, __ccgo_ts+24297, int32FromInt32(2210))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	// Triangles
@@ -592,19 +1206,19 @@ func b3CreateGridMesh(tls *_Stack, xCount int32, zCount int32, cellWidth float32
 			index3 = index2 + (zCount + int32(1))
 			index4 = index3 - int32(1)
 			if v1 = !!(index1 < vertexCount); !v1 {
-				b3InternalAssert(tls, __ccgo_ts+22215, __ccgo_ts+21558, int32FromInt32(1275))
+				b3InternalAssert(tls, __ccgo_ts+25360, __ccgo_ts+24297, int32FromInt32(2232))
 			}
 			_ = v1 || bool(int32FromInt32(0) != 0)
 			if v1 = !!(index2 < vertexCount); !v1 {
-				b3InternalAssert(tls, __ccgo_ts+22236, __ccgo_ts+21558, int32FromInt32(1276))
+				b3InternalAssert(tls, __ccgo_ts+25381, __ccgo_ts+24297, int32FromInt32(2233))
 			}
 			_ = v1 || bool(int32FromInt32(0) != 0)
 			if v1 = !!(index3 < vertexCount); !v1 {
-				b3InternalAssert(tls, __ccgo_ts+22257, __ccgo_ts+21558, int32FromInt32(1277))
+				b3InternalAssert(tls, __ccgo_ts+25402, __ccgo_ts+24297, int32FromInt32(2234))
 			}
 			_ = v1 || bool(int32FromInt32(0) != 0)
 			if v1 = !!(index4 < vertexCount); !v1 {
-				b3InternalAssert(tls, __ccgo_ts+22278, __ccgo_ts+21558, int32FromInt32(1278))
+				b3InternalAssert(tls, __ccgo_ts+25423, __ccgo_ts+24297, int32FromInt32(2235))
 			}
 			_ = v1 || bool(int32FromInt32(0) != 0)
 			*(*int32)(unsafe.Add(nil, indices.Data+uintptr(index+0)*4)) = index1
@@ -630,7 +1244,7 @@ func b3CreateGridMesh(tls *_Stack, xCount int32, zCount int32, cellWidth float32
 		ix1 = ix1 + 1
 	}
 	if v1 = !!(index == int32FromInt32(3)*triangleCount); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+22299, __ccgo_ts+21558, int32FromInt32(1298))
+		b3InternalAssert(tls, __ccgo_ts+25444, __ccgo_ts+24297, int32FromInt32(2255))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	*(*MeshDef)(unsafe.Add(nil, bp)) = MeshDef{}
@@ -726,7 +1340,7 @@ func b3CreateWaveMesh(tls *_Stack, xCount int32, zCount int32, cellWidth float32
 		ix = ix + 1
 	}
 	if v3 = !!(index == vertexCount); !v3 {
-		b3InternalAssert(tls, __ccgo_ts+22194, __ccgo_ts+21558, int32FromInt32(1354))
+		b3InternalAssert(tls, __ccgo_ts+25339, __ccgo_ts+24297, int32FromInt32(2311))
 	}
 	_ = v3 || bool(int32FromInt32(0) != 0)
 	// Triangles
@@ -755,19 +1369,19 @@ func b3CreateWaveMesh(tls *_Stack, xCount int32, zCount int32, cellWidth float32
 			index3 = index2 + (zCount + int32(1))
 			index4 = index3 - int32(1)
 			if v3 = !!(index1 < vertexCount); !v3 {
-				b3InternalAssert(tls, __ccgo_ts+22215, __ccgo_ts+21558, int32FromInt32(1372))
+				b3InternalAssert(tls, __ccgo_ts+25360, __ccgo_ts+24297, int32FromInt32(2329))
 			}
 			_ = v3 || bool(int32FromInt32(0) != 0)
 			if v3 = !!(index2 < vertexCount); !v3 {
-				b3InternalAssert(tls, __ccgo_ts+22236, __ccgo_ts+21558, int32FromInt32(1373))
+				b3InternalAssert(tls, __ccgo_ts+25381, __ccgo_ts+24297, int32FromInt32(2330))
 			}
 			_ = v3 || bool(int32FromInt32(0) != 0)
 			if v3 = !!(index3 < vertexCount); !v3 {
-				b3InternalAssert(tls, __ccgo_ts+22257, __ccgo_ts+21558, int32FromInt32(1374))
+				b3InternalAssert(tls, __ccgo_ts+25402, __ccgo_ts+24297, int32FromInt32(2331))
 			}
 			_ = v3 || bool(int32FromInt32(0) != 0)
 			if v3 = !!(index4 < vertexCount); !v3 {
-				b3InternalAssert(tls, __ccgo_ts+22278, __ccgo_ts+21558, int32FromInt32(1375))
+				b3InternalAssert(tls, __ccgo_ts+25423, __ccgo_ts+24297, int32FromInt32(2332))
 			}
 			_ = v3 || bool(int32FromInt32(0) != 0)
 			*(*int32)(unsafe.Add(nil, indices.Data+uintptr(index+0)*4)) = index1
@@ -788,7 +1402,7 @@ func b3CreateWaveMesh(tls *_Stack, xCount int32, zCount int32, cellWidth float32
 		ix1 = ix1 + 1
 	}
 	if v3 = !!(index == int32FromInt32(3)*triangleCount); !v3 {
-		b3InternalAssert(tls, __ccgo_ts+22299, __ccgo_ts+21558, int32FromInt32(1388))
+		b3InternalAssert(tls, __ccgo_ts+25444, __ccgo_ts+24297, int32FromInt32(2345))
 	}
 	_ = v3 || bool(int32FromInt32(0) != 0)
 	*(*MeshDef)(unsafe.Add(nil, bp)) = MeshDef{}
@@ -1398,13 +2012,13 @@ func b3CreatePlatformMesh(tls *_Stack, center Vec3, height float32, topWidth flo
 func b3CreateMesh(tls *_Stack, def uintptr, degenerateTriangleIndices uintptr, degenerateCapacity int32) (r uintptr) {
 	bp := tls.Alloc(80)
 	defer tls.Free(80)
-	var _n, degenerateCount, flagsOffset, i1, index, index1, index11, index2, index3, materialCount, materialIndicesOffset, newCapacity, newCapacity1, newSize, newSize1, newSize2, newSize3, nodeOffset, oldSize, oldSize1, oldSize2, oldSize3, req, triangleCount, triangleOffset, vertexCount, vertexOffset, v117, v118, v120, v5 int32
+	var _n, degenerateCount, edgeAngleOffset, flagsOffset, i1, index, index1, index11, index2, index3, materialCount, materialIndicesOffset, meshTriangleCount, newCapacity, newCapacity1, newSize, newSize1, newSize2, newSize3, nodeOffset, oldSize, oldSize1, oldSize2, oldSize3, req, triangleCount, triangleOffset, vertexCount, vertexFlagOffset, vertexOffset, v117, v118, v120, v5 int32
 	var area, minArea, surfaceArea, v100, v101, v102, v103, v24, v28, v34, v35, v36, v38, v39, v40, v41, v43, v44, v45, v46, v48, v53, v54, v55, v57, v58, v59, v60, v62, v63, v64, v65, v67, v72, v73, v74, v76, v77, v78, v79, v81, v82, v83, v84, v86, v91, v92, v93, v95, v96, v97, v98 float32
 	var box, meshBounds, out, v106, v125, v126 AABB
 	var byteCount, stride, v168, v170 size_t
 	var c, center, normal, vertex1, vertex2, vertex3, v11, v12, v13, v15, v16, v17, v19, v20, v21, v23, v26, v27, v30, v31, v32, v49, v50, v51 Vec3
 	var clockWise, success uint8
-	var flags, materialIndices, mesh, meshVertices, nodes, triangles, v2 uintptr
+	var flags, materialIndices, mesh, meshVertices, nodes, normals, triangles, v2 uintptr
 	var indices b3DynamicArray_int
 	var materialIndex uint8_t
 	var primitive, primitive1 b3Primitive
@@ -1418,7 +2032,7 @@ func b3CreateMesh(tls *_Stack, def uintptr, degenerateTriangleIndices uintptr, d
 	var _ /* primitives at bp+28 */ b3DynamicArray_b3Primitive
 	var _ /* tempNodes at bp+40 */ b3DynamicArray_b3MeshNode
 	var _ /* treeHeight at bp+52 */ int32
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = _n, area, box, byteCount, c, center, clockWise, degenerateCount, flags, flagsOffset, i1, index, index1, index11, index2, index3, indices, materialCount, materialIndex, materialIndices, materialIndicesOffset, mesh, meshBounds, meshVertices, minArea, newCapacity, newCapacity1, newSize, newSize1, newSize2, newSize3, nodeOffset, nodes, normal, oldSize, oldSize1, oldSize2, oldSize3, out, primitive, primitive1, req, stride, success, surfaceArea, triangleCount, triangleOffset, triangles, vertex1, vertex2, vertex3, vertexCount, vertexOffset, vertices, v1, v100, v101, v102, v103, v106, v11, v117, v118, v12, v120, v125, v126, v13, v15, v16, v168, v17, v170, v19, v2, v20, v21, v23, v24, v26, v27, v28, v30, v31, v32, v34, v35, v36, v38, v39, v4, v40, v41, v43, v44, v45, v46, v48, v49, v5, v50, v51, v53, v54, v55, v57, v58, v59, v60, v62, v63, v64, v65, v67, v72, v73, v74, v76, v77, v78, v79, v81, v82, v83, v84, v86, v91, v92, v93, v95, v96, v97, v98
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = _n, area, box, byteCount, c, center, clockWise, degenerateCount, edgeAngleOffset, flags, flagsOffset, i1, index, index1, index11, index2, index3, indices, materialCount, materialIndex, materialIndices, materialIndicesOffset, mesh, meshBounds, meshTriangleCount, meshVertices, minArea, newCapacity, newCapacity1, newSize, newSize1, newSize2, newSize3, nodeOffset, nodes, normal, normals, oldSize, oldSize1, oldSize2, oldSize3, out, primitive, primitive1, req, stride, success, surfaceArea, triangleCount, triangleOffset, triangles, vertex1, vertex2, vertex3, vertexCount, vertexFlagOffset, vertexOffset, vertices, v1, v100, v101, v102, v103, v106, v11, v117, v118, v12, v120, v125, v126, v13, v15, v16, v168, v17, v170, v19, v2, v20, v21, v23, v24, v26, v27, v28, v30, v31, v32, v34, v35, v36, v38, v39, v4, v40, v41, v43, v44, v45, v46, v48, v49, v5, v50, v51, v53, v54, v55, v57, v58, v59, v60, v62, v63, v64, v65, v67, v72, v73, v74, v76, v77, v78, v79, v81, v82, v83, v84, v86, v91, v92, v93, v95, v96, v97, v98
 	if (*MeshDef)(unsafe.Pointer(def)).stride != uint32(0) && ((*MeshDef)(unsafe.Pointer(def)).stride < uint32(12) || uint32(_B3_MAX_STRIDE) < (*MeshDef)(unsafe.Pointer(def)).stride) {
 		return uintptrFromInt32(0)
 	}
@@ -1483,7 +2097,7 @@ func b3CreateMesh(tls *_Stack, def uintptr, degenerateTriangleIndices uintptr, d
 		vertices.Count = b3WeldVertices(tls, bp, (*MeshDef)(unsafe.Pointer(def)).WeldTolerance)
 		vertexCount = vertices.Count
 		if v4 = !!(vertexCount <= (*MeshDef)(unsafe.Pointer(def)).vertexCount); !v4 {
-			b3InternalAssert(tls, __ccgo_ts+22326, __ccgo_ts+21558, int32FromInt32(1638))
+			b3InternalAssert(tls, __ccgo_ts+25471, __ccgo_ts+24297, int32FromInt32(2597))
 		}
 		_ = v4 || bool(int32FromInt32(0) != 0)
 	} else {
@@ -1503,11 +2117,13 @@ func b3CreateMesh(tls *_Stack, def uintptr, degenerateTriangleIndices uintptr, d
 			indices.Data = b3GrowAlloc(tls, indices.Data, oldSize2, newSize2)
 			indices.Capacity = newCapacity
 		}
-		memcpy(tls, indices.Data+uintptr(indices.Count)*4, (*MeshDef)(unsafe.Pointer(def)).indices, uint32(uint32FromInt32(_n)*uint32(4)))
-		indices.Count += _n
+		if _n > 0 {
+			memcpy(tls, indices.Data+uintptr(indices.Count)*4, (*MeshDef)(unsafe.Pointer(def)).indices, uint32(uint32FromInt32(_n)*uint32(4)))
+			indices.Count += _n
+		}
 	}
 	if triangleCount > 0 {
-		v2 = b3GrowAlloc(tls, uintptrFromInt32(0), 0, int32FromUint32(uint32FromInt32(triangleCount)*uint32(40)))
+		v2 = b3GrowAlloc(tls, uintptrFromInt32(0), 0, int32FromUint32(uint32FromInt32(triangleCount)*uint32(44)))
 	} else {
 		v2 = uintptrFromInt32(0)
 	}
@@ -1528,15 +2144,15 @@ func b3CreateMesh(tls *_Stack, def uintptr, degenerateTriangleIndices uintptr, d
 		index2 = *(*int32)(unsafe.Add(nil, indices.Data+uintptr(int32(3)*index+int32(1))*4))
 		index3 = *(*int32)(unsafe.Add(nil, indices.Data+uintptr(int32(3)*index+int32(2))*4))
 		if v4 = !!(0 <= index11 && index11 < vertexCount); !v4 {
-			b3InternalAssert(tls, __ccgo_ts+22358, __ccgo_ts+21558, int32FromInt32(1661))
+			b3InternalAssert(tls, __ccgo_ts+25503, __ccgo_ts+24297, int32FromInt32(2620))
 		}
 		_ = v4 || bool(int32FromInt32(0) != 0)
 		if v4 = !!(0 <= index2 && index2 < vertexCount); !v4 {
-			b3InternalAssert(tls, __ccgo_ts+22394, __ccgo_ts+21558, int32FromInt32(1662))
+			b3InternalAssert(tls, __ccgo_ts+25539, __ccgo_ts+24297, int32FromInt32(2621))
 		}
 		_ = v4 || bool(int32FromInt32(0) != 0)
 		if v4 = !!(0 <= index3 && index3 < vertexCount); !v4 {
-			b3InternalAssert(tls, __ccgo_ts+22430, __ccgo_ts+21558, int32FromInt32(1663))
+			b3InternalAssert(tls, __ccgo_ts+25575, __ccgo_ts+24297, int32FromInt32(2622))
 		}
 		_ = v4 || bool(int32FromInt32(0) != 0)
 		vertex1 = *(*Vec3)(unsafe.Add(nil, vertices.Data+uintptr(index11)*12))
@@ -1779,21 +2395,21 @@ func b3CreateMesh(tls *_Stack, def uintptr, degenerateTriangleIndices uintptr, d
 			TriangleIndex: index,
 		}
 		if (*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Count >= (*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Capacity {
-			oldSize3 = int32FromUint32(uint32FromInt32((*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Capacity) * uint32(40))
+			oldSize3 = int32FromUint32(uint32FromInt32((*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Capacity) * uint32(44))
 			if (*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Capacity == 0 {
 				v5 = int32(8)
 			} else {
 				v5 = int32(2) * (*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Capacity
 			}
 			newCapacity1 = v5
-			newSize3 = int32FromUint32(uint32FromInt32(newCapacity1) * uint32(40))
+			newSize3 = int32FromUint32(uint32FromInt32(newCapacity1) * uint32(44))
 			(*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Data = b3GrowAlloc(tls, (*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Data, oldSize3, newSize3)
 			(*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Capacity = newCapacity1
 		}
 		v2 = bp + 28 + 4
 		v5 = *(*int32)(unsafe.Pointer(v2))
 		*(*int32)(unsafe.Pointer(v2)) = *(*int32)(unsafe.Pointer(v2)) + 1
-		*(*b3Primitive)(unsafe.Add(nil, (*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Data+uintptr(v5)*40)) = primitive
+		*(*b3Primitive)(unsafe.Add(nil, (*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Data+uintptr(v5)*44)) = primitive
 		if (*MeshDef)(unsafe.Pointer(def)).materialIndices != uintptrFromInt32(0) {
 			v5 = materialCount
 			v117 = int32FromUint8(*(*uint8_t)(unsafe.Add(nil, (*MeshDef)(unsafe.Pointer(def)).materialIndices+uintptr(index)))) + int32(1)
@@ -1901,7 +2517,7 @@ func b3CreateMesh(tls *_Stack, def uintptr, degenerateTriangleIndices uintptr, d
 	// Update triangle count due to degenerates being skipped
 	triangleCount = (*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Count
 	if int32FromUint8(b3IsSaneAABB(tls, meshBounds)) == false1 {
-		b3Free(tls, (*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Data, uint32(uint32FromInt32((*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Capacity)*uint32(40)))
+		b3Free(tls, (*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Data, uint32(uint32FromInt32((*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Capacity)*uint32(44)))
 		(*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Data = uintptrFromInt32(0)
 		(*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Count = 0
 		(*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Capacity = 0
@@ -1925,7 +2541,7 @@ func b3CreateMesh(tls *_Stack, def uintptr, degenerateTriangleIndices uintptr, d
 	(*(*b3DynamicArray_b3MeshNode)(unsafe.Add(nil, bp+40))).Capacity = int32(2)*triangleCount - int32(1)
 	*(*int32)(unsafe.Add(nil, bp+52)) = 0
 	b3BuildRecursive(tls, bp+40, triangleCount, (*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Data, (*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Data, (*MeshDef)(unsafe.Pointer(def)).UseMedianSplit, bp+52)
-	v168 = (uint32(96) + uint32(7)) & ^uint32FromUint32(7)
+	v168 = (uint32(104) + uint32(7)) & ^uint32FromUint32(7)
 	goto _169
 _169:
 	// Allocate the mesh
@@ -1955,10 +2571,24 @@ _177:
 	goto _179
 _179:
 	byteCount = byteCount + v168
+	edgeAngleOffset = 0
+	vertexFlagOffset = 0
+	if (*MeshDef)(unsafe.Pointer(def)).IdentifyEdges != 0 {
+		edgeAngleOffset = int32FromUint32(byteCount)
+		v168 = (uint32(uint32FromInt32(int32(3)*triangleCount)*uint32(1)) + uint32(7)) & ^uint32FromUint32(7)
+		goto _181
+	_181:
+		byteCount = byteCount + v168
+		vertexFlagOffset = int32FromUint32(byteCount)
+		v168 = (uint32(uint32FromInt32(vertexCount)*uint32(1)) + uint32(7)) & ^uint32FromUint32(7)
+		goto _183
+	_183:
+		byteCount = byteCount + v168
+	}
 	mesh = b3Alloc(tls, byteCount)
 	// zero initialize for determinism
 	memset(tls, mesh, 0, byteCount)
-	(*MeshData)(unsafe.Pointer(mesh)).Version = uint64(0xAAAB9A00F1A8AAF7)
+	(*MeshData)(unsafe.Pointer(mesh)).Version = uint64(0x24AA0BF74682501D)
 	(*MeshData)(unsafe.Pointer(mesh)).ByteCount = int32FromUint32(byteCount)
 	(*MeshData)(unsafe.Pointer(mesh)).Bounds = meshBounds
 	(*MeshData)(unsafe.Pointer(mesh)).SurfaceArea = surfaceArea
@@ -1973,6 +2603,8 @@ _179:
 	(*MeshData)(unsafe.Pointer(mesh)).MaterialOffset = materialIndicesOffset
 	(*MeshData)(unsafe.Pointer(mesh)).MaterialCount = materialCount
 	(*MeshData)(unsafe.Pointer(mesh)).FlagsOffset = flagsOffset
+	(*MeshData)(unsafe.Pointer(mesh)).EdgeAngleOffset = edgeAngleOffset
+	(*MeshData)(unsafe.Pointer(mesh)).VertexFlagOffset = vertexFlagOffset
 	nodes = b3GetMeshNodesWrite(tls, mesh)
 	triangles = b3GetMeshTrianglesWrite(tls, mesh)
 	meshVertices = b3GetMeshVerticesWrite(tls, mesh)
@@ -1985,7 +2617,7 @@ _179:
 		if !(index1 < triangleCount) {
 			break
 		}
-		primitive1 = *(*b3Primitive)(unsafe.Add(nil, (*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Data+uintptr(index1)*40))
+		primitive1 = *(*b3Primitive)(unsafe.Add(nil, (*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Data+uintptr(index1)*44))
 		i1 = int32(3)*primitive1.TriangleIndex + 0
 		*(*int32)(unsafe.Add(nil, bp+56)) = int32(3)*primitive1.TriangleIndex + int32(1)
 		*(*int32)(unsafe.Add(nil, bp+60)) = int32(3)*primitive1.TriangleIndex + int32(2)
@@ -2003,8 +2635,8 @@ _179:
 			materialIndex = *(*uint8_t)(unsafe.Add(nil, (*MeshDef)(unsafe.Pointer(def)).materialIndices+uintptr(primitive1.TriangleIndex)))
 			*(*uint8_t)(unsafe.Add(nil, materialIndices+uintptr(index1))) = materialIndex
 		}
-		goto _180
-	_180:
+		goto _184
+	_184:
 		;
 		index1 = index1 + 1
 	}
@@ -2017,7 +2649,7 @@ _179:
 		(*(*b3DynamicArray_b3MeshNode)(unsafe.Add(nil, bp+40))).Data = uintptrFromInt32(0)
 		(*(*b3DynamicArray_b3MeshNode)(unsafe.Add(nil, bp+40))).Count = 0
 		(*(*b3DynamicArray_b3MeshNode)(unsafe.Add(nil, bp+40))).Capacity = 0
-		b3Free(tls, (*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Data, uint32(uint32FromInt32((*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Capacity)*uint32(40)))
+		b3Free(tls, (*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Data, uint32(uint32FromInt32((*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Capacity)*uint32(44)))
 		(*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Data = uintptrFromInt32(0)
 		(*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Count = 0
 		(*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Capacity = 0
@@ -2033,13 +2665,17 @@ _179:
 		return uintptrFromInt32(0)
 	}
 	if (*MeshDef)(unsafe.Pointer(def)).IdentifyEdges != 0 {
-		b3IdentifyEdges(tls, mesh)
+		meshTriangleCount = (*MeshData)(unsafe.Pointer(mesh)).TriangleCount
+		normals = b3Alloc(tls, uint32(uint32FromInt32(meshTriangleCount)*uint32(12)))
+		b3IdentifyEdges(tls, mesh, normals)
+		mesh = b3AppendVertexRings(tls, mesh, normals)
+		b3Free(tls, normals, uint32(uint32FromInt32(meshTriangleCount)*uint32(12)))
 	}
 	b3Free(tls, (*(*b3DynamicArray_b3MeshNode)(unsafe.Add(nil, bp+40))).Data, uint32(uint32FromInt32((*(*b3DynamicArray_b3MeshNode)(unsafe.Add(nil, bp+40))).Capacity)*uint32(32)))
 	(*(*b3DynamicArray_b3MeshNode)(unsafe.Add(nil, bp+40))).Data = uintptrFromInt32(0)
 	(*(*b3DynamicArray_b3MeshNode)(unsafe.Add(nil, bp+40))).Count = 0
 	(*(*b3DynamicArray_b3MeshNode)(unsafe.Add(nil, bp+40))).Capacity = 0
-	b3Free(tls, (*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Data, uint32(uint32FromInt32((*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Capacity)*uint32(40)))
+	b3Free(tls, (*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Data, uint32(uint32FromInt32((*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Capacity)*uint32(44)))
 	(*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Data = uintptrFromInt32(0)
 	(*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Count = 0
 	(*(*b3DynamicArray_b3Primitive)(unsafe.Add(nil, bp+28))).Capacity = 0
@@ -2085,7 +2721,7 @@ func b3OverlapMesh(tls *_Stack, shape uintptr, shapeTransform Transform, proxy u
 	var _ /* vertex3 at bp+1680 */ Vec3
 	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = count, index, invScale, invScaledBoundsCenter, invScaledBoundsExtent, invScaledBoundsMax, invScaledBoundsMin, node, nodeMax, nodeMin, output, scale, separation, stack, temp1, temp2, tolerance, triangle, triangleCount, triangleIndex, triangleOffset, triangles, v1, v2, v3, vertices, v11, v10, v100, v101, v102, v105, v12, v13, v14, v16, v17, v19, v21, v20, v211, v23, v24, v25, v27, v28, v29, v31, v30, v311, v32, v34, v35, v36, v37, v38, v39, v41, v42, v43, v45, v46, v47, v49, v5, v50, v52, v53, v55, v58, v6, v7, v76, v80, v9, v92, v93, v94, v96, v97, v98
 	if v11 = !!((*cShapeProxy)(unsafe.Pointer(proxy)).Count > int32FromInt32(0)); !v11 {
-		b3InternalAssert(tls, __ccgo_ts+22466, __ccgo_ts+21558, int32FromInt32(1839))
+		b3InternalAssert(tls, __ccgo_ts+25611, __ccgo_ts+24297, int32FromInt32(2816))
 	}
 	_ = v11 || bool(int32FromInt32(0) != 0)
 	*(*SimplexCache)(unsafe.Add(nil, bp)) = SimplexCache{}
@@ -2419,7 +3055,7 @@ _54:
 			} else {
 				// Recurse
 				if v11 = !!(count <= int32FromInt32(_B3_MESH_STACK_SIZE)-int32FromInt32(1)); !v11 {
-					b3InternalAssert(tls, __ccgo_ts+22483, __ccgo_ts+21558, int32FromInt32(1919))
+					b3InternalAssert(tls, __ccgo_ts+25628, __ccgo_ts+24297, int32FromInt32(2896))
 				}
 				_ = v11 || bool(int32FromInt32(0) != 0)
 				v105 = count
@@ -2922,7 +3558,7 @@ _55:
 					v3 = v8
 					alpha = b3IntersectRayTriangle(tls, rayStart1, rayDelta1, v1, v2, v3)
 					if v132 = !!(float32FromInt32(0) <= alpha && alpha <= float32FromFloat32(1)); !v132 {
-						b3InternalAssert(tls, __ccgo_ts+13509, __ccgo_ts+21558, int32FromInt32(2018))
+						b3InternalAssert(tls, __ccgo_ts+13378, __ccgo_ts+24297, int32FromInt32(2995))
 					}
 					_ = v132 || bool(int32FromInt32(0) != 0)
 					if alpha < bestOutput.Fraction {
@@ -3087,7 +3723,7 @@ _55:
 			_213:
 				if v11 > float32FromFloat32(0) {
 					if v132 = !!(count <= int32FromInt32(_B3_MESH_STACK_SIZE)-int32FromInt32(1)); !v132 {
-						b3InternalAssert(tls, __ccgo_ts+22483, __ccgo_ts+21558, int32FromInt32(2045))
+						b3InternalAssert(tls, __ccgo_ts+25628, __ccgo_ts+24297, int32FromInt32(3022))
 					}
 					_ = v132 || bool(int32FromInt32(0) != 0)
 					v215 = count
@@ -3096,7 +3732,7 @@ _55:
 					node = b3GetLeftChild(tls, node)
 				} else {
 					if v132 = !!(count <= int32FromInt32(_B3_MESH_STACK_SIZE)-int32FromInt32(1)); !v132 {
-						b3InternalAssert(tls, __ccgo_ts+22483, __ccgo_ts+21558, int32FromInt32(2051))
+						b3InternalAssert(tls, __ccgo_ts+25628, __ccgo_ts+24297, int32FromInt32(3028))
 					}
 					_ = v132 || bool(int32FromInt32(0) != 0)
 					v215 = count
@@ -3613,7 +4249,7 @@ _76:
 			if overlapLeft != 0 {
 				if overlapRight != 0 {
 					if v165 = !!(count <= int32FromInt32(_B3_MESH_STACK_SIZE)-int32FromInt32(1)); !v165 {
-						b3InternalAssert(tls, __ccgo_ts+22483, __ccgo_ts+21558, int32FromInt32(2460))
+						b3InternalAssert(tls, __ccgo_ts+25628, __ccgo_ts+24297, int32FromInt32(3439))
 					}
 					_ = v165 || bool(int32FromInt32(0) != 0)
 					v166 = count
@@ -3635,18 +4271,6 @@ _76:
 		v166 = count
 		node = stack[v166]
 	}
-}
-
-func b3QueryMeshTriangles(tls *_Stack, indices uintptr, capacity int32, mesh uintptr, bounds AABB) (r int32) {
-	bp := tls.Alloc(16)
-	defer tls.Free(16)
-	var _ /* context at bp+0 */ b3TriangleQueryContext
-	*(*b3TriangleQueryContext)(unsafe.Add(nil, bp)) = b3TriangleQueryContext{
-		Indices:  indices,
-		Capacity: capacity,
-	}
-	b3QueryMesh(tls, mesh, bounds, __ccgo_fp(b3CollectTriangleIndicesCallback), bp)
-	return (*(*b3TriangleQueryContext)(unsafe.Add(nil, bp))).Count
 }
 
 func b3RecInternMesh(tls *_Stack, rec uintptr, mesh uintptr) (r uint32) {

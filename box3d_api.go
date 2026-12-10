@@ -56,6 +56,12 @@ type MoverJoint struct {
 type PogoJoint struct {
 	Joint
 }
+type MotionLockJoint struct {
+	Joint
+}
+type TireJoint struct {
+	Joint
+}
 
 func (b World) CreateBody(def BodyDef) (r Body) {
 	defer runtime.KeepAlive(def)
@@ -67,29 +73,29 @@ func (b World) CreateBody(def BodyDef) (r Body) {
 func (b Body) DestroyBody()                  { b3DestroyBody(theStack, b.Id) }
 func (b Body) GetContactCapacity() (r int32) { r = b3Body_GetContactCapacity(theStack, b.Id); return }
 func (b Body) ComputeAABB() (r AABB)         { r = b3Body_ComputeAABB(theStack, b.Id); return }
-func (b Body) CastRay(origin Pos, translation Vec3, _filter QueryFilter, maxFraction float32, bodyTransform WorldTransform) (r1 BodyCastResult) {
-	r1 = b3Body_CastRay(theStack, b.Id, origin, translation, _filter, maxFraction, bodyTransform)
+func (b Body) CastRay(origin Pos, translation Vec3, filter QueryFilter, maxFraction float32, bodyTransform WorldTransform) (r1 BodyCastResult) {
+	r1 = b3Body_CastRay(theStack, b.Id, origin, translation, filter, maxFraction, bodyTransform)
 	return
 }
-func (b Body) CastShape(origin Pos, proxy ShapeProxy, translation Vec3, _filter QueryFilter, maxFraction float32, canEncroach uint8, bodyTransform WorldTransform) (r1 BodyCastResult) {
+func (b Body) CastShape(origin Pos, proxy ShapeProxy, translation Vec3, filter QueryFilter, maxFraction float32, canEncroach uint8, bodyTransform WorldTransform) (r1 BodyCastResult) {
 	defer runtime.KeepAlive(proxy)
 	proxyStack := copyToStackAs[cShapeProxy](theStack, proxy)
 	defer proxyStack.Free()
-	r1 = b3Body_CastShape(theStack, b.Id, origin, proxyStack.Addr, translation, _filter, maxFraction, canEncroach, bodyTransform)
+	r1 = b3Body_CastShape(theStack, b.Id, origin, proxyStack.Addr, translation, filter, maxFraction, canEncroach, bodyTransform)
 	return
 }
-func (b Body) OverlapShape(origin Pos, proxy ShapeProxy, _filter QueryFilter, bodyTransform WorldTransform) (r1 uint8) {
+func (b Body) OverlapShape(origin Pos, proxy ShapeProxy, filter QueryFilter, bodyTransform WorldTransform) (r1 uint8) {
 	defer runtime.KeepAlive(proxy)
 	proxyStack := copyToStackAs[cShapeProxy](theStack, proxy)
 	defer proxyStack.Free()
-	r1 = b3Body_OverlapShape(theStack, b.Id, origin, proxyStack.Addr, _filter, bodyTransform)
+	r1 = b3Body_OverlapShape(theStack, b.Id, origin, proxyStack.Addr, filter, bodyTransform)
 	return
 }
-func (b Body) TimeOfImpactMover(origin Pos, mover Capsule, moverTranslation Vec3, _filter QueryFilter, bodyTransform1 WorldTransform, bodyTransform2 WorldTransform) (r1 BodyTOIResult) {
+func (b Body) TimeOfImpactMover(origin Pos, mover Capsule, moverTranslation Vec3, filter QueryFilter, bodyTransform1 WorldTransform, bodyTransform2 WorldTransform) (r1 BodyTOIResult) {
 	defer runtime.KeepAlive(mover)
 	moverStack := copyToStack(theStack, mover)
 	defer moverStack.Free()
-	r1 = b3Body_TimeOfImpactMover(theStack, b.Id, origin, moverStack.Addr, moverTranslation, _filter, bodyTransform1, bodyTransform2)
+	r1 = b3Body_TimeOfImpactMover(theStack, b.Id, origin, moverStack.Addr, moverTranslation, filter, bodyTransform1, bodyTransform2)
 	return
 }
 func (b Body) GetPosition() (r Pos)             { r = b3Body_GetPosition(theStack, b.Id); return }
@@ -197,15 +203,15 @@ func (b Body) GetSleepThreshold() (r float32) { r = b3Body_GetSleepThreshold(the
 func (b Body) SetSafetyFactor(safetyFactor float32) {
 	b3Body_SetSafetyFactor(theStack, b.Id, safetyFactor)
 }
-func (b Body) GetSafetyFactor() (r float32)     { r = b3Body_GetSafetyFactor(theStack, b.Id); return }
-func (b Body) EnableSleep(enableSleep uint8)    { b3Body_EnableSleep(theStack, b.Id, enableSleep) }
-func (b Body) Disable()                         { b3Body_Disable(theStack, b.Id) }
-func (b Body) Enable()                          { b3Body_Enable(theStack, b.Id) }
-func (b Body) SetMotionLocks(locks MotionLocks) { b3Body_SetMotionLocks(theStack, b.Id, locks) }
-func (b Body) GetMotionLocks() (r MotionLocks)  { r = b3Body_GetMotionLocks(theStack, b.Id); return }
-func (b Body) SetBullet(flag uint8)             { b3Body_SetBullet(theStack, b.Id, flag) }
-func (b Body) IsBullet() (r uint8)              { r = b3Body_IsBullet(theStack, b.Id); return }
-func (b Body) AllowFastRotation(flag uint8)     { b3Body_AllowFastRotation(theStack, b.Id, flag) }
+func (b Body) GetSafetyFactor() (r float32)  { r = b3Body_GetSafetyFactor(theStack, b.Id); return }
+func (b Body) EnableSleep(enableSleep uint8) { b3Body_EnableSleep(theStack, b.Id, enableSleep) }
+func (b Body) Disable()                      { b3Body_Disable(theStack, b.Id) }
+func (b Body) Enable()                       { b3Body_Enable(theStack, b.Id) }
+func (b Body) SetFixedRotation(flag uint8)   { b3Body_SetFixedRotation(theStack, b.Id, flag) }
+func (b Body) IsFixedRotation() (r uint8)    { r = b3Body_IsFixedRotation(theStack, b.Id); return }
+func (b Body) SetBullet(flag uint8)          { b3Body_SetBullet(theStack, b.Id, flag) }
+func (b Body) IsBullet() (r uint8)           { r = b3Body_IsBullet(theStack, b.Id); return }
+func (b Body) AllowFastRotation(flag uint8)  { b3Body_AllowFastRotation(theStack, b.Id, flag) }
 func (b Body) IsFastRotationAllowed() (r uint8) {
 	r = b3Body_IsFastRotationAllowed(theStack, b.Id)
 	return
@@ -571,11 +577,16 @@ func MakeScaledBoxHull(halfWidths Vec3, transform Transform, postScale Vec3) (r 
 	r = b3MakeScaledBoxHull(theStack, halfWidths, transform, postScale)
 	return
 }
+func DefaultMotionLockJointDef() (r MotionLockJointDef) {
+	r = b3DefaultMotionLockJointDef(theStack)
+	return
+}
 func DefaultParallelJointDef() (r ParallelJointDef) { r = b3DefaultParallelJointDef(theStack); return }
 func DefaultDistanceJointDef() (r DistanceJointDef) { r = b3DefaultDistanceJointDef(theStack); return }
 func DefaultMotorJointDef() (r MotorJointDef)       { r = b3DefaultMotorJointDef(theStack); return }
 func DefaultMoverJointDef() (r MoverJointDef)       { r = b3DefaultMoverJointDef(theStack); return }
 func DefaultPogoJointDef() (r PogoJointDef)         { r = b3DefaultPogoJointDef(theStack); return }
+func DefaultTireJointDef() (r TireJointDef)         { r = b3DefaultTireJointDef(theStack); return }
 func DefaultFilterJointDef() (r FilterJointDef)     { r = b3DefaultFilterJointDef(theStack); return }
 func DefaultPrismaticJointDef() (r PrismaticJointDef) {
 	r = b3DefaultPrismaticJointDef(theStack)
@@ -631,11 +642,25 @@ func (b World) CreatePogoJoint(def PogoJointDef) (r PogoJoint) {
 	r.Id = b3CreatePogoJoint(theStack, b.Id, defStack.Addr)
 	return
 }
+func (b World) CreateTireJoint(def TireJointDef) (r TireJoint) {
+	defer runtime.KeepAlive(def)
+	defStack := copyToStack(theStack, def)
+	defer defStack.Free()
+	r.Id = b3CreateTireJoint(theStack, b.Id, defStack.Addr)
+	return
+}
 func (b World) CreateFilterJoint(def FilterJointDef) (r FilterJoint) {
 	defer runtime.KeepAlive(def)
 	defStack := copyToStack(theStack, def)
 	defer defStack.Free()
 	r.Id = b3CreateFilterJoint(theStack, b.Id, defStack.Addr)
+	return
+}
+func (b World) CreateMotionLockJoint(def MotionLockJointDef) (r MotionLockJoint) {
+	defer runtime.KeepAlive(def)
+	defStack := copyToStack(theStack, def)
+	defer defStack.Free()
+	r.Id = b3CreateMotionLockJoint(theStack, b.Id, defStack.Addr)
 	return
 }
 func (b World) CreateParallelJoint(def ParallelJointDef) (r ParallelJoint) {
@@ -713,8 +738,8 @@ func (b Joint) GetLinearSeparation() (r1 float32) {
 	r1 = b3Joint_GetLinearSeparation(theStack, b.Id)
 	return
 }
-func (b Joint) GetAngularSeparation() (r float32) {
-	r = b3Joint_GetAngularSeparation(theStack, b.Id)
+func (b Joint) GetAngularSeparation() (r1 float32) {
+	r1 = b3Joint_GetAngularSeparation(theStack, b.Id)
 	return
 }
 func IsValidFloat(a float32) (r uint8)       { r = b3IsValidFloat(theStack, a); return }
@@ -731,7 +756,6 @@ func IsValidWorldTransform(t WorldTransform) (r uint8) {
 	r = b3IsValidWorldTransform(theStack, t)
 	return
 }
-func Atan2(y float32, x float32) (r1 float32)   { r1 = b3Atan2(theStack, y, x); return }
 func ComputeCosSin(radians1 float32) (r CosSin) { r = b3ComputeCosSin(theStack, radians1); return }
 func MakeQuatFromMatrix(m Matrix3) (r Quat) {
 	defer runtime.KeepAlive(m)
@@ -833,6 +857,20 @@ func ShapeCastMesh(mesh3 Mesh, input ShapeCastInput) (r1 CastOutput) {
 	inputStack := copyToStackAs[cShapeCastInput](theStack, input)
 	defer inputStack.Free()
 	r1 = b3ShapeCastMesh(theStack, mesh3Stack.Addr, inputStack.Addr)
+	return
+}
+func (b MotionLockJoint) EnableLinearLock(axis int32, flag uint8) {
+	b3MotionLockJoint_EnableLinearLock(theStack, b.Id, axis, flag)
+}
+func (b MotionLockJoint) IsLinearLockEnabled(axis int32) (r uint8) {
+	r = b3MotionLockJoint_IsLinearLockEnabled(theStack, b.Id, axis)
+	return
+}
+func (b MotionLockJoint) EnableAngularLock(flag uint8) {
+	b3MotionLockJoint_EnableAngularLock(theStack, b.Id, flag)
+}
+func (b MotionLockJoint) IsAngularLockEnabled() (r uint8) {
+	r = b3MotionLockJoint_IsAngularLockEnabled(theStack, b.Id)
 	return
 }
 func (b MotorJoint) SetLinearVelocity(velocity Vec3) {
@@ -1168,7 +1206,7 @@ func (b RevoluteJoint) GetUpperLimit() (r float32) {
 func (b RevoluteJoint) SetLimits(lowerLimitRadians float32, upperLimitRadians float32) {
 	b3RevoluteJoint_SetLimits(theStack, b.Id, lowerLimitRadians, upperLimitRadians)
 }
-func (b RevoluteJoint) GetAngle() (r float32) { r = b3RevoluteJoint_GetAngle(theStack, b.Id); return }
+func (b RevoluteJoint) GetAngle() (r1 float32) { r1 = b3RevoluteJoint_GetAngle(theStack, b.Id); return }
 func (b RevoluteJoint) EnableSpring(enableSpring uint8) {
 	b3RevoluteJoint_EnableSpring(theStack, b.Id, enableSpring)
 }
@@ -1195,6 +1233,13 @@ func (b RevoluteJoint) SetSpringDampingRatio(dampingRatio float32) {
 }
 func (b RevoluteJoint) GetSpringDampingRatio() (r float32) {
 	r = b3RevoluteJoint_GetSpringDampingRatio(theStack, b.Id)
+	return
+}
+func (b RevoluteJoint) SetMaxSpringTorque(torque float32) {
+	b3RevoluteJoint_SetMaxSpringTorque(theStack, b.Id, torque)
+}
+func (b RevoluteJoint) GetMaxSpringTorque() (r float32) {
+	r = b3RevoluteJoint_GetMaxSpringTorque(theStack, b.Id)
 	return
 }
 func (b RevoluteJoint) EnableMotor(enableMotor uint8) {
@@ -1397,8 +1442,8 @@ func (b Shape) GetContactCapacity() (r int32) { r = b3Shape_GetContactCapacity(t
 func (b Shape) GetSensorCapacity() (r int32)  { r = b3Shape_GetSensorCapacity(theStack, b.Id); return }
 func (b Shape) GetAABB() (r AABB)             { r = b3Shape_GetAABB(theStack, b.Id); return }
 func (b Shape) ComputeMassData() (r MassData) { r = b3Shape_ComputeMassData(theStack, b.Id); return }
-func (b Shape) GetClosestPoint(_target Vec3) (r1 Vec3) {
-	r1 = b3Shape_GetClosestPoint(theStack, b.Id, _target)
+func (b Shape) GetClosestPoint(target Vec3) (r1 Vec3) {
+	r1 = b3Shape_GetClosestPoint(theStack, b.Id, target)
 	return
 }
 func (b Shape) ApplyWind(wind Vec3, drag float32, lift float32, maxSpeed float32, wake uint8) {
@@ -1473,8 +1518,8 @@ func (b SphericalJoint) GetConeLimit() (r float32) {
 func (b SphericalJoint) SetConeLimit(angleRadians float32) {
 	b3SphericalJoint_SetConeLimit(theStack, b.Id, angleRadians)
 }
-func (b SphericalJoint) GetConeAngle() (r float32) {
-	r = b3SphericalJoint_GetConeAngle(theStack, b.Id)
+func (b SphericalJoint) GetConeAngle() (r1 float32) {
+	r1 = b3SphericalJoint_GetConeAngle(theStack, b.Id)
 	return
 }
 func (b SphericalJoint) EnableTwistLimit(enableLimit uint8) {
@@ -1495,8 +1540,8 @@ func (b SphericalJoint) GetUpperTwistLimit() (r float32) {
 func (b SphericalJoint) SetTwistLimits(lowerLimitRadians float32, upperLimitRadians float32) {
 	b3SphericalJoint_SetTwistLimits(theStack, b.Id, lowerLimitRadians, upperLimitRadians)
 }
-func (b SphericalJoint) GetTwistAngle() (r float32) {
-	r = b3SphericalJoint_GetTwistAngle(theStack, b.Id)
+func (b SphericalJoint) GetTwistAngle() (r1 float32) {
+	r1 = b3SphericalJoint_GetTwistAngle(theStack, b.Id)
 	return
 }
 func (b SphericalJoint) EnableSpring(enableSpring uint8) {
@@ -1552,10 +1597,53 @@ func (b SphericalJoint) GetMotorTorque() (r Vec3) {
 	r = b3SphericalJoint_GetMotorTorque(theStack, b.Id)
 	return
 }
-func GetTicks() (r uint64)                        { r = b3GetTicks(theStack); return }
-func GetMilliseconds(ticks uint64) (r float32)    { r = b3GetMilliseconds(theStack, ticks); return }
-func Yield()                                      { b3Yield(theStack) }
-func Sleep(milliseconds int32)                    { b3Sleep(theStack, milliseconds) }
+func GetTicks() (r uint64)                     { r = b3GetTicks(theStack); return }
+func GetMilliseconds(ticks uint64) (r float32) { r = b3GetMilliseconds(theStack, ticks); return }
+func Yield()                                   { b3Yield(theStack) }
+func Sleep(milliseconds int32)                 { b3Sleep(theStack, milliseconds) }
+func (b TireJoint) SetContact(localPointA Vec3, normal Vec3) {
+	b3TireJoint_SetContact(theStack, b.Id, localPointA, normal)
+}
+func (b TireJoint) GetNormal() (r Vec3)         { r = b3TireJoint_GetNormal(theStack, b.Id); return }
+func (b TireJoint) SetBrakeForce(force float32) { b3TireJoint_SetBrakeForce(theStack, b.Id, force) }
+func (b TireJoint) GetBrakeForce() (r float32)  { r = b3TireJoint_GetBrakeForce(theStack, b.Id); return }
+func (b TireJoint) GetSuspensionLength() (r float32) {
+	r = b3TireJoint_GetSuspensionLength(theStack, b.Id)
+	return
+}
+func (b TireJoint) GetNormalForce() (r float32) {
+	r = b3TireJoint_GetNormalForce(theStack, b.Id)
+	return
+}
+func (b TireJoint) GetLateralForce() (r float32) {
+	r = b3TireJoint_GetLateralForce(theStack, b.Id)
+	return
+}
+func (b TireJoint) GetRollingForce() (r float32) {
+	r = b3TireJoint_GetRollingForce(theStack, b.Id)
+	return
+}
+func (b TireJoint) IsSaturated() (r uint8) { r = b3TireJoint_IsSaturated(theStack, b.Id); return }
+func (b TireJoint) GetSuspensionImpulse() (r float32) {
+	r = b3TireJoint_GetSuspensionImpulse(theStack, b.Id)
+	return
+}
+func (b TireJoint) GetStopImpulse() (r float32) {
+	r = b3TireJoint_GetStopImpulse(theStack, b.Id)
+	return
+}
+func (b TireJoint) GetLateralImpulse() (r float32) {
+	r = b3TireJoint_GetLateralImpulse(theStack, b.Id)
+	return
+}
+func (b TireJoint) GetRollingImpulse() (r float32) {
+	r = b3TireJoint_GetRollingImpulse(theStack, b.Id)
+	return
+}
+func GetTaskTypeName(type1 TaskType) (r string) {
+	r = toString(b3GetTaskTypeName(theStack, type1))
+	return
+}
 func DefaultWorldDef() (r WorldDef)               { r = b3DefaultWorldDef(theStack); return }
 func DefaultBodyDef() (r BodyDef)                 { r = b3DefaultBodyDef(theStack); return }
 func DefaultFilter() (r Filter)                   { r = b3DefaultFilter(theStack); return }
@@ -1705,8 +1793,8 @@ func (b WheelJoint) GetSpinTorque() (r float32) {
 	r = b3WheelJoint_GetSpinTorque(theStack, b.Id)
 	return
 }
-func (b WheelJoint) GetSteeringAngle() (r float32) {
-	r = b3WheelJoint_GetSteeringAngle(theStack, b.Id)
+func (b WheelJoint) GetSteeringAngle() (r1 float32) {
+	r1 = b3WheelJoint_GetSteeringAngle(theStack, b.Id)
 	return
 }
 func (b WheelJoint) GetSteeringTorque() (r float32) {
@@ -1736,8 +1824,9 @@ func LerpFloat(a1 float32, b1 float32, alpha1 float32) (r float32) {
 	r = b3go_inline_b3LerpFloat(theStack, a1, b1, alpha1)
 	return
 }
-func Sin(radians1 float32) (r float32) { r = b3go_inline_b3Sin(theStack, radians1); return }
-func Cos(radians1 float32) (r float32) { r = b3go_inline_b3Cos(theStack, radians1); return }
+func Atan2(y1 float32, x1 float32) (r1 float32) { r1 = b3go_inline_b3Atan2(theStack, y1, x1); return }
+func Sin(radians1 float32) (r float32)          { r = b3go_inline_b3Sin(theStack, radians1); return }
+func Cos(radians1 float32) (r float32)          { r = b3go_inline_b3Cos(theStack, radians1); return }
 func UnwindAngle(radians1 float32) (r float32) {
 	r = b3go_inline_b3UnwindAngle(theStack, radians1)
 	return
@@ -1806,9 +1895,9 @@ func MakeQuatFromAxisAngle(axis1 Vec3, radians1 float32) (r Quat) {
 	r = b3go_inline_b3MakeQuatFromAxisAngle(theStack, axis1, radians1)
 	return
 }
-func GetQuatAngle(q1 Quat) (r float32)  { r = b3go_inline_b3GetQuatAngle(theStack, q1); return }
-func GetTwistAngle(q1 Quat) (r float32) { r = b3go_inline_b3GetTwistAngle(theStack, q1); return }
-func GetSwingAngle(q1 Quat) (r float32) { r = b3go_inline_b3GetSwingAngle(theStack, q1); return }
+func GetQuatAngle(q2 Quat) (r1 float32)  { r1 = b3go_inline_b3GetQuatAngle(theStack, q2); return }
+func GetTwistAngle(q2 Quat) (r1 float32) { r1 = b3go_inline_b3GetTwistAngle(theStack, q2); return }
+func GetSwingAngle(q2 Quat) (r1 float32) { r1 = b3go_inline_b3GetSwingAngle(theStack, q2); return }
 func NLerp(q12 Quat, q21 Quat, alpha2 float32) (r Quat) {
 	r = b3go_inline_b3NLerp(theStack, q12, q21, alpha2)
 	return
@@ -1920,6 +2009,14 @@ func MakeDebugColor(rgb1 HexColor, material1 DebugMaterial) (r uint32) {
 	return
 }
 
+const TaskPairs TaskType = b3_taskPairs
+const TaskCollide TaskType = b3_taskCollide
+const TaskTreeRebuild TaskType = b3_taskTreeRebuild
+const TaskIslandSplit TaskType = b3_taskIslandSplit
+const TaskSolver TaskType = b3_taskSolver
+const TaskFinalize TaskType = b3_taskFinalize
+const TaskContinuous TaskType = b3_taskContinuous
+const TaskSensors TaskType = b3_taskSensors
 const CapsuleShape ShapeType = b3_capsuleShape
 const CompoundShape ShapeType = b3_compoundShape
 const HeightShape ShapeType = b3_heightShape
@@ -1940,6 +2037,8 @@ const JointTypeWeld JointType = b3_weldJoint
 const JointTypeWheel JointType = b3_wheelJoint
 const JointTypeMover JointType = b3_moverJoint
 const JointTypePogo JointType = b3_pogoJoint
+const JointTypeMotionLock JointType = b3_motionLockJoint
+const JointTypeTire JointType = b3_tireJoint
 const ToiStateUnknown TOIState = b3_toiStateUnknown
 const ToiStateFailed TOIState = b3_toiStateFailed
 const ToiStateOverlapped TOIState = b3_toiStateOverlapped
@@ -1956,6 +2055,8 @@ const FlatEdge1 MeshEdgeFlags = b3_flatEdge1
 const FlatEdge2 MeshEdgeFlags = b3_flatEdge2
 const FlatEdge3 MeshEdgeFlags = b3_flatEdge3
 const AllFlatEdges MeshEdgeFlags = b3_allFlatEdges
+const FlatVertex MeshVertexFlags = b3_flatVertex
+const ConcaveVertex MeshVertexFlags = b3_concaveVertex
 const InvalidAxis SeparatingFeature = b3_invalidAxis
 const BacksideAxis SeparatingFeature = b3_backsideAxis
 const FaceAxisA SeparatingFeature = b3_faceAxisA
@@ -1974,6 +2075,9 @@ const FeatureEdge3 TriangleFeature = b3_featureEdge3
 const FeatureVertex1 TriangleFeature = b3_featureVertex1
 const FeatureVertex2 TriangleFeature = b3_featureVertex2
 const FeatureVertex3 TriangleFeature = b3_featureVertex3
+const MeshContactHullFace MeshContactFlags = b3_meshContactHullFace
+const MeshContactSnapped MeshContactFlags = b3_meshContactSnapped
+const MeshContactDeep MeshContactFlags = b3_meshContactDeep
 const ColorAliceBlue HexColor = b3_colorAliceBlue
 const ColorAntiqueWhite HexColor = b3_colorAntiqueWhite
 const ColorAqua HexColor = b3_colorAqua
@@ -2125,3 +2229,6 @@ const DebugMaterialSoft DebugMaterial = b3_debugMaterialSoft
 const DebugMaterialDead DebugMaterial = b3_debugMaterialDead
 const DebugMaterialGlossy DebugMaterial = b3_debugMaterialGlossy
 const DebugMaterialMetallic DebugMaterial = b3_debugMaterialMetallic
+const Hull2DKeepCollinear Hull2DFlags = b3_hull2DKeepCollinear
+const Hull2DExactMerge Hull2DFlags = b3_hull2DExactMerge
+const Hull2DIndexOrder Hull2DFlags = b3_hull2DIndexOrder

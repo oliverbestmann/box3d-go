@@ -1,8 +1,8 @@
 diff --git a/include/box3d/box3d.h b/include/box3d/box3d.h
-index d9f5fdf..e60ff0b 100644
+index 5a467f8..e835c38 100644
 --- a/include/box3d/box3d.h
 +++ b/include/box3d/box3d.h
-@@ -259,10 +259,10 @@ B3_API b3Counters b3World_GetCounters( b3WorldId worldId );
+@@ -280,10 +280,10 @@ B3_API b3Counters b3World_GetCounters( b3WorldId worldId );
  B3_API b3Capacity b3World_GetMaxCapacity( b3WorldId worldId );
  
  /// Set the user data pointer.
@@ -15,7 +15,7 @@ index d9f5fdf..e60ff0b 100644
  
  /// Set the friction callback. Passing NULL resets to default.
  B3_API void b3World_SetFrictionCallback( b3WorldId worldId, b3FrictionCallback* callback );
-@@ -554,10 +554,10 @@ B3_API void b3Body_SetName( b3BodyId bodyId, const char* name );
+@@ -570,10 +570,10 @@ B3_API void b3Body_SetName( b3BodyId bodyId, const char* name );
  B3_API const char* b3Body_GetName( b3BodyId bodyId );
  
  /// Set the user data for a body
@@ -28,16 +28,16 @@ index d9f5fdf..e60ff0b 100644
  
  /// Get the world position of a body. This is the location of the body origin.
  B3_API b3Pos b3Body_GetPosition( b3BodyId bodyId );
-@@ -920,7 +920,7 @@ B3_API b3ShapeId b3CreateHeightFieldShape( b3BodyId bodyId, const b3ShapeDef* de
+@@ -925,7 +925,7 @@ B3_API b3ShapeId b3CreateHeightFieldShape( b3BodyId bodyId, const b3ShapeDef* de
  /// Baked compound shapes are only allowed on static bodies.
  /// Note: runtime compounds are achieved by adding multiple shapes to a body.
  /// Runtime compounds can be dynamic and/or kinematic.
--B3_API b3ShapeId b3CreateBakedCompoundShape( b3BodyId bodyId, b3ShapeDef* def,
-+B3_API b3ShapeId b3CreateBakedCompoundShape( b3BodyId bodyId, const b3ShapeDef* def,
- 											 const b3CompoundData* compound );
+-B3_API b3ShapeId b3CreateBakedCompoundShape( b3BodyId bodyId, b3ShapeDef* def, const b3CompoundData* compound );
++B3_API b3ShapeId b3CreateBakedCompoundShape( b3BodyId bodyId, const b3ShapeDef* def, const b3CompoundData* compound );
  
  /// Destroy a shape. You may defer the body mass update which can improve performance if several
-@@ -951,11 +951,11 @@ B3_API void b3Shape_SetName( b3ShapeId shapeId, const char* name );
+ /// shapes on a
+@@ -955,11 +955,11 @@ B3_API void b3Shape_SetName( b3ShapeId shapeId, const char* name );
  B3_API const char* b3Shape_GetName( b3ShapeId shapeId );
  
  /// Set the user data for a shape
@@ -51,7 +51,7 @@ index d9f5fdf..e60ff0b 100644
  
  /// Set the mass density of a shape, usually in kg/m^3.
  /// This will optionally update the mass properties on the parent body.
-@@ -1170,10 +1170,10 @@ B3_API void b3Joint_SetCollideConnected( b3JointId jointId, bool shouldCollide )
+@@ -1172,10 +1172,10 @@ B3_API void b3Joint_SetCollideConnected( b3JointId jointId, bool shouldCollide )
  B3_API bool b3Joint_GetCollideConnected( b3JointId jointId );
  
  /// Set the user data on a joint
@@ -86,7 +86,7 @@ index 9f05e12..32b1468 100644
  /// Macro to determine if any id is null.
  #define B3_IS_NULL( id ) ( ( id ).index1 == 0 )
 diff --git a/include/box3d/math_functions.h b/include/box3d/math_functions.h
-index 8f81d93..2a9310b 100644
+index 86c77c3..5d612b4 100644
 --- a/include/box3d/math_functions.h
 +++ b/include/box3d/math_functions.h
 @@ -115,27 +115,19 @@ typedef struct b3Plane
@@ -129,10 +129,10 @@ index 8f81d93..2a9310b 100644
  /// @return the minimum of two integers.
  B3_INLINE int b3MinInt( int a, int b )
 diff --git a/include/box3d/types.h b/include/box3d/types.h
-index 20fd0ce..a01cbde 100644
+index 89e5f05..8a12ad8 100644
 --- a/include/box3d/types.h
 +++ b/include/box3d/types.h
-@@ -50,8 +50,8 @@ typedef struct b3DebugShape b3DebugShape;
+@@ -106,8 +106,8 @@ typedef struct b3DebugShape b3DebugShape;
  /// efficiently. These user shapes are created and destroyed via callback so they can be bound to
  /// shape lifetime and scaling updates.
  /// @ingroup debug_draw
@@ -143,7 +143,7 @@ index 20fd0ce..a01cbde 100644
  
  /// Optional friction mixing callback. This intentionally provides no context objects because this
  /// is called from a worker thread.
-@@ -219,7 +219,7 @@ typedef struct b3WorldDef
+@@ -274,7 +274,7 @@ typedef struct b3WorldDef
  	void* userTaskContext;
  
  	/// User data associated with a world
@@ -152,16 +152,16 @@ index 20fd0ce..a01cbde 100644
  
  	/// Used to create debug draw shapes. This is called when a shape is
  	/// first drawn using b3DebugDraw.
-@@ -339,7 +339,7 @@ typedef struct b3BodyDef
+@@ -371,7 +371,7 @@ typedef struct b3BodyDef
  	const char* name;
  
  	/// Use this to store application specific body data.
 -	void* userData;
 +	uint64_t userData;
  
- 	/// Motions locks to restrict linear and angular movement
- 	b3MotionLocks motionLocks;
-@@ -497,7 +497,7 @@ typedef struct b3ShapeDef
+ 	/// Fully lock the rotation of this body by setting the inverse inertia tensor to zero. This also
+ 	/// keeps the angular velocity at zero.
+@@ -530,7 +530,7 @@ typedef struct b3ShapeDef
  	const char* name;
  
  	/// Use this to store application specific shape data.
@@ -170,7 +170,7 @@ index 20fd0ce..a01cbde 100644
  
  	/// Surface material used on mesh shapes per triangle. Ignored for convex shapes. Ignored for
  	/// compound shapes.
-@@ -664,7 +664,7 @@ typedef enum b3JointType
+@@ -700,7 +700,7 @@ typedef enum b3JointType
  typedef struct b3JointDef
  {
  	/// User data pointer
@@ -179,7 +179,7 @@ index 20fd0ce..a01cbde 100644
  
  	/// The first attached body
  	b3BodyId bodyIdA;
-@@ -1318,7 +1318,7 @@ typedef struct b3ContactEvents
+@@ -1454,7 +1454,7 @@ typedef struct b3ContactEvents
  typedef struct b3BodyMoveEvent
  {
  	/// The body user data.
@@ -188,7 +188,7 @@ index 20fd0ce..a01cbde 100644
  
  	/// The body transform.
  	b3WorldTransform transform;
-@@ -1350,7 +1350,7 @@ typedef struct b3JointEvent
+@@ -1486,7 +1486,7 @@ typedef struct b3JointEvent
  	b3JointId jointId;
  
  	/// The user data from the joint for convenience
@@ -197,7 +197,7 @@ index 20fd0ce..a01cbde 100644
  } b3JointEvent;
  
  /// Joint events are buffered in the world and are available
-@@ -1640,7 +1640,7 @@ typedef struct b3SimplexCache
+@@ -1775,7 +1775,7 @@ typedef struct b3SimplexCache
  
  } b3SimplexCache;
  
@@ -206,15 +206,15 @@ index 20fd0ce..a01cbde 100644
  
  /// Input parameters for b3ShapeCast
  typedef struct b3ShapeCastPairInput
-@@ -3157,7 +3157,7 @@ typedef struct b3DebugDraw
+@@ -3319,7 +3319,7 @@ typedef struct b3DebugDraw
  	/// Draws a user shape. The userShape pointer is owned by the application and is known to Box3D
  	/// as an opaque pointer returned from b3CreateDebugShapeCallback. When this is called the drawn
  	/// shape has passed a culling test against drawingBounds below.
--	void ( *DrawShapeFcn )( void* userShape, b3WorldTransform transform, b3HexColor color,
-+	void ( *DrawShapeFcn )( uint64_t userShape, b3WorldTransform transform, b3HexColor color,
- 							void* context );
+-	void ( *DrawShapeFcn )( void* userShape, b3WorldTransform transform, b3HexColor color, void* context );
++	void ( *DrawShapeFcn )( uint64_t userShape, b3WorldTransform transform, b3HexColor color, void* context );
  
  	/// Draw a line segment.
+ 	void ( *DrawSegmentFcn )( b3Pos p1, b3Pos p2, b3HexColor color, void* context );
 diff --git a/shared/human.c b/shared/human.c
 index 1e37931..67e5a47 100644
 --- a/shared/human.c
@@ -229,10 +229,10 @@ index 1e37931..67e5a47 100644
  	b3ShapeDef shapeDef = b3DefaultShapeDef();
  	float defaultDensity = shapeDef.density;
 diff --git a/src/body.c b/src/body.c
-index 70bbc28..ecd3013 100644
+index 811d2f6..a109893 100644
 --- a/src/body.c
 +++ b/src/body.c
-@@ -1826,14 +1826,14 @@ const char* b3Body_GetName( b3BodyId bodyId )
+@@ -1829,14 +1829,14 @@ const char* b3Body_GetName( b3BodyId bodyId )
  	return b3FindNameWithDefault( &world->names, body->nameId, "" );
  }
  
@@ -250,10 +250,10 @@ index 70bbc28..ecd3013 100644
  	b3World* world = b3GetWorld( bodyId.world0 );
  	b3Body* body = b3GetBodyFullId( world, bodyId );
 diff --git a/src/body.h b/src/body.h
-index b03063d..aad1fc4 100644
+index 29cd7d2..7211f0c 100644
 --- a/src/body.h
 +++ b/src/body.h
-@@ -79,7 +79,7 @@ enum b3BodyFlags
+@@ -57,7 +57,7 @@ enum b3BodyFlags
  // Body organizational details that are not used in the solver.
  typedef struct b3Body
  {
@@ -262,7 +262,7 @@ index b03063d..aad1fc4 100644
  
  	// index of solver set stored in b3World
  	// may be B3_NULL_INDEX
-@@ -180,9 +180,7 @@ typedef struct b3BodyState
+@@ -158,9 +158,7 @@ typedef struct b3BodyState
  } b3BodyState;
  
  // Identity body state, notice the deltaRotation is identity
@@ -274,7 +274,7 @@ index b03063d..aad1fc4 100644
  // Body simulation data used for integration of position and velocity
  // Transform data used for collision and solver preparation.
 diff --git a/src/contact_solver_wide.inl b/src/contact_solver_wide.inl
-index 1f685b3..3670854 100644
+index 5ad3751..beffbee 100644
 --- a/src/contact_solver_wide.inl
 +++ b/src/contact_solver_wide.inl
 @@ -153,6 +153,11 @@ typedef struct B3_WIDE( b3ContactManifold )
@@ -290,10 +290,10 @@ index 1f685b3..3670854 100644
  } b3ContactManifoldWide;
  
 diff --git a/src/joint.c b/src/joint.c
-index fa01bb5..41632fd 100644
+index bfdbed9..fecf518 100644
 --- a/src/joint.c
 +++ b/src/joint.c
-@@ -1051,14 +1051,14 @@ bool b3Joint_GetCollideConnected( b3JointId jointId )
+@@ -1251,14 +1251,14 @@ bool b3Joint_GetCollideConnected( b3JointId jointId )
  	return joint->collideConnected;
  }
  
@@ -311,7 +311,7 @@ index fa01bb5..41632fd 100644
  	b3World* world = b3GetWorld( jointId.world0 );
  	b3Joint* joint = b3GetJointFullId( world, jointId );
 diff --git a/src/joint.h b/src/joint.h
-index 45da807..07c272b 100644
+index 20f293b..26ec1d8 100644
 --- a/src/joint.h
 +++ b/src/joint.h
 @@ -27,7 +27,7 @@ typedef struct b3JointEdge
@@ -324,10 +324,10 @@ index 45da807..07c272b 100644
  	// index of simulation set stored in b3World
  	// B3_NULL_INDEX when slot is free
 diff --git a/src/manifold.h b/src/manifold.h
-index 577c5d0..828ea5e 100644
+index 9f0e662..7c22838 100644
 --- a/src/manifold.h
 +++ b/src/manifold.h
-@@ -59,7 +59,7 @@ bool b3ValidatePolygon( b3ClipVertex* polygon, int count );
+@@ -65,7 +65,7 @@ bool b3ValidatePolygon( b3ClipVertex* polygon, int count );
  #endif
  
  // For single point contact, such as sphere-sphere, sphere-capsule, sphere-triangle
@@ -337,7 +337,7 @@ index 577c5d0..828ea5e 100644
  static inline uint32_t b3MakeFeatureId( b3FeaturePair pair )
  {
 diff --git a/src/math_internal.h b/src/math_internal.h
-index b272bdc..36b8a69 100644
+index e7f3640..71145f6 100644
 --- a/src/math_internal.h
 +++ b/src/math_internal.h
 @@ -17,7 +17,7 @@ struct b3Plane;
@@ -349,11 +349,27 @@ index b272bdc..36b8a69 100644
  
  typedef struct b3Matrix2
  {
+diff --git a/src/mesh.c b/src/mesh.c
+index 5b5d526..159e293 100644
+--- a/src/mesh.c
++++ b/src/mesh.c
+@@ -639,6 +639,11 @@ typedef struct b3Bucket
+ 	b3FloatW4 lower;
+ 	b3FloatW4 upper;
+ 	int count;
++
++#if defined( __CCGO__ )
++	// archsimd.Float32x4 is 8 byte aligned, keep the Go SIMD build at the same size
++	int padding;
++#endif
+ } b3Bucket;
+ 
+ typedef struct b3Split
 diff --git a/src/physics_world.c b/src/physics_world.c
-index ce86343..2ad3e70 100644
+index 9e696a3..99977a9 100644
 --- a/src/physics_world.c
 +++ b/src/physics_world.c
-@@ -1314,7 +1314,7 @@ static bool DrawQueryCallback( int proxyId, uint64_t userData, void* context )
+@@ -1724,7 +1724,7 @@ static bool DrawQueryCallback( int proxyId, uint64_t userData, void* context )
  			color = (b3HexColor)b3MakeDebugColor( rgb, material );
  		}
  
@@ -362,7 +378,7 @@ index ce86343..2ad3e70 100644
  		{
  			b3DebugShape debugShape = { 0 };
  			debugShape.shapeId = (b3ShapeId){
-@@ -1356,7 +1356,7 @@ static bool DrawQueryCallback( int proxyId, uint64_t userData, void* context )
+@@ -1766,7 +1766,7 @@ static bool DrawQueryCallback( int proxyId, uint64_t userData, void* context )
  			}
  		}
  
@@ -371,7 +387,7 @@ index ce86343..2ad3e70 100644
  		{
  			draw->DrawShapeFcn( shape->userShape, bodySim->transform, color, draw->context );
  		}
-@@ -2259,13 +2259,13 @@ b3Capacity b3World_GetMaxCapacity( b3WorldId worldId )
+@@ -2682,13 +2682,13 @@ b3Capacity b3World_GetMaxCapacity( b3WorldId worldId )
  	return world->maxCapacity;
  }
  
@@ -388,12 +404,12 @@ index ce86343..2ad3e70 100644
  	b3World* world = b3GetWorldFromId( worldId );
  	return world->userData;
 diff --git a/src/physics_world.h b/src/physics_world.h
-index 1436ee4..a8d8c4b 100644
+index 9e46dcf..813d14e 100644
 --- a/src/physics_world.h
 +++ b/src/physics_world.h
-@@ -271,7 +271,7 @@ typedef struct b3World
- 
+@@ -274,7 +274,7 @@ typedef struct b3World
  	struct b3Scheduler* scheduler;
+ 	bool useScheduler;
  
 -	void* userData;
 +	uint64_t userData;
@@ -414,10 +430,10 @@ index 88de4bc..4c35a71 100644
     #ifdef RAPIDHASH_PROTECTED
     *A^=(uint64_t)r; *B^=(uint64_t)(r>>64);
 diff --git a/src/replay.c b/src/replay.c
-index 78b73df..8ddfcbd 100644
+index b7990ed..f962a72 100644
 --- a/src/replay.c
 +++ b/src/replay.c
-@@ -438,7 +438,7 @@ b3BodyDef b3RecR_BODYDEF( b3RecReader* rdr )
+@@ -426,7 +426,7 @@ b3BodyDef b3RecR_BODYDEF( b3RecReader* rdr )
  	def.isEnabled = b3RecR_BOOL( rdr );
  	def.allowFastRotation = b3RecR_BOOL( rdr );
  	def.enableContactRecycling = b3RecR_BOOL( rdr );
@@ -426,7 +442,7 @@ index 78b73df..8ddfcbd 100644
  	return def;
  }
  
-@@ -487,7 +487,7 @@ b3ShapeDef b3RecR_SHAPEDEF( b3RecReader* rdr )
+@@ -475,7 +475,7 @@ b3ShapeDef b3RecR_SHAPEDEF( b3RecReader* rdr )
  	def.invokeContactCreation = b3RecR_BOOL( rdr );
  	def.updateBodyMass = b3RecR_BOOL( rdr );
  	def.enableSpeculativeContact = b3RecR_BOOL( rdr );
@@ -435,7 +451,7 @@ index 78b73df..8ddfcbd 100644
  	return def;
  }
  
-@@ -505,7 +505,7 @@ static void b3RecR_JointBase( b3RecReader* rdr, b3JointDef* base )
+@@ -493,7 +493,7 @@ static void b3RecR_JointBase( b3RecReader* rdr, b3JointDef* base )
  	base->constraintDampingRatio = b3RecR_F32( rdr );
  	base->drawScale = b3RecR_F32( rdr );
  	base->collideConnected = b3RecR_BOOL( rdr );
@@ -445,7 +461,7 @@ index 78b73df..8ddfcbd 100644
  
  b3ParallelJointDef b3RecR_PARALLELJOINTDEF( b3RecReader* rdr )
 diff --git a/src/shape.c b/src/shape.c
-index 7b21700..3abf427 100644
+index cfbeb8a..30a6010 100644
 --- a/src/shape.c
 +++ b/src/shape.c
 @@ -170,7 +170,7 @@ static b3Shape* b3CreateShapeInternal( b3World* world, b3Body* body, b3WorldTran
@@ -457,16 +473,16 @@ index 7b21700..3abf427 100644
  	shape->flags = 0;
  	shape->flags |= def->enableSensorEvents ? b3_enableSensorEvents : 0;
  	shape->flags |= def->enableContactEvents ? b3_enableContactEvents : 0;
-@@ -451,7 +451,7 @@ b3ShapeId b3CreateHeightFieldShape( b3BodyId bodyId, const b3ShapeDef* def, cons
+@@ -459,7 +459,7 @@ b3ShapeId b3CreateHeightFieldShape( b3BodyId bodyId, const b3ShapeDef* def, cons
  	return shapeId;
  }
  
 -b3ShapeId b3CreateBakedCompoundShape( b3BodyId bodyId, b3ShapeDef* def, const b3CompoundData* compound )
 +b3ShapeId b3CreateBakedCompoundShape( b3BodyId bodyId, const b3ShapeDef* def, const b3CompoundData* compound )
  {
- 	B3_ASSERT( compound->version == B3_COMPOUND_VERSION );
- 
-@@ -1054,10 +1054,10 @@ static void b3DestroyShapeAllocationForShapeChange( b3World* world, b3Shape* sha
+ 	B3_CHECK_INPUT_RETURN( compound != NULL, b3_nullShapeId );
+ 	B3_CHECK_INPUT_RETURN( compound->version == B3_COMPOUND_VERSION, b3_nullShapeId );
+@@ -1058,10 +1058,10 @@ static void b3DestroyShapeAllocationForShapeChange( b3World* world, b3Shape* sha
  			break;
  	}
  
@@ -479,7 +495,7 @@ index 7b21700..3abf427 100644
  	}
  }
  
-@@ -1152,14 +1152,14 @@ b3WorldId b3Shape_GetWorld( b3ShapeId shapeId )
+@@ -1156,14 +1156,14 @@ b3WorldId b3Shape_GetWorld( b3ShapeId shapeId )
  	return (b3WorldId){ (uint16_t)( shapeId.world0 + 1 ), world->generation };
  }
  
@@ -497,7 +513,7 @@ index 7b21700..3abf427 100644
  	b3World* world = b3GetWorld( shapeId.world0 );
  	b3Shape* shape = b3GetShape( world, shapeId );
 diff --git a/src/shape.h b/src/shape.h
-index a9164d4..7d94881 100644
+index 4f6ee87..693febe 100644
 --- a/src/shape.h
 +++ b/src/shape.h
 @@ -45,8 +45,8 @@ typedef struct b3Shape
@@ -512,10 +528,10 @@ index a9164d4..7d94881 100644
  	uint32_t nameId;
  	uint16_t generation;
 diff --git a/src/simd.h b/src/simd.h
-index e10b9ed..aae25b5 100644
+index 8250f6f..172bf3d 100644
 --- a/src/simd.h
 +++ b/src/simd.h
-@@ -48,9 +48,9 @@ typedef union b3128
+@@ -72,9 +72,9 @@ typedef union b3128
  	float f[3];
  } b3128;
  
@@ -586,7 +602,7 @@ index f7c8879..ecf4a30 100644
  typedef B3_WIDE( b3Float ) b3FloatW;
  typedef B3_WIDE( b3Vec3 ) b3Vec3W;
 diff --git a/src/solver.c b/src/solver.c
-index 236c848..de2fbbb 100644
+index 15605f1..6eb84e7 100644
 --- a/src/solver.c
 +++ b/src/solver.c
 @@ -29,7 +29,14 @@
@@ -655,10 +671,10 @@ index 0000000..83de021
 +};
 +b3FeaturePair b3FeaturePair_single = { 0 };
 diff --git a/src/timer.c b/src/timer.c
-index 3fb46f7..36d857c 100644
+index db6a830..11377ba 100644
 --- a/src/timer.c
 +++ b/src/timer.c
-@@ -279,6 +279,10 @@ void b3Sleep( int milliseconds )
+@@ -293,6 +293,10 @@ void b3Sleep( int milliseconds )
  	nanosleep( &ts, NULL );
  }
  
@@ -669,7 +685,7 @@ index 3fb46f7..36d857c 100644
  #include <pthread.h>
  typedef struct b3Mutex
  {
-@@ -397,6 +401,8 @@ void b3JoinThread( b3Thread* t )
+@@ -411,6 +415,8 @@ void b3JoinThread( b3Thread* t )
  	b3Free( t, sizeof( b3Thread ) );
  }
  
@@ -679,10 +695,10 @@ index 3fb46f7..36d857c 100644
  
  #include <mach/mach_time.h>
 diff --git a/src/types.c b/src/types.c
-index f5e1ad3..511689b 100644
+index 284e6e1..7b3de96 100644
 --- a/src/types.c
 +++ b/src/types.c
-@@ -85,7 +85,7 @@ b3ShapeDef b3DefaultShapeDef( void )
+@@ -118,7 +118,7 @@ b3ShapeDef b3DefaultShapeDef( void )
  	return def;
  }
  
@@ -705,7 +721,7 @@ index c8601e6..0bfb724 100644
    r *= *b; 
    *a = (uint64_t)r;
 diff --git a/src/world_snapshot.c b/src/world_snapshot.c
-index 0f47969..05581d5 100644
+index 3afe155..4d0ecdd 100644
 --- a/src/world_snapshot.c
 +++ b/src/world_snapshot.c
 @@ -557,8 +557,8 @@ static void b3SerShapes( b3RecBuffer* buf, b3World* world, b3Recording* rec )
@@ -740,7 +756,7 @@ index 0f47969..05581d5 100644
  			savedGeneration[i] = old->generation;
  		}
  	}
-@@ -680,19 +680,19 @@ static void b3DesShapes( b3SnapReader* r, b3World* world, b3RecReader* rdr )
+@@ -683,19 +683,19 @@ static void b3DesShapes( b3SnapReader* r, b3World* world, b3RecReader* rdr )
  		b3SnapR_Bytes( r, dst, sizeof( b3Shape ) );
  		// Pointer fields were written as NULL; set them cleanly
  		dst->materials = NULL;
@@ -764,7 +780,7 @@ index 0f47969..05581d5 100644
  		}
  
  		// Serializer writes: matCount, matData, geoKind, geoData
-@@ -824,12 +824,12 @@ static void b3DesShapes( b3SnapReader* r, b3World* world, b3RecReader* rdr )
+@@ -827,12 +827,12 @@ static void b3DesShapes( b3SnapReader* r, b3World* world, b3RecReader* rdr )
  	{
  		for ( int i = 0; i < oldShapeCount; ++i )
  		{
@@ -779,7 +795,7 @@ index 0f47969..05581d5 100644
  		b3Free( savedGeneration, (size_t)oldShapeCount * sizeof( uint16_t ) );
  	}
  }
-@@ -1070,7 +1070,7 @@ int b3SerializeWorld( b3World* world, b3RecBuffer* buf, b3Recording* rec )
+@@ -1077,7 +1077,7 @@ int b3SerializeWorld( b3World* world, b3RecBuffer* buf, b3Recording* rec )
  		for ( int i = 0; i < bodyCount; ++i )
  		{
  			b3Body elem = world->bodies.data[i];
@@ -788,7 +804,7 @@ index 0f47969..05581d5 100644
  			b3SnapW_Bytes( buf, &elem, sizeof( b3Body ) );
  		}
  	}
-@@ -1090,7 +1090,7 @@ int b3SerializeWorld( b3World* world, b3RecBuffer* buf, b3Recording* rec )
+@@ -1097,7 +1097,7 @@ int b3SerializeWorld( b3World* world, b3RecBuffer* buf, b3Recording* rec )
  		for ( int i = 0; i < jointCount; ++i )
  		{
  			b3Joint elem = world->joints.data[i];
@@ -797,16 +813,16 @@ index 0f47969..05581d5 100644
  			b3SnapW_Bytes( buf, &elem, sizeof( b3Joint ) );
  		}
  	}
-@@ -1243,7 +1243,7 @@ bool b3DeserializeIntoShell( const uint8_t* data, int size, b3World* world, b3Re
+@@ -1258,7 +1258,7 @@ bool b3DeserializeIntoShell( const uint8_t* data, int size, b3World* world, b3Re
  			for ( int i = 0; i < bodyCount; ++i )
  			{
  				b3SnapR_Bytes( r, world->bodies.data + i, sizeof( b3Body ) );
 -				world->bodies.data[i].userData = NULL;
 +				world->bodies.data[i].userData = 0;
+ 				world->bodies.data[i].bodyMoveIndex = B3_NULL_INDEX;
  			}
- 		}
- 	}
-@@ -1289,7 +1289,7 @@ bool b3DeserializeIntoShell( const uint8_t* data, int size, b3World* world, b3Re
+ 			b3Array_Clear( world->bodyMoveEvents );
+@@ -1306,7 +1306,7 @@ bool b3DeserializeIntoShell( const uint8_t* data, int size, b3World* world, b3Re
  			for ( int i = 0; i < jointCount; ++i )
  			{
  				b3SnapR_Bytes( r, world->joints.data + i, sizeof( b3Joint ) );

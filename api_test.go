@@ -1,6 +1,7 @@
 package b3
 
 import (
+	"math"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -414,7 +415,7 @@ func TestMoverAndPogoJoint(t *testing.T) {
 	bodyDef := DefaultBodyDef()
 	bodyDef.Type1 = DynamicBody
 	bodyDef.Position = Pos{Y: 1.5}
-	bodyDef.MotionLocks = MotionLocks{AngularX: 1, AngularY: 1, AngularZ: 1}
+	bodyDef.FixedRotation = 1
 	bodyDef.EnableSleep = 0
 	mover := world.CreateBody(bodyDef)
 
@@ -461,4 +462,86 @@ func TestMoverAndPogoJoint(t *testing.T) {
 	assert.InDelta(t, 1.7, mover.GetPosition().Y, 0.05)
 	assert.InDelta(t, 2, mover.GetLinearVelocity().X, 0.05)
 	assert.Positive(t, mover.GetPosition().X)
+}
+
+// TestMotionLockJoint locks a box to the y axis: it keeps falling but does not drift sideways.
+func TestMotionLockJoint(t *testing.T) {
+	world := CreateWorld(DefaultWorldDef())
+	defer world.DestroyWorld()
+
+	ground := world.CreateBody(DefaultBodyDef())
+
+	bodyDef := DefaultBodyDef()
+	bodyDef.Type1 = DynamicBody
+	bodyDef.Position = Pos{Y: 10}
+	bodyDef.LinearVelocity = Vec3{X: 3, Z: 3}
+	body := world.CreateBody(bodyDef)
+	box := MakeBoxHull(0.5, 0.5, 0.5)
+	body.CreateHullShape(DefaultShapeDef(), &box.Base)
+
+	def := DefaultMotionLockJointDef()
+	def.Base.BodyIdA = ground.Id
+	def.Base.BodyIdB = body.Id
+	def.Base.LocalFrameA = Transform{P: Vec3{Y: 10}, Q: QuatIdentity}
+	def.LockLinearX = 1
+	def.LockLinearZ = 1
+	def.LockAngularXY = 1
+	lock := world.CreateMotionLockJoint(def)
+	assert.Equal(t, lock, lock.Joint.AsMotionLockJoint())
+	assert.Equal(t, uint8(1), lock.IsLinearLockEnabled(0))
+	assert.Equal(t, uint8(0), lock.IsLinearLockEnabled(1))
+	assert.Equal(t, uint8(1), lock.IsAngularLockEnabled())
+
+	for range 30 {
+		world.Step(1.0/60.0, 4)
+	}
+
+	p := body.GetPosition()
+	assert.InDelta(t, 0, p.X, 0.01)
+	assert.InDelta(t, 0, p.Z, 0.01)
+	assert.Less(t, p.Y, float32(9))
+}
+
+// TestTireJoint follows upstream's TireJointApi test in test/test_vehicle.c.
+func TestTireJoint(t *testing.T) {
+	world := CreateWorld(DefaultWorldDef())
+	defer world.DestroyWorld()
+
+	ground := world.CreateBody(DefaultBodyDef())
+	groundBox := MakeOffsetBoxHull(200, 1, 200, Vec3{Y: -1})
+	ground.CreateHullShape(DefaultShapeDef(), &groundBox.Base)
+
+	bodyDef := DefaultBodyDef()
+	bodyDef.Type1 = DynamicBody
+	bodyDef.Position = Pos{Y: 1}
+	body := world.CreateBody(bodyDef)
+	box := MakeBoxHull(0.5, 0.5, 0.5)
+	body.CreateHullShape(DefaultShapeDef(), &box.Base)
+
+	def := DefaultTireJointDef()
+	def.Base.BodyIdA = ground.Id
+	def.Base.BodyIdB = body.Id
+	def.Base.LocalFrameB.Q = MakeQuatFromAxisAngle(Vec3{Z: 1}, 0.5*math.Pi)
+	def.Base.CollideConnected = 1
+	tire := world.CreateTireJoint(def)
+	assert.Equal(t, tire, tire.Joint.AsTireJoint())
+	assert.Equal(t, JointTypeTire, tire.GetType())
+
+	tilted := Normalize(Vec3{X: 0.1, Y: 1})
+	tire.SetContact(Vec3{X: 0.2}, tilted)
+	assert.InDelta(t, 0, Length(Sub(tire.GetNormal(), tilted)), 1e-6)
+	assert.Equal(t, float32(0.2), tire.GetLocalFrameA().P.X)
+
+	tire.SetBrakeForce(50)
+	assert.Equal(t, float32(50), tire.GetBrakeForce())
+
+	for range 60 {
+		world.Step(1.0/60.0, 4)
+	}
+
+	f := tire.GetConstraintForce()
+	assert.False(t, math.IsNaN(float64(f.X+f.Y+f.Z)))
+
+	tire.DestroyJoint(0)
+	assert.Equal(t, uint8(0), tire.IsValid())
 }

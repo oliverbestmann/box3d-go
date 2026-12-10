@@ -813,3 +813,11 @@ func (b Joint) AsMoverJoint() MoverJoint {
 func (b Joint) AsPogoJoint() PogoJoint {
 	return asJoint[PogoJoint](b, JointTypePogo)
 }
+
+func (b Joint) AsMotionLockJoint() MotionLockJoint {
+	return asJoint[MotionLockJoint](b, JointTypeMotionLock)
+}
+
+func (b Joint) AsTireJoint() TireJoint {
+	return asJoint[TireJoint](b, JointTypeTire)
+}

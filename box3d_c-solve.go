@@ -13,32 +13,30 @@ var _ reflect.Type
 // C documentation
 //
 //	// Solve contacts: normal, friction and rolling resistance.
-func b3SolveContacts_Mesh(tls *_Stack, block b3SolverBlock, context uintptr) {
+func b3SolveContacts_Overflow(tls *_Stack, context uintptr) {
 	bp := tls.Alloc(64)
 	defer tls.Free(64)
 	var P, P1, b8, c, d, deltaImpulse2, dp, ds, normal, oldImpulse1, rA, rA1, rB, rB1, t1, t2, t3, tangent1, tangent2, vA, vB, vr, vrA, vrA1, vrB, vrB1, wA, wB, v11, v12, v13, v14, v16, v18, v19, v21, v22, v23, v25, v27, v29, v30, v33, v34, v35, v36, v38, v4, v40, v41, v43, v44, v45, v47, v49, v5, v51, v52, v54, v55, v56, v58, v59, v6, v60, v62, v63, v67, v68, v69, v71, v72, v73, v75, v76, v77, v79, v80, v81, v83, v84, v85, v87, v88 Vec3
 	var b10, c1, deltaImpulse3, newImpulse1, tm, vt, v245, v246, v248, v249 Vec2
 	var color, constraint, contactConstraint, contactConstraints, cp, stateA, stateB, states, world, v2, v3 uintptr
+	var contactCount, i, indexA, indexB, j, manifoldCount, pointCount, pointIndex int32
 	var deltaImpulse, deltaImpulse1, friction, inv_h, lengthSquared, mA, mB, magSqr, maxImpulse, maxImpulse1, maxImpulse2, newImpulse, oldImpulse, rollingResistance, s4, scale, totalNormalImpulse, totalTwistLimit, twistSpeed, velocityBias, vn, v17, v28, v39, v50, v64, v66, v89, v91, v92, v93, v95 float32
 	var dqA, dqB, v10, v32 Quat
-	var endIndex, i, indexA, indexB, j, manifoldCount, pointCount, pointIndex, startIndex int32
 	var iA, iB, v109 Matrix3
 	var v244 b3Matrix2
 	var _ /* dummyState at bp+0 */ b3BodyState
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = P, P1, b10, b8, c, c1, color, constraint, contactConstraint, contactConstraints, cp, d, deltaImpulse, deltaImpulse1, deltaImpulse2, deltaImpulse3, dp, dqA, dqB, ds, endIndex, friction, i, iA, iB, indexA, indexB, inv_h, j, lengthSquared, mA, mB, magSqr, manifoldCount, maxImpulse, maxImpulse1, maxImpulse2, newImpulse, newImpulse1, normal, oldImpulse, oldImpulse1, pointCount, pointIndex, rA, rA1, rB, rB1, rollingResistance, s4, scale, startIndex, stateA, stateB, states, t1, t2, t3, tangent1, tangent2, tm, totalNormalImpulse, totalTwistLimit, twistSpeed, vA, vB, velocityBias, vn, vr, vrA, vrA1, vrB, vrB1, vt, wA, wB, world, v10, v109, v11, v12, v13, v14, v16, v17, v18, v19, v2, v21, v22, v23, v244, v245, v246, v248, v249, v25, v27, v28, v29, v3, v30, v32, v33, v34, v35, v36, v38, v39, v4, v40, v41, v43, v44, v45, v47, v49, v5, v50, v51, v52, v54, v55, v56, v58, v59, v6, v60, v62, v63, v64, v66, v67, v68, v69, v71, v72, v73, v75, v76, v77, v79, v80, v81, v83, v84, v85, v87, v88, v89, v91, v92, v93, v95
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = P, P1, b10, b8, c, c1, color, constraint, contactConstraint, contactConstraints, contactCount, cp, d, deltaImpulse, deltaImpulse1, deltaImpulse2, deltaImpulse3, dp, dqA, dqB, ds, friction, i, iA, iB, indexA, indexB, inv_h, j, lengthSquared, mA, mB, magSqr, manifoldCount, maxImpulse, maxImpulse1, maxImpulse2, newImpulse, newImpulse1, normal, oldImpulse, oldImpulse1, pointCount, pointIndex, rA, rA1, rB, rB1, rollingResistance, s4, scale, stateA, stateB, states, t1, t2, t3, tangent1, tangent2, tm, totalNormalImpulse, totalTwistLimit, twistSpeed, vA, vB, velocityBias, vn, vr, vrA, vrA1, vrB, vrB1, vt, wA, wB, world, v10, v109, v11, v12, v13, v14, v16, v17, v18, v19, v2, v21, v22, v23, v244, v245, v246, v248, v249, v25, v27, v28, v29, v3, v30, v32, v33, v34, v35, v36, v38, v39, v4, v40, v41, v43, v44, v45, v47, v49, v5, v50, v51, v52, v54, v55, v56, v58, v59, v6, v60, v62, v63, v64, v66, v67, v68, v69, v71, v72, v73, v75, v76, v77, v79, v80, v81, v83, v84, v85, v87, v88, v89, v91, v92, v93, v95
 	world = (*b3StepContext)(unsafe.Pointer(context)).World
-	color = world + 1160 + uintptr(block.ColorIndex)*120
+	color = world + 1168 + uintptr(int32FromInt32(_B3_GRAPH_COLOR_COUNT)-int32FromInt32(1))*120
 	contactConstraints = (*b3GraphColor)(unsafe.Pointer(color)).ContactConstraints
 	states = (*b3StepContext)(unsafe.Pointer(context)).States
 	// This is a dummy state to represent a static body because static bodies have no solver body.
 	*(*b3BodyState)(unsafe.Add(nil, bp)) = b3_identityBodyState
-	// The last block might not be full
-	startIndex = block.StartIndex
-	endIndex = startIndex + int32FromUint16(block.Count)
+	contactCount = (*b3GraphColor)(unsafe.Pointer(color)).Contacts.Count
 	inv_h = (*b3StepContext)(unsafe.Pointer(context)).Inv_h
-	i = startIndex
+	i = 0
 	for {
-		if !(i < endIndex) {
+		if !(i < contactCount) {
 			break
 		}
 		contactConstraint = contactConstraints + uintptr(i)*168
@@ -813,25 +811,6 @@ func b3SolveContacts_Mesh(tls *_Stack, block b3SolverBlock, context uintptr) {
 	}
 }
 
-func b3SolveContacts_Overflow(tls *_Stack, context uintptr) {
-	var block b3SolverBlock
-	var color, graph uintptr
-	var count uint16_t
-	_, _, _, _ = block, color, count, graph
-	graph = (*b3StepContext)(unsafe.Pointer(context)).Graph
-	color = graph + uintptr(int32FromInt32(_B3_GRAPH_COLOR_COUNT)-int32FromInt32(1))*120
-	count = uint16FromInt32((*b3GraphColor)(unsafe.Pointer(color)).Contacts.Count)
-	if int32FromUint16(count) == 0 {
-		return
-	}
-	block = b3SolverBlock{
-		Count:      count,
-		BlockType:  uint8(b3_overflowBlock),
-		ColorIndex: uint8FromInt32(int32FromInt32(_B3_GRAPH_COLOR_COUNT) - int32FromInt32(1)),
-	}
-	b3SolveContacts_Mesh(tls, block, context)
-}
-
 func b3SolveContacts_Convex(tls *_Stack, block b3SolverBlock, context uintptr) {
 	b3SolveContacts_ConvexW4(tls, block, context)
 }
@@ -848,7 +827,7 @@ func b3SolveSimplex2(tls *_Stack, simplex uintptr) (r uint8) {
 	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = a2, ab, b2, denominator, divisor, u, v, vs, v1, v10, v11, v12, v14, v15, v16, v2, v3, v4, v6, v7, v8
 	vs = simplex
 	if v1 = !!((*Simplex)(unsafe.Pointer(simplex)).Count == int32FromInt32(2)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+10647, __ccgo_ts+10532, int32FromInt32(179))
+		b3InternalAssert(tls, __ccgo_ts+10274, __ccgo_ts+10159, int32FromInt32(179))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	// Vertex regions
@@ -925,7 +904,7 @@ func b3SolveSimplex3(tls *_Stack, simplex uintptr) (r uint8) {
 	_, _, _, _, _, _, _, _, _ = divisor, divisor1, divisor2, divisor3, v1, v2, v3, vs, v11
 	vs = simplex
 	if v11 = !!((*Simplex)(unsafe.Pointer(simplex)).Count == int32FromInt32(3)); !v11 {
-		b3InternalAssert(tls, __ccgo_ts+10667, __ccgo_ts+10532, int32FromInt32(233))
+		b3InternalAssert(tls, __ccgo_ts+10294, __ccgo_ts+10159, int32FromInt32(233))
 	}
 	_ = v11 || bool(int32FromInt32(0) != 0)
 	// Get simplex (be aware of aliasing here!)
@@ -1039,7 +1018,7 @@ func b3SolveSimplex4(tls *_Stack, simplex uintptr) (r uint8) {
 	vs = simplex
 	// Get simplex (be aware of aliasing here!)
 	if v1 = !!((*Simplex)(unsafe.Pointer(simplex)).Count == int32FromInt32(4)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+10687, __ccgo_ts+10532, int32FromInt32(366))
+		b3InternalAssert(tls, __ccgo_ts+10314, __ccgo_ts+10159, int32FromInt32(366))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	vertexA = *(*SimplexVertex)(unsafe.Add(nil, vs))
@@ -1260,9 +1239,9 @@ func b3SolveSimplex4(tls *_Stack, simplex uintptr) (r uint8) {
 	return boolUint8(true1 != 0)
 }
 
-// Used to detect bad values. In float mode positions greater than about 16km have precision
-// problems, so 100km is a safe limit. Large world mode keeps coordinates accurate much farther
-// from the origin, so the sanity limit widens to keep valid far-field positions from tripping it.
+/// Used to detect bad values. In float mode positions greater than about 16km have precision
+/// problems, so 100km is a safe limit. Large world mode keeps coordinates accurate much farther
+/// from the origin, so the sanity limit widens to keep valid far-field positions from tripping it.
 
 /// Maximum parallel workers. Used for some fixed size arrays.
 
@@ -1271,16 +1250,13 @@ func b3SolveSimplex4(tls *_Stack, simplex uintptr) (r uint8) {
 /// the maximum observed task count is 130. This allows an external task system to use a fixed
 /// size array for Box3D task, which may help with creating stable user task pointers.
 
-// Maximum number of colors in the constraint graph. Constraints that cannot
-// find a color are added to the overflow set which are solved single-threaded.
-// The compound barrel benchmark has minor overflow with 24 colors
+/// Maximum number of colors in the constraint graph. Constraints that cannot
+/// find a color are added to the overflow set which are solved single-threaded.
+/// The compound barrel benchmark has minor overflow with 24 colors
 
-// Number of contact point buckets for counting the number of contact points per
-// shape contact pair. This is just for reporting and doesn't affect simulation.
-
-// A small length used as a collision and constraint tolerance. Usually it is
-// chosen to be numerically significant, but visually insignificant. In meters.
-// @warning modifying this can have a significant impact on stability
+/// A small length used as a collision and constraint tolerance. Usually it is
+/// chosen to be numerically significant, but visually insignificant. In meters.
+/// @warning modifying this can have a significant impact on stability
 
 /// The minimum length of a capsules. Very short capsules should be created as spheres
 /// to avoid numerical problems.
@@ -1321,6 +1297,10 @@ func b3SolveSimplex4(tls *_Stack, simplex uintptr) (r uint8) {
 
 /// The maximum number of restitution iterations. Needed to avoid a solver overflow.
 
+/// The maximum number of contact manifolds between shape pairs. Excess manifolds are dropped using heuristics until
+/// this number is reached. Culling can lead to contact dither across time steps. Contact recycling mitigates the
+/// dithering.
+
 /// The maximum number of contact points between two touching shapes.
 /// The default and minimum is 4 and this case uses a fast approximate hull to reduce the
 /// point count. A larger value builds a 2D convex hull of the candidate points and then
@@ -1341,10 +1321,6 @@ func b3SolveSimplex4(tls *_Stack, simplex uintptr) (r uint8) {
 /// The maximum number points to use for shape cast proxies (swept point cloud).
 
 /// These generous limits allow for easy hashing. See b3ShapePairKey.
-
-/// This is the limit on how many mesh or heightfield triangles a single convex shape can collide with.
-/// Increasing this will increase stack usage, so be careful. I recommend to simplify your collision data
-/// before increasing this. For example, using render mesh for collision often leads to poor performance.
 
 func b3SolvePlanes(tls *_Stack, targetDelta Vec3, planes uintptr, count int32) (r PlaneSolverResult) {
 	var accumulatedPush, push, separation, tolerance, totalPush, v11, v12, v13, v14, v16, v17, v5, v9 float32
@@ -1458,405 +1434,418 @@ func b3ValidateSolverSets(tls *_Stack, world uintptr) {
 // C documentation
 //
 //	// Continuous collision of dynamic versus static
-func b3SolveContinuous(tls *_Stack, world uintptr, bodySimIndex int32, taskContext uintptr, dt float32) {
+func b3SolveContinuous(tls *_Stack, world1 uintptr, bodySimIndex int32, taskContext uintptr, dt float32) {
 	bp := tls.Alloc(256)
 	defer tls.Free(256)
-	var aabb1, box1, box2, out, out1, out2, sweptBox, v156, v170, v172, v173 AABB
-	var awakeSet, dynamicTree, event, fastBody, fastBodySim, fastBodyState, fastShape, kinematicTree, shape, shape1, shapeFatAABB, shapeFatAABB1, staticTree, v31 uintptr
-	var base1, center, v10, v4, v5, v6, v9 Pos
-	var c, c1, c2, dv, origin1, radius, rv, t1, t11, t2, t21, t3, t31, v3, v11, v16, v17, v18, v19, v21, v23, v24, v26, v27, v28, v30, v32, v34, v35, v37, v38, v39, v42, v43, v44, v45, v47, v49, v7 Vec3
-	var i, newCapacity, newSize, oldSize, proxyId, shapeId, v306, v324, v326, v327 int32
-	var isBullet, isShapeFast, v292 uint8
-	var lengthSq, rotationChord, s3, safetyFactor, speculativeScalar, timeLoss, v106, v117, v135, v146, v158, v160, v162, v164, v166, v168, v178, v179, v180, v182, v183, v22, v33, v48, v59, v75, v80, v86, v91, v95 float32
+	var aabb1, box1, box2, out, out1, out2, sweptBox, v161, v175, v177, v178 AABB
+	var awakeSet, dynamicTree, event, fastBody, fastBodySim, fastBodyState, fastShape, kinematicTree, shape, shape1, shapeFatAABB, shapeFatAABB1, staticTree, v1, v4 uintptr
+	var base1, center, v10, v11, v14, v15, v9 Pos
+	var c, c1, c2, dv, origin1, radius, rv, t1, t11, t2, t21, t3, t31, v3, v12, v16, v21, v22, v23, v24, v26, v28, v29, v311, v32, v33, v35, v37, v39, v40, v42, v43, v44, v47, v48, v49, v50, v52, v54 Vec3
+	var i, newCapacity, newSize, oldSize, proxyId, shapeId, v2, v308, v326, v328 int32
+	var isBullet, isShapeFast, v294 uint8
+	var lengthSq, rotationChord, s3, safetyFactor, speculativeScalar, timeLoss, v100, v111, v122, v140, v151, v163, v165, v167, v169, v171, v173, v183, v184, v185, v187, v188, v27, v38, v53, v64, v80, v85, v91, v96 float32
 	var proxyType b3BodyType1
-	var q1, q3, q4, qn, v128, v15, v214, v215, v217, v41, v68, v69, v88, v99 Quat
-	var s4, sweep, v13 Sweep
+	var q1, q3, q4, qn, v104, v133, v20, v219, v220, v222, v46, v73, v74, v93 Quat
+	var s4, sweep, v18 Sweep
 	var transform WorldTransform
-	var xf1, xf2, v98 Transform
-	var v1, v2 bool
+	var xf1, xf2, v103 Transform
+	var v31, v6, v7 bool
 	var _ /* context at bp+0 */ b3ContinuousContext
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = aabb1, awakeSet, base1, box1, box2, c, c1, c2, center, dv, dynamicTree, event, fastBody, fastBodySim, fastBodyState, fastShape, i, isBullet, isShapeFast, kinematicTree, lengthSq, newCapacity, newSize, oldSize, origin1, out, out1, out2, proxyId, proxyType, q1, q3, q4, qn, radius, rotationChord, rv, s3, s4, safetyFactor, shape, shape1, shapeFatAABB, shapeFatAABB1, shapeId, speculativeScalar, staticTree, sweep, sweptBox, t1, t11, t2, t21, t3, t31, timeLoss, transform, v3, xf1, xf2, v1, v10, v106, v11, v117, v128, v13, v135, v146, v15, v156, v158, v16, v160, v162, v164, v166, v168, v17, v170, v172, v173, v178, v179, v18, v180, v182, v183, v19, v2, v21, v214, v215, v217, v22, v23, v24, v26, v27, v28, v292, v31, v30, v306, v32, v324, v326, v327, v33, v34, v35, v37, v38, v39, v4, v41, v42, v43, v44, v45, v47, v48, v49, v5, v59, v6, v68, v69, v7, v75, v80, v86, v88, v9, v91, v95, v98, v99
-	if v1 = !!(bool(0 <= int32(b3_awakeSet)) && int32(b3_awakeSet) < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+802, __ccgo_ts+31805, int32FromInt32(501))
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = aabb1, awakeSet, base1, box1, box2, c, c1, c2, center, dv, dynamicTree, event, fastBody, fastBodySim, fastBodyState, fastShape, i, isBullet, isShapeFast, kinematicTree, lengthSq, newCapacity, newSize, oldSize, origin1, out, out1, out2, proxyId, proxyType, q1, q3, q4, qn, radius, rotationChord, rv, s3, s4, safetyFactor, shape, shape1, shapeFatAABB, shapeFatAABB1, shapeId, speculativeScalar, staticTree, sweep, sweptBox, t1, t11, t2, t21, t3, t31, timeLoss, transform, v3, xf1, xf2, v1, v10, v100, v103, v104, v11, v111, v12, v122, v133, v14, v140, v15, v151, v16, v161, v163, v165, v167, v169, v171, v173, v175, v177, v178, v18, v183, v184, v185, v187, v188, v2, v20, v21, v219, v22, v220, v222, v23, v24, v26, v27, v28, v29, v294, v31, v308, v311, v32, v326, v328, v33, v35, v37, v38, v39, v4, v40, v42, v43, v44, v46, v47, v48, v49, v50, v52, v53, v54, v6, v64, v7, v73, v74, v80, v85, v9, v91, v93, v96
+	v1 = world1
+	v2 = int32(b3_awakeSet)
+	if v2 < int32(b3_firstSleepingSet) {
+		if v31 = !!(int32FromInt32(0) <= v2); !v31 {
+			b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+		}
+		_ = v31 || bool(int32FromInt32(0) != 0)
+		v4 = v1 + 4440 + uintptr(v2)*88
+		goto _5
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	awakeSet = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr(int32(b3_awakeSet))*88
-	if v2 = !!(0 <= bodySimIndex && bodySimIndex < (*b3SolverSet)(unsafe.Pointer(awakeSet)).BodySims.Count); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+32101, __ccgo_ts+31805, int32FromInt32(502))
+	if v6 = !!(0 <= v2-int32(b3_firstSleepingSet) && v2-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v1)).SleepingSets.Count); !v6 {
+		b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
 	}
-	_ = v2 || bool(int32FromInt32(0) != 0)
+	_ = v6 || bool(int32FromInt32(0) != 0)
+	v4 = (*b3World)(unsafe.Pointer(v1)).SleepingSets.Data + uintptr(v2-int32(b3_firstSleepingSet))*88
+	goto _5
+_5:
+	awakeSet = v4
+	if v7 = !!(0 <= bodySimIndex && bodySimIndex < (*b3SolverSet)(unsafe.Pointer(awakeSet)).BodySims.Count); !v7 {
+		b3InternalAssert(tls, __ccgo_ts+36900, __ccgo_ts+36604, int32FromInt32(487))
+	}
+	_ = v7 || bool(int32FromInt32(0) != 0)
 	fastBodySim = (*b3SolverSet)(unsafe.Pointer(awakeSet)).BodySims.Data + uintptr(bodySimIndex)*252
 	// Re-center the sweep on the fast body so the TOI and the swept query stay in float precision
 	base1 = (*b3BodySim)(unsafe.Pointer(fastBodySim)).Center0
-	v31 = fastBodySim
-	v4 = base1
-	v5 = (*b3BodySim)(unsafe.Pointer(v31)).Center0
-	v6 = v4
-	v7 = Vec3{
-		X: v5.X - v6.X,
-		Y: v5.Y - v6.Y,
-		Z: v5.Z - v6.Z,
+	v1 = fastBodySim
+	v9 = base1
+	v10 = (*b3BodySim)(unsafe.Pointer(v1)).Center0
+	v11 = v9
+	v12 = Vec3{
+		X: v10.X - v11.X,
+		Y: v10.Y - v11.Y,
+		Z: v10.Z - v11.Z,
 	}
-	goto _8
-_8:
-	s4.C1 = v7
-	v9 = (*b3BodySim)(unsafe.Pointer(v31)).Center
-	v10 = v4
-	v11 = Vec3{
-		X: v9.X - v10.X,
-		Y: v9.Y - v10.Y,
-		Z: v9.Z - v10.Z,
+	goto _13
+_13:
+	s4.C1 = v12
+	v14 = (*b3BodySim)(unsafe.Pointer(v1)).Center
+	v15 = v9
+	v16 = Vec3{
+		X: v14.X - v15.X,
+		Y: v14.Y - v15.Y,
+		Z: v14.Z - v15.Z,
 	}
-	goto _12
-_12:
-	s4.C2 = v11
-	s4.Q1 = (*b3BodySim)(unsafe.Pointer(v31)).Rotation0
-	s4.Q2 = (*b3BodySim)(unsafe.Pointer(v31)).Transform.Q
-	s4.LocalCenter = (*b3BodySim)(unsafe.Pointer(v31)).LocalCenter
-	v13 = s4
-	goto _14
-_14:
-	sweep = v13
+	goto _17
+_17:
+	s4.C2 = v16
+	s4.Q1 = (*b3BodySim)(unsafe.Pointer(v1)).Rotation0
+	s4.Q2 = (*b3BodySim)(unsafe.Pointer(v1)).Transform.Q
+	s4.LocalCenter = (*b3BodySim)(unsafe.Pointer(v1)).LocalCenter
+	v18 = s4
+	goto _19
+_19:
+	sweep = v18
 	xf1.Q = sweep.Q1
-	v15 = sweep.Q1
-	v7 = sweep.LocalCenter
-	v11 = v15.V
-	v16 = v7
-	c.X = float32(v11.Y*v16.Z) - float32(v11.Z*v16.Y)
-	c.Y = float32(v11.Z*v16.X) - float32(v11.X*v16.Z)
-	c.Z = float32(v11.X*v16.Y) - float32(v11.Y*v16.X)
-	v17 = c
-	goto _20
-_20:
-	t1 = v17
-	v18 = t1
-	v22 = v15.S
-	v19 = v7
-	v21 = Vec3{
-		X: v18.X + float32(v22*v19.X),
-		Y: v18.Y + float32(v22*v19.Y),
-		Z: v18.Z + float32(v22*v19.Z),
-	}
+	v20 = sweep.Q1
+	v12 = sweep.LocalCenter
+	v16 = v20.V
+	v21 = v12
+	c.X = float32(v16.Y*v21.Z) - float32(v16.Z*v21.Y)
+	c.Y = float32(v16.Z*v21.X) - float32(v16.X*v21.Z)
+	c.Z = float32(v16.X*v21.Y) - float32(v16.Y*v21.X)
+	v22 = c
 	goto _25
 _25:
-	t2 = v21
-	v23 = v15.V
-	v24 = t2
-	c.X = float32(v23.Y*v24.Z) - float32(v23.Z*v24.Y)
-	c.Y = float32(v23.Z*v24.X) - float32(v23.X*v24.Z)
-	c.Z = float32(v23.X*v24.Y) - float32(v23.Y*v24.X)
-	v26 = c
-	goto _29
-_29:
-	t3 = v26
-	v28 = v7
-	v33 = float32FromFloat32(2)
-	v30 = t3
-	v32 = Vec3{
-		X: v28.X + float32(v33*v30.X),
-		Y: v28.Y + float32(v33*v30.Y),
-		Z: v28.Z + float32(v33*v30.Z),
+	t1 = v22
+	v23 = t1
+	v27 = v20.S
+	v24 = v12
+	v26 = Vec3{
+		X: v23.X + float32(v27*v24.X),
+		Y: v23.Y + float32(v27*v24.Y),
+		Z: v23.Z + float32(v27*v24.Z),
 	}
+	goto _30
+_30:
+	t2 = v26
+	v28 = v20.V
+	v29 = t2
+	c.X = float32(v28.Y*v29.Z) - float32(v28.Z*v29.Y)
+	c.Y = float32(v28.Z*v29.X) - float32(v28.X*v29.Z)
+	c.Z = float32(v28.X*v29.Y) - float32(v28.Y*v29.X)
+	v311 = c
+	goto _34
+_34:
+	t3 = v311
+	v33 = v12
+	v38 = float32FromFloat32(2)
+	v35 = t3
+	v37 = Vec3{
+		X: v33.X + float32(v38*v35.X),
+		Y: v33.Y + float32(v38*v35.Y),
+		Z: v33.Z + float32(v38*v35.Z),
+	}
+	goto _41
+_41:
+	v32 = v37
 	goto _36
 _36:
-	v27 = v32
-	goto _31
-_31:
-	v34 = sweep.C1
-	v35 = v27
-	v37 = Vec3{
-		X: v34.X - v35.X,
-		Y: v34.Y - v35.Y,
-		Z: v34.Z - v35.Z,
+	v39 = sweep.C1
+	v40 = v32
+	v42 = Vec3{
+		X: v39.X - v40.X,
+		Y: v39.Y - v40.Y,
+		Z: v39.Z - v40.Z,
 	}
-	goto _40
-_40:
-	xf1.P = v37
+	goto _45
+_45:
+	xf1.P = v42
 	xf2.Q = sweep.Q2
-	v15 = sweep.Q2
-	v7 = sweep.LocalCenter
-	v11 = v15.V
-	v16 = v7
-	c.X = float32(v11.Y*v16.Z) - float32(v11.Z*v16.Y)
-	c.Y = float32(v11.Z*v16.X) - float32(v11.X*v16.Z)
-	c.Z = float32(v11.X*v16.Y) - float32(v11.Y*v16.X)
-	v17 = c
-	goto _46
-_46:
-	t1 = v17
-	v18 = t1
-	v22 = v15.S
-	v19 = v7
-	v21 = Vec3{
-		X: v18.X + float32(v22*v19.X),
-		Y: v18.Y + float32(v22*v19.Y),
-		Z: v18.Z + float32(v22*v19.Z),
-	}
+	v20 = sweep.Q2
+	v12 = sweep.LocalCenter
+	v16 = v20.V
+	v21 = v12
+	c.X = float32(v16.Y*v21.Z) - float32(v16.Z*v21.Y)
+	c.Y = float32(v16.Z*v21.X) - float32(v16.X*v21.Z)
+	c.Z = float32(v16.X*v21.Y) - float32(v16.Y*v21.X)
+	v22 = c
 	goto _51
 _51:
-	t2 = v21
-	v23 = v15.V
-	v24 = t2
-	c.X = float32(v23.Y*v24.Z) - float32(v23.Z*v24.Y)
-	c.Y = float32(v23.Z*v24.X) - float32(v23.X*v24.Z)
-	c.Z = float32(v23.X*v24.Y) - float32(v23.Y*v24.X)
-	v26 = c
-	goto _55
-_55:
-	t3 = v26
-	v28 = v7
-	v33 = float32FromFloat32(2)
-	v30 = t3
-	v32 = Vec3{
-		X: v28.X + float32(v33*v30.X),
-		Y: v28.Y + float32(v33*v30.Y),
-		Z: v28.Z + float32(v33*v30.Z),
+	t1 = v22
+	v23 = t1
+	v27 = v20.S
+	v24 = v12
+	v26 = Vec3{
+		X: v23.X + float32(v27*v24.X),
+		Y: v23.Y + float32(v27*v24.Y),
+		Z: v23.Z + float32(v27*v24.Z),
 	}
+	goto _56
+_56:
+	t2 = v26
+	v28 = v20.V
+	v29 = t2
+	c.X = float32(v28.Y*v29.Z) - float32(v28.Z*v29.Y)
+	c.Y = float32(v28.Z*v29.X) - float32(v28.X*v29.Z)
+	c.Z = float32(v28.X*v29.Y) - float32(v28.Y*v29.X)
+	v311 = c
+	goto _60
+_60:
+	t3 = v311
+	v33 = v12
+	v38 = float32FromFloat32(2)
+	v35 = t3
+	v37 = Vec3{
+		X: v33.X + float32(v38*v35.X),
+		Y: v33.Y + float32(v38*v35.Y),
+		Z: v33.Z + float32(v38*v35.Z),
+	}
+	goto _67
+_67:
+	v32 = v37
 	goto _62
 _62:
-	v27 = v32
-	goto _57
-_57:
-	v34 = sweep.C2
-	v35 = v27
-	v37 = Vec3{
-		X: v34.X - v35.X,
-		Y: v34.Y - v35.Y,
-		Z: v34.Z - v35.Z,
+	v39 = sweep.C2
+	v40 = v32
+	v42 = Vec3{
+		X: v39.X - v40.X,
+		Y: v39.Y - v40.Y,
+		Z: v39.Z - v40.Z,
 	}
-	goto _66
-_66:
-	xf2.P = v37
-	staticTree = world + 800 + uintptr(b3_staticBody)*112
-	kinematicTree = world + 800 + uintptr(b3_kinematicBody)*112
-	dynamicTree = world + 800 + uintptr(b3_dynamicBody)*112
-	if v1 = !!(0 <= (*b3BodySim)(unsafe.Pointer(fastBodySim)).BodyId && (*b3BodySim)(unsafe.Pointer(fastBodySim)).BodyId < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+32019, __ccgo_ts+31805, int32FromInt32(521))
+	goto _71
+_71:
+	xf2.P = v42
+	staticTree = world1 + 800 + uintptr(b3_staticBody)*112
+	kinematicTree = world1 + 800 + uintptr(b3_kinematicBody)*112
+	dynamicTree = world1 + 800 + uintptr(b3_dynamicBody)*112
+	if v31 = !!(0 <= (*b3BodySim)(unsafe.Pointer(fastBodySim)).BodyId && (*b3BodySim)(unsafe.Pointer(fastBodySim)).BodyId < (*b3World)(unsafe.Pointer(world1)).Bodies.Count); !v31 {
+		b3InternalAssert(tls, __ccgo_ts+36818, __ccgo_ts+36604, int32FromInt32(506))
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	fastBody = (*b3World)(unsafe.Pointer(world)).Bodies.Data + uintptr((*b3BodySim)(unsafe.Pointer(fastBodySim)).BodyId)*96
+	_ = v31 || bool(int32FromInt32(0) != 0)
+	fastBody = (*b3World)(unsafe.Pointer(world1)).Bodies.Data + uintptr((*b3BodySim)(unsafe.Pointer(fastBodySim)).BodyId)*96
 	*(*b3ContinuousContext)(unsafe.Add(nil, bp)) = b3ContinuousContext{}
-	(*(*b3ContinuousContext)(unsafe.Add(nil, bp))).World = world
+	(*(*b3ContinuousContext)(unsafe.Add(nil, bp))).World = world1
 	(*(*b3ContinuousContext)(unsafe.Add(nil, bp))).Sweep = sweep
 	(*(*b3ContinuousContext)(unsafe.Add(nil, bp))).Base = base1
 	(*(*b3ContinuousContext)(unsafe.Add(nil, bp))).FastBodySim = fastBodySim
 	(*(*b3ContinuousContext)(unsafe.Add(nil, bp))).Fraction = float32FromFloat32(1)
 	isBullet = boolUint8((*b3BodySim)(unsafe.Pointer(fastBodySim)).Flags&uint32(b3_isBullet) != uint32(0))
 	safetyFactor = (*b3Body)(unsafe.Pointer(fastBody)).SafetyFactor
-	v15 = sweep.Q1
-	v41 = sweep.Q2
-	v7 = v41.V
-	v11 = v15.V
-	c.X = float32(v7.Y*v11.Z) - float32(v7.Z*v11.Y)
-	c.Y = float32(v7.Z*v11.X) - float32(v7.X*v11.Z)
-	c.Z = float32(v7.X*v11.Y) - float32(v7.Y*v11.X)
-	v16 = c
-	goto _73
-_73:
-	t11 = v16
-	v17 = t11
-	v22 = v15.S
-	v18 = v41.V
-	v19 = Vec3{
-		X: v17.X + float32(v22*v18.X),
-		Y: v17.Y + float32(v22*v18.Y),
-		Z: v17.Z + float32(v22*v18.Z),
-	}
+	v20 = sweep.Q1
+	v46 = sweep.Q2
+	v12 = v46.V
+	v16 = v20.V
+	c.X = float32(v12.Y*v16.Z) - float32(v12.Z*v16.Y)
+	c.Y = float32(v12.Z*v16.X) - float32(v12.X*v16.Z)
+	c.Z = float32(v12.X*v16.Y) - float32(v12.Y*v16.X)
+	v21 = c
 	goto _78
 _78:
-	t21 = v19
-	v21 = t21
-	v33 = v41.S
-	v23 = v15.V
+	t11 = v21
+	v22 = t11
+	v27 = v20.S
+	v23 = v46.V
 	v24 = Vec3{
-		X: v21.X - float32(v33*v23.X),
-		Y: v21.Y - float32(v33*v23.Y),
-		Z: v21.Z - float32(v33*v23.Z),
+		X: v22.X + float32(v27*v23.X),
+		Y: v22.Y + float32(v27*v23.Y),
+		Z: v22.Z + float32(v27*v23.Z),
 	}
 	goto _83
 _83:
-	t31 = v24
-	v26 = v15.V
-	v27 = v41.V
-	v48 = float32(v26.X*v27.X) + float32(v26.Y*v27.Y) + float32(v26.Z*v27.Z)
-	goto _87
-_87:
-	q1 = Quat{
-		V: t31,
-		S: float32(v15.S*v41.S) + v48,
+	t21 = v24
+	v26 = t21
+	v38 = v46.S
+	v28 = v20.V
+	v29 = Vec3{
+		X: v26.X - float32(v38*v28.X),
+		Y: v26.Y - float32(v38*v28.Y),
+		Z: v26.Z - float32(v38*v28.Z),
 	}
-	v68 = q1
-	goto _89
-_89:
-	v28 = v68.V
-	v30 = v28
-	v32 = v28
-	v75 = float32(v30.X*v32.X) + float32(v30.Y*v32.Y) + float32(v30.Z*v32.Z)
-	goto _96
-_96:
-	v59 = sqrtf(tls, v75)
+	goto _88
+_88:
+	t31 = v29
+	v311 = v20.V
+	v32 = v46.V
+	v53 = float32(v311.X*v32.X) + float32(v311.Y*v32.Y) + float32(v311.Z*v32.Z)
 	goto _92
 _92:
-	rotationChord = float32(float32FromFloat32(2) * v59)
+	q1 = Quat{
+		V: t31,
+		S: float32(v20.S*v46.S) + v53,
+	}
+	v73 = q1
+	goto _94
+_94:
+	v33 = v73.V
+	v35 = v33
+	v37 = v33
+	v80 = float32(v35.X*v37.X) + float32(v35.Y*v37.Y) + float32(v35.Z*v37.Z)
+	goto _101
+_101:
+	v64 = sqrtf(tls, v80)
+	goto _97
+_97:
+	rotationChord = float32(float32FromFloat32(2) * v64)
 	shapeId = (*b3Body)(unsafe.Pointer(fastBody)).HeadShapeId
 	for shapeId != -int32(1) {
-		if v1 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+1997, __ccgo_ts+31805, int32FromInt32(537))
+		if v31 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world1)).Shapes.Count); !v31 {
+			b3InternalAssert(tls, __ccgo_ts+1980, __ccgo_ts+36604, int32FromInt32(522))
 		}
-		_ = v1 || bool(int32FromInt32(0) != 0)
-		fastShape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(shapeId)*208
+		_ = v31 || bool(int32FromInt32(0) != 0)
+		fastShape = (*b3World)(unsafe.Pointer(world1)).Shapes.Data + uintptr(shapeId)*208
 		shapeId = (*b3Shape)(unsafe.Pointer(fastShape)).NextShapeId
 		(*(*b3ContinuousContext)(unsafe.Add(nil, bp))).FastShape = fastShape
-		v98 = xf1
-		v15 = v98.Q
-		v7 = (*b3Shape)(unsafe.Pointer(fastShape)).LocalCentroid
-		v11 = v15.V
-		v16 = v7
-		c.X = float32(v11.Y*v16.Z) - float32(v11.Z*v16.Y)
-		c.Y = float32(v11.Z*v16.X) - float32(v11.X*v16.Z)
-		c.Z = float32(v11.X*v16.Y) - float32(v11.Y*v16.X)
-		v17 = c
-		goto _104
-	_104:
-		t1 = v17
-		v18 = t1
-		v22 = v15.S
-		v19 = v7
-		v21 = Vec3{
-			X: v18.X + float32(v22*v19.X),
-			Y: v18.Y + float32(v22*v19.Y),
-			Z: v18.Z + float32(v22*v19.Z),
-		}
+		v103 = xf1
+		v20 = v103.Q
+		v12 = (*b3Shape)(unsafe.Pointer(fastShape)).LocalCentroid
+		v16 = v20.V
+		v21 = v12
+		c.X = float32(v16.Y*v21.Z) - float32(v16.Z*v21.Y)
+		c.Y = float32(v16.Z*v21.X) - float32(v16.X*v21.Z)
+		c.Z = float32(v16.X*v21.Y) - float32(v16.Y*v21.X)
+		v22 = c
 		goto _109
 	_109:
-		t2 = v21
-		v23 = v15.V
-		v24 = t2
-		c.X = float32(v23.Y*v24.Z) - float32(v23.Z*v24.Y)
-		c.Y = float32(v23.Z*v24.X) - float32(v23.X*v24.Z)
-		c.Z = float32(v23.X*v24.Y) - float32(v23.Y*v24.X)
-		v26 = c
-		goto _113
-	_113:
-		t3 = v26
-		v28 = v7
-		v33 = float32FromFloat32(2)
-		v30 = t3
-		v32 = Vec3{
-			X: v28.X + float32(v33*v30.X),
-			Y: v28.Y + float32(v33*v30.Y),
-			Z: v28.Z + float32(v33*v30.Z),
+		t1 = v22
+		v23 = t1
+		v27 = v20.S
+		v24 = v12
+		v26 = Vec3{
+			X: v23.X + float32(v27*v24.X),
+			Y: v23.Y + float32(v27*v24.Y),
+			Z: v23.Z + float32(v27*v24.Z),
 		}
+		goto _114
+	_114:
+		t2 = v26
+		v28 = v20.V
+		v29 = t2
+		c.X = float32(v28.Y*v29.Z) - float32(v28.Z*v29.Y)
+		c.Y = float32(v28.Z*v29.X) - float32(v28.X*v29.Z)
+		c.Z = float32(v28.X*v29.Y) - float32(v28.Y*v29.X)
+		v311 = c
+		goto _118
+	_118:
+		t3 = v311
+		v33 = v12
+		v38 = float32FromFloat32(2)
+		v35 = t3
+		v37 = Vec3{
+			X: v33.X + float32(v38*v35.X),
+			Y: v33.Y + float32(v38*v35.Y),
+			Z: v33.Z + float32(v38*v35.Z),
+		}
+		goto _125
+	_125:
+		v32 = v37
 		goto _120
 	_120:
-		v27 = v32
-		goto _115
-	_115:
-		rv = v27
-		v35 = rv
-		v37 = v98.P
-		v38 = Vec3{
-			X: v35.X + v37.X,
-			Y: v35.Y + v37.Y,
-			Z: v35.Z + v37.Z,
+		rv = v32
+		v40 = rv
+		v42 = v103.P
+		v43 = Vec3{
+			X: v40.X + v42.X,
+			Y: v40.Y + v42.Y,
+			Z: v40.Z + v42.Z,
 		}
-		goto _126
-	_126:
-		v34 = v38
-		goto _122
-	_122:
-		(*(*b3ContinuousContext)(unsafe.Add(nil, bp))).Centroid1 = v34
-		v98 = xf2
-		v15 = v98.Q
-		v7 = (*b3Shape)(unsafe.Pointer(fastShape)).LocalCentroid
-		v11 = v15.V
-		v16 = v7
-		c.X = float32(v11.Y*v16.Z) - float32(v11.Z*v16.Y)
-		c.Y = float32(v11.Z*v16.X) - float32(v11.X*v16.Z)
-		c.Z = float32(v11.X*v16.Y) - float32(v11.Y*v16.X)
-		v17 = c
-		goto _133
-	_133:
-		t1 = v17
-		v18 = t1
-		v22 = v15.S
-		v19 = v7
-		v21 = Vec3{
-			X: v18.X + float32(v22*v19.X),
-			Y: v18.Y + float32(v22*v19.Y),
-			Z: v18.Z + float32(v22*v19.Z),
-		}
+		goto _131
+	_131:
+		v39 = v43
+		goto _127
+	_127:
+		(*(*b3ContinuousContext)(unsafe.Add(nil, bp))).Centroid1 = v39
+		v103 = xf2
+		v20 = v103.Q
+		v12 = (*b3Shape)(unsafe.Pointer(fastShape)).LocalCentroid
+		v16 = v20.V
+		v21 = v12
+		c.X = float32(v16.Y*v21.Z) - float32(v16.Z*v21.Y)
+		c.Y = float32(v16.Z*v21.X) - float32(v16.X*v21.Z)
+		c.Z = float32(v16.X*v21.Y) - float32(v16.Y*v21.X)
+		v22 = c
 		goto _138
 	_138:
-		t2 = v21
-		v23 = v15.V
-		v24 = t2
-		c.X = float32(v23.Y*v24.Z) - float32(v23.Z*v24.Y)
-		c.Y = float32(v23.Z*v24.X) - float32(v23.X*v24.Z)
-		c.Z = float32(v23.X*v24.Y) - float32(v23.Y*v24.X)
-		v26 = c
-		goto _142
-	_142:
-		t3 = v26
-		v28 = v7
-		v33 = float32FromFloat32(2)
-		v30 = t3
-		v32 = Vec3{
-			X: v28.X + float32(v33*v30.X),
-			Y: v28.Y + float32(v33*v30.Y),
-			Z: v28.Z + float32(v33*v30.Z),
+		t1 = v22
+		v23 = t1
+		v27 = v20.S
+		v24 = v12
+		v26 = Vec3{
+			X: v23.X + float32(v27*v24.X),
+			Y: v23.Y + float32(v27*v24.Y),
+			Z: v23.Z + float32(v27*v24.Z),
 		}
+		goto _143
+	_143:
+		t2 = v26
+		v28 = v20.V
+		v29 = t2
+		c.X = float32(v28.Y*v29.Z) - float32(v28.Z*v29.Y)
+		c.Y = float32(v28.Z*v29.X) - float32(v28.X*v29.Z)
+		c.Z = float32(v28.X*v29.Y) - float32(v28.Y*v29.X)
+		v311 = c
+		goto _147
+	_147:
+		t3 = v311
+		v33 = v12
+		v38 = float32FromFloat32(2)
+		v35 = t3
+		v37 = Vec3{
+			X: v33.X + float32(v38*v35.X),
+			Y: v33.Y + float32(v38*v35.Y),
+			Z: v33.Z + float32(v38*v35.Z),
+		}
+		goto _154
+	_154:
+		v32 = v37
 		goto _149
 	_149:
-		v27 = v32
-		goto _144
-	_144:
-		rv = v27
-		v35 = rv
-		v37 = v98.P
-		v38 = Vec3{
-			X: v35.X + v37.X,
-			Y: v35.Y + v37.Y,
-			Z: v35.Z + v37.Z,
+		rv = v32
+		v40 = rv
+		v42 = v103.P
+		v43 = Vec3{
+			X: v40.X + v42.X,
+			Y: v40.Y + v42.Y,
+			Z: v40.Z + v42.Z,
 		}
-		goto _155
-	_155:
-		v34 = v38
-		goto _151
-	_151:
-		(*(*b3ContinuousContext)(unsafe.Add(nil, bp))).Centroid2 = v34
+		goto _160
+	_160:
+		v39 = v43
+		goto _156
+	_156:
+		(*(*b3ContinuousContext)(unsafe.Add(nil, bp))).Centroid2 = v39
 		box1 = (*b3Shape)(unsafe.Pointer(fastShape)).Aabb
-		v156 = b3ComputeShapeAABB(tls, fastShape, xf2)
-		v4 = base1
-		v22 = float32(float64(v4.X + v156.LowerBound.X))
-		goto _159
-	_159:
-		out.LowerBound.X = v22
-		v33 = float32(float64(v4.Y + v156.LowerBound.Y))
-		goto _161
-	_161:
-		out.LowerBound.Y = v33
-		v48 = float32(float64(v4.Z + v156.LowerBound.Z))
-		goto _163
-	_163:
-		out.LowerBound.Z = v48
-		v59 = float32(float64(v4.X + v156.UpperBound.X))
-		goto _165
-	_165:
-		out.UpperBound.X = v59
-		v75 = float32(float64(v4.Y + v156.UpperBound.Y))
-		goto _167
-	_167:
-		out.UpperBound.Y = v75
-		v80 = float32(float64(v4.Z + v156.UpperBound.Z))
-		goto _169
-	_169:
-		out.UpperBound.Z = v80
-		v170 = out
-		goto _171
-	_171:
+		v161 = b3ComputeShapeAABB(tls, fastShape, xf2)
+		v9 = base1
+		v27 = float32(float64(v9.X + v161.LowerBound.X))
+		goto _164
+	_164:
+		out.LowerBound.X = v27
+		v38 = float32(float64(v9.Y + v161.LowerBound.Y))
+		goto _166
+	_166:
+		out.LowerBound.Y = v38
+		v53 = float32(float64(v9.Z + v161.LowerBound.Z))
+		goto _168
+	_168:
+		out.LowerBound.Z = v53
+		v64 = float32(float64(v9.X + v161.UpperBound.X))
+		goto _170
+	_170:
+		out.UpperBound.X = v64
+		v80 = float32(float64(v9.Y + v161.UpperBound.Y))
+		goto _172
+	_172:
+		out.UpperBound.Y = v80
+		v85 = float32(float64(v9.Z + v161.UpperBound.Z))
+		goto _174
+	_174:
+		out.UpperBound.Z = v85
+		v175 = out
+		goto _176
+	_176:
 		// xf2 is relative to the base, so translate the box back to world space, rounding outward
-		box2 = v170
+		box2 = v175
 		// Store this to avoid double computation in the case there is no impact event
 		(*b3Shape)(unsafe.Pointer(fastShape)).Aabb = box2
 		// No continuous collision for meshes
@@ -1873,92 +1862,92 @@ _92:
 				continue
 			}
 		}
-		v156 = box1
-		v170 = box2
-		v7 = v156.LowerBound
-		v11 = v170.LowerBound
-		v22 = v7.X
-		v33 = v11.X
-		if v22 < v33 {
-			v59 = v22
+		v161 = box1
+		v175 = box2
+		v12 = v161.LowerBound
+		v16 = v175.LowerBound
+		v27 = v12.X
+		v38 = v16.X
+		if v27 < v38 {
+			v64 = v27
 		} else {
-			v59 = v33
+			v64 = v38
 		}
-		v48 = v59
-		goto _181
-	_181:
-		v75 = v7.Y
-		v80 = v11.Y
-		if v75 < v80 {
-			v91 = v75
-		} else {
-			v91 = v80
-		}
-		v86 = v91
+		v53 = v64
 		goto _186
 	_186:
-		v95 = v7.Z
-		v106 = v11.Z
-		if v95 < v106 {
-			v135 = v95
+		v80 = v12.Y
+		v85 = v16.Y
+		if v80 < v85 {
+			v96 = v80
 		} else {
-			v135 = v106
+			v96 = v85
 		}
-		v117 = v135
+		v91 = v96
 		goto _191
 	_191:
-		v16 = Vec3{
-			X: v48,
-			Y: v86,
-			Z: v117,
-		}
-		goto _177
-	_177:
-		out1.LowerBound = v16
-		v17 = v156.UpperBound
-		v18 = v170.UpperBound
-		v146 = v17.X
-		v158 = v18.X
-		if v146 > v158 {
-			v162 = v146
+		v100 = v12.Z
+		v111 = v16.Z
+		if v100 < v111 {
+			v140 = v100
 		} else {
-			v162 = v158
+			v140 = v111
 		}
-		v160 = v162
-		goto _200
-	_200:
-		v164 = v17.Y
-		v166 = v18.Y
-		if v164 > v166 {
-			v178 = v164
-		} else {
-			v178 = v166
-		}
-		v168 = v178
-		goto _205
-	_205:
-		v179 = v17.Z
-		v180 = v18.Z
-		if v179 > v180 {
-			v183 = v179
-		} else {
-			v183 = v180
-		}
-		v182 = v183
-		goto _210
-	_210:
-		v19 = Vec3{
-			X: v160,
-			Y: v168,
-			Z: v182,
-		}
+		v122 = v140
 		goto _196
 	_196:
-		out1.UpperBound = v19
-		v172 = out1
-		goto _213
-	_213:
-		sweptBox = v172
+		v21 = Vec3{
+			X: v53,
+			Y: v91,
+			Z: v122,
+		}
+		goto _182
+	_182:
+		out1.LowerBound = v21
+		v22 = v161.UpperBound
+		v23 = v175.UpperBound
+		v151 = v22.X
+		v163 = v23.X
+		if v151 > v163 {
+			v167 = v151
+		} else {
+			v167 = v163
+		}
+		v165 = v167
+		goto _205
+	_205:
+		v169 = v22.Y
+		v171 = v23.Y
+		if v169 > v171 {
+			v183 = v169
+		} else {
+			v183 = v171
+		}
+		v173 = v183
+		goto _210
+	_210:
+		v184 = v22.Z
+		v185 = v23.Z
+		if v184 > v185 {
+			v188 = v184
+		} else {
+			v188 = v185
+		}
+		v187 = v188
+		goto _215
+	_215:
+		v24 = Vec3{
+			X: v165,
+			Y: v173,
+			Z: v187,
+		}
+		goto _201
+	_201:
+		out1.UpperBound = v24
+		v177 = out1
+		goto _218
+	_218:
+		sweptBox = v177
 		b3DynamicTree_Query(tls, staticTree, sweptBox, uint64FromUint64(0xffffffffffffffff), boolUint8(false1 != 0), __ccgo_fp(b3ContinuousQueryCallback), bp)
 		if isBullet != 0 {
 			b3DynamicTree_Query(tls, kinematicTree, sweptBox, uint64FromUint64(0xffffffffffffffff), boolUint8(false1 != 0), __ccgo_fp(b3ContinuousQueryCallback), bp)
@@ -1967,291 +1956,273 @@ _92:
 	}
 	speculativeScalar = float32(float32FromFloat32(4) * float32(float32FromFloat32(0.005)*b3GetLengthUnitsPerMeter(tls)))
 	if (*(*b3ContinuousContext)(unsafe.Add(nil, bp))).Fraction < float32FromFloat32(1) {
-		v15 = sweep.Q1
-		v41 = sweep.Q2
-		v22 = (*(*b3ContinuousContext)(unsafe.Add(nil, bp))).Fraction
-		v68 = v15
-		v69 = v41
-		v33 = float32(v68.V.X*v69.V.X) + float32(v68.V.Y*v69.V.Y) + float32(v68.V.Z*v69.V.Z) + float32(v68.S*v69.S)
-		goto _220
-	_220:
-		if v33 < float32FromFloat32(0) {
-			v15 = Quat{
+		v20 = sweep.Q1
+		v46 = sweep.Q2
+		v27 = (*(*b3ContinuousContext)(unsafe.Add(nil, bp))).Fraction
+		v73 = v20
+		v74 = v46
+		v38 = float32(v73.V.X*v74.V.X) + float32(v73.V.Y*v74.V.Y) + float32(v73.V.Z*v74.V.Z) + float32(v73.S*v74.S)
+		goto _225
+	_225:
+		if v38 < float32FromFloat32(0) {
+			v20 = Quat{
 				V: Vec3{
-					X: -v15.V.X,
-					Y: -v15.V.Y,
-					Z: -v15.V.Z,
+					X: -v20.V.X,
+					Y: -v20.V.Y,
+					Z: -v20.V.Z,
 				},
-				S: -v15.S,
+				S: -v20.S,
 			}
 		}
-		v7 = v15.V
-		v11 = v41.V
-		v48 = v22
-		if v1 = !!(float32FromFloat32(0) <= v48 && v48 <= float32FromFloat32(1)); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+9783, __ccgo_ts+6355, int32FromInt32(354))
+		v12 = v20.V
+		v16 = v46.V
+		v53 = v27
+		if v31 = !!(float32FromFloat32(0) <= v53 && v53 <= float32FromFloat32(1)); !v31 {
+			b3InternalAssert(tls, __ccgo_ts+9410, __ccgo_ts+6108, int32FromInt32(395))
 		}
-		_ = v1 || bool(int32FromInt32(0) != 0)
+		_ = v31 || bool(int32FromInt32(0) != 0)
 		c1 = Vec3{
-			X: float32((float32FromFloat32(1)-v48)*v7.X) + float32(v48*v11.X),
-			Y: float32((float32FromFloat32(1)-v48)*v7.Y) + float32(v48*v11.Y),
-			Z: float32((float32FromFloat32(1)-v48)*v7.Z) + float32(v48*v11.Z),
+			X: float32((float32FromFloat32(1)-v53)*v12.X) + float32(v53*v16.X),
+			Y: float32((float32FromFloat32(1)-v53)*v12.Y) + float32(v53*v16.Y),
+			Z: float32((float32FromFloat32(1)-v53)*v12.Z) + float32(v53*v16.Z),
 		}
-		v16 = c1
-		goto _226
-	_226:
-		q3.V = v16
-		q3.S = float32((float32FromFloat32(1)-v22)*v15.S) + float32(v22*v41.S)
-		v99 = q3
-		v128 = v99
-		v214 = v99
-		v59 = float32(v128.V.X*v214.V.X) + float32(v128.V.Y*v214.V.Y) + float32(v128.V.Z*v214.V.Z) + float32(v128.S*v214.S)
-		goto _233
-	_233:
-		lengthSq = v59
+		v21 = c1
+		goto _231
+	_231:
+		q3.V = v21
+		q3.S = float32((float32FromFloat32(1)-v27)*v20.S) + float32(v27*v46.S)
+		v104 = q3
+		v133 = v104
+		v219 = v104
+		v64 = float32(v133.V.X*v219.V.X) + float32(v133.V.Y*v219.V.Y) + float32(v133.V.Z*v219.V.Z) + float32(v133.S*v219.S)
+		goto _238
+	_238:
+		lengthSq = v64
 		if lengthSq > float32(float32FromFloat32(1000)*float32FromFloat32(1.1754943508222875e-38)) {
 			s3 = float32FromFloat32(1) / sqrtf(tls, lengthSq)
 			qn = Quat{
 				V: Vec3{
-					X: float32(s3 * v99.V.X),
-					Y: float32(s3 * v99.V.Y),
-					Z: float32(s3 * v99.V.Z),
+					X: float32(s3 * v104.V.X),
+					Y: float32(s3 * v104.V.Y),
+					Z: float32(s3 * v104.V.Z),
 				},
-				S: float32(s3 * v99.S),
+				S: float32(s3 * v104.S),
 			}
-			v215 = qn
-			goto _235
+			v220 = qn
+			goto _240
 		}
-		v215 = b3Quat_identity
-		goto _235
-	_235:
-		v88 = v215
-		goto _228
-	_228:
+		v220 = b3Quat_identity
+		goto _240
+	_240:
+		v93 = v220
+		goto _233
+	_233:
 		// Handle time of impact event. The sweep is relative to the base, so re-add the base
 		// to return the advanced pose to world space.
-		q4 = v88
-		v17 = sweep.C1
-		v18 = sweep.C2
-		v75 = (*(*b3ContinuousContext)(unsafe.Add(nil, bp))).Fraction
-		if v2 = !!(float32FromFloat32(0) <= v75 && v75 <= float32FromFloat32(1)); !v2 {
-			b3InternalAssert(tls, __ccgo_ts+9783, __ccgo_ts+6355, int32FromInt32(354))
+		q4 = v93
+		v22 = sweep.C1
+		v23 = sweep.C2
+		v80 = (*(*b3ContinuousContext)(unsafe.Add(nil, bp))).Fraction
+		if v6 = !!(float32FromFloat32(0) <= v80 && v80 <= float32FromFloat32(1)); !v6 {
+			b3InternalAssert(tls, __ccgo_ts+9410, __ccgo_ts+6108, int32FromInt32(395))
 		}
-		_ = v2 || bool(int32FromInt32(0) != 0)
+		_ = v6 || bool(int32FromInt32(0) != 0)
 		c1 = Vec3{
-			X: float32((float32FromFloat32(1)-v75)*v17.X) + float32(v75*v18.X),
-			Y: float32((float32FromFloat32(1)-v75)*v17.Y) + float32(v75*v18.Y),
-			Z: float32((float32FromFloat32(1)-v75)*v17.Z) + float32(v75*v18.Z),
+			X: float32((float32FromFloat32(1)-v80)*v22.X) + float32(v80*v23.X),
+			Y: float32((float32FromFloat32(1)-v80)*v22.Y) + float32(v80*v23.Y),
+			Z: float32((float32FromFloat32(1)-v80)*v22.Z) + float32(v80*v23.Z),
 		}
-		v19 = c1
-		goto _241
-	_241:
-		c2 = v19
-		v217 = q4
-		v21 = sweep.LocalCenter
-		v23 = v217.V
-		v24 = v21
-		c.X = float32(v23.Y*v24.Z) - float32(v23.Z*v24.Y)
-		c.Y = float32(v23.Z*v24.X) - float32(v23.X*v24.Z)
-		c.Z = float32(v23.X*v24.Y) - float32(v23.Y*v24.X)
-		v26 = c
-		goto _247
-	_247:
-		t1 = v26
-		v27 = t1
-		v80 = v217.S
-		v28 = v21
-		v30 = Vec3{
-			X: v27.X + float32(v80*v28.X),
-			Y: v27.Y + float32(v80*v28.Y),
-			Z: v27.Z + float32(v80*v28.Z),
-		}
+		v24 = c1
+		goto _246
+	_246:
+		c2 = v24
+		v222 = q4
+		v26 = sweep.LocalCenter
+		v28 = v222.V
+		v29 = v26
+		c.X = float32(v28.Y*v29.Z) - float32(v28.Z*v29.Y)
+		c.Y = float32(v28.Z*v29.X) - float32(v28.X*v29.Z)
+		c.Z = float32(v28.X*v29.Y) - float32(v28.Y*v29.X)
+		v311 = c
 		goto _252
 	_252:
-		t2 = v30
-		v32 = v217.V
-		v34 = t2
-		c.X = float32(v32.Y*v34.Z) - float32(v32.Z*v34.Y)
-		c.Y = float32(v32.Z*v34.X) - float32(v32.X*v34.Z)
-		c.Z = float32(v32.X*v34.Y) - float32(v32.Y*v34.X)
-		v35 = c
-		goto _256
-	_256:
-		t3 = v35
-		v38 = v21
-		v86 = float32FromFloat32(2)
-		v39 = t3
-		v42 = Vec3{
-			X: v38.X + float32(v86*v39.X),
-			Y: v38.Y + float32(v86*v39.Y),
-			Z: v38.Z + float32(v86*v39.Z),
+		t1 = v311
+		v32 = t1
+		v85 = v222.S
+		v33 = v26
+		v35 = Vec3{
+			X: v32.X + float32(v85*v33.X),
+			Y: v32.Y + float32(v85*v33.Y),
+			Z: v32.Z + float32(v85*v33.Z),
 		}
+		goto _257
+	_257:
+		t2 = v35
+		v37 = v222.V
+		v39 = t2
+		c.X = float32(v37.Y*v39.Z) - float32(v37.Z*v39.Y)
+		c.Y = float32(v37.Z*v39.X) - float32(v37.X*v39.Z)
+		c.Z = float32(v37.X*v39.Y) - float32(v37.Y*v39.X)
+		v40 = c
+		goto _261
+	_261:
+		t3 = v40
+		v43 = v26
+		v91 = float32FromFloat32(2)
+		v44 = t3
+		v47 = Vec3{
+			X: v43.X + float32(v91*v44.X),
+			Y: v43.Y + float32(v91*v44.Y),
+			Z: v43.Z + float32(v91*v44.Z),
+		}
+		goto _268
+	_268:
+		v42 = v47
 		goto _263
 	_263:
-		v37 = v42
-		goto _258
-	_258:
-		v43 = c2
-		v44 = v37
-		v45 = Vec3{
-			X: v43.X - v44.X,
-			Y: v43.Y - v44.Y,
-			Z: v43.Z - v44.Z,
+		v48 = c2
+		v49 = v42
+		v50 = Vec3{
+			X: v48.X - v49.X,
+			Y: v48.Y - v49.Y,
+			Z: v48.Z - v49.Z,
 		}
-		goto _267
-	_267:
-		origin1 = v45
-		v4 = base1
-		v47 = origin1
-		v5 = Pos{
-			X: v4.X + v47.X,
-			Y: v4.Y + v47.Y,
-			Z: v4.Z + v47.Z,
+		goto _272
+	_272:
+		origin1 = v50
+		v9 = base1
+		v52 = origin1
+		v10 = Pos{
+			X: v9.X + v52.X,
+			Y: v9.Y + v52.Y,
+			Z: v9.Z + v52.Z,
 		}
-		goto _271
-	_271:
+		goto _276
+	_276:
 		// Advance body
 		transform = WorldTransform{
-			P: v5,
+			P: v10,
 			Q: q4,
 		}
-		v6 = base1
-		v49 = c2
-		v9 = Pos{
-			X: v6.X + v49.X,
-			Y: v6.Y + v49.Y,
-			Z: v6.Z + v49.Z,
+		v11 = base1
+		v54 = c2
+		v14 = Pos{
+			X: v11.X + v54.X,
+			Y: v11.Y + v54.Y,
+			Z: v11.Z + v54.Z,
 		}
-		goto _275
-	_275:
-		center = v9
+		goto _280
+	_280:
+		center = v14
 		(*b3BodySim)(unsafe.Pointer(fastBodySim)).Transform = transform
 		(*b3BodySim)(unsafe.Pointer(fastBodySim)).Center = center
 		(*b3BodySim)(unsafe.Pointer(fastBodySim)).Rotation0 = q4
 		(*b3BodySim)(unsafe.Pointer(fastBodySim)).Center0 = center
 		*(*uint32_t)(unsafe.Add(nil, fastBodySim+40)) |= uint32(b3_hadTimeOfImpact)
-		if v1 = !!(0 <= bodySimIndex && bodySimIndex < (*b3SolverSet)(unsafe.Pointer(awakeSet)).BodyStates.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+32174, __ccgo_ts+31805, int32FromInt32(602))
+		if v31 = !!(0 <= bodySimIndex && bodySimIndex < (*b3SolverSet)(unsafe.Pointer(awakeSet)).BodyStates.Count); !v31 {
+			b3InternalAssert(tls, __ccgo_ts+36973, __ccgo_ts+36604, int32FromInt32(587))
 		}
-		_ = v1 || bool(int32FromInt32(0) != 0)
+		_ = v31 || bool(int32FromInt32(0) != 0)
 		// Timeloss means there is a lost gravity contribution. Other forces and torques are ignored for now.
 		fastBodyState = (*b3SolverSet)(unsafe.Pointer(awakeSet)).BodyStates.Data + uintptr(bodySimIndex)*64
 		v3 = (*b3BodyState)(unsafe.Pointer(fastBodyState)).LinearVelocity
 		timeLoss = float32((float32FromFloat32(1) - (*(*b3ContinuousContext)(unsafe.Add(nil, bp))).Fraction) * dt)
-		v22 = float32(-timeLoss * (*b3BodySim)(unsafe.Pointer(fastBodySim)).GravityScale)
-		v7 = (*b3World)(unsafe.Pointer(world)).Gravity
-		v11 = Vec3{
-			X: float32(v22 * v7.X),
-			Y: float32(v22 * v7.Y),
-			Z: float32(v22 * v7.Z),
-		}
-		goto _280
-	_280:
-		dv = v11
-		if (*b3BodyState)(unsafe.Pointer(fastBodyState)).Flags&uint32(b3_lockLinearX) != 0 {
-			v33 = float32FromFloat32(0)
-		} else {
-			v33 = dv.X
-		}
-		dv.X = v33
-		if (*b3BodyState)(unsafe.Pointer(fastBodyState)).Flags&uint32(b3_lockLinearY) != 0 {
-			v22 = float32FromFloat32(0)
-		} else {
-			v22 = dv.Y
-		}
-		dv.Y = v22
-		if (*b3BodyState)(unsafe.Pointer(fastBodyState)).Flags&uint32(b3_lockLinearZ) != 0 {
-			v22 = float32FromFloat32(0)
-		} else {
-			v22 = dv.Z
-		}
-		dv.Z = v22
-		v7 = v3
-		v11 = dv
+		v27 = float32(-timeLoss * (*b3BodySim)(unsafe.Pointer(fastBodySim)).GravityScale)
+		v12 = (*b3World)(unsafe.Pointer(world1)).Gravity
 		v16 = Vec3{
-			X: v7.X + v11.X,
-			Y: v7.Y + v11.Y,
-			Z: v7.Z + v11.Z,
+			X: float32(v27 * v12.X),
+			Y: float32(v27 * v12.Y),
+			Z: float32(v27 * v12.Z),
 		}
-		goto _287
-	_287:
-		(*b3BodyState)(unsafe.Pointer(fastBodyState)).LinearVelocity = v16
-		if v1 = !!(0 <= bodySimIndex && bodySimIndex < (*b3World)(unsafe.Pointer(world)).BodyMoveEvents.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+32249, __ccgo_ts+31805, int32FromInt32(612))
+		goto _285
+	_285:
+		dv = v16
+		v21 = v3
+		v22 = dv
+		v23 = Vec3{
+			X: v21.X + v22.X,
+			Y: v21.Y + v22.Y,
+			Z: v21.Z + v22.Z,
 		}
-		_ = v1 || bool(int32FromInt32(0) != 0)
+		goto _289
+	_289:
+		(*b3BodyState)(unsafe.Pointer(fastBodyState)).LinearVelocity = v23
+		if v31 = !!(0 <= bodySimIndex && bodySimIndex < (*b3World)(unsafe.Pointer(world1)).BodyMoveEvents.Count); !v31 {
+			b3InternalAssert(tls, __ccgo_ts+37048, __ccgo_ts+36604, int32FromInt32(594))
+		}
+		_ = v31 || bool(int32FromInt32(0) != 0)
 		// The move event was written before CCD, so correct it with the impact pose
-		event = (*b3World)(unsafe.Pointer(world)).BodyMoveEvents.Data + uintptr(bodySimIndex)*48
+		event = (*b3World)(unsafe.Pointer(world1)).BodyMoveEvents.Data + uintptr(bodySimIndex)*48
 		(*BodyMoveEvent)(unsafe.Pointer(event)).Transform = (*b3BodySim)(unsafe.Pointer(fastBodySim)).Transform
 		// Prepare AABBs for broad-phase.
 		// Even though a body is fast, it may not move much. So the AABB may not need enlargement.
 		shapeId = (*b3Body)(unsafe.Pointer(fastBody)).HeadShapeId
 		for shapeId != -int32(1) {
-			if v1 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v1 {
-				b3InternalAssert(tls, __ccgo_ts+1997, __ccgo_ts+31805, int32FromInt32(621))
+			if v31 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world1)).Shapes.Count); !v31 {
+				b3InternalAssert(tls, __ccgo_ts+1980, __ccgo_ts+36604, int32FromInt32(603))
 			}
-			_ = v1 || bool(int32FromInt32(0) != 0)
-			shape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(shapeId)*208
+			_ = v31 || bool(int32FromInt32(0) != 0)
+			shape = (*b3World)(unsafe.Pointer(world1)).Shapes.Data + uintptr(shapeId)*208
 			// Must recompute aabb at the interpolated transform
 			aabb1 = b3ComputeFatShapeAABB(tls, shape, transform, speculativeScalar)
 			(*b3Shape)(unsafe.Pointer(shape)).Aabb = aabb1
-			shapeFatAABB = (*b3World)(unsafe.Pointer(world)).FatAABBs.Data + uintptr(shapeId)*24
-			v156 = *(*AABB)(unsafe.Add(nil, shapeFatAABB))
-			v170 = aabb1
-			if v156.LowerBound.X > v170.LowerBound.X || v170.UpperBound.X > v156.UpperBound.X {
-				v292 = boolUint8(false1 != 0)
-				goto _293
+			shapeFatAABB = (*b3World)(unsafe.Pointer(world1)).FatAABBs.Data + uintptr(shapeId)*24
+			v161 = *(*AABB)(unsafe.Add(nil, shapeFatAABB))
+			v175 = aabb1
+			if v161.LowerBound.X > v175.LowerBound.X || v175.UpperBound.X > v161.UpperBound.X {
+				v294 = boolUint8(false1 != 0)
+				goto _295
 			}
-			if v156.LowerBound.Y > v170.LowerBound.Y || v170.UpperBound.Y > v156.UpperBound.Y {
-				v292 = boolUint8(false1 != 0)
-				goto _293
+			if v161.LowerBound.Y > v175.LowerBound.Y || v175.UpperBound.Y > v161.UpperBound.Y {
+				v294 = boolUint8(false1 != 0)
+				goto _295
 			}
-			if v156.LowerBound.Z > v170.LowerBound.Z || v170.UpperBound.Z > v156.UpperBound.Z {
-				v292 = boolUint8(false1 != 0)
-				goto _293
+			if v161.LowerBound.Z > v175.LowerBound.Z || v175.UpperBound.Z > v161.UpperBound.Z {
+				v294 = boolUint8(false1 != 0)
+				goto _295
 			}
-			v292 = boolUint8(true1 != 0)
-			goto _293
-		_293:
-			if int32FromUint8(v292) == false1 {
-				v172 = aabb1
-				v22 = (*b3Shape)(unsafe.Pointer(shape)).AabbMargin
+			v294 = boolUint8(true1 != 0)
+			goto _295
+		_295:
+			if int32FromUint8(v294) == false1 {
+				v177 = aabb1
+				v27 = (*b3Shape)(unsafe.Pointer(shape)).AabbMargin
 				radius = Vec3{
-					X: v22,
-					Y: v22,
-					Z: v22,
+					X: v27,
+					Y: v27,
+					Z: v27,
 				}
-				v7 = v172.LowerBound
-				v11 = radius
-				v16 = Vec3{
-					X: v7.X - v11.X,
-					Y: v7.Y - v11.Y,
-					Z: v7.Z - v11.Z,
+				v12 = v177.LowerBound
+				v16 = radius
+				v21 = Vec3{
+					X: v12.X - v16.X,
+					Y: v12.Y - v16.Y,
+					Z: v12.Z - v16.Z,
 				}
-				goto _299
-			_299:
-				out2.LowerBound = v16
-				v17 = v172.UpperBound
-				v18 = radius
-				v19 = Vec3{
-					X: v17.X + v18.X,
-					Y: v17.Y + v18.Y,
-					Z: v17.Z + v18.Z,
+				goto _301
+			_301:
+				out2.LowerBound = v21
+				v22 = v177.UpperBound
+				v23 = radius
+				v24 = Vec3{
+					X: v22.X + v23.X,
+					Y: v22.Y + v23.Y,
+					Z: v22.Z + v23.Z,
 				}
-				goto _303
-			_303:
-				out2.UpperBound = v19
-				v173 = out2
 				goto _305
 			_305:
-				*(*AABB)(unsafe.Add(nil, shapeFatAABB)) = v173
+				out2.UpperBound = v24
+				v178 = out2
+				goto _307
+			_307:
+				*(*AABB)(unsafe.Add(nil, shapeFatAABB)) = v178
 				// Regular bodies mark the hierarchy as moved using atomic operations.
 				// Bullets are handled separately at a later stage.
 				if int32FromUint8(isBullet) == false1 {
-					v306 = (*b3Shape)(unsafe.Pointer(shape)).ProxyKey
-					proxyType = v306 & int32FromInt32(3)
-					proxyId = v306 >> int32(2)
-					b3DynamicTree_MarkProxyMoved(tls, world+800+uintptr(proxyType)*112, proxyId, *(*AABB)(unsafe.Add(nil, shapeFatAABB)))
+					v2 = (*b3Shape)(unsafe.Pointer(shape)).ProxyKey
+					proxyType = v2 & int32FromInt32(3)
+					proxyId = v2 >> int32(2)
+					b3DynamicTree_MarkProxyMoved(tls, world1+800+uintptr(proxyType)*112, proxyId, *(*AABB)(unsafe.Add(nil, shapeFatAABB)))
 				} else {
 					*(*uint32_t)(unsafe.Add(nil, fastBodySim+40)) |= uint32(b3_enlargeBulletBounds)
 				}
@@ -2266,67 +2237,67 @@ _92:
 		// Prepare AABBs for broad-phase
 		shapeId = (*b3Body)(unsafe.Pointer(fastBody)).HeadShapeId
 		for shapeId != -int32(1) {
-			if v1 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v1 {
-				b3InternalAssert(tls, __ccgo_ts+1997, __ccgo_ts+31805, int32FromInt32(659))
+			if v31 = !!(0 <= shapeId && shapeId < (*b3World)(unsafe.Pointer(world1)).Shapes.Count); !v31 {
+				b3InternalAssert(tls, __ccgo_ts+1980, __ccgo_ts+36604, int32FromInt32(641))
 			}
-			_ = v1 || bool(int32FromInt32(0) != 0)
-			shape1 = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(shapeId)*208
+			_ = v31 || bool(int32FromInt32(0) != 0)
+			shape1 = (*b3World)(unsafe.Pointer(world1)).Shapes.Data + uintptr(shapeId)*208
 			// shape->aabb is still valid from above
-			shapeFatAABB1 = (*b3World)(unsafe.Pointer(world)).FatAABBs.Data + uintptr(shapeId)*24
-			v156 = *(*AABB)(unsafe.Add(nil, shapeFatAABB1))
-			v170 = (*b3Shape)(unsafe.Pointer(shape1)).Aabb
-			if v156.LowerBound.X > v170.LowerBound.X || v170.UpperBound.X > v156.UpperBound.X {
-				v292 = boolUint8(false1 != 0)
-				goto _311
+			shapeFatAABB1 = (*b3World)(unsafe.Pointer(world1)).FatAABBs.Data + uintptr(shapeId)*24
+			v161 = *(*AABB)(unsafe.Add(nil, shapeFatAABB1))
+			v175 = (*b3Shape)(unsafe.Pointer(shape1)).Aabb
+			if v161.LowerBound.X > v175.LowerBound.X || v175.UpperBound.X > v161.UpperBound.X {
+				v294 = boolUint8(false1 != 0)
+				goto _313
 			}
-			if v156.LowerBound.Y > v170.LowerBound.Y || v170.UpperBound.Y > v156.UpperBound.Y {
-				v292 = boolUint8(false1 != 0)
-				goto _311
+			if v161.LowerBound.Y > v175.LowerBound.Y || v175.UpperBound.Y > v161.UpperBound.Y {
+				v294 = boolUint8(false1 != 0)
+				goto _313
 			}
-			if v156.LowerBound.Z > v170.LowerBound.Z || v170.UpperBound.Z > v156.UpperBound.Z {
-				v292 = boolUint8(false1 != 0)
-				goto _311
+			if v161.LowerBound.Z > v175.LowerBound.Z || v175.UpperBound.Z > v161.UpperBound.Z {
+				v294 = boolUint8(false1 != 0)
+				goto _313
 			}
-			v292 = boolUint8(true1 != 0)
-			goto _311
-		_311:
-			if int32FromUint8(v292) == false1 {
-				v172 = (*b3Shape)(unsafe.Pointer(shape1)).Aabb
-				v22 = (*b3Shape)(unsafe.Pointer(shape1)).AabbMargin
+			v294 = boolUint8(true1 != 0)
+			goto _313
+		_313:
+			if int32FromUint8(v294) == false1 {
+				v177 = (*b3Shape)(unsafe.Pointer(shape1)).Aabb
+				v27 = (*b3Shape)(unsafe.Pointer(shape1)).AabbMargin
 				radius = Vec3{
-					X: v22,
-					Y: v22,
-					Z: v22,
+					X: v27,
+					Y: v27,
+					Z: v27,
 				}
-				v7 = v172.LowerBound
-				v11 = radius
-				v16 = Vec3{
-					X: v7.X - v11.X,
-					Y: v7.Y - v11.Y,
-					Z: v7.Z - v11.Z,
+				v12 = v177.LowerBound
+				v16 = radius
+				v21 = Vec3{
+					X: v12.X - v16.X,
+					Y: v12.Y - v16.Y,
+					Z: v12.Z - v16.Z,
 				}
-				goto _317
-			_317:
-				out2.LowerBound = v16
-				v17 = v172.UpperBound
-				v18 = radius
-				v19 = Vec3{
-					X: v17.X + v18.X,
-					Y: v17.Y + v18.Y,
-					Z: v17.Z + v18.Z,
+				goto _319
+			_319:
+				out2.LowerBound = v21
+				v22 = v177.UpperBound
+				v23 = radius
+				v24 = Vec3{
+					X: v22.X + v23.X,
+					Y: v22.Y + v23.Y,
+					Z: v22.Z + v23.Z,
 				}
-				goto _321
-			_321:
-				out2.UpperBound = v19
-				v173 = out2
 				goto _323
 			_323:
-				*(*AABB)(unsafe.Add(nil, shapeFatAABB1)) = v173
+				out2.UpperBound = v24
+				v178 = out2
+				goto _325
+			_325:
+				*(*AABB)(unsafe.Add(nil, shapeFatAABB1)) = v178
 				if int32FromUint8(isBullet) == false1 {
-					v306 = (*b3Shape)(unsafe.Pointer(shape1)).ProxyKey
-					proxyType = v306 & int32FromInt32(3)
-					proxyId = v306 >> int32(2)
-					b3DynamicTree_MarkProxyMoved(tls, world+800+uintptr(proxyType)*112, proxyId, *(*AABB)(unsafe.Add(nil, shapeFatAABB1)))
+					v2 = (*b3Shape)(unsafe.Pointer(shape1)).ProxyKey
+					proxyType = v2 & int32FromInt32(3)
+					proxyId = v2 >> int32(2)
+					b3DynamicTree_MarkProxyMoved(tls, world1+800+uintptr(proxyType)*112, proxyId, *(*AABB)(unsafe.Add(nil, shapeFatAABB1)))
 				} else {
 					*(*uint32_t)(unsafe.Add(nil, fastBodySim+40)) |= uint32(b3_enlargeBulletBounds)
 				}
@@ -2345,57 +2316,57 @@ _92:
 			if (*b3TaskContext)(unsafe.Pointer(taskContext)).SensorHits.Count >= (*b3TaskContext)(unsafe.Pointer(taskContext)).SensorHits.Capacity {
 				oldSize = int32FromUint64(uint64FromInt32((*b3TaskContext)(unsafe.Pointer(taskContext)).SensorHits.Capacity) * uint64(8))
 				if (*b3TaskContext)(unsafe.Pointer(taskContext)).SensorHits.Capacity == 0 {
-					v306 = int32(8)
+					v2 = int32(8)
 				} else {
-					v306 = int32(2) * (*b3TaskContext)(unsafe.Pointer(taskContext)).SensorHits.Capacity
+					v2 = int32(2) * (*b3TaskContext)(unsafe.Pointer(taskContext)).SensorHits.Capacity
 				}
-				newCapacity = v306
+				newCapacity = v2
 				newSize = int32FromUint64(uint64FromInt32(newCapacity) * uint64(8))
 				(*b3TaskContext)(unsafe.Pointer(taskContext)).SensorHits.Data = b3GrowAlloc(tls, (*b3TaskContext)(unsafe.Pointer(taskContext)).SensorHits.Data, oldSize, newSize)
 				(*b3TaskContext)(unsafe.Pointer(taskContext)).SensorHits.Capacity = newCapacity
 			}
-			v31 = taskContext + 24 + 8
-			v306 = *(*int32)(unsafe.Pointer(v31))
-			*(*int32)(unsafe.Pointer(v31)) = *(*int32)(unsafe.Pointer(v31)) + 1
-			*(*b3SensorHit)(unsafe.Add(nil, (*b3TaskContext)(unsafe.Pointer(taskContext)).SensorHits.Data+uintptr(v306)*8)) = *(*b3SensorHit)(unsafe.Add(nil, bp+132+uintptr(i)*8))
+			v1 = taskContext + 24 + 8
+			v2 = *(*int32)(unsafe.Pointer(v1))
+			*(*int32)(unsafe.Pointer(v1)) = *(*int32)(unsafe.Pointer(v1)) + 1
+			*(*b3SensorHit)(unsafe.Add(nil, (*b3TaskContext)(unsafe.Pointer(taskContext)).SensorHits.Data+uintptr(v2)*8)) = *(*b3SensorHit)(unsafe.Add(nil, bp+132+uintptr(i)*8))
 		}
-		goto _325
-	_325:
+		goto _327
+	_327:
 		;
 		i = i + 1
 	}
-	v306 = (*b3TaskContext)(unsafe.Pointer(taskContext)).DistanceIterations
-	v324 = (*(*b3ContinuousContext)(unsafe.Add(nil, bp))).DistanceIterations
-	if v306 > v324 {
-		v327 = v306
+	v2 = (*b3TaskContext)(unsafe.Pointer(taskContext)).DistanceIterations
+	v308 = (*(*b3ContinuousContext)(unsafe.Add(nil, bp))).DistanceIterations
+	if v2 > v308 {
+		v328 = v2
 	} else {
-		v327 = v324
+		v328 = v308
 	}
-	v326 = v327
-	goto _332
-_332:
+	v326 = v328
+	goto _334
+_334:
 	(*b3TaskContext)(unsafe.Pointer(taskContext)).DistanceIterations = v326
-	v306 = (*b3TaskContext)(unsafe.Pointer(taskContext)).PushBackIterations
-	v324 = (*(*b3ContinuousContext)(unsafe.Add(nil, bp))).PushBackIterations
-	if v306 > v324 {
-		v327 = v306
+	v2 = (*b3TaskContext)(unsafe.Pointer(taskContext)).PushBackIterations
+	v308 = (*(*b3ContinuousContext)(unsafe.Add(nil, bp))).PushBackIterations
+	if v2 > v308 {
+		v328 = v2
 	} else {
-		v327 = v324
+		v328 = v308
 	}
-	v326 = v327
-	goto _337
-_337:
+	v326 = v328
+	goto _339
+_339:
 	(*b3TaskContext)(unsafe.Pointer(taskContext)).PushBackIterations = v326
-	v306 = (*b3TaskContext)(unsafe.Pointer(taskContext)).RootIterations
-	v324 = (*(*b3ContinuousContext)(unsafe.Add(nil, bp))).RootIterations
-	if v306 > v324 {
-		v327 = v306
+	v2 = (*b3TaskContext)(unsafe.Pointer(taskContext)).RootIterations
+	v308 = (*(*b3ContinuousContext)(unsafe.Add(nil, bp))).RootIterations
+	if v2 > v308 {
+		v328 = v2
 	} else {
-		v327 = v324
+		v328 = v308
 	}
-	v326 = v327
-	goto _342
-_342:
+	v326 = v328
+	goto _344
+_344:
 	(*b3TaskContext)(unsafe.Pointer(taskContext)).RootIterations = v326
 }
 
@@ -2417,22 +2388,15 @@ func b3SolverTask(tls *_Stack, taskContext uintptr) {
 	context = (*b3WorkerContext)(unsafe.Pointer(workerContext)).Context
 	activeColorCount = (*b3StepContext)(unsafe.Pointer(context)).ActiveColorCount
 	stages = (*b3StepContext)(unsafe.Pointer(context)).Stages
-	profile = (*b3StepContext)(unsafe.Pointer(context)).World + 4732
-	if workerIndex == 0 {
-		// The orchestrator slot is a race. The calling thread of b3World_Step also enters here
-		// as worker 0, so progress is guaranteed even if the user's task system schedules tasks
-		// out of order, has fewer threads than workerCount, or runs the task synchronously
-		// inside enqueueTaskFcn. Whoever wins the CAS becomes the orchestrator; the loser
-		// returns and lets the spinner-only path handle workers >0.
-		v1 = 0
-		*(*int32)(unsafe.Pointer(bp)) = v1
-		v2 = __builtin___atomic_compare_exchange_n(tls, context+340, bp, int32(1), boolUint8(false1 != 0), int32(__ATOMIC_SEQ_CST), int32(__ATOMIC_SEQ_CST))
-		goto _3
-	_3:
-		if int32FromUint8(v2) == false1 {
-			return
-		}
-		// Main thread synchronizes the workers and does work itself.
+	profile = (*b3StepContext)(unsafe.Pointer(context)).World + 5308
+	v1 = 0
+	*(*int32)(unsafe.Pointer(bp)) = v1
+	v2 = __builtin___atomic_compare_exchange_n(tls, context+4576, bp, int32(1), boolUint8(false1 != 0), int32(__ATOMIC_SEQ_CST), int32(__ATOMIC_SEQ_CST))
+	goto _3
+_3:
+	if v2 != 0 {
+		(*b3StepContext)(unsafe.Pointer(context)).OrchestratorIndex = workerIndex
+		// The orchestrator synchronizes the workers and does work itself.
 		//
 		// This needs to be a task for the main thread because the user's task system may execute
 		// the tasks serially and this is the first task. This single task is able to fully
@@ -2459,7 +2423,7 @@ func b3SolverTask(tls *_Stack, taskContext uintptr) {
 		jointSyncIndex = uint32(1)
 		syncBits = jointSyncIndex<<int32FromInt32(16) | uint32FromInt32(stageIndex)
 		if v4 = !!((*(*b3SolverStage)(unsafe.Add(nil, stages+uintptr(stageIndex)*24))).Type1 == int32(b3_stagePrepareJoints)); !v4 {
-			b3InternalAssert(tls, __ccgo_ts+32638, __ccgo_ts+31805, int32FromInt32(1229))
+			b3InternalAssert(tls, __ccgo_ts+37437, __ccgo_ts+36604, int32FromInt32(1208))
 		}
 		_ = v4 || bool(int32FromInt32(0) != 0)
 		b3ExecuteMainStage(tls, stages+uintptr(stageIndex)*24, context, syncBits)
@@ -2469,7 +2433,7 @@ func b3SolverTask(tls *_Stack, taskContext uintptr) {
 		convexSyncIndex = uint32(1)
 		syncBits = convexSyncIndex<<int32FromInt32(16) | uint32FromInt32(stageIndex)
 		if v4 = !!((*(*b3SolverStage)(unsafe.Add(nil, stages+uintptr(stageIndex)*24))).Type1 == int32(b3_stagePrepareWideContacts)); !v4 {
-			b3InternalAssert(tls, __ccgo_ts+32687, __ccgo_ts+31805, int32FromInt32(1237))
+			b3InternalAssert(tls, __ccgo_ts+37486, __ccgo_ts+36604, int32FromInt32(1216))
 		}
 		_ = v4 || bool(int32FromInt32(0) != 0)
 		b3ExecuteMainStage(tls, stages+uintptr(stageIndex)*24, context, syncBits)
@@ -2479,7 +2443,7 @@ func b3SolverTask(tls *_Stack, taskContext uintptr) {
 		meshSyncIndex = uint32(1)
 		syncBits = meshSyncIndex<<int32FromInt32(16) | uint32FromInt32(stageIndex)
 		if v4 = !!((*(*b3SolverStage)(unsafe.Add(nil, stages+uintptr(stageIndex)*24))).Type1 == int32(b3_stagePrepareContacts)); !v4 {
-			b3InternalAssert(tls, __ccgo_ts+32742, __ccgo_ts+31805, int32FromInt32(1245))
+			b3InternalAssert(tls, __ccgo_ts+37541, __ccgo_ts+36604, int32FromInt32(1224))
 		}
 		_ = v4 || bool(int32FromInt32(0) != 0)
 		b3ExecuteMainStage(tls, stages+uintptr(stageIndex)*24, context, syncBits)
@@ -2502,7 +2466,7 @@ func b3SolverTask(tls *_Stack, taskContext uintptr) {
 			// Integrate velocities
 			syncBits = uint32FromInt32(bodySyncIndex<<int32(16) | iterationStageIndex)
 			if v4 = !!((*(*b3SolverStage)(unsafe.Add(nil, stages+uintptr(iterationStageIndex)*24))).Type1 == int32(b3_stageIntegrateVelocities)); !v4 {
-				b3InternalAssert(tls, __ccgo_ts+32793, __ccgo_ts+31805, int32FromInt32(1266))
+				b3InternalAssert(tls, __ccgo_ts+37592, __ccgo_ts+36604, int32FromInt32(1245))
 			}
 			_ = v4 || bool(int32FromInt32(0) != 0)
 			b3ExecuteMainStage(tls, stages+uintptr(iterationStageIndex)*24, context, syncBits)
@@ -2519,7 +2483,7 @@ func b3SolverTask(tls *_Stack, taskContext uintptr) {
 				}
 				syncBits = uint32FromInt32(graphSyncIndex<<int32(16) | iterationStageIndex)
 				if v4 = !!((*(*b3SolverStage)(unsafe.Add(nil, stages+uintptr(iterationStageIndex)*24))).Type1 == int32(b3_stageWarmStart)); !v4 {
-					b3InternalAssert(tls, __ccgo_ts+32857, __ccgo_ts+31805, int32FromInt32(1280))
+					b3InternalAssert(tls, __ccgo_ts+37656, __ccgo_ts+36604, int32FromInt32(1259))
 				}
 				_ = v4 || bool(int32FromInt32(0) != 0)
 				b3ExecuteMainStage(tls, stages+uintptr(iterationStageIndex)*24, context, syncBits)
@@ -2548,7 +2512,7 @@ func b3SolverTask(tls *_Stack, taskContext uintptr) {
 					}
 					syncBits = uint32FromInt32(graphSyncIndex<<int32(16) | iterationStageIndex)
 					if v4 = !!((*(*b3SolverStage)(unsafe.Add(nil, stages+uintptr(iterationStageIndex)*24))).Type1 == int32(b3_stageSolve)); !v4 {
-						b3InternalAssert(tls, __ccgo_ts+32911, __ccgo_ts+31805, int32FromInt32(1299))
+						b3InternalAssert(tls, __ccgo_ts+37710, __ccgo_ts+36604, int32FromInt32(1278))
 					}
 					_ = v4 || bool(int32FromInt32(0) != 0)
 					b3ExecuteMainStage(tls, stages+uintptr(iterationStageIndex)*24, context, syncBits)
@@ -2567,7 +2531,7 @@ func b3SolverTask(tls *_Stack, taskContext uintptr) {
 			*(*float32)(unsafe.Add(nil, profile+36)) += b3GetMillisecondsAndReset(tls, bp+8)
 			// Integrate positions
 			if v4 = !!((*(*b3SolverStage)(unsafe.Add(nil, stages+uintptr(iterationStageIndex)*24))).Type1 == int32(b3_stageIntegratePositions)); !v4 {
-				b3InternalAssert(tls, __ccgo_ts+32961, __ccgo_ts+31805, int32FromInt32(1309))
+				b3InternalAssert(tls, __ccgo_ts+37760, __ccgo_ts+36604, int32FromInt32(1288))
 			}
 			_ = v4 || bool(int32FromInt32(0) != 0)
 			syncBits = uint32FromInt32(bodySyncIndex<<int32(16) | iterationStageIndex)
@@ -2591,7 +2555,7 @@ func b3SolverTask(tls *_Stack, taskContext uintptr) {
 					}
 					syncBits = uint32FromInt32(graphSyncIndex<<int32(16) | iterationStageIndex)
 					if v4 = !!((*(*b3SolverStage)(unsafe.Add(nil, stages+uintptr(iterationStageIndex)*24))).Type1 == int32(b3_stageRelax)); !v4 {
-						b3InternalAssert(tls, __ccgo_ts+33024, __ccgo_ts+31805, int32FromInt32(1327))
+						b3InternalAssert(tls, __ccgo_ts+37823, __ccgo_ts+36604, int32FromInt32(1306))
 					}
 					_ = v4 || bool(int32FromInt32(0) != 0)
 					b3ExecuteMainStage(tls, stages+uintptr(iterationStageIndex)*24, context, syncBits)
@@ -2618,7 +2582,7 @@ func b3SolverTask(tls *_Stack, taskContext uintptr) {
 		stageIndex = stageIndex + (int32(1) + activeColorCount + int32(_ITERATIONS)*activeColorCount + int32(1) + int32(_RELAX_ITERATIONS)*activeColorCount)
 		restitutionIterations = (*b3World)(unsafe.Pointer((*b3StepContext)(unsafe.Pointer(context)).World)).RestitutionIterations
 		if v4 = restitutionIterations > 0; v4 {
-			v1 = atomicLoadNInt32(context+108, int32FromInt32(__ATOMIC_SEQ_CST))
+			v1 = atomicLoadNInt32(context+2972, int32FromInt32(__ATOMIC_SEQ_CST))
 			goto _19
 		_19:
 		}
@@ -2637,7 +2601,7 @@ func b3SolverTask(tls *_Stack, taskContext uintptr) {
 					}
 					syncBits = uint32FromInt32(graphSyncIndex<<int32(16) | iterationStageIndex1)
 					if v4 = !!((*(*b3SolverStage)(unsafe.Add(nil, stages+uintptr(iterationStageIndex1)*24))).Type1 == int32(b3_stageRestitution)); !v4 {
-						b3InternalAssert(tls, __ccgo_ts+33074, __ccgo_ts+31805, int32FromInt32(1352))
+						b3InternalAssert(tls, __ccgo_ts+37873, __ccgo_ts+36604, int32FromInt32(1331))
 					}
 					_ = v4 || bool(int32FromInt32(0) != 0)
 					b3ExecuteMainStage(tls, stages+uintptr(iterationStageIndex1)*24, context, syncBits)
@@ -2660,23 +2624,23 @@ func b3SolverTask(tls *_Stack, taskContext uintptr) {
 		b3StoreImpulses_Overflow(tls, context)
 		syncBits = convexSyncIndex<<int32FromInt32(16) | uint32FromInt32(stageIndex)
 		if v4 = !!((*(*b3SolverStage)(unsafe.Add(nil, stages+uintptr(stageIndex)*24))).Type1 == int32(b3_stageStoreWideImpulses)); !v4 {
-			b3InternalAssert(tls, __ccgo_ts+33130, __ccgo_ts+31805, int32FromInt32(1368))
+			b3InternalAssert(tls, __ccgo_ts+37929, __ccgo_ts+36604, int32FromInt32(1347))
 		}
 		_ = v4 || bool(int32FromInt32(0) != 0)
 		b3ExecuteMainStage(tls, stages+uintptr(stageIndex)*24, context, syncBits)
 		stageIndex = stageIndex + int32(1)
 		syncBits = meshSyncIndex<<int32FromInt32(16) | uint32FromInt32(stageIndex)
 		if v4 = !!((*(*b3SolverStage)(unsafe.Add(nil, stages+uintptr(stageIndex)*24))).Type1 == int32(b3_stageStoreImpulses)); !v4 {
-			b3InternalAssert(tls, __ccgo_ts+33183, __ccgo_ts+31805, int32FromInt32(1373))
+			b3InternalAssert(tls, __ccgo_ts+37982, __ccgo_ts+36604, int32FromInt32(1352))
 		}
 		_ = v4 || bool(int32FromInt32(0) != 0)
 		b3ExecuteMainStage(tls, stages+uintptr(stageIndex)*24, context, syncBits)
 		stageIndex = stageIndex + int32(1)
 		*(*float32)(unsafe.Add(nil, profile+52)) += b3GetMillisecondsAndReset(tls, bp+8)
 		// Signal workers to finish
-		atomicStoreNUint32(context+272, uint32(0xffffffff), int32FromInt32(__ATOMIC_SEQ_CST))
+		atomicStoreNUint32(context+4508, uint32(0xffffffff), int32FromInt32(__ATOMIC_SEQ_CST))
 		if v4 = !!(stageIndex == (*b3StepContext)(unsafe.Pointer(context)).StageCount); !v4 {
-			b3InternalAssert(tls, __ccgo_ts+33232, __ccgo_ts+31805, int32FromInt32(1382))
+			b3InternalAssert(tls, __ccgo_ts+38031, __ccgo_ts+36604, int32FromInt32(1361))
 		}
 		_ = v4 || bool(int32FromInt32(0) != 0)
 		return
@@ -2687,7 +2651,7 @@ func b3SolverTask(tls *_Stack, taskContext uintptr) {
 	for int32(true1) != 0 {
 		spinCount = 0
 		for {
-			v28 = atomicLoadNUint32(context+272, int32FromInt32(__ATOMIC_SEQ_CST))
+			v28 = atomicLoadNUint32(context+4508, int32FromInt32(__ATOMIC_SEQ_CST))
 			goto _29
 		_29:
 			v27 = v28
@@ -2719,12 +2683,12 @@ func b3SolverTask(tls *_Stack, taskContext uintptr) {
 		}
 		stageIndex1 = int32FromUint32(syncBits1 & uint32(0xFFFF))
 		if v4 = !!(stageIndex1 < (*b3StepContext)(unsafe.Pointer(context)).StageCount); !v4 {
-			b3InternalAssert(tls, __ccgo_ts+33266, __ccgo_ts+31805, int32FromInt32(1427))
+			b3InternalAssert(tls, __ccgo_ts+38065, __ccgo_ts+36604, int32FromInt32(1406))
 		}
 		_ = v4 || bool(int32FromInt32(0) != 0)
 		syncIndex = int32FromUint32(syncBits1 >> int32FromInt32(16) & uint32(0xFFFF))
 		if v4 = !!(syncIndex > int32FromInt32(0)); !v4 {
-			b3InternalAssert(tls, __ccgo_ts+32624, __ccgo_ts+31805, int32FromInt32(1430))
+			b3InternalAssert(tls, __ccgo_ts+37423, __ccgo_ts+36604, int32FromInt32(1409))
 		}
 		_ = v4 || bool(int32FromInt32(0) != 0)
 		previousSyncIndex = syncIndex - int32(1)
@@ -2737,66 +2701,78 @@ func b3SolverTask(tls *_Stack, taskContext uintptr) {
 // C documentation
 //
 //	// Solve with graph coloring
-func b3Solve(tls *_Stack, world uintptr, stepContext uintptr) {
-	bp := tls.Alloc(2656)
-	defer tls.Free(2656)
-	var activeColorCount, awakeBodyCount, awakeIslandCount, bodyId, bulletBodyCount, c1, colorContactCount, colorContactCount1, colorContactCount2, colorContactCountW, colorConvexContactCount, colorConvexContactCount1, colorJointCount, colorMeshContactCount, colorMeshGroupCount, colorMeshGroupCount1, colorMeshGroupCount2, colorWideConstraintCount, contactBase, contactId, contactIdCapacity, count, count1, g, graphBlockCount, groupBase, hitCount, i, i1, i10, i11, i12, i13, i14, i15, i16, i17, i2, i3, i4, i5, i6, i7, i8, i9, islandId, islandIndex, j, j1, j2, j3, j4, jointBase, jointCount, jointId, jointIdCapacity, k, k1, manifoldCount, maxBlockCount, maxManifoldCount, meshContactCount, meshGroupBase, meshGroupCount, meshSlotCount, minBodiesPerBlock, minContactsPerBlock, minJointsPerBlock, minRange, newCapacity, newCapacity1, newCapacity2, newSize, newSize1, newSize2, newSize3, occupancyCount, oldSize, oldSize1, oldSize2, oldSize3, orderBase, overflowCount, overflowManifoldCount, p1, perColorContactCount, perColorJointCount, pointCount, proxyId1, proxyKey, shapeId, simdShift, slotCount, stageCount, start, triangleIndex, wideBase, wideContactByteCount, wideContactCount, wideMeshConstraintByteCount, wideMeshManifoldByteCount, workerCount, workerCount1, v1, v4, v6, v7 int32
-	var anyHitEvents, found, v94 uint8
-	var approachSpeed, splitSleepTimer, threshold, v67 float32
-	var awakeIslandBitSet, awakeSet, baseGraphBlock, bits, bits1, bodyA, bodyArray, bodyB, bodyBlocks, bodySimArray, broadPhase, bucketStarts, bulletBody, bulletBodySim, bulletBodySimIndices, color, color1, color2, color3, colors, contact, contactArray, convexBlocks, dynamicTree, graph, graphBlocks, hitEventBitSet, hits, island, islands, joint, jointArray, jointBlocks, jointStateBitSet, manifold, meshBlocks, meshLaneOrder, meshManifoldStarts, mp, order, overflow, sensor, sensorShape, shape, shapeA, shapeArray, shapeB, simA, simB, specs, specs1, splitIslandTask, stage, stages, taskContext, taskContext1, taskContext2, taskContext3, visitor, wideConstraints, wideMeshConstraints, v21 uintptr
-	var blockIndex, ctz, ctz1, k2, k3, wordCount, wordCount1, v47 uint32_t
+func b3BeginSolve(tls *_Stack, world1 uintptr, stepContext uintptr) (r uint8) {
+	bp := tls.Alloc(400)
+	defer tls.Free(400)
+	var activeColorCount, awakeBodyCount, c, colorContactCount, colorContactCount1, colorContactCount2, colorContactCountW, colorConvexContactCount, colorConvexContactCount1, colorJointCount, colorMeshContactCount, colorMeshGroupCount, colorMeshGroupCount1, colorMeshGroupCount2, colorWideConstraintCount, contactBase, contactIdCapacity, count, g, graphBlockCount, groupBase, i, i1, i2, i3, i4, i5, i6, i7, i8, j, j1, j2, j3, jointBase, jointCount, jointIdCapacity, k, k1, maxBlockCount, maxManifoldCount, meshContactCount, meshGroupBase, meshGroupCount, meshSlotCount, minBodiesPerBlock, minContactsPerBlock, minJointsPerBlock, newSize, occupancyCount, oldSize, orderBase, overflowCount, overflowManifoldCount, perColorContactCount, perColorJointCount, simdShift, slotCount, stageCount, start, wideBase, wideContactByteCount, wideContactCount, wideMeshConstraintByteCount, wideMeshManifoldByteCount, workerCount, v1, v15, v3, v9 int32
+	var awakeSet, baseGraphBlock, bodyBlocks, bucketStarts, color, color1, color2, color3, colors, convexBlocks, graph, graphBlocks, jointBlocks, jointPrepareSpans, meshBlocks, meshLaneOrder, meshManifoldStarts, meshPrepareSpans, order, overflow, specs, specs1, stage, stages, taskContext, wideConstraints, wideMeshConstraints, widePrepareSpans, workerContext, v2, v5 uintptr
 	var bodyDim, convexPrepareDim, jointPrepareDim, meshPrepareDim b3BlockDim
-	var bulletTicks, hitTicks, jointEventTicks, refitTicks, sensorHitTicks, sleepTicks, transformTicks, word, word1 uint64_t
-	var c, v72, v73, v76, v79 Vec3
 	var colorIndex uint8_t
 	var colorJointCounts, colorMeshContactCounts, colorMeshGroupCounts, colorWideContactCounts [24]int32
-	var event JointEvent
-	var event1 ContactHitEvent
 	var graphJointDims, graphMeshContactDims, graphWideContactDims [24]b3BlockDim
-	var hit b3SensorHit
-	var midCenter, v65, v66, v68 Pos
-	var shapeFatAABB, treeAABB, v90, v92, v93 AABB
-	var shapeRef b3Visitor
-	var worldId, worldIndex0 uint16_t
-	var v2, v23, v24, v27 bool
+	var v4, v7 bool
 	var _ /* activeColorIndices at bp+8 */ [24]int32
-	var _ /* buffer at bp+2600 */ [16]uint8
-	var _ /* callerContext at bp+2616 */ b3WorkerContext
-	var _ /* constraintTicks at bp+2592 */ uint64_t
-	var _ /* graphBlockCounts at bp+1728 */ [24]int32
-	var _ /* graphColorBlocks at bp+1536 */ [24]uintptr
-	var _ /* jointPrepareSpans at bp+1104 */ [25]b3JointPrepareSpan
-	var _ /* meshPrepareSpans at bp+504 */ [25]b3MeshPrepareSpan
-	var _ /* overflowSpans at bp+1504 */ [2]b3ContactPrepareSpan
+	var _ /* graphBlockCounts at bp+296 */ [24]int32
+	var _ /* graphColorBlocks at bp+104 */ [24]uintptr
 	var _ /* setupTicks at bp+0 */ uint64_t
-	var _ /* widePrepareSpans at bp+104 */ [25]b3WidePrepareSpan
-	var _ /* workerContext at bp+1824 */ [32]b3WorkerContext
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = activeColorCount, anyHitEvents, approachSpeed, awakeBodyCount, awakeIslandBitSet, awakeIslandCount, awakeSet, baseGraphBlock, bits, bits1, blockIndex, bodyA, bodyArray, bodyB, bodyBlocks, bodyDim, bodyId, bodySimArray, broadPhase, bucketStarts, bulletBody, bulletBodyCount, bulletBodySim, bulletBodySimIndices, bulletTicks, c, c1, color, color1, color2, color3, colorContactCount, colorContactCount1, colorContactCount2, colorContactCountW, colorConvexContactCount, colorConvexContactCount1, colorIndex, colorJointCount, colorJointCounts, colorMeshContactCount, colorMeshContactCounts, colorMeshGroupCount, colorMeshGroupCount1, colorMeshGroupCount2, colorMeshGroupCounts, colorWideConstraintCount, colorWideContactCounts, colors, contact, contactArray, contactBase, contactId, contactIdCapacity, convexBlocks, convexPrepareDim, count, count1, ctz, ctz1, dynamicTree, event, event1, found, g, graph, graphBlockCount, graphBlocks, graphJointDims, graphMeshContactDims, graphWideContactDims, groupBase, hit, hitCount, hitEventBitSet, hitTicks, hits, i, i1, i10, i11, i12, i13, i14, i15, i16, i17, i2, i3, i4, i5, i6, i7, i8, i9, island, islandId, islandIndex, islands, j, j1, j2, j3, j4, joint, jointArray, jointBase, jointBlocks, jointCount, jointEventTicks, jointId, jointIdCapacity, jointPrepareDim, jointStateBitSet, k, k1, k2, k3, manifold, manifoldCount, maxBlockCount, maxManifoldCount, meshBlocks, meshContactCount, meshGroupBase, meshGroupCount, meshLaneOrder, meshManifoldStarts, meshPrepareDim, meshSlotCount, midCenter, minBodiesPerBlock, minContactsPerBlock, minJointsPerBlock, minRange, mp, newCapacity, newCapacity1, newCapacity2, newSize, newSize1, newSize2, newSize3, occupancyCount, oldSize, oldSize1, oldSize2, oldSize3, order, orderBase, overflow, overflowCount, overflowManifoldCount, p1, perColorContactCount, perColorJointCount, pointCount, proxyId1, proxyKey, refitTicks, sensor, sensorHitTicks, sensorShape, shape, shapeA, shapeArray, shapeB, shapeFatAABB, shapeId, shapeRef, simA, simB, simdShift, sleepTicks, slotCount, specs, specs1, splitIslandTask, splitSleepTimer, stage, stageCount, stages, start, taskContext, taskContext1, taskContext2, taskContext3, threshold, transformTicks, treeAABB, triangleIndex, visitor, wideBase, wideConstraints, wideContactByteCount, wideContactCount, wideMeshConstraintByteCount, wideMeshConstraints, wideMeshManifoldByteCount, word, word1, wordCount, wordCount1, workerCount, workerCount1, worldId, worldIndex0, v1, v2, v21, v23, v24, v27, v4, v47, v6, v65, v66, v67, v68, v7, v72, v73, v76, v79, v90, v92, v93, v94
-	if (*b3World)(unsafe.Pointer(world)).SimdWidth == int32(8) {
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = activeColorCount, awakeBodyCount, awakeSet, baseGraphBlock, bodyBlocks, bodyDim, bucketStarts, c, color, color1, color2, color3, colorContactCount, colorContactCount1, colorContactCount2, colorContactCountW, colorConvexContactCount, colorConvexContactCount1, colorIndex, colorJointCount, colorJointCounts, colorMeshContactCount, colorMeshContactCounts, colorMeshGroupCount, colorMeshGroupCount1, colorMeshGroupCount2, colorMeshGroupCounts, colorWideConstraintCount, colorWideContactCounts, colors, contactBase, contactIdCapacity, convexBlocks, convexPrepareDim, count, g, graph, graphBlockCount, graphBlocks, graphJointDims, graphMeshContactDims, graphWideContactDims, groupBase, i, i1, i2, i3, i4, i5, i6, i7, i8, j, j1, j2, j3, jointBase, jointBlocks, jointCount, jointIdCapacity, jointPrepareDim, jointPrepareSpans, k, k1, maxBlockCount, maxManifoldCount, meshBlocks, meshContactCount, meshGroupBase, meshGroupCount, meshLaneOrder, meshManifoldStarts, meshPrepareDim, meshPrepareSpans, meshSlotCount, minBodiesPerBlock, minContactsPerBlock, minJointsPerBlock, newSize, occupancyCount, oldSize, order, orderBase, overflow, overflowCount, overflowManifoldCount, perColorContactCount, perColorJointCount, simdShift, slotCount, specs, specs1, stage, stageCount, stages, start, taskContext, wideBase, wideConstraints, wideContactByteCount, wideContactCount, wideMeshConstraintByteCount, wideMeshConstraints, wideMeshManifoldByteCount, widePrepareSpans, workerContext, workerCount, v1, v15, v2, v3, v4, v5, v7, v9
+	if (*b3World)(unsafe.Pointer(world1)).SimdWidth == int32(8) {
 		v1 = int32(3)
 	} else {
 		v1 = int32(2)
 	}
 	simdShift = v1
 	// Only count steps that advance the simulation
-	*(*uint64_t)(unsafe.Add(nil, world+4648)) += uint64(1)
-	if v2 = !!(bool(0 <= int32(b3_awakeSet)) && int32(b3_awakeSet) < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+802, __ccgo_ts+31805, int32FromInt32(1467))
+	*(*uint64_t)(unsafe.Add(nil, world1+5224)) += uint64(1)
+	v2 = world1
+	v1 = int32(b3_awakeSet)
+	if v1 < int32(b3_firstSleepingSet) {
+		if v4 = !!(int32FromInt32(0) <= v1); !v4 {
+			b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+		}
+		_ = v4 || bool(int32FromInt32(0) != 0)
+		v5 = v2 + 4440 + uintptr(v1)*88
+		goto _6
 	}
-	_ = v2 || bool(int32FromInt32(0) != 0)
-	awakeSet = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr(int32(b3_awakeSet))*88
+	if v7 = !!(0 <= v1-int32(b3_firstSleepingSet) && v1-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v2)).SleepingSets.Count); !v7 {
+		b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
+	}
+	_ = v7 || bool(int32FromInt32(0) != 0)
+	v5 = (*b3World)(unsafe.Pointer(v2)).SleepingSets.Data + uintptr(v1-int32(b3_firstSleepingSet))*88
+	goto _6
+_6:
+	awakeSet = v5
 	awakeBodyCount = (*b3SolverSet)(unsafe.Pointer(awakeSet)).BodySims.Count
 	if awakeBodyCount == 0 {
-		return
+		return boolUint8(false1 != 0)
 	}
+	(*b3StepContext)(unsafe.Pointer(stepContext)).AwakeBodyCount = awakeBodyCount
 	// Solve constraints using graph coloring
 	*(*uint64_t)(unsafe.Add(nil, bp)) = b3GetTicks(tls)
 	// Prepare buffers for continuous collision (fast bodies)
-	atomicStoreNInt32(stepContext+104, 0, int32FromInt32(__ATOMIC_SEQ_CST))
-	(*b3StepContext)(unsafe.Pointer(stepContext)).BulletBodies = b3StackAlloc(tls, world, int32FromUint64(uint64FromInt32(awakeBodyCount)*uint64(4)), __ccgo_ts+33407)
-	graph = world + 1160
+	atomicStoreNInt32(stepContext+2968, 0, int32FromInt32(__ATOMIC_SEQ_CST))
+	(*b3StepContext)(unsafe.Pointer(stepContext)).BulletBodies = b3StackAlloc(tls, world1, int32FromUint64(uint64FromInt32(awakeBodyCount)*uint64(4)), __ccgo_ts+38206)
+	graph = world1 + 1168
 	colors = graph
 	(*b3StepContext)(unsafe.Pointer(stepContext)).Sims = (*b3SolverSet)(unsafe.Pointer(awakeSet)).BodySims.Data
+	v2 = world1
+	v1 = int32(b3_staticSet)
+	if v1 < int32(b3_firstSleepingSet) {
+		if v4 = !!(int32FromInt32(0) <= v1); !v4 {
+			b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+		}
+		_ = v4 || bool(int32FromInt32(0) != 0)
+		v5 = v2 + 4440 + uintptr(v1)*88
+		goto _12
+	}
+	if v7 = !!(0 <= v1-int32(b3_firstSleepingSet) && v1-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v2)).SleepingSets.Count); !v7 {
+		b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
+	}
+	_ = v7 || bool(int32FromInt32(0) != 0)
+	v5 = (*b3World)(unsafe.Pointer(v2)).SleepingSets.Data + uintptr(v1-int32(b3_firstSleepingSet))*88
+	goto _12
+_12:
+	(*b3StepContext)(unsafe.Pointer(stepContext)).StaticSims = (*b3SolverSet)(unsafe.Pointer(v5)).BodySims.Data
 	(*b3StepContext)(unsafe.Pointer(stepContext)).States = (*b3SolverSet)(unsafe.Pointer(awakeSet)).BodyStates.Data
 	// count contacts, joints, and colors
 	activeColorCount = 0
@@ -2814,20 +2790,20 @@ func b3Solve(tls *_Stack, world uintptr, stepContext uintptr) {
 			v1 = 0
 		}
 		activeColorCount = activeColorCount + v1
-		goto _3
-	_3:
+		goto _14
+	_14:
 		;
 		i = i + 1
 	}
 	// prepare for move events
-	if (*b3World)(unsafe.Pointer(world)).BodyMoveEvents.Capacity < awakeBodyCount {
-		oldSize = int32FromUint64(uint64FromInt32((*b3World)(unsafe.Pointer(world)).BodyMoveEvents.Capacity) * uint64(48))
+	if (*b3World)(unsafe.Pointer(world1)).BodyMoveEvents.Capacity < awakeBodyCount {
+		oldSize = int32FromUint64(uint64FromInt32((*b3World)(unsafe.Pointer(world1)).BodyMoveEvents.Capacity) * uint64(48))
 		newSize = int32FromUint64(uint64FromInt32(awakeBodyCount) * uint64(48))
-		(*b3World)(unsafe.Pointer(world)).BodyMoveEvents.Data = b3GrowAlloc(tls, (*b3World)(unsafe.Pointer(world)).BodyMoveEvents.Data, oldSize, newSize)
-		(*b3World)(unsafe.Pointer(world)).BodyMoveEvents.Capacity = awakeBodyCount
+		(*b3World)(unsafe.Pointer(world1)).BodyMoveEvents.Data = b3GrowAlloc(tls, (*b3World)(unsafe.Pointer(world1)).BodyMoveEvents.Data, oldSize, newSize)
+		(*b3World)(unsafe.Pointer(world1)).BodyMoveEvents.Capacity = awakeBodyCount
 	}
-	(*b3World)(unsafe.Pointer(world)).BodyMoveEvents.Count = awakeBodyCount
-	workerCount = (*b3World)(unsafe.Pointer(world)).WorkerCount
+	(*b3World)(unsafe.Pointer(world1)).BodyMoveEvents.Count = awakeBodyCount
+	workerCount = (*b3World)(unsafe.Pointer(world1)).WorkerCount
 	// Target 4 blocks per worker to allow work stealing
 	maxBlockCount = int32(4) * workerCount
 	// Body blocks are for parallel iteration over bodies directly (integration, update transforms)
@@ -2841,7 +2817,7 @@ func b3Solve(tls *_Stack, world uintptr, stepContext uintptr) {
 	meshContactCount = 0
 	meshGroupCount = 0
 	jointCount = 0
-	c1 = 0
+	c = 0
 	i1 = 0
 	for {
 		if !(i1 < int32FromInt32(_B3_GRAPH_COLOR_COUNT)-int32FromInt32(1)) {
@@ -2852,9 +2828,9 @@ func b3Solve(tls *_Stack, world uintptr, stepContext uintptr) {
 		colorMeshContactCount = (*b3GraphColor)(unsafe.Pointer(color)).Contacts.Count
 		colorJointCount = (*b3GraphColor)(unsafe.Pointer(color)).JointSims.Count
 		if colorConvexContactCount+colorMeshContactCount+colorJointCount == 0 {
-			goto _5
+			goto _16
 		}
-		(*(*[24]int32)(unsafe.Add(nil, bp+8)))[c1] = i1
+		(*(*[24]int32)(unsafe.Add(nil, bp+8)))[c] = i1
 		if colorConvexContactCount > 0 {
 			v1 = (colorConvexContactCount-int32(1))>>simdShift + int32(1)
 		} else {
@@ -2863,8 +2839,8 @@ func b3Solve(tls *_Stack, world uintptr, stepContext uintptr) {
 		// Ceiling for wide constraint count
 		colorWideConstraintCount = v1
 		wideContactCount = wideContactCount + colorWideConstraintCount
-		colorWideContactCounts[c1] = colorWideConstraintCount
-		colorMeshContactCounts[c1] = colorMeshContactCount
+		colorWideContactCounts[c] = colorWideConstraintCount
+		colorMeshContactCounts[c] = colorMeshContactCount
 		meshContactCount = meshContactCount + colorMeshContactCount
 		if colorMeshContactCount > 0 {
 			v1 = (colorMeshContactCount-int32(1))>>simdShift + int32(1)
@@ -2872,32 +2848,32 @@ func b3Solve(tls *_Stack, world uintptr, stepContext uintptr) {
 			v1 = 0
 		}
 		colorMeshGroupCount = v1
-		colorMeshGroupCounts[c1] = colorMeshGroupCount
+		colorMeshGroupCounts[c] = colorMeshGroupCount
 		meshGroupCount = meshGroupCount + colorMeshGroupCount
-		colorJointCounts[c1] = colorJointCount
+		colorJointCounts[c] = colorJointCount
 		jointCount = jointCount + colorJointCount
 		// Solver block dimensions
-		graphWideContactDims[c1] = b3ComputeBlockCount(tls, colorWideConstraintCount, minContactsPerBlock, maxBlockCount)
-		graphMeshContactDims[c1] = b3ComputeBlockCount(tls, colorMeshGroupCount, minContactsPerBlock, maxBlockCount)
-		graphJointDims[c1] = b3ComputeBlockCount(tls, colorJointCount, minJointsPerBlock, maxBlockCount)
-		graphBlockCount = graphBlockCount + (graphWideContactDims[c1].Count + graphMeshContactDims[c1].Count + graphJointDims[c1].Count)
-		c1 = c1 + int32(1)
-		goto _5
-	_5:
+		graphWideContactDims[c] = b3ComputeBlockCount(tls, colorWideConstraintCount, minContactsPerBlock, maxBlockCount)
+		graphMeshContactDims[c] = b3ComputeBlockCount(tls, colorMeshGroupCount, minContactsPerBlock, maxBlockCount)
+		graphJointDims[c] = b3ComputeBlockCount(tls, colorJointCount, minJointsPerBlock, maxBlockCount)
+		graphBlockCount = graphBlockCount + (graphWideContactDims[c].Count + graphMeshContactDims[c].Count + graphJointDims[c].Count)
+		c = c + int32(1)
+		goto _16
+	_16:
 		;
 		i1 = i1 + 1
 	}
-	activeColorCount = c1
+	activeColorCount = c
 	// Prepare and store run as one flat parallel-for over the entire wide constraint range,
 	// partitioned into uniformly sized blocks. Color info is consulted inside the task via
 	// a small span array, so blocks do not need to honor color boundaries here.
 	convexPrepareDim = b3ComputeBlockCount(tls, wideContactCount, minContactsPerBlock, maxBlockCount)
 	meshPrepareDim = b3ComputeBlockCount(tls, meshGroupCount, minContactsPerBlock, maxBlockCount)
 	jointPrepareDim = b3ComputeBlockCount(tls, jointCount, minJointsPerBlock, maxBlockCount)
-	wideContactByteCount = b3GetWideContactConstraintByteCount(tls, (*b3World)(unsafe.Pointer(world)).SimdWidth)
-	wideConstraints = b3StackAlloc(tls, world, wideContactCount*wideContactByteCount, __ccgo_ts+33421)
-	meshLaneOrder = b3StackAlloc(tls, world, int32FromUint64(uint64FromInt32(meshContactCount)*uint64(4)), __ccgo_ts+33435)
-	meshManifoldStarts = b3StackAlloc(tls, world, int32FromUint64(uint64FromInt32(meshGroupCount+int32FromInt32(1))*uint64(4)), __ccgo_ts+33451)
+	wideContactByteCount = b3GetWideContactConstraintByteCount(tls, (*b3World)(unsafe.Pointer(world1)).SimdWidth)
+	wideConstraints = b3StackAlloc(tls, world1, wideContactCount*wideContactByteCount, __ccgo_ts+38220)
+	meshLaneOrder = b3StackAlloc(tls, world1, int32FromUint64(uint64FromInt32(meshContactCount)*uint64(4)), __ccgo_ts+38234)
+	meshManifoldStarts = b3StackAlloc(tls, world1, int32FromUint64(uint64FromInt32(meshGroupCount+int32FromInt32(1))*uint64(4)), __ccgo_ts+38250)
 	// Sort mesh contacts by manifold count so that contacts with more manifolds are solved
 	// together keeping the SIMD lanes fuller and less ragged.
 	meshSlotCount = 0
@@ -2916,27 +2892,27 @@ func b3Solve(tls *_Stack, world uintptr, stepContext uintptr) {
 				break
 			}
 			v1 = maxManifoldCount
-			v4 = int32FromUint16((*(*b3ContactSpec)(unsafe.Add(nil, specs+uintptr(j)*12))).ManifoldCount)
-			if v1 > v4 {
-				v7 = v1
+			v3 = int32FromUint16((*(*b3ContactSpec)(unsafe.Add(nil, specs+uintptr(j)*12))).ManifoldCount)
+			if v1 > v3 {
+				v15 = v1
 			} else {
-				v7 = v4
+				v15 = v3
 			}
-			v6 = v7
-			goto _13
-		_13:
-			maxManifoldCount = v6
-			goto _9
-		_9:
+			v9 = v15
+			goto _24
+		_24:
+			maxManifoldCount = v9
+			goto _20
+		_20:
 			;
 			j = j + 1
 		}
-		goto _8
-	_8:
+		goto _19
+	_19:
 		;
 		i2 = i2 + 1
 	}
-	bucketStarts = b3StackAlloc(tls, world, int32FromUint64(uint64FromInt32(maxManifoldCount+int32FromInt32(1))*uint64(4)), __ccgo_ts+33472)
+	bucketStarts = b3StackAlloc(tls, world1, int32FromUint64(uint64FromInt32(maxManifoldCount+int32FromInt32(1))*uint64(4)), __ccgo_ts+38271)
 	orderBase = 0
 	groupBase = 0
 	i3 = 0
@@ -2947,7 +2923,7 @@ func b3Solve(tls *_Stack, world uintptr, stepContext uintptr) {
 		color2 = colors + uintptr((*(*[24]int32)(unsafe.Add(nil, bp+8)))[i3])*120
 		colorContactCount1 = colorMeshContactCounts[i3]
 		if colorContactCount1 == 0 {
-			goto _15
+			goto _26
 		}
 		specs1 = (*b3GraphColor)(unsafe.Pointer(color2)).Contacts.Data
 		order = meshLaneOrder + uintptr(orderBase)*4
@@ -2957,8 +2933,8 @@ func b3Solve(tls *_Stack, world uintptr, stepContext uintptr) {
 				break
 			}
 			*(*int32)(unsafe.Add(nil, bucketStarts+uintptr(k)*4)) = 0
-			goto _16
-		_16:
+			goto _27
+		_27:
 			;
 			k = k + 1
 		}
@@ -2968,8 +2944,8 @@ func b3Solve(tls *_Stack, world uintptr, stepContext uintptr) {
 				break
 			}
 			*(*int32)(unsafe.Add(nil, bucketStarts+uintptr((*(*b3ContactSpec)(unsafe.Add(nil, specs1+uintptr(j1)*12))).ManifoldCount)*4)) += int32(1)
-			goto _17
-		_17:
+			goto _28
+		_28:
 			;
 			j1 = j1 + 1
 		}
@@ -2982,8 +2958,8 @@ func b3Solve(tls *_Stack, world uintptr, stepContext uintptr) {
 			count = *(*int32)(unsafe.Add(nil, bucketStarts+uintptr(k1)*4))
 			*(*int32)(unsafe.Add(nil, bucketStarts+uintptr(k1)*4)) = start
 			start = start + count
-			goto _18
-		_18:
+			goto _29
+		_29:
 			;
 			k1 = k1 - 1
 		}
@@ -2992,12 +2968,12 @@ func b3Solve(tls *_Stack, world uintptr, stepContext uintptr) {
 			if !(j2 < colorContactCount1) {
 				break
 			}
-			v21 = bucketStarts + uintptr((*(*b3ContactSpec)(unsafe.Add(nil, specs1+uintptr(j2)*12))).ManifoldCount)*4
-			v1 = *(*int32)(unsafe.Pointer(v21))
-			*(*int32)(unsafe.Pointer(v21)) = *(*int32)(unsafe.Pointer(v21)) + 1
+			v2 = bucketStarts + uintptr((*(*b3ContactSpec)(unsafe.Add(nil, specs1+uintptr(j2)*12))).ManifoldCount)*4
+			v1 = *(*int32)(unsafe.Pointer(v2))
+			*(*int32)(unsafe.Pointer(v2)) = *(*int32)(unsafe.Pointer(v2)) + 1
 			*(*int32)(unsafe.Add(nil, order+uintptr(v1)*4)) = j2
-			goto _19
-		_19:
+			goto _30
+		_30:
 			;
 			j2 = j2 + 1
 		}
@@ -3010,31 +2986,31 @@ func b3Solve(tls *_Stack, world uintptr, stepContext uintptr) {
 			slotCount = int32FromUint16((*(*b3ContactSpec)(unsafe.Add(nil, specs1+uintptr(*(*int32)(unsafe.Add(nil, order+uintptr(g<<simdShift)*4)))*12))).ManifoldCount)
 			*(*int32)(unsafe.Add(nil, meshManifoldStarts+uintptr(groupBase+g)*4)) = meshSlotCount
 			meshSlotCount = meshSlotCount + slotCount
-			goto _22
-		_22:
+			goto _33
+		_33:
 			;
 			g = g + 1
 		}
 		orderBase = orderBase + colorContactCount1
 		groupBase = groupBase + colorMeshGroupCount1
-		goto _15
-	_15:
+		goto _26
+	_26:
 		;
 		i3 = i3 + 1
 	}
-	if v2 = !!(orderBase == meshContactCount); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+33485, __ccgo_ts+31805, int32FromInt32(1651))
+	if v4 = !!(orderBase == meshContactCount); !v4 {
+		b3InternalAssert(tls, __ccgo_ts+38284, __ccgo_ts+36604, int32FromInt32(1633))
 	}
-	_ = v2 || bool(int32FromInt32(0) != 0)
-	if v2 = !!(groupBase == meshGroupCount); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+33515, __ccgo_ts+31805, int32FromInt32(1652))
+	_ = v4 || bool(int32FromInt32(0) != 0)
+	if v4 = !!(groupBase == meshGroupCount); !v4 {
+		b3InternalAssert(tls, __ccgo_ts+38314, __ccgo_ts+36604, int32FromInt32(1634))
 	}
-	_ = v2 || bool(int32FromInt32(0) != 0)
+	_ = v4 || bool(int32FromInt32(0) != 0)
 	*(*int32)(unsafe.Add(nil, meshManifoldStarts+uintptr(meshGroupCount)*4)) = meshSlotCount
-	b3StackFree(tls, world, bucketStarts)
-	wideMeshConstraintByteCount = b3GetWideMeshConstraintByteCount(tls, (*b3World)(unsafe.Pointer(world)).SimdWidth)
-	wideMeshManifoldByteCount = b3GetWideMeshManifoldByteCount(tls, (*b3World)(unsafe.Pointer(world)).SimdWidth)
-	wideMeshConstraints = b3StackAlloc(tls, world, meshGroupCount*wideMeshConstraintByteCount+meshSlotCount*wideMeshManifoldByteCount, __ccgo_ts+33543)
+	b3StackFree(tls, world1, bucketStarts)
+	wideMeshConstraintByteCount = b3GetWideMeshConstraintByteCount(tls, (*b3World)(unsafe.Pointer(world1)).SimdWidth)
+	wideMeshManifoldByteCount = b3GetWideMeshManifoldByteCount(tls, (*b3World)(unsafe.Pointer(world1)).SimdWidth)
+	wideMeshConstraints = b3StackAlloc(tls, world1, meshGroupCount*wideMeshConstraintByteCount+meshSlotCount*wideMeshManifoldByteCount, __ccgo_ts+38342)
 	overflow = colors + uintptr(int32FromInt32(_B3_GRAPH_COLOR_COUNT)-int32FromInt32(1))*120
 	overflowCount = (*b3GraphColor)(unsafe.Pointer(overflow)).Contacts.Count
 	overflowManifoldCount = 0
@@ -3045,13 +3021,19 @@ func b3Solve(tls *_Stack, world uintptr, stepContext uintptr) {
 		}
 		(*(*b3ContactSpec)(unsafe.Add(nil, (*b3GraphColor)(unsafe.Pointer(overflow)).Contacts.Data+uintptr(i4)*12))).ManifoldStart = overflowManifoldCount
 		overflowManifoldCount = overflowManifoldCount + int32FromUint16((*(*b3ContactSpec)(unsafe.Add(nil, (*b3GraphColor)(unsafe.Pointer(overflow)).Contacts.Data+uintptr(i4)*12))).ManifoldCount)
-		goto _25
-	_25:
+		goto _36
+	_36:
 		;
 		i4 = i4 + 1
 	}
-	(*b3GraphColor)(unsafe.Pointer(overflow)).ContactConstraints = b3StackAlloc(tls, world, int32FromUint64(uint64FromInt32(overflowCount)*uint64(168)), __ccgo_ts+33565)
-	(*b3GraphColor)(unsafe.Pointer(overflow)).ManifoldConstraints = b3StackAlloc(tls, world, int32FromUint64(uint64FromInt32(overflowManifoldCount)*uint64(324)), __ccgo_ts+33583)
+	(*b3GraphColor)(unsafe.Pointer(overflow)).ContactConstraints = b3StackAlloc(tls, world1, int32FromUint64(uint64FromInt32(overflowCount)*uint64(168)), __ccgo_ts+38364)
+	(*b3GraphColor)(unsafe.Pointer(overflow)).ManifoldConstraints = b3StackAlloc(tls, world1, int32FromUint64(uint64FromInt32(overflowManifoldCount)*uint64(324)), __ccgo_ts+38382)
+	// Build the span table for the flat prepare/store parallel-for while I slice the
+	// wide constraint buffer across colors. One entry per active color plus a sentinel
+	// at wideContactCount.
+	widePrepareSpans = stepContext + 2992
+	meshPrepareSpans = stepContext + 3416
+	jointPrepareSpans = stepContext + 4016
 	// Distribute transient constraints to each graph color and prepare spans
 	wideBase = 0
 	contactBase = 0
@@ -3065,9 +3047,9 @@ func b3Solve(tls *_Stack, world uintptr, stepContext uintptr) {
 		j3 = (*(*[24]int32)(unsafe.Add(nil, bp+8)))[i5]
 		color3 = colors + uintptr(j3)*120
 		colorConvexContactCount1 = (*b3GraphColor)(unsafe.Pointer(color3)).ConvexContacts.Count
-		(*(*[25]b3WidePrepareSpan)(unsafe.Add(nil, bp+104)))[i5].Start = wideBase
-		(*(*[25]b3WidePrepareSpan)(unsafe.Add(nil, bp+104)))[i5].Count = colorConvexContactCount1
-		(*(*[25]b3WidePrepareSpan)(unsafe.Add(nil, bp+104)))[i5].Contacts = (*b3GraphColor)(unsafe.Pointer(color3)).ConvexContacts.Data
+		(*(*b3WidePrepareSpan)(unsafe.Add(nil, widePrepareSpans+uintptr(i5)*16))).Start = wideBase
+		(*(*b3WidePrepareSpan)(unsafe.Add(nil, widePrepareSpans+uintptr(i5)*16))).Count = colorConvexContactCount1
+		(*(*b3WidePrepareSpan)(unsafe.Add(nil, widePrepareSpans+uintptr(i5)*16))).Contacts = (*b3GraphColor)(unsafe.Pointer(color3)).ConvexContacts.Data
 		if colorConvexContactCount1 == 0 {
 			(*b3GraphColor)(unsafe.Pointer(color3)).WideConstraints = uintptrFromInt32(0)
 			(*b3GraphColor)(unsafe.Pointer(color3)).WideConstraintCount = 0
@@ -3078,10 +3060,10 @@ func b3Solve(tls *_Stack, world uintptr, stepContext uintptr) {
 			wideBase = wideBase + colorContactCountW
 		}
 		colorContactCount2 = (*b3GraphColor)(unsafe.Pointer(color3)).Contacts.Count
-		(*(*[25]b3MeshPrepareSpan)(unsafe.Add(nil, bp+504)))[i5].Start = meshGroupBase
-		(*(*[25]b3MeshPrepareSpan)(unsafe.Add(nil, bp+504)))[i5].Count = colorContactCount2
-		(*(*[25]b3MeshPrepareSpan)(unsafe.Add(nil, bp+504)))[i5].Contacts = (*b3GraphColor)(unsafe.Pointer(color3)).Contacts.Data
-		(*(*[25]b3MeshPrepareSpan)(unsafe.Add(nil, bp+504)))[i5].Order = meshLaneOrder + uintptr(contactBase)*4
+		(*(*b3MeshPrepareSpan)(unsafe.Add(nil, meshPrepareSpans+uintptr(i5)*24))).Start = meshGroupBase
+		(*(*b3MeshPrepareSpan)(unsafe.Add(nil, meshPrepareSpans+uintptr(i5)*24))).Count = colorContactCount2
+		(*(*b3MeshPrepareSpan)(unsafe.Add(nil, meshPrepareSpans+uintptr(i5)*24))).Contacts = (*b3GraphColor)(unsafe.Pointer(color3)).Contacts.Data
+		(*(*b3MeshPrepareSpan)(unsafe.Add(nil, meshPrepareSpans+uintptr(i5)*24))).Order = meshLaneOrder + uintptr(contactBase)*4
 		if colorContactCount2 == 0 {
 			(*b3GraphColor)(unsafe.Pointer(color3)).WideMeshConstraints = uintptrFromInt32(0)
 			(*b3GraphColor)(unsafe.Pointer(color3)).WideMeshManifoldStarts = uintptrFromInt32(0)
@@ -3094,50 +3076,42 @@ func b3Solve(tls *_Stack, world uintptr, stepContext uintptr) {
 			meshGroupBase = meshGroupBase + colorMeshGroupCount2
 			contactBase = contactBase + colorContactCount2
 		}
-		(*(*[25]b3JointPrepareSpan)(unsafe.Add(nil, bp+1104)))[i5].Start = jointBase
-		(*(*[25]b3JointPrepareSpan)(unsafe.Add(nil, bp+1104)))[i5].Count = (*b3GraphColor)(unsafe.Pointer(color3)).JointSims.Count
-		(*(*[25]b3JointPrepareSpan)(unsafe.Add(nil, bp+1104)))[i5].Joints = (*b3GraphColor)(unsafe.Pointer(color3)).JointSims.Data
+		(*(*b3JointPrepareSpan)(unsafe.Add(nil, jointPrepareSpans+uintptr(i5)*16))).Start = jointBase
+		(*(*b3JointPrepareSpan)(unsafe.Add(nil, jointPrepareSpans+uintptr(i5)*16))).Count = (*b3GraphColor)(unsafe.Pointer(color3)).JointSims.Count
+		(*(*b3JointPrepareSpan)(unsafe.Add(nil, jointPrepareSpans+uintptr(i5)*16))).Joints = (*b3GraphColor)(unsafe.Pointer(color3)).JointSims.Data
 		jointBase = jointBase + (*b3GraphColor)(unsafe.Pointer(color3)).JointSims.Count
-		goto _26
-	_26:
+		goto _37
+	_37:
 		;
 		i5 = i5 + 1
 	}
 	// Sentinels
-	(*(*[25]b3WidePrepareSpan)(unsafe.Add(nil, bp+104)))[activeColorCount].Start = wideContactCount
-	(*(*[25]b3WidePrepareSpan)(unsafe.Add(nil, bp+104)))[activeColorCount].Count = 0
-	(*(*[25]b3WidePrepareSpan)(unsafe.Add(nil, bp+104)))[activeColorCount].Contacts = uintptrFromInt32(0)
-	if v2 = !!(wideBase == wideContactCount); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+33602, __ccgo_ts+31805, int32FromInt32(1748))
+	(*(*b3WidePrepareSpan)(unsafe.Add(nil, widePrepareSpans+uintptr(activeColorCount)*16))).Start = wideContactCount
+	(*(*b3WidePrepareSpan)(unsafe.Add(nil, widePrepareSpans+uintptr(activeColorCount)*16))).Count = 0
+	(*(*b3WidePrepareSpan)(unsafe.Add(nil, widePrepareSpans+uintptr(activeColorCount)*16))).Contacts = uintptrFromInt32(0)
+	if v4 = !!(wideBase == wideContactCount); !v4 {
+		b3InternalAssert(tls, __ccgo_ts+38401, __ccgo_ts+36604, int32FromInt32(1730))
 	}
-	_ = v2 || bool(int32FromInt32(0) != 0)
-	(*(*[25]b3MeshPrepareSpan)(unsafe.Add(nil, bp+504)))[activeColorCount].Start = meshGroupCount
-	(*(*[25]b3MeshPrepareSpan)(unsafe.Add(nil, bp+504)))[activeColorCount].Count = 0
-	(*(*[25]b3MeshPrepareSpan)(unsafe.Add(nil, bp+504)))[activeColorCount].Contacts = uintptrFromInt32(0)
-	(*(*[25]b3MeshPrepareSpan)(unsafe.Add(nil, bp+504)))[activeColorCount].Order = uintptrFromInt32(0)
-	if v2 = !!(contactBase == meshContactCount); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+33631, __ccgo_ts+31805, int32FromInt32(1754))
+	_ = v4 || bool(int32FromInt32(0) != 0)
+	(*(*b3MeshPrepareSpan)(unsafe.Add(nil, meshPrepareSpans+uintptr(activeColorCount)*24))).Start = meshGroupCount
+	(*(*b3MeshPrepareSpan)(unsafe.Add(nil, meshPrepareSpans+uintptr(activeColorCount)*24))).Count = 0
+	(*(*b3MeshPrepareSpan)(unsafe.Add(nil, meshPrepareSpans+uintptr(activeColorCount)*24))).Contacts = uintptrFromInt32(0)
+	(*(*b3MeshPrepareSpan)(unsafe.Add(nil, meshPrepareSpans+uintptr(activeColorCount)*24))).Order = uintptrFromInt32(0)
+	if v4 = !!(contactBase == meshContactCount); !v4 {
+		b3InternalAssert(tls, __ccgo_ts+38430, __ccgo_ts+36604, int32FromInt32(1736))
 	}
-	_ = v2 || bool(int32FromInt32(0) != 0)
-	if v2 = !!(meshGroupBase == meshGroupCount); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+33663, __ccgo_ts+31805, int32FromInt32(1755))
+	_ = v4 || bool(int32FromInt32(0) != 0)
+	if v4 = !!(meshGroupBase == meshGroupCount); !v4 {
+		b3InternalAssert(tls, __ccgo_ts+38462, __ccgo_ts+36604, int32FromInt32(1737))
 	}
-	_ = v2 || bool(int32FromInt32(0) != 0)
-	(*(*[25]b3JointPrepareSpan)(unsafe.Add(nil, bp+1104)))[activeColorCount].Start = jointCount
-	(*(*[25]b3JointPrepareSpan)(unsafe.Add(nil, bp+1104)))[activeColorCount].Count = 0
-	(*(*[25]b3JointPrepareSpan)(unsafe.Add(nil, bp+1104)))[activeColorCount].Joints = uintptrFromInt32(0)
-	if v2 = !!(jointBase == jointCount); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+33695, __ccgo_ts+31805, int32FromInt32(1760))
+	_ = v4 || bool(int32FromInt32(0) != 0)
+	(*(*b3JointPrepareSpan)(unsafe.Add(nil, jointPrepareSpans+uintptr(activeColorCount)*16))).Start = jointCount
+	(*(*b3JointPrepareSpan)(unsafe.Add(nil, jointPrepareSpans+uintptr(activeColorCount)*16))).Count = 0
+	(*(*b3JointPrepareSpan)(unsafe.Add(nil, jointPrepareSpans+uintptr(activeColorCount)*16))).Joints = uintptrFromInt32(0)
+	if v4 = !!(jointBase == jointCount); !v4 {
+		b3InternalAssert(tls, __ccgo_ts+38494, __ccgo_ts+36604, int32FromInt32(1742))
 	}
-	_ = v2 || bool(int32FromInt32(0) != 0)
-	//// Special span for overflow to allow for function re-use
-	*(*[2]b3ContactPrepareSpan)(unsafe.Add(nil, bp+1504)) = [2]b3ContactPrepareSpan{}
-	(*(*[2]b3ContactPrepareSpan)(unsafe.Add(nil, bp+1504)))[0].Start = 0
-	(*(*[2]b3ContactPrepareSpan)(unsafe.Add(nil, bp+1504)))[0].Count = (*b3GraphColor)(unsafe.Pointer(overflow)).Contacts.Count
-	(*(*[2]b3ContactPrepareSpan)(unsafe.Add(nil, bp+1504)))[0].Contacts = (*b3GraphColor)(unsafe.Pointer(overflow)).Contacts.Data
-	(*(*[2]b3ContactPrepareSpan)(unsafe.Add(nil, bp+1504)))[int32(1)].Start = (*b3GraphColor)(unsafe.Pointer(overflow)).Contacts.Count
-	(*(*[2]b3ContactPrepareSpan)(unsafe.Add(nil, bp+1504)))[int32(1)].Count = 0
-	(*(*[2]b3ContactPrepareSpan)(unsafe.Add(nil, bp+1504)))[int32(1)].Contacts = uintptrFromInt32(0)
+	_ = v4 || bool(int32FromInt32(0) != 0)
 	stageCount = 0
 	// b3_stagePrepareJoints
 	stageCount = stageCount + int32(1)
@@ -3161,33 +3135,12 @@ func b3Solve(tls *_Stack, world uintptr, stepContext uintptr) {
 	stageCount = stageCount + int32(1)
 	// b3_stageStoreImpulses
 	stageCount = stageCount + int32(1)
-	stages = b3StackAlloc(tls, world, int32FromUint64(uint64FromInt32(stageCount)*uint64(24)), __ccgo_ts+33719)
-	bodyBlocks = b3StackAlloc(tls, world, int32FromUint64(uint64FromInt32(bodyDim.Count)*uint64(12)), __ccgo_ts+33726)
-	convexBlocks = b3StackAlloc(tls, world, int32FromUint64(uint64FromInt32(convexPrepareDim.Count)*uint64(12)), __ccgo_ts+33738)
-	meshBlocks = b3StackAlloc(tls, world, int32FromUint64(uint64FromInt32(meshPrepareDim.Count)*uint64(12)), __ccgo_ts+33752)
-	jointBlocks = b3StackAlloc(tls, world, int32FromUint64(uint64FromInt32(jointPrepareDim.Count)*uint64(12)), __ccgo_ts+33764)
-	graphBlocks = b3StackAlloc(tls, world, int32FromUint64(uint64FromInt32(graphBlockCount)*uint64(12)), __ccgo_ts+33777)
-	// Split an awake island. This modifies:
-	// - stack allocator
-	// - world island array and solver set
-	// - island indices on bodies, contacts, and joints
-	// I'm squeezing this task in here because it may be expensive and this is a safe place to put it.
-	// Note: cannot split islands in parallel with FinalizeBodies
-	splitIslandTask = uintptrFromInt32(0)
-	if (*b3World)(unsafe.Pointer(world)).SplitIslandId != -int32(1) {
-		if (*b3World)(unsafe.Pointer(world)).TaskCount < int32(_B3_MAX_TASKS) {
-			splitIslandTask = (*(*func(*_Stack, uintptr, uintptr, uintptr, uintptr) uintptr)(funcPtr((*b3World)(unsafe.Pointer(world)).EnqueueTaskFcn)))(tls, __ccgo_fp(b3SplitIslandTask), world, (*b3World)(unsafe.Pointer(world)).UserTaskContext, __ccgo_ts+33790)
-			*(*int32)(unsafe.Add(nil, world+4996)) += int32(1)
-			if splitIslandTask == uintptrFromInt32(0) {
-				v1 = 0
-			} else {
-				v1 = int32(1)
-			}
-			*(*int32)(unsafe.Add(nil, world+4992)) += v1
-		} else {
-			b3SplitIslandTask(tls, world)
-		}
-	}
+	stages = b3StackAlloc(tls, world1, int32FromUint64(uint64FromInt32(stageCount)*uint64(24)), __ccgo_ts+38518)
+	bodyBlocks = b3StackAlloc(tls, world1, int32FromUint64(uint64FromInt32(bodyDim.Count)*uint64(12)), __ccgo_ts+38525)
+	convexBlocks = b3StackAlloc(tls, world1, int32FromUint64(uint64FromInt32(convexPrepareDim.Count)*uint64(12)), __ccgo_ts+38537)
+	meshBlocks = b3StackAlloc(tls, world1, int32FromUint64(uint64FromInt32(meshPrepareDim.Count)*uint64(12)), __ccgo_ts+38551)
+	jointBlocks = b3StackAlloc(tls, world1, int32FromUint64(uint64FromInt32(jointPrepareDim.Count)*uint64(12)), __ccgo_ts+38563)
+	graphBlocks = b3StackAlloc(tls, world1, int32FromUint64(uint64FromInt32(graphBlockCount)*uint64(12)), __ccgo_ts+38576)
 	// Prepare body blocks
 	b3InitBlocks(tls, bodyBlocks, bodyDim, awakeBodyCount, uint8(b3_bodyBlock), uint8FromInt32(int32FromInt32(_UINT8_MAX7)))
 	// Prepare blocks as a single flat parallel-for over the whole constraint range.
@@ -3196,15 +3149,15 @@ func b3Solve(tls *_Stack, world uintptr, stepContext uintptr) {
 	b3InitBlocks(tls, meshBlocks, meshPrepareDim, meshGroupCount, uint8(b3_contactBlock), uint8FromInt32(int32FromInt32(_UINT8_MAX7)))
 	b3InitBlocks(tls, jointBlocks, jointPrepareDim, jointCount, uint8(b3_jointBlock), uint8FromInt32(int32FromInt32(_UINT8_MAX7)))
 	// Prepare graph work blocks. Each color gets joint blocks followed by contact blocks.
-	*(*[24]uintptr)(unsafe.Add(nil, bp+1536)) = [24]uintptr{}
+	*(*[24]uintptr)(unsafe.Add(nil, bp+104)) = [24]uintptr{}
 	baseGraphBlock = graphBlocks
-	*(*[24]int32)(unsafe.Add(nil, bp+1728)) = [24]int32{}
+	*(*[24]int32)(unsafe.Add(nil, bp+296)) = [24]int32{}
 	i6 = 0
 	for {
 		if !(i6 < activeColorCount) {
 			break
 		}
-		(*(*[24]uintptr)(unsafe.Add(nil, bp+1536)))[i6] = baseGraphBlock
+		(*(*[24]uintptr)(unsafe.Add(nil, bp+104)))[i6] = baseGraphBlock
 		colorIndex = uint8FromInt32((*(*[24]int32)(unsafe.Add(nil, bp+8)))[i6])
 		b3InitBlocks(tls, baseGraphBlock, graphJointDims[i6], colorJointCounts[i6], uint8(b3_graphJointBlock), colorIndex)
 		baseGraphBlock = baseGraphBlock + uintptr(graphJointDims[i6].Count)*12
@@ -3212,685 +3165,131 @@ func b3Solve(tls *_Stack, world uintptr, stepContext uintptr) {
 		baseGraphBlock = baseGraphBlock + uintptr(graphWideContactDims[i6].Count)*12
 		b3InitBlocks(tls, baseGraphBlock, graphMeshContactDims[i6], colorMeshGroupCounts[i6], uint8(b3_graphContactBlock), colorIndex)
 		baseGraphBlock = baseGraphBlock + uintptr(graphMeshContactDims[i6].Count)*12
-		(*(*[24]int32)(unsafe.Add(nil, bp+1728)))[i6] = graphJointDims[i6].Count + graphWideContactDims[i6].Count + graphMeshContactDims[i6].Count
-		goto _32
-	_32:
+		(*(*[24]int32)(unsafe.Add(nil, bp+296)))[i6] = graphJointDims[i6].Count + graphWideContactDims[i6].Count + graphMeshContactDims[i6].Count
+		goto _42
+	_42:
 		;
 		i6 = i6 + 1
 	}
-	if v2 = !!((int64(baseGraphBlock)-int64(graphBlocks))/12 == int64(graphBlockCount)); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+33796, __ccgo_ts+31805, int32FromInt32(1857))
+	if v4 = !!((int64(baseGraphBlock)-int64(graphBlocks))/12 == int64(graphBlockCount)); !v4 {
+		b3InternalAssert(tls, __ccgo_ts+38589, __ccgo_ts+36604, int32FromInt32(1809))
 	}
-	_ = v2 || bool(int32FromInt32(0) != 0)
+	_ = v4 || bool(int32FromInt32(0) != 0)
 	stage = stages
 	stage = b3InitStage(tls, stage, int32(b3_stagePrepareJoints), jointBlocks, jointPrepareDim.Count, uint8FromInt32(int32FromInt32(_UINT8_MAX7)))
 	stage = b3InitStage(tls, stage, int32(b3_stagePrepareWideContacts), convexBlocks, convexPrepareDim.Count, uint8FromInt32(int32FromInt32(_UINT8_MAX7)))
 	stage = b3InitStage(tls, stage, int32(b3_stagePrepareContacts), meshBlocks, meshPrepareDim.Count, uint8FromInt32(int32FromInt32(_UINT8_MAX7)))
 	stage = b3InitStage(tls, stage, int32(b3_stageIntegrateVelocities), bodyBlocks, bodyDim.Count, uint8FromInt32(int32FromInt32(_UINT8_MAX7)))
-	stage = b3InitColorStages(tls, stage, int32(b3_stageWarmStart), int32(1), activeColorCount, bp+1536, bp+1728, bp+8)
-	stage = b3InitColorStages(tls, stage, int32(b3_stageSolve), int32(_ITERATIONS), activeColorCount, bp+1536, bp+1728, bp+8)
+	stage = b3InitColorStages(tls, stage, int32(b3_stageWarmStart), int32(1), activeColorCount, bp+104, bp+296, bp+8)
+	stage = b3InitColorStages(tls, stage, int32(b3_stageSolve), int32(_ITERATIONS), activeColorCount, bp+104, bp+296, bp+8)
 	stage = b3InitStage(tls, stage, int32(b3_stageIntegratePositions), bodyBlocks, bodyDim.Count, uint8FromInt32(int32FromInt32(_UINT8_MAX7)))
-	stage = b3InitColorStages(tls, stage, int32(b3_stageRelax), int32(_RELAX_ITERATIONS), activeColorCount, bp+1536, bp+1728, bp+8)
-	stage = b3InitColorStages(tls, stage, int32(b3_stageRestitution), int32(1), activeColorCount, bp+1536, bp+1728, bp+8)
+	stage = b3InitColorStages(tls, stage, int32(b3_stageRelax), int32(_RELAX_ITERATIONS), activeColorCount, bp+104, bp+296, bp+8)
+	stage = b3InitColorStages(tls, stage, int32(b3_stageRestitution), int32(1), activeColorCount, bp+104, bp+296, bp+8)
 	stage = b3InitStage(tls, stage, int32(b3_stageStoreWideImpulses), convexBlocks, convexPrepareDim.Count, uint8FromInt32(int32FromInt32(_UINT8_MAX7)))
 	stage = b3InitStage(tls, stage, int32(b3_stageStoreImpulses), meshBlocks, meshPrepareDim.Count, uint8FromInt32(int32FromInt32(_UINT8_MAX7)))
-	if v2 = !!(int32((int64(stage)-int64(stages))/24) == stageCount); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+33859, __ccgo_ts+31805, int32FromInt32(1876))
+	if v4 = !!(int32((int64(stage)-int64(stages))/24) == stageCount); !v4 {
+		b3InternalAssert(tls, __ccgo_ts+38652, __ccgo_ts+36604, int32FromInt32(1828))
 	}
-	_ = v2 || bool(int32FromInt32(0) != 0)
-	if v2 = !!(workerCount <= int32FromInt32(_B3_MAX_WORKERS)); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+33897, __ccgo_ts+31805, int32FromInt32(1878))
+	_ = v4 || bool(int32FromInt32(0) != 0)
+	if v4 = !!(workerCount <= int32FromInt32(_B3_MAX_WORKERS)); !v4 {
+		b3InternalAssert(tls, __ccgo_ts+38690, __ccgo_ts+36604, int32FromInt32(1830))
 	}
-	_ = v2 || bool(int32FromInt32(0) != 0)
+	_ = v4 || bool(int32FromInt32(0) != 0)
 	(*b3StepContext)(unsafe.Pointer(stepContext)).Graph = graph
 	(*b3StepContext)(unsafe.Pointer(stepContext)).ActiveColorCount = activeColorCount
 	(*b3StepContext)(unsafe.Pointer(stepContext)).WorkerCount = workerCount
 	(*b3StepContext)(unsafe.Pointer(stepContext)).StageCount = stageCount
 	(*b3StepContext)(unsafe.Pointer(stepContext)).Stages = stages
+	(*b3StepContext)(unsafe.Pointer(stepContext)).BodyBlocks = bodyBlocks
+	(*b3StepContext)(unsafe.Pointer(stepContext)).ConvexBlocks = convexBlocks
+	(*b3StepContext)(unsafe.Pointer(stepContext)).MeshBlocks = meshBlocks
+	(*b3StepContext)(unsafe.Pointer(stepContext)).JointBlocks = jointBlocks
+	(*b3StepContext)(unsafe.Pointer(stepContext)).GraphBlocks = graphBlocks
 	(*b3StepContext)(unsafe.Pointer(stepContext)).WideConstraints = wideConstraints
-	(*b3StepContext)(unsafe.Pointer(stepContext)).WidePrepareSpans = bp + 104
 	(*b3StepContext)(unsafe.Pointer(stepContext)).WideContactCount = wideContactCount
-	(*b3StepContext)(unsafe.Pointer(stepContext)).OverflowSpans = bp + 1504
 	(*b3StepContext)(unsafe.Pointer(stepContext)).WideMeshConstraints = wideMeshConstraints
 	(*b3StepContext)(unsafe.Pointer(stepContext)).WideMeshManifoldStarts = meshManifoldStarts
-	(*b3StepContext)(unsafe.Pointer(stepContext)).MeshPrepareSpans = bp + 504
-	(*b3StepContext)(unsafe.Pointer(stepContext)).JointPrepareSpans = bp + 1104
-	atomicStoreNUint32(stepContext+272, uint32(0), int32FromInt32(__ATOMIC_SEQ_CST))
-	atomicStoreNInt32(stepContext+340, 0, int32FromInt32(__ATOMIC_SEQ_CST))
-	(*b3World)(unsafe.Pointer(world)).Profile.SolverSetup = b3GetMillisecondsAndReset(tls, bp)
-	*(*uint64_t)(unsafe.Add(nil, bp+2592)) = b3GetTicks(tls)
-	v1 = (*b3IdPool)(unsafe.Pointer(world + 4144)).NextIndex
-	goto _37
-_37:
+	(*b3StepContext)(unsafe.Pointer(stepContext)).MeshLaneOrder = meshLaneOrder
+	(*b3StepContext)(unsafe.Pointer(stepContext)).OrchestratorIndex = -int32(1)
+	atomicStoreNUint32(stepContext+4508, uint32(0), int32FromInt32(__ATOMIC_SEQ_CST))
+	atomicStoreNInt32(stepContext+4576, 0, int32FromInt32(__ATOMIC_SEQ_CST))
+	(*b3World)(unsafe.Pointer(world1)).Profile.SolverSetup = b3GetMillisecondsAndReset(tls, bp)
+	(*b3StepContext)(unsafe.Pointer(stepContext)).ConstraintTicks = b3GetTicks(tls)
+	v1 = (*b3IdPool)(unsafe.Pointer(world1 + 4720)).NextIndex
+	goto _47
+_47:
 	jointIdCapacity = v1
-	v4 = (*b3IdPool)(unsafe.Pointer(world + 4184)).NextIndex
-	goto _39
-_39:
-	contactIdCapacity = v4
+	v3 = (*b3IdPool)(unsafe.Pointer(world1 + 4760)).NextIndex
+	goto _49
+_49:
+	contactIdCapacity = v3
 	i7 = 0
 	for {
 		if !(i7 < workerCount) {
 			break
 		}
-		if v2 = !!(0 <= i7 && i7 < (*b3World)(unsafe.Pointer(world)).TaskContexts.Count); !v2 {
-			b3InternalAssert(tls, __ccgo_ts+33927, __ccgo_ts+31805, int32FromInt32(1907))
+		if v4 = !!(0 <= i7 && i7 < (*b3World)(unsafe.Pointer(world1)).TaskContexts.Count); !v4 {
+			b3InternalAssert(tls, __ccgo_ts+38720, __ccgo_ts+36604, int32FromInt32(1860))
 		}
-		_ = v2 || bool(int32FromInt32(0) != 0)
-		taskContext = (*b3World)(unsafe.Pointer(world)).TaskContexts.Data + uintptr(i7)*3848
+		_ = v4 || bool(int32FromInt32(0) != 0)
+		taskContext = (*b3World)(unsafe.Pointer(world1)).TaskContexts.Data + uintptr(i7)*3848
 		b3SetBitCountAndClear(tls, taskContext+72, uint32FromInt32(jointIdCapacity))
 		b3SetBitCountAndClear(tls, taskContext+88, uint32FromInt32(contactIdCapacity))
 		(*b3TaskContext)(unsafe.Pointer(taskContext)).HasHitEvents = boolUint8(false1 != 0)
-		(*(*[32]b3WorkerContext)(unsafe.Add(nil, bp+1824)))[i7].Context = stepContext
-		(*(*[32]b3WorkerContext)(unsafe.Add(nil, bp+1824)))[i7].WorkerIndex = i7
-		if (*b3World)(unsafe.Pointer(world)).TaskCount < int32(_B3_MAX_TASKS) {
-			__builtin_snprintf(tls, bp+2600, uint64(16), __ccgo_ts+33979, vaList(bp+2648, i7))
-			(*(*[32]b3WorkerContext)(unsafe.Add(nil, bp+1824)))[i7].UserTask = (*(*func(*_Stack, uintptr, uintptr, uintptr, uintptr) uintptr)(funcPtr((*b3World)(unsafe.Pointer(world)).EnqueueTaskFcn)))(tls, __ccgo_fp(b3SolverTask), bp+1824+uintptr(i7)*24, (*b3World)(unsafe.Pointer(world)).UserTaskContext, bp+2600)
-			*(*int32)(unsafe.Add(nil, world+4996)) += int32(1)
-			if (*(*[32]b3WorkerContext)(unsafe.Add(nil, bp+1824)))[i7].UserTask == uintptrFromInt32(0) {
-				v1 = 0
-			} else {
-				v1 = int32(1)
-			}
-			*(*int32)(unsafe.Add(nil, world+4992)) += v1
-		} else {
-			(*(*[32]b3WorkerContext)(unsafe.Add(nil, bp+1824)))[i7].UserTask = uintptrFromInt32(0)
-			b3SolverTask(tls, bp+1824+uintptr(i7)*24)
-		}
-		goto _40
-	_40:
+		goto _50
+	_50:
 		;
 		i7 = i7 + 1
 	}
-	// The calling thread of b3World_Step also enters b3SolverTask as worker 0 and races for the
-	// orchestrator slot via the CAS inside. This guarantees progress even when the user's task
-	// system can't run the queued worker 0 promptly: it might schedule out of order, have fewer
-	// threads than workerCount, or invert priority by parking the calling thread in finishTaskFcn.
-	// Whoever wins the CAS becomes the orchestrator; the loser returns and lets the spinner-only
-	// path handle workers >0.
-	*(*b3WorkerContext)(unsafe.Add(nil, bp+2616)) = b3WorkerContext{
-		Context: stepContext,
+	// Split an awake island. This modifies:
+	// - stack allocator
+	// - world island array and solver set
+	// - island indices on bodies, contacts, and joints
+	// I'm squeezing this task in here because it may be expensive and this is a safe place to put it.
+	// Note: cannot split islands in parallel with FinalizeBodies
+	if (*b3World)(unsafe.Pointer(world1)).SplitIslandId != -int32(1) {
+		b3AddTask(tls, stepContext, int32(b3_taskIslandSplit), __ccgo_fp(b3SplitIslandTask), world1)
 	}
-	b3SolverTask(tls, bp+2616)
-	// Finish constraint solve
 	i8 = 0
 	for {
 		if !(i8 < workerCount) {
 			break
 		}
-		if (*(*[32]b3WorkerContext)(unsafe.Add(nil, bp+1824)))[i8].UserTask != uintptrFromInt32(0) {
-			(*(*func(*_Stack, uintptr, uintptr))(funcPtr((*b3World)(unsafe.Pointer(world)).FinishTaskFcn)))(tls, (*(*[32]b3WorkerContext)(unsafe.Add(nil, bp+1824)))[i8].UserTask, (*b3World)(unsafe.Pointer(world)).UserTaskContext)
-			*(*int32)(unsafe.Add(nil, world+4992)) -= int32(1)
-		}
-		goto _43
-	_43:
+		workerContext = stepContext + 2208 + uintptr(i8)*16
+		(*b3WorkerContext)(unsafe.Pointer(workerContext)).Context = stepContext
+		(*b3WorkerContext)(unsafe.Pointer(workerContext)).WorkerIndex = i8
+		b3AddTask(tls, stepContext, int32(b3_taskSolver), __ccgo_fp(b3SolverTask), workerContext)
+		goto _52
+	_52:
 		;
 		i8 = i8 + 1
 	}
-	// Finish island split
-	if splitIslandTask != uintptrFromInt32(0) {
-		(*(*func(*_Stack, uintptr, uintptr))(funcPtr((*b3World)(unsafe.Pointer(world)).FinishTaskFcn)))(tls, splitIslandTask, (*b3World)(unsafe.Pointer(world)).UserTaskContext)
-		*(*int32)(unsafe.Add(nil, world+4992)) -= int32(1)
-	}
-	(*b3World)(unsafe.Pointer(world)).SplitIslandId = -int32(1)
-	(*b3World)(unsafe.Pointer(world)).Profile.Constraints = b3GetMillisecondsAndReset(tls, bp+2592)
-	transformTicks = b3GetTicks(tls)
-	// Prepare the island bit set used in body finalization.
-	awakeIslandCount = (*b3SolverSet)(unsafe.Pointer(awakeSet)).IslandSims.Count
-	i9 = 0
-	for {
-		if !(i9 < (*b3World)(unsafe.Pointer(world)).WorkerCount) {
-			break
-		}
-		taskContext1 = (*b3World)(unsafe.Pointer(world)).TaskContexts.Data + uintptr(i9)*3848
-		(*b3TaskContext)(unsafe.Pointer(taskContext1)).SensorHits.Count = 0
-		b3SetBitCountAndClear(tls, taskContext1+112, uint32FromInt32(awakeIslandCount))
-		(*b3TaskContext)(unsafe.Pointer(taskContext1)).SplitIslandId = -int32(1)
-		(*b3TaskContext)(unsafe.Pointer(taskContext1)).SplitSleepTime = float32FromFloat32(0)
-		goto _44
-	_44:
-		;
-		i9 = i9 + 1
-	}
-	// Finish the user tree task that was queued earlier in the time step. This must be complete before touching the
-	// broad-phase.
-	if (*b3World)(unsafe.Pointer(world)).UserTreeTask != uintptrFromInt32(0) {
-		(*(*func(*_Stack, uintptr, uintptr))(funcPtr((*b3World)(unsafe.Pointer(world)).FinishTaskFcn)))(tls, (*b3World)(unsafe.Pointer(world)).UserTreeTask, (*b3World)(unsafe.Pointer(world)).UserTaskContext)
-		(*b3World)(unsafe.Pointer(world)).UserTreeTask = uintptrFromInt32(0)
-		*(*int32)(unsafe.Add(nil, world+4992)) -= int32(1)
-	}
-	b3ValidateNoMoved(tls, world+800)
-	// Finalize bodies. Must happen after the constraint solver and after island splitting.
-	b3ParallelFor(tls, world, __ccgo_fp(b3FinalizeBodiesTask), awakeBodyCount, int32(8), stepContext, __ccgo_ts+33989)
-	// Free in reverse order
-	b3StackFree(tls, world, graphBlocks)
-	b3StackFree(tls, world, jointBlocks)
-	b3StackFree(tls, world, meshBlocks)
-	b3StackFree(tls, world, convexBlocks)
-	b3StackFree(tls, world, bodyBlocks)
-	b3StackFree(tls, world, stages)
-	b3StackFree(tls, world, (*b3GraphColor)(unsafe.Pointer(overflow)).ManifoldConstraints)
-	b3StackFree(tls, world, (*b3GraphColor)(unsafe.Pointer(overflow)).ContactConstraints)
-	b3StackFree(tls, world, wideMeshConstraints)
-	b3StackFree(tls, world, meshManifoldStarts)
-	b3StackFree(tls, world, meshLaneOrder)
-	b3StackFree(tls, world, wideConstraints)
-	(*b3World)(unsafe.Pointer(world)).Profile.Transforms = b3GetMilliseconds(tls, transformTicks)
-	// Report joint events
-	jointEventTicks = b3GetTicks(tls)
-	// Gather bits for all joints that have force/torque events
-	jointStateBitSet = (*b3World)(unsafe.Pointer(world)).TaskContexts.Data + 72
-	i10 = int32(1)
-	for {
-		if !(i10 < (*b3World)(unsafe.Pointer(world)).WorkerCount) {
-			break
-		}
-		b3InPlaceUnion(tls, jointStateBitSet, (*b3World)(unsafe.Pointer(world)).TaskContexts.Data+uintptr(i10)*3848+72)
-		goto _45
-	_45:
-		;
-		i10 = i10 + 1
-	}
-	wordCount = (*b3BitSet)(unsafe.Pointer(jointStateBitSet)).BlockCount
-	bits = (*b3BitSet)(unsafe.Pointer(jointStateBitSet)).Bits
-	jointArray = (*b3World)(unsafe.Pointer(world)).Joints.Data
-	worldIndex0 = (*b3World)(unsafe.Pointer(world)).WorldId
-	k2 = uint32(0)
-	for {
-		if !(k2 < wordCount) {
-			break
-		}
-		word = *(*uint64_t)(unsafe.Add(nil, bits+uintptr(k2)*8))
-		for word != uint64(0) {
-			v47 = uint32FromInt32(__builtin_ctzll(tls, word))
-			goto _48
-		_48:
-			ctz = v47
-			jointId = int32FromUint32(uint32FromInt32(64)*k2 + ctz)
-			if v2 = !!(jointId < (*b3World)(unsafe.Pointer(world)).Joints.Capacity); !v2 {
-				b3InternalAssert(tls, __ccgo_ts+33993, __ccgo_ts+31805, int32FromInt32(2034))
-			}
-			_ = v2 || bool(int32FromInt32(0) != 0)
-			joint = jointArray + uintptr(jointId)*72
-			if v2 = !!((*b3Joint)(unsafe.Pointer(joint)).SetIndex == int32(b3_awakeSet)); !v2 {
-				b3InternalAssert(tls, __ccgo_ts+34026, __ccgo_ts+31805, int32FromInt32(2038))
-			}
-			_ = v2 || bool(int32FromInt32(0) != 0)
-			event = JointEvent{
-				JointId: JointId{
-					Index1:     jointId + int32(1),
-					World0:     worldIndex0,
-					Generation: (*b3Joint)(unsafe.Pointer(joint)).Generation,
-				},
-				UserData: (*b3Joint)(unsafe.Pointer(joint)).UserData,
-			}
-			if (*b3World)(unsafe.Pointer(world)).JointEvents.Count >= (*b3World)(unsafe.Pointer(world)).JointEvents.Capacity {
-				oldSize1 = int32FromUint64(uint64FromInt32((*b3World)(unsafe.Pointer(world)).JointEvents.Capacity) * uint64(16))
-				if (*b3World)(unsafe.Pointer(world)).JointEvents.Capacity == 0 {
-					v1 = int32(8)
-				} else {
-					v1 = int32(2) * (*b3World)(unsafe.Pointer(world)).JointEvents.Capacity
-				}
-				newCapacity = v1
-				newSize1 = int32FromUint64(uint64FromInt32(newCapacity) * uint64(16))
-				(*b3World)(unsafe.Pointer(world)).JointEvents.Data = b3GrowAlloc(tls, (*b3World)(unsafe.Pointer(world)).JointEvents.Data, oldSize1, newSize1)
-				(*b3World)(unsafe.Pointer(world)).JointEvents.Capacity = newCapacity
-			}
-			v21 = world + 4544 + 8
-			v1 = *(*int32)(unsafe.Pointer(v21))
-			*(*int32)(unsafe.Pointer(v21)) = *(*int32)(unsafe.Pointer(v21)) + 1
-			*(*JointEvent)(unsafe.Add(nil, (*b3World)(unsafe.Pointer(world)).JointEvents.Data+uintptr(v1)*16)) = event
-			// Clear the smallest set bit
-			word = word & (word - uint64(1))
-		}
-		goto _46
-	_46:
-		;
-		k2 = k2 + 1
-	}
-	(*b3World)(unsafe.Pointer(world)).Profile.JointEvents = b3GetMilliseconds(tls, jointEventTicks)
-	// Report hit events
-	hitTicks = b3GetTicks(tls)
-	if v2 = !!((*b3World)(unsafe.Pointer(world)).ContactHitEvents.Count == int32FromInt32(0)); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+34057, __ccgo_ts+31805, int32FromInt32(2067))
-	}
-	_ = v2 || bool(int32FromInt32(0) != 0)
-	// Fast path: if no worker flagged any hit-event candidates during b2StoreImpulsesTask, skip entirely.
-	anyHitEvents = boolUint8(false1 != 0)
-	i11 = 0
-	for {
-		if !(i11 < (*b3World)(unsafe.Pointer(world)).WorkerCount) {
-			break
-		}
-		if (*(*b3TaskContext)(unsafe.Add(nil, (*b3World)(unsafe.Pointer(world)).TaskContexts.Data+uintptr(i11)*3848))).HasHitEvents != 0 {
-			anyHitEvents = boolUint8(true1 != 0)
-			break
-		}
-		goto _55
-	_55:
-		;
-		i11 = i11 + 1
-	}
-	if anyHitEvents != 0 {
-		// Union per-worker bits into worker 0's bit set.
-		hitEventBitSet = (*b3World)(unsafe.Pointer(world)).TaskContexts.Data + 88
-		i12 = int32(1)
-		for {
-			if !(i12 < (*b3World)(unsafe.Pointer(world)).WorkerCount) {
-				break
-			}
-			if (*(*b3TaskContext)(unsafe.Add(nil, (*b3World)(unsafe.Pointer(world)).TaskContexts.Data+uintptr(i12)*3848))).HasHitEvents != 0 {
-				b3InPlaceUnion(tls, hitEventBitSet, (*b3World)(unsafe.Pointer(world)).TaskContexts.Data+uintptr(i12)*3848+88)
-			}
-			goto _56
-		_56:
-			;
-			i12 = i12 + 1
-		}
-		threshold = (*b3World)(unsafe.Pointer(world)).HitEventThreshold
-		contactArray = (*b3World)(unsafe.Pointer(world)).Contacts.Data
-		worldId = (*b3World)(unsafe.Pointer(world)).WorldId
-		wordCount1 = (*b3BitSet)(unsafe.Pointer(hitEventBitSet)).BlockCount
-		bits1 = (*b3BitSet)(unsafe.Pointer(hitEventBitSet)).Bits
-		k3 = uint32(0)
-		for {
-			if !(k3 < wordCount1) {
-				break
-			}
-			word1 = *(*uint64_t)(unsafe.Add(nil, bits1+uintptr(k3)*8))
-			for word1 != uint64(0) {
-				v47 = uint32FromInt32(__builtin_ctzll(tls, word1))
-				goto _59
-			_59:
-				ctz1 = v47
-				contactId = int32FromUint32(uint32FromInt32(64)*k3 + ctz1)
-				contact = contactArray + uintptr(contactId)*216
-				if v2 = !!((*b3Contact)(unsafe.Pointer(contact)).SetIndex == int32(b3_awakeSet) && (*b3Contact)(unsafe.Pointer(contact)).ColorIndex != -int32(1)); !v2 {
-					b3InternalAssert(tls, __ccgo_ts+34092, __ccgo_ts+31805, int32FromInt32(2107))
-				}
-				_ = v2 || bool(int32FromInt32(0) != 0)
-				if v2 = !!(0 <= (*b3Contact)(unsafe.Pointer(contact)).ShapeIdA && (*b3Contact)(unsafe.Pointer(contact)).ShapeIdA < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v2 {
-					b3InternalAssert(tls, __ccgo_ts+2313, __ccgo_ts+31805, int32FromInt32(2109))
-				}
-				_ = v2 || bool(int32FromInt32(0) != 0)
-				shapeA = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr((*b3Contact)(unsafe.Pointer(contact)).ShapeIdA)*208
-				if v23 = !!(0 <= (*b3Contact)(unsafe.Pointer(contact)).ShapeIdB && (*b3Contact)(unsafe.Pointer(contact)).ShapeIdB < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v23 {
-					b3InternalAssert(tls, __ccgo_ts+2391, __ccgo_ts+31805, int32FromInt32(2110))
-				}
-				_ = v23 || bool(int32FromInt32(0) != 0)
-				shapeB = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr((*b3Contact)(unsafe.Pointer(contact)).ShapeIdB)*208
-				if v24 = !!(0 <= (*b3Shape)(unsafe.Pointer(shapeA)).BodyId && (*b3Shape)(unsafe.Pointer(shapeA)).BodyId < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v24 {
-					b3InternalAssert(tls, __ccgo_ts+7540, __ccgo_ts+31805, int32FromInt32(2111))
-				}
-				_ = v24 || bool(int32FromInt32(0) != 0)
-				bodyA = (*b3World)(unsafe.Pointer(world)).Bodies.Data + uintptr((*b3Shape)(unsafe.Pointer(shapeA)).BodyId)*96
-				if v27 = !!(0 <= (*b3Shape)(unsafe.Pointer(shapeB)).BodyId && (*b3Shape)(unsafe.Pointer(shapeB)).BodyId < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v27 {
-					b3InternalAssert(tls, __ccgo_ts+7612, __ccgo_ts+31805, int32FromInt32(2112))
-				}
-				_ = v27 || bool(int32FromInt32(0) != 0)
-				bodyB = (*b3World)(unsafe.Pointer(world)).Bodies.Data + uintptr((*b3Shape)(unsafe.Pointer(shapeB)).BodyId)*96
-				simA = b3GetBodySim(tls, world, bodyA)
-				simB = b3GetBodySim(tls, world, bodyB)
-				v65 = (*b3BodySim)(unsafe.Pointer(simA)).Center
-				v66 = (*b3BodySim)(unsafe.Pointer(simB)).Center
-				v67 = float32FromFloat32(0.5)
-				v68 = Pos{
-					X: float32((float32FromFloat32(1)-v67)*v65.X) + float32(v67*v66.X),
-					Y: float32((float32FromFloat32(1)-v67)*v65.Y) + float32(v67*v66.Y),
-					Z: float32((float32FromFloat32(1)-v67)*v65.Z) + float32(v67*v66.Z),
-				}
-				goto _69
-			_69:
-				midCenter = v68
-				event1 = ContactHitEvent{}
-				event1.ApproachSpeed = threshold
-				found = boolUint8(false1 != 0)
-				triangleIndex = 0
-				manifoldCount = (*b3Contact)(unsafe.Pointer(contact)).ManifoldCount
-				i13 = 0
-				for {
-					if !(i13 < manifoldCount) {
-						break
-					}
-					manifold = (*b3Contact)(unsafe.Pointer(contact)).Manifolds + uintptr(i13)*268
-					pointCount = (*Manifold)(unsafe.Pointer(manifold)).PointCount
-					p1 = 0
-					for {
-						if !(p1 < pointCount) {
-							break
-						}
-						mp = manifold + uintptr(p1)*56
-						approachSpeed = -(*ManifoldPoint)(unsafe.Pointer(mp)).NormalVelocity
-						// Need to check total impulse because the point may be speculative and not colliding
-						if approachSpeed > event1.ApproachSpeed && (*ManifoldPoint)(unsafe.Pointer(mp)).TotalNormalImpulse > float32FromFloat32(0) {
-							event1.ApproachSpeed = approachSpeed
-							v72 = (*ManifoldPoint)(unsafe.Pointer(mp)).AnchorA
-							v73 = (*ManifoldPoint)(unsafe.Pointer(mp)).AnchorB
-							v67 = float32FromFloat32(0.5)
-							if v2 = !!(float32FromFloat32(0) <= v67 && v67 <= float32FromFloat32(1)); !v2 {
-								b3InternalAssert(tls, __ccgo_ts+9783, __ccgo_ts+6355, int32FromInt32(354))
-							}
-							_ = v2 || bool(int32FromInt32(0) != 0)
-							c = Vec3{
-								X: float32((float32FromFloat32(1)-v67)*v72.X) + float32(v67*v73.X),
-								Y: float32((float32FromFloat32(1)-v67)*v72.Y) + float32(v67*v73.Y),
-								Z: float32((float32FromFloat32(1)-v67)*v72.Z) + float32(v67*v73.Z),
-							}
-							v76 = c
-							goto _77
-						_77:
-							v65 = midCenter
-							v79 = v76
-							v66 = Pos{
-								X: v65.X + v79.X,
-								Y: v65.Y + v79.Y,
-								Z: v65.Z + v79.Z,
-							}
-							goto _81
-						_81:
-							event1.Point = v66
-							event1.Normal = (*Manifold)(unsafe.Pointer(manifold)).Normal
-							triangleIndex = (*ManifoldPoint)(unsafe.Pointer(mp)).TriangleIndex
-							found = boolUint8(true1 != 0)
-						}
-						goto _71
-					_71:
-						;
-						p1 = p1 + 1
-					}
-					goto _70
-				_70:
-					;
-					i13 = i13 + 1
-				}
-				if int32FromUint8(found) == int32(true1) {
-					event1.ShapeIdA = ShapeId{
-						Index1:     (*b3Shape)(unsafe.Pointer(shapeA)).Id + int32(1),
-						World0:     worldId,
-						Generation: (*b3Shape)(unsafe.Pointer(shapeA)).Generation,
-					}
-					event1.ShapeIdB = ShapeId{
-						Index1:     (*b3Shape)(unsafe.Pointer(shapeB)).Id + int32(1),
-						World0:     worldId,
-						Generation: (*b3Shape)(unsafe.Pointer(shapeB)).Generation,
-					}
-					event1.ContactId = ContactId{
-						Index1:     (*b3Contact)(unsafe.Pointer(contact)).ContactId + int32(1),
-						World0:     worldId,
-						Generation: (*b3Contact)(unsafe.Pointer(contact)).Generation,
-					}
-					// shapeB is never a compound today (asserted in b3CreateContact), so the
-					// childIndex argument is irrelevant for it. shapeA carries the compound.
-					event1.UserMaterialIdA = b3GetShapeUserMaterialId(tls, shapeA, (*b3Contact)(unsafe.Pointer(contact)).ChildIndex, triangleIndex)
-					event1.UserMaterialIdB = b3GetShapeUserMaterialId(tls, shapeB, 0, triangleIndex)
-					if (*b3World)(unsafe.Pointer(world)).ContactHitEvents.Count >= (*b3World)(unsafe.Pointer(world)).ContactHitEvents.Capacity {
-						oldSize2 = int32FromUint64(uint64FromInt32((*b3World)(unsafe.Pointer(world)).ContactHitEvents.Capacity) * uint64(72))
-						if (*b3World)(unsafe.Pointer(world)).ContactHitEvents.Capacity == 0 {
-							v1 = int32(8)
-						} else {
-							v1 = int32(2) * (*b3World)(unsafe.Pointer(world)).ContactHitEvents.Capacity
-						}
-						newCapacity1 = v1
-						newSize2 = int32FromUint64(uint64FromInt32(newCapacity1) * uint64(72))
-						(*b3World)(unsafe.Pointer(world)).ContactHitEvents.Data = b3GrowAlloc(tls, (*b3World)(unsafe.Pointer(world)).ContactHitEvents.Data, oldSize2, newSize2)
-						(*b3World)(unsafe.Pointer(world)).ContactHitEvents.Capacity = newCapacity1
-					}
-					v21 = world + 4528 + 8
-					v1 = *(*int32)(unsafe.Pointer(v21))
-					*(*int32)(unsafe.Pointer(v21)) = *(*int32)(unsafe.Pointer(v21)) + 1
-					*(*ContactHitEvent)(unsafe.Add(nil, (*b3World)(unsafe.Pointer(world)).ContactHitEvents.Data+uintptr(v1)*72)) = event1
-				}
-				// Clear the smallest set bit
-				word1 = word1 & (word1 - uint64(1))
-			}
-			goto _57
-		_57:
-			;
-			k3 = k3 + 1
-		}
-	}
-	(*b3World)(unsafe.Pointer(world)).Profile.HitEvents = b3GetMilliseconds(tls, hitTicks)
-	refitTicks = b3GetTicks(tls)
-	b3DynamicTree_Refit(tls, world+800+uintptr(b3_kinematicBody)*112)
-	b3DynamicTree_Refit(tls, world+800+uintptr(b3_dynamicBody)*112)
-	b3ValidateBroadPhase(tls, world+800)
-	(*b3World)(unsafe.Pointer(world)).Profile.Refit = b3GetMilliseconds(tls, refitTicks)
-	v1 = atomicLoadNInt32(stepContext+104, int32FromInt32(__ATOMIC_SEQ_CST))
-	goto _86
-_86:
-	bulletBodyCount = v1
-	if bulletBodyCount > 0 {
-		bulletTicks = b3GetTicks(tls)
-		// Fast bullet bodies
-		// Note: a bullet body may be moving slow
-		minRange = int32(8)
-		b3ParallelFor(tls, world, __ccgo_fp(b3BulletBodyTask), bulletBodyCount, minRange, stepContext, __ccgo_ts+34165)
-		// Serially enlarge broad-phase proxies for bullet shapes
-		broadPhase = world + 800
-		dynamicTree = broadPhase + uintptr(b3_dynamicBody)*112
-		// Fast array access is important here
-		bodyArray = (*b3World)(unsafe.Pointer(world)).Bodies.Data
-		bodySimArray = (*b3SolverSet)(unsafe.Pointer(awakeSet)).BodySims.Data
-		shapeArray = (*b3World)(unsafe.Pointer(world)).Shapes.Data
-		// Serially enlarge broad-phase proxies for bullet shapes
-		bulletBodySimIndices = (*b3StepContext)(unsafe.Pointer(stepContext)).BulletBodies
-		// This loop has non-deterministic order but it shouldn't affect the result
-		i14 = 0
-		for {
-			if !(i14 < bulletBodyCount) {
-				break
-			}
-			bulletBodySim = bodySimArray + uintptr(*(*int32)(unsafe.Add(nil, bulletBodySimIndices+uintptr(i14)*4)))*252
-			if (*b3BodySim)(unsafe.Pointer(bulletBodySim)).Flags&uint32(b3_enlargeBulletBounds) == uint32(0) {
-				goto _87
-			}
-			// Clear flag
-			*(*uint32_t)(unsafe.Add(nil, bulletBodySim+40)) &= uint32FromInt32(^int32(b3_enlargeBulletBounds))
-			bodyId = (*b3BodySim)(unsafe.Pointer(bulletBodySim)).BodyId
-			if v2 = !!(0 <= bodyId && bodyId < (*b3World)(unsafe.Pointer(world)).Bodies.Count); !v2 {
-				b3InternalAssert(tls, __ccgo_ts+34173, __ccgo_ts+31805, int32FromInt32(2223))
-			}
-			_ = v2 || bool(int32FromInt32(0) != 0)
-			bulletBody = bodyArray + uintptr(bodyId)*96
-			shapeId = (*b3Body)(unsafe.Pointer(bulletBody)).HeadShapeId
-			for shapeId != -int32(1) {
-				shape = shapeArray + uintptr(shapeId)*208
-				proxyKey = (*b3Shape)(unsafe.Pointer(shape)).ProxyKey
-				proxyId1 = proxyKey >> int32(2)
-				v21 = dynamicTree
-				v90 = (*(*b3TreeNode)(unsafe.Add(nil, (*b3DynamicTree)(unsafe.Pointer(v21)).Nodes+uintptr((*(*b3TreeProxy)(unsafe.Add(nil, (*b3DynamicTree)(unsafe.Pointer(v21)).Proxies+uintptr(proxyId1)*24))).Node)*32))).Aabb
-				goto _91
-			_91:
-				treeAABB = v90
-				shapeFatAABB = *(*AABB)(unsafe.Add(nil, (*b3World)(unsafe.Pointer(world)).FatAABBs.Data+uintptr(shapeId)*24))
-				v92 = treeAABB
-				v93 = shapeFatAABB
-				if v92.LowerBound.X > v93.LowerBound.X || v93.UpperBound.X > v92.UpperBound.X {
-					v94 = boolUint8(false1 != 0)
-					goto _95
-				}
-				if v92.LowerBound.Y > v93.LowerBound.Y || v93.UpperBound.Y > v92.UpperBound.Y {
-					v94 = boolUint8(false1 != 0)
-					goto _95
-				}
-				if v92.LowerBound.Z > v93.LowerBound.Z || v93.UpperBound.Z > v92.UpperBound.Z {
-					v94 = boolUint8(false1 != 0)
-					goto _95
-				}
-				v94 = boolUint8(true1 != 0)
-				goto _95
-			_95:
-				if int32FromUint8(v94) == false1 {
-					b3DynamicTree_EnlargeProxy(tls, dynamicTree, proxyId1, shapeFatAABB)
-				}
-				shapeId = (*b3Shape)(unsafe.Pointer(shape)).NextShapeId
-			}
-			goto _87
-		_87:
-			;
-			i14 = i14 + 1
-		}
-		(*b3World)(unsafe.Pointer(world)).Profile.Bullets = b3GetMilliseconds(tls, bulletTicks)
-	}
-	b3StackFree(tls, world, (*b3StepContext)(unsafe.Pointer(stepContext)).BulletBodies)
-	(*b3StepContext)(unsafe.Pointer(stepContext)).BulletBodies = uintptrFromInt32(0)
-	atomicStoreNInt32(stepContext+104, 0, int32FromInt32(__ATOMIC_SEQ_CST))
-	// Report sensor hits. This may include bullets sensor hits.
-	sensorHitTicks = b3GetTicks(tls)
-	workerCount1 = (*b3World)(unsafe.Pointer(world)).WorkerCount
-	if v2 = !!(workerCount1 == (*b3World)(unsafe.Pointer(world)).TaskContexts.Count); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+34217, __ccgo_ts+31805, int32FromInt32(2261))
-	}
-	_ = v2 || bool(int32FromInt32(0) != 0)
-	i15 = 0
-	for {
-		if !(i15 < workerCount1) {
-			break
-		}
-		taskContext2 = (*b3World)(unsafe.Pointer(world)).TaskContexts.Data + uintptr(i15)*3848
-		hitCount = (*b3TaskContext)(unsafe.Pointer(taskContext2)).SensorHits.Count
-		hits = (*b3TaskContext)(unsafe.Pointer(taskContext2)).SensorHits.Data
-		j4 = 0
-		for {
-			if !(j4 < hitCount) {
-				break
-			}
-			hit = *(*b3SensorHit)(unsafe.Add(nil, hits+uintptr(j4)*8))
-			if v2 = !!(0 <= hit.SensorId && hit.SensorId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v2 {
-				b3InternalAssert(tls, __ccgo_ts+34258, __ccgo_ts+31805, int32FromInt32(2272))
-			}
-			_ = v2 || bool(int32FromInt32(0) != 0)
-			sensorShape = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(hit.SensorId)*208
-			if v23 = !!(0 <= hit.VisitorId && hit.VisitorId < (*b3World)(unsafe.Pointer(world)).Shapes.Count); !v23 {
-				b3InternalAssert(tls, __ccgo_ts+34326, __ccgo_ts+31805, int32FromInt32(2273))
-			}
-			_ = v23 || bool(int32FromInt32(0) != 0)
-			visitor = (*b3World)(unsafe.Pointer(world)).Shapes.Data + uintptr(hit.VisitorId)*208
-			if v24 = !!(0 <= (*b3Shape)(unsafe.Pointer(sensorShape)).SensorIndex && (*b3Shape)(unsafe.Pointer(sensorShape)).SensorIndex < (*b3World)(unsafe.Pointer(world)).Sensors.Count); !v24 {
-				b3InternalAssert(tls, __ccgo_ts+29370, __ccgo_ts+31805, int32FromInt32(2275))
-			}
-			_ = v24 || bool(int32FromInt32(0) != 0)
-			sensor = (*b3World)(unsafe.Pointer(world)).Sensors.Data + uintptr((*b3Shape)(unsafe.Pointer(sensorShape)).SensorIndex)*56
-			shapeRef = b3Visitor{
-				ShapeId:    hit.VisitorId,
-				Generation: (*b3Shape)(unsafe.Pointer(visitor)).Generation,
-			}
-			if (*b3Sensor)(unsafe.Pointer(sensor)).Hits.Count >= (*b3Sensor)(unsafe.Pointer(sensor)).Hits.Capacity {
-				oldSize3 = int32FromUint64(uint64FromInt32((*b3Sensor)(unsafe.Pointer(sensor)).Hits.Capacity) * uint64(8))
-				if (*b3Sensor)(unsafe.Pointer(sensor)).Hits.Capacity == 0 {
-					v1 = int32(8)
-				} else {
-					v1 = int32(2) * (*b3Sensor)(unsafe.Pointer(sensor)).Hits.Capacity
-				}
-				newCapacity2 = v1
-				newSize3 = int32FromUint64(uint64FromInt32(newCapacity2) * uint64(8))
-				(*b3Sensor)(unsafe.Pointer(sensor)).Hits.Data = b3GrowAlloc(tls, (*b3Sensor)(unsafe.Pointer(sensor)).Hits.Data, oldSize3, newSize3)
-				(*b3Sensor)(unsafe.Pointer(sensor)).Hits.Capacity = newCapacity2
-			}
-			v21 = sensor + 8
-			v1 = *(*int32)(unsafe.Pointer(v21))
-			*(*int32)(unsafe.Pointer(v21)) = *(*int32)(unsafe.Pointer(v21)) + 1
-			*(*b3Visitor)(unsafe.Add(nil, (*b3Sensor)(unsafe.Pointer(sensor)).Hits.Data+uintptr(v1)*8)) = shapeRef
-			goto _98
-		_98:
-			;
-			j4 = j4 + 1
-		}
-		goto _97
-	_97:
-		;
-		i15 = i15 + 1
-	}
-	(*b3World)(unsafe.Pointer(world)).Profile.SensorHits = b3GetMilliseconds(tls, sensorHitTicks)
-	// Island sleeping
-	// This must be done last because putting islands to sleep invalidates the enlarged body bits.
-	// todo_erin figure out how to do this in parallel with tree refit
-	if int32FromUint8((*b3World)(unsafe.Pointer(world)).EnableSleep) == int32(true1) {
-		sleepTicks = b3GetTicks(tls)
-		// Collect split island candidate for the next time step. No need to split if sleeping is disabled.
-		if v2 = !!((*b3World)(unsafe.Pointer(world)).SplitIslandId == -int32FromInt32(1)); !v2 {
-			b3InternalAssert(tls, __ccgo_ts+34396, __ccgo_ts+31805, int32FromInt32(2297))
-		}
-		_ = v2 || bool(int32FromInt32(0) != 0)
-		splitSleepTimer = float32FromFloat32(0)
-		i16 = 0
-		for {
-			if !(i16 < (*b3World)(unsafe.Pointer(world)).WorkerCount) {
-				break
-			}
-			taskContext3 = (*b3World)(unsafe.Pointer(world)).TaskContexts.Data + uintptr(i16)*3848
-			if (*b3TaskContext)(unsafe.Pointer(taskContext3)).SplitIslandId != -int32(1) && (*b3TaskContext)(unsafe.Pointer(taskContext3)).SplitSleepTime >= splitSleepTimer {
-				if v2 = !!((*b3TaskContext)(unsafe.Pointer(taskContext3)).SplitSleepTime > float32FromFloat32(0)); !v2 {
-					b3InternalAssert(tls, __ccgo_ts+34434, __ccgo_ts+31805, int32FromInt32(2304))
-				}
-				_ = v2 || bool(int32FromInt32(0) != 0)
-				// Tie breaking for determinism. Largest island id wins. Needed due to work stealing.
-				if (*b3TaskContext)(unsafe.Pointer(taskContext3)).SplitSleepTime == splitSleepTimer && (*b3TaskContext)(unsafe.Pointer(taskContext3)).SplitIslandId < (*b3World)(unsafe.Pointer(world)).SplitIslandId {
-					goto _106
-				}
-				(*b3World)(unsafe.Pointer(world)).SplitIslandId = (*b3TaskContext)(unsafe.Pointer(taskContext3)).SplitIslandId
-				splitSleepTimer = (*b3TaskContext)(unsafe.Pointer(taskContext3)).SplitSleepTime
-			}
-			goto _106
-		_106:
-			;
-			i16 = i16 + 1
-		}
-		awakeIslandBitSet = (*b3World)(unsafe.Pointer(world)).TaskContexts.Data + 112
-		i17 = int32(1)
-		for {
-			if !(i17 < (*b3World)(unsafe.Pointer(world)).WorkerCount) {
-				break
-			}
-			b3InPlaceUnion(tls, awakeIslandBitSet, (*b3World)(unsafe.Pointer(world)).TaskContexts.Data+uintptr(i17)*3848+112)
-			goto _108
-		_108:
-			;
-			i17 = i17 + 1
-		}
-		// Need to process in reverse because this moves islands to sleeping solver sets.
-		islands = (*b3SolverSet)(unsafe.Pointer(awakeSet)).IslandSims.Data
-		count1 = (*b3SolverSet)(unsafe.Pointer(awakeSet)).IslandSims.Count
-		islandIndex = count1 - int32(1)
-		for {
-			if !(islandIndex >= 0) {
-				break
-			}
-			v21 = awakeIslandBitSet
-			v47 = uint32FromInt32(islandIndex)
-			blockIndex = v47 / uint32(64)
-			if blockIndex >= (*b3BitSet)(unsafe.Pointer(v21)).BlockCount {
-				v94 = boolUint8(false1 != 0)
-				goto _113
-			}
-			v94 = boolUint8(*(*uint64_t)(unsafe.Add(nil, (*b3BitSet)(unsafe.Pointer(v21)).Bits+uintptr(blockIndex)*8))&(uint64FromInt32(1)<<(v47%uint32FromInt32(64))) != uint64(0))
-			goto _113
-		_113:
-			if int32FromUint8(v94) == int32(true1) {
-				// this island is still awake
-				goto _109
-			}
-			island = islands + uintptr(islandIndex)*4
-			islandId = (*b3IslandSim)(unsafe.Pointer(island)).IslandId
-			b3TrySleepIsland(tls, world, islandId)
-			goto _109
-		_109:
-			;
-			islandIndex = islandIndex - int32(1)
-		}
-		b3ValidateSolverSets(tls, world)
-		(*b3World)(unsafe.Pointer(world)).Profile.SleepIslands = b3GetMilliseconds(tls, sleepTicks)
-	}
+	return boolUint8(true1 != 0)
 }
 
-func b3DestroySolverSet(tls *_Stack, world uintptr, setIndex int32) {
-	var set uintptr
-	var v1 bool
-	_, _ = set, v1
-	if v1 = !!(0 <= setIndex && setIndex < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+7822, __ccgo_ts+34469, int32FromInt32(17))
+func b3DestroySolverSet(tls *_Stack, world1 uintptr, setIndex1 int32) {
+	var set, v1, v4 uintptr
+	var v2 int32
+	var v3, v6 bool
+	_, _, _, _, _, _ = set, v1, v2, v3, v4, v6
+	v1 = world1
+	v2 = setIndex1
+	if v2 < int32(b3_firstSleepingSet) {
+		if v3 = !!(int32FromInt32(0) <= v2); !v3 {
+			b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+		}
+		_ = v3 || bool(int32FromInt32(0) != 0)
+		v4 = v1 + 4440 + uintptr(v2)*88
+		goto _5
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	set = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr(setIndex)*88
+	if v6 = !!(0 <= v2-int32(b3_firstSleepingSet) && v2-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v1)).SleepingSets.Count); !v6 {
+		b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
+	}
+	_ = v6 || bool(int32FromInt32(0) != 0)
+	v4 = (*b3World)(unsafe.Pointer(v1)).SleepingSets.Data + uintptr(v2-int32(b3_firstSleepingSet))*88
+	goto _5
+_5:
+	set = v4
 	b3Free(tls, (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Data, uint64FromInt32((*b3SolverSet)(unsafe.Pointer(set)).BodySims.Capacity)*uint64(252))
 	(*b3SolverSet)(unsafe.Pointer(set)).BodySims.Data = uintptrFromInt32(0)
 	(*b3SolverSet)(unsafe.Pointer(set)).BodySims.Count = 0
@@ -3903,7 +3302,7 @@ func b3DestroySolverSet(tls *_Stack, world uintptr, setIndex int32) {
 	(*b3SolverSet)(unsafe.Pointer(set)).ContactIndices.Data = uintptrFromInt32(0)
 	(*b3SolverSet)(unsafe.Pointer(set)).ContactIndices.Count = 0
 	(*b3SolverSet)(unsafe.Pointer(set)).ContactIndices.Capacity = 0
-	b3Free(tls, (*b3SolverSet)(unsafe.Pointer(set)).JointSims.Data, uint64FromInt32((*b3SolverSet)(unsafe.Pointer(set)).JointSims.Capacity)*uint64(444))
+	b3Free(tls, (*b3SolverSet)(unsafe.Pointer(set)).JointSims.Data, uint64FromInt32((*b3SolverSet)(unsafe.Pointer(set)).JointSims.Capacity)*uint64(460))
 	(*b3SolverSet)(unsafe.Pointer(set)).JointSims.Data = uintptrFromInt32(0)
 	(*b3SolverSet)(unsafe.Pointer(set)).JointSims.Count = 0
 	(*b3SolverSet)(unsafe.Pointer(set)).JointSims.Capacity = 0
@@ -3911,7 +3310,7 @@ func b3DestroySolverSet(tls *_Stack, world uintptr, setIndex int32) {
 	(*b3SolverSet)(unsafe.Pointer(set)).IslandSims.Data = uintptrFromInt32(0)
 	(*b3SolverSet)(unsafe.Pointer(set)).IslandSims.Count = 0
 	(*b3SolverSet)(unsafe.Pointer(set)).IslandSims.Capacity = 0
-	b3FreeId(tls, world+4104, setIndex)
+	b3FreeId(tls, world1+4416, setIndex1)
 	*(*b3SolverSet)(unsafe.Add(nil, set)) = b3SolverSet{}
 	(*b3SolverSet)(unsafe.Pointer(set)).SetIndex = -int32(1)
 }
@@ -3924,31 +3323,70 @@ func b3DestroySolverSet(tls *_Stack, world uintptr, setIndex int32) {
 //	// 2. non-touching contacts already in the awake set
 //	// 3. touching contacts in the sleeping set
 //	// This handles contact types 1 and 3. Type 2 doesn't need any action.
-func b3WakeSolverSet(tls *_Stack, world uintptr, setIndex int32) {
-	var awakeSet, bodies, body, contact, contact1, disabledSet, island, islandDst, islandSrc, joint, jointSim, movedContact, set, simDst, simSrc, state, v12, v15, v7, v8, v9 uintptr
-	var bodyCount, contactCount, contactId, contactIndex, contactKey, edgeIndex, encodedBodySimIndex, i, i1, i2, i3, islandCount, jointCount, localIndex, movedContactIndex, movedLocalIndex, newCapacity, newCapacity1, newSize, newSize1, oldCapacity, oldSize, oldSize1, v10, v11, v14 int32
-	var v1, v2, v3, v4 bool
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = awakeSet, bodies, body, bodyCount, contact, contact1, contactCount, contactId, contactIndex, contactKey, disabledSet, edgeIndex, encodedBodySimIndex, i, i1, i2, i3, island, islandCount, islandDst, islandSrc, joint, jointCount, jointSim, localIndex, movedContact, movedContactIndex, movedLocalIndex, newCapacity, newCapacity1, newSize, newSize1, oldCapacity, oldSize, oldSize1, set, simDst, simSrc, state, v1, v10, v11, v12, v14, v15, v2, v3, v4, v7, v8, v9
-	if v1 = !!(setIndex >= int32(b3_firstSleepingSet)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+34497, __ccgo_ts+34469, int32FromInt32(38))
+func b3WakeSolverSet(tls *_Stack, world1 uintptr, setIndex1 int32) {
+	var awakeSet, bodies, body, contact, contact1, disabledSet, island, islandDst, islandSrc, joint, jointSim, movedContact, set, simDst, simSrc, state, v11, v14, v17, v2, v5, v8 uintptr
+	var bodyCount, contactCount, contactId, contactIndex, contactKey, edgeIndex, encodedBodySimIndex, i, i1, i2, i3, islandCount, jointCount, localIndex, movedContactIndex, movedLocalIndex, newCapacity, newCapacity1, newSize, newSize1, oldCapacity, oldSize, oldSize1, v15, v3, v9 int32
+	var v1, v10, v13, v16, v19, v4, v7 bool
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = awakeSet, bodies, body, bodyCount, contact, contact1, contactCount, contactId, contactIndex, contactKey, disabledSet, edgeIndex, encodedBodySimIndex, i, i1, i2, i3, island, islandCount, islandDst, islandSrc, joint, jointCount, jointSim, localIndex, movedContact, movedContactIndex, movedLocalIndex, newCapacity, newCapacity1, newSize, newSize1, oldCapacity, oldSize, oldSize1, set, simDst, simSrc, state, v1, v10, v11, v13, v14, v15, v16, v17, v19, v2, v3, v4, v5, v7, v8, v9
+	if v1 = !!(setIndex1 >= int32(b3_firstSleepingSet)); !v1 {
+		b3InternalAssert(tls, __ccgo_ts+39283, __ccgo_ts+39315, int32FromInt32(38))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(0 <= setIndex && setIndex < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+7822, __ccgo_ts+34469, int32FromInt32(39))
+	v2 = world1
+	v3 = setIndex1
+	if v3 < int32(b3_firstSleepingSet) {
+		if v1 = !!(int32FromInt32(0) <= v3); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		v5 = v2 + 4440 + uintptr(v3)*88
+		goto _6
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	set = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr(setIndex)*88
-	if v2 = !!(bool(0 <= int32(b3_awakeSet)) && int32(b3_awakeSet) < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+802, __ccgo_ts+34469, int32FromInt32(40))
+	if v4 = !!(0 <= v3-int32(b3_firstSleepingSet) && v3-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v2)).SleepingSets.Count); !v4 {
+		b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
 	}
-	_ = v2 || bool(int32FromInt32(0) != 0)
-	awakeSet = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr(int32(b3_awakeSet))*88
-	if v3 = !!(bool(0 <= int32(b3_disabledSet)) && int32(b3_disabledSet) < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v3 {
-		b3InternalAssert(tls, __ccgo_ts+4158, __ccgo_ts+34469, int32FromInt32(41))
+	_ = v4 || bool(int32FromInt32(0) != 0)
+	v5 = (*b3World)(unsafe.Pointer(v2)).SleepingSets.Data + uintptr(v3-int32(b3_firstSleepingSet))*88
+	goto _6
+_6:
+	set = v5
+	v8 = world1
+	v9 = int32(b3_awakeSet)
+	if v9 < int32(b3_firstSleepingSet) {
+		if v7 = !!(int32FromInt32(0) <= v9); !v7 {
+			b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+		}
+		_ = v7 || bool(int32FromInt32(0) != 0)
+		v11 = v8 + 4440 + uintptr(v9)*88
+		goto _12
 	}
-	_ = v3 || bool(int32FromInt32(0) != 0)
-	disabledSet = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr(int32(b3_disabledSet))*88
-	bodies = (*b3World)(unsafe.Pointer(world)).Bodies.Data
+	if v10 = !!(0 <= v9-int32(b3_firstSleepingSet) && v9-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v8)).SleepingSets.Count); !v10 {
+		b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
+	}
+	_ = v10 || bool(int32FromInt32(0) != 0)
+	v11 = (*b3World)(unsafe.Pointer(v8)).SleepingSets.Data + uintptr(v9-int32(b3_firstSleepingSet))*88
+	goto _12
+_12:
+	awakeSet = v11
+	v14 = world1
+	v15 = int32(b3_disabledSet)
+	if v15 < int32(b3_firstSleepingSet) {
+		if v13 = !!(int32FromInt32(0) <= v15); !v13 {
+			b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+		}
+		_ = v13 || bool(int32FromInt32(0) != 0)
+		v17 = v14 + 4440 + uintptr(v15)*88
+		goto _18
+	}
+	if v16 = !!(0 <= v15-int32(b3_firstSleepingSet) && v15-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v14)).SleepingSets.Count); !v16 {
+		b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
+	}
+	_ = v16 || bool(int32FromInt32(0) != 0)
+	v17 = (*b3World)(unsafe.Pointer(v14)).SleepingSets.Data + uintptr(v15-int32(b3_firstSleepingSet))*88
+	goto _18
+_18:
+	disabledSet = v17
+	bodies = (*b3World)(unsafe.Pointer(world1)).Bodies.Data
 	bodyCount = (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Count
 	i = 0
 	for {
@@ -3957,63 +3395,63 @@ func b3WakeSolverSet(tls *_Stack, world uintptr, setIndex int32) {
 		}
 		simSrc = (*b3SolverSet)(unsafe.Pointer(set)).BodySims.Data + uintptr(i)*252
 		body = bodies + uintptr((*b3BodySim)(unsafe.Pointer(simSrc)).BodyId)*96
-		if v4 = !!((*b3Body)(unsafe.Pointer(body)).SetIndex == setIndex); !v4 {
-			b3InternalAssert(tls, __ccgo_ts+34529, __ccgo_ts+34469, int32FromInt32(51))
+		if v19 = !!((*b3Body)(unsafe.Pointer(body)).SetIndex == setIndex1); !v19 {
+			b3InternalAssert(tls, __ccgo_ts+39343, __ccgo_ts+39315, int32FromInt32(51))
 		}
-		_ = v4 || bool(int32FromInt32(0) != 0)
+		_ = v19 || bool(int32FromInt32(0) != 0)
 		(*b3Body)(unsafe.Pointer(body)).SetIndex = int32(b3_awakeSet)
 		(*b3Body)(unsafe.Pointer(body)).LocalIndex = (*b3SolverSet)(unsafe.Pointer(awakeSet)).BodySims.Count
 		// Reset sleep timer
 		(*b3Body)(unsafe.Pointer(body)).SleepTime = float32FromFloat32(0)
-		v7 = awakeSet
-		v8 = awakeSet + 8
-		v9 = awakeSet + 12
-		v10 = int32(252)
-		if *(*int32)(unsafe.Add(nil, v8)) >= *(*int32)(unsafe.Add(nil, v9)) {
-			oldCapacity = *(*int32)(unsafe.Add(nil, v9))
-			oldSize = oldCapacity * v10
+		v2 = awakeSet
+		v5 = awakeSet + 8
+		v8 = awakeSet + 12
+		v3 = int32(252)
+		if *(*int32)(unsafe.Add(nil, v5)) >= *(*int32)(unsafe.Add(nil, v8)) {
+			oldCapacity = *(*int32)(unsafe.Add(nil, v8))
+			oldSize = oldCapacity * v3
 			if oldCapacity == 0 {
-				v11 = int32(16)
+				v9 = int32(16)
 			} else {
-				v11 = int32(2) * oldCapacity
+				v9 = int32(2) * oldCapacity
 			}
-			newCapacity = v11
-			newSize = newCapacity * v10
-			*(*uintptr)(unsafe.Add(nil, v7)) = b3GrowAlloc(tls, *(*uintptr)(unsafe.Add(nil, v7)), oldSize, newSize)
-			*(*int32)(unsafe.Add(nil, v9)) = newCapacity
+			newCapacity = v9
+			newSize = newCapacity * v3
+			*(*uintptr)(unsafe.Add(nil, v2)) = b3GrowAlloc(tls, *(*uintptr)(unsafe.Add(nil, v2)), oldSize, newSize)
+			*(*int32)(unsafe.Add(nil, v8)) = newCapacity
 		}
-		v15 = v8
-		v14 = *(*int32)(unsafe.Pointer(v15))
-		*(*int32)(unsafe.Pointer(v15)) = *(*int32)(unsafe.Pointer(v15)) + 1
-		v12 = *(*uintptr)(unsafe.Add(nil, v7)) + uintptr(v14*v10)
-		goto _13
-	_13:
-		simDst = v12
+		v14 = v5
+		v15 = *(*int32)(unsafe.Pointer(v14))
+		*(*int32)(unsafe.Pointer(v14)) = *(*int32)(unsafe.Pointer(v14)) + 1
+		v11 = *(*uintptr)(unsafe.Add(nil, v2)) + uintptr(v15*v3)
+		goto _28
+	_28:
+		simDst = v11
 		memcpy(tls, simDst, simSrc, uint64(252))
-		v7 = awakeSet + 16
-		v8 = awakeSet + 16 + 8
-		v9 = awakeSet + 16 + 12
-		v10 = int32(64)
-		if *(*int32)(unsafe.Add(nil, v8)) >= *(*int32)(unsafe.Add(nil, v9)) {
-			oldCapacity = *(*int32)(unsafe.Add(nil, v9))
-			oldSize = oldCapacity * v10
+		v2 = awakeSet + 16
+		v5 = awakeSet + 16 + 8
+		v8 = awakeSet + 16 + 12
+		v3 = int32(64)
+		if *(*int32)(unsafe.Add(nil, v5)) >= *(*int32)(unsafe.Add(nil, v8)) {
+			oldCapacity = *(*int32)(unsafe.Add(nil, v8))
+			oldSize = oldCapacity * v3
 			if oldCapacity == 0 {
-				v11 = int32(16)
+				v9 = int32(16)
 			} else {
-				v11 = int32(2) * oldCapacity
+				v9 = int32(2) * oldCapacity
 			}
-			newCapacity = v11
-			newSize = newCapacity * v10
-			*(*uintptr)(unsafe.Add(nil, v7)) = b3GrowAlloc(tls, *(*uintptr)(unsafe.Add(nil, v7)), oldSize, newSize)
-			*(*int32)(unsafe.Add(nil, v9)) = newCapacity
+			newCapacity = v9
+			newSize = newCapacity * v3
+			*(*uintptr)(unsafe.Add(nil, v2)) = b3GrowAlloc(tls, *(*uintptr)(unsafe.Add(nil, v2)), oldSize, newSize)
+			*(*int32)(unsafe.Add(nil, v8)) = newCapacity
 		}
-		v15 = v8
-		v14 = *(*int32)(unsafe.Pointer(v15))
-		*(*int32)(unsafe.Pointer(v15)) = *(*int32)(unsafe.Pointer(v15)) + 1
-		v12 = *(*uintptr)(unsafe.Add(nil, v7)) + uintptr(v14*v10)
-		goto _22
-	_22:
-		state = v12
+		v14 = v5
+		v15 = *(*int32)(unsafe.Pointer(v14))
+		*(*int32)(unsafe.Pointer(v14)) = *(*int32)(unsafe.Pointer(v14)) + 1
+		v11 = *(*uintptr)(unsafe.Add(nil, v2)) + uintptr(v15*v3)
+		goto _37
+	_37:
+		state = v11
 		*(*b3BodyState)(unsafe.Add(nil, state)) = b3_identityBodyState
 		(*b3BodyState)(unsafe.Pointer(state)).Flags = (*b3Body)(unsafe.Pointer(body)).Flags
 		// Move non-touching contacts from disabled set to awake set.
@@ -4022,21 +3460,21 @@ func b3WakeSolverSet(tls *_Stack, world uintptr, setIndex int32) {
 		for contactKey != -int32(1) {
 			edgeIndex = contactKey & int32(1)
 			contactId = contactKey >> int32(1)
-			if v1 = !!(0 <= contactId && contactId < (*b3World)(unsafe.Pointer(world)).Contacts.Count); !v1 {
-				b3InternalAssert(tls, __ccgo_ts+950, __ccgo_ts+34469, int32FromInt32(73))
+			if v1 = !!(0 <= contactId && contactId < (*b3World)(unsafe.Pointer(world1)).Contacts.Count); !v1 {
+				b3InternalAssert(tls, __ccgo_ts+959, __ccgo_ts+39315, int32FromInt32(73))
 			}
 			_ = v1 || bool(int32FromInt32(0) != 0)
-			contact = (*b3World)(unsafe.Pointer(world)).Contacts.Data + uintptr(contactId)*216
+			contact = (*b3World)(unsafe.Pointer(world1)).Contacts.Data + uintptr(contactId)*216
 			contactKey = (*(*b3ContactEdge)(unsafe.Add(nil, contact+12+uintptr(edgeIndex)*12))).NextKey
 			if (*b3Contact)(unsafe.Pointer(contact)).SetIndex != int32(b3_disabledSet) {
-				if v1 = !!((*b3Contact)(unsafe.Pointer(contact)).SetIndex == int32(b3_awakeSet) || (*b3Contact)(unsafe.Pointer(contact)).SetIndex == setIndex); !v1 {
-					b3InternalAssert(tls, __ccgo_ts+34556, __ccgo_ts+34469, int32FromInt32(78))
+				if v1 = !!((*b3Contact)(unsafe.Pointer(contact)).SetIndex == int32(b3_awakeSet) || (*b3Contact)(unsafe.Pointer(contact)).SetIndex == setIndex1); !v1 {
+					b3InternalAssert(tls, __ccgo_ts+39370, __ccgo_ts+39315, int32FromInt32(78))
 				}
 				_ = v1 || bool(int32FromInt32(0) != 0)
 				// If this contact is awake but not touching I need to fixup the body sim index here.
 				if (*b3Contact)(unsafe.Pointer(contact)).SetIndex == int32(b3_awakeSet) {
 					if v1 = !!((*b3Contact)(unsafe.Pointer(contact)).ColorIndex == -int32FromInt32(1)); !v1 {
-						b3InternalAssert(tls, __ccgo_ts+25231, __ccgo_ts+34469, int32FromInt32(83))
+						b3InternalAssert(tls, __ccgo_ts+29068, __ccgo_ts+39315, int32FromInt32(83))
 					}
 					_ = v1 || bool(int32FromInt32(0) != 0)
 					if edgeIndex == 0 {
@@ -4049,15 +3487,15 @@ func b3WakeSolverSet(tls *_Stack, world uintptr, setIndex int32) {
 			}
 			localIndex = (*b3Contact)(unsafe.Pointer(contact)).LocalIndex
 			if v1 = !!(0 <= localIndex && localIndex < (*b3SolverSet)(unsafe.Pointer(disabledSet)).ContactIndices.Count); !v1 {
-				b3InternalAssert(tls, __ccgo_ts+34622, __ccgo_ts+34469, int32FromInt32(99))
+				b3InternalAssert(tls, __ccgo_ts+39436, __ccgo_ts+39315, int32FromInt32(99))
 			}
 			_ = v1 || bool(int32FromInt32(0) != 0)
 			if v1 = !!(*(*int32)(unsafe.Add(nil, (*b3SolverSet)(unsafe.Pointer(disabledSet)).ContactIndices.Data+uintptr(localIndex)*4)) == contactId); !v1 {
-				b3InternalAssert(tls, __ccgo_ts+34688, __ccgo_ts+34469, int32FromInt32(100))
+				b3InternalAssert(tls, __ccgo_ts+39502, __ccgo_ts+39315, int32FromInt32(100))
 			}
 			_ = v1 || bool(int32FromInt32(0) != 0)
 			if v1 = !!((*b3Contact)(unsafe.Pointer(contact)).Flags&uint32(b3_contactTouchingFlag) == uint32(0) && (*b3Contact)(unsafe.Pointer(contact)).ManifoldCount == 0); !v1 {
-				b3InternalAssert(tls, __ccgo_ts+34746, __ccgo_ts+34469, int32FromInt32(102))
+				b3InternalAssert(tls, __ccgo_ts+39560, __ccgo_ts+39315, int32FromInt32(102))
 			}
 			_ = v1 || bool(int32FromInt32(0) != 0)
 			(*b3Contact)(unsafe.Pointer(contact)).SetIndex = int32(b3_awakeSet)
@@ -4065,59 +3503,59 @@ func b3WakeSolverSet(tls *_Stack, world uintptr, setIndex int32) {
 			if (*b3SolverSet)(unsafe.Pointer(awakeSet)).ContactIndices.Count >= (*b3SolverSet)(unsafe.Pointer(awakeSet)).ContactIndices.Capacity {
 				oldSize1 = int32FromUint64(uint64FromInt32((*b3SolverSet)(unsafe.Pointer(awakeSet)).ContactIndices.Capacity) * uint64(4))
 				if (*b3SolverSet)(unsafe.Pointer(awakeSet)).ContactIndices.Capacity == 0 {
-					v10 = int32(8)
+					v3 = int32(8)
 				} else {
-					v10 = int32(2) * (*b3SolverSet)(unsafe.Pointer(awakeSet)).ContactIndices.Capacity
+					v3 = int32(2) * (*b3SolverSet)(unsafe.Pointer(awakeSet)).ContactIndices.Capacity
 				}
-				newCapacity1 = v10
+				newCapacity1 = v3
 				newSize1 = int32FromUint64(uint64FromInt32(newCapacity1) * uint64(4))
 				(*b3SolverSet)(unsafe.Pointer(awakeSet)).ContactIndices.Data = b3GrowAlloc(tls, (*b3SolverSet)(unsafe.Pointer(awakeSet)).ContactIndices.Data, oldSize1, newSize1)
 				(*b3SolverSet)(unsafe.Pointer(awakeSet)).ContactIndices.Capacity = newCapacity1
 			}
-			v7 = awakeSet + 48 + 8
-			v10 = *(*int32)(unsafe.Pointer(v7))
-			*(*int32)(unsafe.Pointer(v7)) = *(*int32)(unsafe.Pointer(v7)) + 1
-			*(*int32)(unsafe.Add(nil, (*b3SolverSet)(unsafe.Pointer(awakeSet)).ContactIndices.Data+uintptr(v10)*4)) = contactId
+			v2 = awakeSet + 48 + 8
+			v3 = *(*int32)(unsafe.Pointer(v2))
+			*(*int32)(unsafe.Pointer(v2)) = *(*int32)(unsafe.Pointer(v2)) + 1
+			*(*int32)(unsafe.Add(nil, (*b3SolverSet)(unsafe.Pointer(awakeSet)).ContactIndices.Data+uintptr(v3)*4)) = contactId
 			if edgeIndex == 0 {
 				(*b3Contact)(unsafe.Pointer(contact)).EncodedBodySimA = encodedBodySimIndex
 			} else {
 				(*b3Contact)(unsafe.Pointer(contact)).EncodedBodySimB = encodedBodySimIndex
 			}
-			v7 = (*b3SolverSet)(unsafe.Pointer(disabledSet)).ContactIndices.Data
-			v8 = disabledSet + 48 + 8
-			v10 = localIndex
-			v11 = int32(4)
-			if v1 = !!(0 <= v10 && v10 < *(*int32)(unsafe.Add(nil, v8)) && bool(__ccgo_ts+2085 != 0)); !v1 {
-				b3InternalAssert(tls, __ccgo_ts+2111, __ccgo_ts+2171, int32FromInt32(163))
+			v2 = (*b3SolverSet)(unsafe.Pointer(disabledSet)).ContactIndices.Data
+			v5 = disabledSet + 48 + 8
+			v3 = localIndex
+			v9 = int32(4)
+			if v1 = !!(0 <= v3 && v3 < *(*int32)(unsafe.Add(nil, v5)) && bool(__ccgo_ts+2068 != 0)); !v1 {
+				b3InternalAssert(tls, __ccgo_ts+2094, __ccgo_ts+2154, int32FromInt32(166))
 			}
 			_ = v1 || bool(int32FromInt32(0) != 0)
-			*(*int32)(unsafe.Add(nil, v8)) = *(*int32)(unsafe.Add(nil, v8)) - 1
-			if v10 != *(*int32)(unsafe.Add(nil, v8)) {
-				memcpy(tls, v7+uintptr(v10*v11), v7+uintptr(*(*int32)(unsafe.Add(nil, v8))*v11), uint64FromInt32(v11))
-				v14 = *(*int32)(unsafe.Add(nil, v8))
-				goto _40
+			*(*int32)(unsafe.Add(nil, v5)) = *(*int32)(unsafe.Add(nil, v5)) - 1
+			if v3 != *(*int32)(unsafe.Add(nil, v5)) {
+				memcpy(tls, v2+uintptr(v3*v9), v2+uintptr(*(*int32)(unsafe.Add(nil, v5))*v9), uint64FromInt32(v9))
+				v15 = *(*int32)(unsafe.Add(nil, v5))
+				goto _55
 			}
-			v14 = -int32(1)
-			goto _40
-		_40:
-			movedLocalIndex = v14
+			v15 = -int32(1)
+			goto _55
+		_55:
+			movedLocalIndex = v15
 			if movedLocalIndex != -int32(1) {
 				// fix moved element
 				movedContactIndex = *(*int32)(unsafe.Add(nil, (*b3SolverSet)(unsafe.Pointer(disabledSet)).ContactIndices.Data+uintptr(localIndex)*4))
-				if v2 = !!(0 <= movedContactIndex && movedContactIndex < (*b3World)(unsafe.Pointer(world)).Contacts.Count); !v2 {
-					b3InternalAssert(tls, __ccgo_ts+8778, __ccgo_ts+34469, int32FromInt32(122))
+				if v4 = !!(0 <= movedContactIndex && movedContactIndex < (*b3World)(unsafe.Pointer(world1)).Contacts.Count); !v4 {
+					b3InternalAssert(tls, __ccgo_ts+8505, __ccgo_ts+39315, int32FromInt32(122))
 				}
-				_ = v2 || bool(int32FromInt32(0) != 0)
-				movedContact = (*b3World)(unsafe.Pointer(world)).Contacts.Data + uintptr(movedContactIndex)*216
-				if v3 = !!((*b3Contact)(unsafe.Pointer(movedContact)).LocalIndex == movedLocalIndex); !v3 {
-					b3InternalAssert(tls, __ccgo_ts+34826, __ccgo_ts+34469, int32FromInt32(123))
+				_ = v4 || bool(int32FromInt32(0) != 0)
+				movedContact = (*b3World)(unsafe.Pointer(world1)).Contacts.Data + uintptr(movedContactIndex)*216
+				if v7 = !!((*b3Contact)(unsafe.Pointer(movedContact)).LocalIndex == movedLocalIndex); !v7 {
+					b3InternalAssert(tls, __ccgo_ts+39640, __ccgo_ts+39315, int32FromInt32(123))
 				}
-				_ = v3 || bool(int32FromInt32(0) != 0)
+				_ = v7 || bool(int32FromInt32(0) != 0)
 				(*b3Contact)(unsafe.Pointer(movedContact)).LocalIndex = localIndex
 			}
 		}
-		goto _5
-	_5:
+		goto _20
+	_20:
 		;
 		i = i + 1
 	}
@@ -4129,27 +3567,27 @@ func b3WakeSolverSet(tls *_Stack, world uintptr, setIndex int32) {
 			break
 		}
 		contactIndex = *(*int32)(unsafe.Add(nil, (*b3SolverSet)(unsafe.Pointer(set)).ContactIndices.Data+uintptr(i1)*4))
-		if v1 = !!(0 <= contactIndex && contactIndex < (*b3World)(unsafe.Pointer(world)).Contacts.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+34870, __ccgo_ts+34469, int32FromInt32(135))
+		if v1 = !!(0 <= contactIndex && contactIndex < (*b3World)(unsafe.Pointer(world1)).Contacts.Count); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+39684, __ccgo_ts+39315, int32FromInt32(135))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
-		contact1 = (*b3World)(unsafe.Pointer(world)).Contacts.Data + uintptr(contactIndex)*216
-		if v2 = !!((*b3Contact)(unsafe.Pointer(contact1)).Flags&uint32(b3_contactTouchingFlag) != 0); !v2 {
-			b3InternalAssert(tls, __ccgo_ts+6646, __ccgo_ts+34469, int32FromInt32(136))
+		contact1 = (*b3World)(unsafe.Pointer(world1)).Contacts.Data + uintptr(contactIndex)*216
+		if v4 = !!((*b3Contact)(unsafe.Pointer(contact1)).Flags&uint32(b3_contactTouchingFlag) != 0); !v4 {
+			b3InternalAssert(tls, __ccgo_ts+6399, __ccgo_ts+39315, int32FromInt32(136))
 		}
-		_ = v2 || bool(int32FromInt32(0) != 0)
+		_ = v4 || bool(int32FromInt32(0) != 0)
 		if v1 = !!((*b3Contact)(unsafe.Pointer(contact1)).Flags&uint32(b3_simTouchingFlag) != 0); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+34940, __ccgo_ts+34469, int32FromInt32(137))
+			b3InternalAssert(tls, __ccgo_ts+39754, __ccgo_ts+39315, int32FromInt32(137))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
-		if v1 = !!((*b3Contact)(unsafe.Pointer(contact1)).SetIndex == setIndex); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+34976, __ccgo_ts+34469, int32FromInt32(138))
+		if v1 = !!((*b3Contact)(unsafe.Pointer(contact1)).SetIndex == setIndex1); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+39790, __ccgo_ts+39315, int32FromInt32(138))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
-		b3AddContactToGraph(tls, world, contact1)
+		b3AddContactToGraph(tls, world1, contact1)
 		(*b3Contact)(unsafe.Pointer(contact1)).SetIndex = int32(b3_awakeSet)
-		goto _43
-	_43:
+		goto _58
+	_58:
 		;
 		i1 = i1 + 1
 	}
@@ -4160,20 +3598,20 @@ func b3WakeSolverSet(tls *_Stack, world uintptr, setIndex int32) {
 		if !(i2 < jointCount) {
 			break
 		}
-		jointSim = (*b3SolverSet)(unsafe.Pointer(set)).JointSims.Data + uintptr(i2)*444
-		if v1 = !!(0 <= (*b3JointSim)(unsafe.Pointer(jointSim)).JointId && (*b3JointSim)(unsafe.Pointer(jointSim)).JointId < (*b3World)(unsafe.Pointer(world)).Joints.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+35006, __ccgo_ts+34469, int32FromInt32(150))
+		jointSim = (*b3SolverSet)(unsafe.Pointer(set)).JointSims.Data + uintptr(i2)*460
+		if v1 = !!(0 <= (*b3JointSim)(unsafe.Pointer(jointSim)).JointId && (*b3JointSim)(unsafe.Pointer(jointSim)).JointId < (*b3World)(unsafe.Pointer(world1)).Joints.Count); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+39820, __ccgo_ts+39315, int32FromInt32(150))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
-		joint = (*b3World)(unsafe.Pointer(world)).Joints.Data + uintptr((*b3JointSim)(unsafe.Pointer(jointSim)).JointId)*72
-		if v2 = !!((*b3Joint)(unsafe.Pointer(joint)).SetIndex == setIndex); !v2 {
-			b3InternalAssert(tls, __ccgo_ts+19247, __ccgo_ts+34469, int32FromInt32(151))
+		joint = (*b3World)(unsafe.Pointer(world1)).Joints.Data + uintptr((*b3JointSim)(unsafe.Pointer(jointSim)).JointId)*72
+		if v4 = !!((*b3Joint)(unsafe.Pointer(joint)).SetIndex == setIndex1); !v4 {
+			b3InternalAssert(tls, __ccgo_ts+19036, __ccgo_ts+39315, int32FromInt32(151))
 		}
-		_ = v2 || bool(int32FromInt32(0) != 0)
-		b3AddJointToGraph(tls, world, jointSim, joint)
+		_ = v4 || bool(int32FromInt32(0) != 0)
+		b3AddJointToGraph(tls, world1, jointSim, joint)
 		(*b3Joint)(unsafe.Pointer(joint)).SetIndex = int32(b3_awakeSet)
-		goto _48
-	_48:
+		goto _63
+	_63:
 		;
 		i2 = i2 + 1
 	}
@@ -4188,45 +3626,45 @@ func b3WakeSolverSet(tls *_Stack, world uintptr, setIndex int32) {
 			break
 		}
 		islandSrc = (*b3SolverSet)(unsafe.Pointer(set)).IslandSims.Data + uintptr(i3)*4
-		if v1 = !!(0 <= (*b3IslandSim)(unsafe.Pointer(islandSrc)).IslandId && (*b3IslandSim)(unsafe.Pointer(islandSrc)).IslandId < (*b3World)(unsafe.Pointer(world)).Islands.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+35084, __ccgo_ts+34469, int32FromInt32(166))
+		if v1 = !!(0 <= (*b3IslandSim)(unsafe.Pointer(islandSrc)).IslandId && (*b3IslandSim)(unsafe.Pointer(islandSrc)).IslandId < (*b3World)(unsafe.Pointer(world1)).Islands.Count); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+39898, __ccgo_ts+39315, int32FromInt32(166))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
-		island = (*b3World)(unsafe.Pointer(world)).Islands.Data + uintptr((*b3IslandSim)(unsafe.Pointer(islandSrc)).IslandId)*64
+		island = (*b3World)(unsafe.Pointer(world1)).Islands.Data + uintptr((*b3IslandSim)(unsafe.Pointer(islandSrc)).IslandId)*64
 		(*b3Island)(unsafe.Pointer(island)).SetIndex = int32(b3_awakeSet)
 		(*b3Island)(unsafe.Pointer(island)).LocalIndex = (*b3SolverSet)(unsafe.Pointer(awakeSet)).IslandSims.Count
-		v7 = awakeSet + 64
-		v8 = awakeSet + 64 + 8
-		v9 = awakeSet + 64 + 12
-		v10 = int32(4)
-		if *(*int32)(unsafe.Add(nil, v8)) >= *(*int32)(unsafe.Add(nil, v9)) {
-			oldCapacity = *(*int32)(unsafe.Add(nil, v9))
-			oldSize = oldCapacity * v10
+		v2 = awakeSet + 64
+		v5 = awakeSet + 64 + 8
+		v8 = awakeSet + 64 + 12
+		v3 = int32(4)
+		if *(*int32)(unsafe.Add(nil, v5)) >= *(*int32)(unsafe.Add(nil, v8)) {
+			oldCapacity = *(*int32)(unsafe.Add(nil, v8))
+			oldSize = oldCapacity * v3
 			if oldCapacity == 0 {
-				v11 = int32(16)
+				v9 = int32(16)
 			} else {
-				v11 = int32(2) * oldCapacity
+				v9 = int32(2) * oldCapacity
 			}
-			newCapacity = v11
-			newSize = newCapacity * v10
-			*(*uintptr)(unsafe.Add(nil, v7)) = b3GrowAlloc(tls, *(*uintptr)(unsafe.Add(nil, v7)), oldSize, newSize)
-			*(*int32)(unsafe.Add(nil, v9)) = newCapacity
+			newCapacity = v9
+			newSize = newCapacity * v3
+			*(*uintptr)(unsafe.Add(nil, v2)) = b3GrowAlloc(tls, *(*uintptr)(unsafe.Add(nil, v2)), oldSize, newSize)
+			*(*int32)(unsafe.Add(nil, v8)) = newCapacity
 		}
-		v15 = v8
-		v14 = *(*int32)(unsafe.Pointer(v15))
-		*(*int32)(unsafe.Pointer(v15)) = *(*int32)(unsafe.Pointer(v15)) + 1
-		v12 = *(*uintptr)(unsafe.Add(nil, v7)) + uintptr(v14*v10)
-		goto _59
-	_59:
-		islandDst = v12
+		v14 = v5
+		v15 = *(*int32)(unsafe.Pointer(v14))
+		*(*int32)(unsafe.Pointer(v14)) = *(*int32)(unsafe.Pointer(v14)) + 1
+		v11 = *(*uintptr)(unsafe.Add(nil, v2)) + uintptr(v15*v3)
+		goto _74
+	_74:
+		islandDst = v11
 		memcpy(tls, islandDst, islandSrc, uint64(4))
-		goto _51
-	_51:
+		goto _66
+	_66:
 		;
 		i3 = i3 + 1
 	}
 	// destroy the sleeping set
-	b3DestroySolverSet(tls, world, setIndex)
+	b3DestroySolverSet(tls, world1, setIndex1)
 }
 
 // C documentation
@@ -4234,29 +3672,55 @@ func b3WakeSolverSet(tls *_Stack, world uintptr, setIndex int32) {
 //	// This is called when joints are created between sets. I want to allow the sets
 //	// to continue sleeping if both are asleep. Otherwise one set is waked.
 //	// Islands will get merge when the set is woke.
-func b3MergeSolverSets(tls *_Stack, world uintptr, setId1 int32, setId2 int32) {
-	var bodies, body, contact, island, islandDst, islandSrc, joint, jointDst, jointSrc, set1, set2, simDst, simSrc, tempSet, v12, v15, v7, v8, v9 uintptr
-	var bodyCount, contactCount, contactIndex, i, i1, i2, i3, islandCount, islandId, jointCount, newCapacity, newCapacity1, newSize, newSize1, oldCapacity, oldSize, oldSize1, tempId, v10, v11, v14 int32
-	var v1, v2 bool
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = bodies, body, bodyCount, contact, contactCount, contactIndex, i, i1, i2, i3, island, islandCount, islandDst, islandId, islandSrc, joint, jointCount, jointDst, jointSrc, newCapacity, newCapacity1, newSize, newSize1, oldCapacity, oldSize, oldSize1, set1, set2, simDst, simSrc, tempId, tempSet, v1, v10, v11, v12, v14, v15, v2, v7, v8, v9
+func b3MergeSolverSets(tls *_Stack, world1 uintptr, setId1 int32, setId2 int32) {
+	var bodies, body, contact, island, islandDst, islandSrc, joint, jointDst, jointSrc, set1, set2, simDst, simSrc, tempSet, v12, v17, v3, v6, v9 uintptr
+	var bodyCount, contactCount, contactIndex, i, i1, i2, i3, islandCount, islandId, jointCount, newCapacity, newCapacity1, newSize, newSize1, oldCapacity, oldSize, oldSize1, tempId, v10, v20, v4 int32
+	var v1, v2, v5, v8 bool
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = bodies, body, bodyCount, contact, contactCount, contactIndex, i, i1, i2, i3, island, islandCount, islandDst, islandId, islandSrc, joint, jointCount, jointDst, jointSrc, newCapacity, newCapacity1, newSize, newSize1, oldCapacity, oldSize, oldSize1, set1, set2, simDst, simSrc, tempId, tempSet, v1, v10, v12, v17, v2, v20, v3, v4, v5, v6, v8, v9
 	if v1 = !!(setId1 >= int32(b3_firstSleepingSet)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+36041, __ccgo_ts+34469, int32FromInt32(477))
+		b3InternalAssert(tls, __ccgo_ts+40609, __ccgo_ts+39315, int32FromInt32(481))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	if v1 = !!(setId2 >= int32(b3_firstSleepingSet)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+36071, __ccgo_ts+34469, int32FromInt32(478))
+		b3InternalAssert(tls, __ccgo_ts+40639, __ccgo_ts+39315, int32FromInt32(482))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
-	if v1 = !!(0 <= setId1 && setId1 < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+36101, __ccgo_ts+34469, int32FromInt32(479))
+	v3 = world1
+	v4 = setId1
+	if v4 < int32(b3_firstSleepingSet) {
+		if v1 = !!(int32FromInt32(0) <= v4); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+		}
+		_ = v1 || bool(int32FromInt32(0) != 0)
+		v6 = v3 + 4440 + uintptr(v4)*88
+		goto _7
 	}
-	_ = v1 || bool(int32FromInt32(0) != 0)
-	set1 = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr(setId1)*88
-	if v2 = !!(0 <= setId2 && setId2 < (*b3World)(unsafe.Pointer(world)).SolverSets.Count); !v2 {
-		b3InternalAssert(tls, __ccgo_ts+36161, __ccgo_ts+34469, int32FromInt32(480))
+	if v2 = !!(0 <= v4-int32(b3_firstSleepingSet) && v4-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v3)).SleepingSets.Count); !v2 {
+		b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
 	}
 	_ = v2 || bool(int32FromInt32(0) != 0)
-	set2 = (*b3World)(unsafe.Pointer(world)).SolverSets.Data + uintptr(setId2)*88
+	v6 = (*b3World)(unsafe.Pointer(v3)).SleepingSets.Data + uintptr(v4-int32(b3_firstSleepingSet))*88
+	goto _7
+_7:
+	set1 = v6
+	v9 = world1
+	v10 = setId2
+	if v10 < int32(b3_firstSleepingSet) {
+		if v5 = !!(int32FromInt32(0) <= v10); !v5 {
+			b3InternalAssert(tls, __ccgo_ts+594, __ccgo_ts+608, int32FromInt32(306))
+		}
+		_ = v5 || bool(int32FromInt32(0) != 0)
+		v12 = v9 + 4440 + uintptr(v10)*88
+		goto _13
+	}
+	if v8 = !!(0 <= v10-int32(b3_firstSleepingSet) && v10-int32(b3_firstSleepingSet) < (*b3World)(unsafe.Pointer(v9)).SleepingSets.Count); !v8 {
+		b3InternalAssert(tls, __ccgo_ts+639, __ccgo_ts+608, int32FromInt32(310))
+	}
+	_ = v8 || bool(int32FromInt32(0) != 0)
+	v12 = (*b3World)(unsafe.Pointer(v9)).SleepingSets.Data + uintptr(v10-int32(b3_firstSleepingSet))*88
+	goto _13
+_13:
+	set2 = v12
 	// Move the fewest number of bodies
 	if (*b3SolverSet)(unsafe.Pointer(set1)).BodySims.Count < (*b3SolverSet)(unsafe.Pointer(set2)).BodySims.Count {
 		tempSet = set1
@@ -4267,7 +3731,7 @@ func b3MergeSolverSets(tls *_Stack, world uintptr, setId1 int32, setId2 int32) {
 		setId2 = tempId
 	}
 	// transfer bodies
-	bodies = (*b3World)(unsafe.Pointer(world)).Bodies.Data
+	bodies = (*b3World)(unsafe.Pointer(world1)).Bodies.Data
 	bodyCount = (*b3SolverSet)(unsafe.Pointer(set2)).BodySims.Count
 	i = 0
 	for {
@@ -4277,38 +3741,38 @@ func b3MergeSolverSets(tls *_Stack, world uintptr, setId1 int32, setId2 int32) {
 		simSrc = (*b3SolverSet)(unsafe.Pointer(set2)).BodySims.Data + uintptr(i)*252
 		body = bodies + uintptr((*b3BodySim)(unsafe.Pointer(simSrc)).BodyId)*96
 		if v1 = !!((*b3Body)(unsafe.Pointer(body)).SetIndex == setId2); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+36221, __ccgo_ts+34469, int32FromInt32(503))
+			b3InternalAssert(tls, __ccgo_ts+40669, __ccgo_ts+39315, int32FromInt32(507))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		(*b3Body)(unsafe.Pointer(body)).SetIndex = setId1
 		(*b3Body)(unsafe.Pointer(body)).LocalIndex = (*b3SolverSet)(unsafe.Pointer(set1)).BodySims.Count
-		v7 = set1
-		v8 = set1 + 8
+		v3 = set1
+		v6 = set1 + 8
 		v9 = set1 + 12
-		v10 = int32(252)
-		if *(*int32)(unsafe.Add(nil, v8)) >= *(*int32)(unsafe.Add(nil, v9)) {
+		v4 = int32(252)
+		if *(*int32)(unsafe.Add(nil, v6)) >= *(*int32)(unsafe.Add(nil, v9)) {
 			oldCapacity = *(*int32)(unsafe.Add(nil, v9))
-			oldSize = oldCapacity * v10
+			oldSize = oldCapacity * v4
 			if oldCapacity == 0 {
-				v11 = int32(16)
+				v10 = int32(16)
 			} else {
-				v11 = int32(2) * oldCapacity
+				v10 = int32(2) * oldCapacity
 			}
-			newCapacity = v11
-			newSize = newCapacity * v10
-			*(*uintptr)(unsafe.Add(nil, v7)) = b3GrowAlloc(tls, *(*uintptr)(unsafe.Add(nil, v7)), oldSize, newSize)
+			newCapacity = v10
+			newSize = newCapacity * v4
+			*(*uintptr)(unsafe.Add(nil, v3)) = b3GrowAlloc(tls, *(*uintptr)(unsafe.Add(nil, v3)), oldSize, newSize)
 			*(*int32)(unsafe.Add(nil, v9)) = newCapacity
 		}
-		v15 = v8
-		v14 = *(*int32)(unsafe.Pointer(v15))
-		*(*int32)(unsafe.Pointer(v15)) = *(*int32)(unsafe.Pointer(v15)) + 1
-		v12 = *(*uintptr)(unsafe.Add(nil, v7)) + uintptr(v14*v10)
-		goto _13
-	_13:
+		v17 = v6
+		v20 = *(*int32)(unsafe.Pointer(v17))
+		*(*int32)(unsafe.Pointer(v17)) = *(*int32)(unsafe.Pointer(v17)) + 1
+		v12 = *(*uintptr)(unsafe.Add(nil, v3)) + uintptr(v20*v4)
+		goto _23
+	_23:
 		simDst = v12
 		memcpy(tls, simDst, simSrc, uint64(252))
-		goto _5
-	_5:
+		goto _15
+	_15:
 		;
 		i = i + 1
 	}
@@ -4320,13 +3784,13 @@ func b3MergeSolverSets(tls *_Stack, world uintptr, setId1 int32, setId2 int32) {
 			break
 		}
 		contactIndex = *(*int32)(unsafe.Add(nil, (*b3SolverSet)(unsafe.Pointer(set2)).ContactIndices.Data+uintptr(i1)*4))
-		if v1 = !!(0 <= contactIndex && contactIndex < (*b3World)(unsafe.Pointer(world)).Contacts.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+34870, __ccgo_ts+34469, int32FromInt32(518))
+		if v1 = !!(0 <= contactIndex && contactIndex < (*b3World)(unsafe.Pointer(world1)).Contacts.Count); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+39684, __ccgo_ts+39315, int32FromInt32(522))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
-		contact = (*b3World)(unsafe.Pointer(world)).Contacts.Data + uintptr(contactIndex)*216
+		contact = (*b3World)(unsafe.Pointer(world1)).Contacts.Data + uintptr(contactIndex)*216
 		if v2 = !!((*b3Contact)(unsafe.Pointer(contact)).SetIndex == setId2); !v2 {
-			b3InternalAssert(tls, __ccgo_ts+36246, __ccgo_ts+34469, int32FromInt32(519))
+			b3InternalAssert(tls, __ccgo_ts+40694, __ccgo_ts+39315, int32FromInt32(523))
 		}
 		_ = v2 || bool(int32FromInt32(0) != 0)
 		(*b3Contact)(unsafe.Pointer(contact)).SetIndex = setId1
@@ -4334,21 +3798,21 @@ func b3MergeSolverSets(tls *_Stack, world uintptr, setId1 int32, setId2 int32) {
 		if (*b3SolverSet)(unsafe.Pointer(set1)).ContactIndices.Count >= (*b3SolverSet)(unsafe.Pointer(set1)).ContactIndices.Capacity {
 			oldSize1 = int32FromUint64(uint64FromInt32((*b3SolverSet)(unsafe.Pointer(set1)).ContactIndices.Capacity) * uint64(4))
 			if (*b3SolverSet)(unsafe.Pointer(set1)).ContactIndices.Capacity == 0 {
-				v10 = int32(8)
+				v4 = int32(8)
 			} else {
-				v10 = int32(2) * (*b3SolverSet)(unsafe.Pointer(set1)).ContactIndices.Capacity
+				v4 = int32(2) * (*b3SolverSet)(unsafe.Pointer(set1)).ContactIndices.Capacity
 			}
-			newCapacity1 = v10
+			newCapacity1 = v4
 			newSize1 = int32FromUint64(uint64FromInt32(newCapacity1) * uint64(4))
 			(*b3SolverSet)(unsafe.Pointer(set1)).ContactIndices.Data = b3GrowAlloc(tls, (*b3SolverSet)(unsafe.Pointer(set1)).ContactIndices.Data, oldSize1, newSize1)
 			(*b3SolverSet)(unsafe.Pointer(set1)).ContactIndices.Capacity = newCapacity1
 		}
-		v7 = set1 + 48 + 8
-		v10 = *(*int32)(unsafe.Pointer(v7))
-		*(*int32)(unsafe.Pointer(v7)) = *(*int32)(unsafe.Pointer(v7)) + 1
-		*(*int32)(unsafe.Add(nil, (*b3SolverSet)(unsafe.Pointer(set1)).ContactIndices.Data+uintptr(v10)*4)) = contactIndex
-		goto _16
-	_16:
+		v3 = set1 + 48 + 8
+		v4 = *(*int32)(unsafe.Pointer(v3))
+		*(*int32)(unsafe.Pointer(v3)) = *(*int32)(unsafe.Pointer(v3)) + 1
+		*(*int32)(unsafe.Add(nil, (*b3SolverSet)(unsafe.Pointer(set1)).ContactIndices.Data+uintptr(v4)*4)) = contactIndex
+		goto _26
+	_26:
 		;
 		i1 = i1 + 1
 	}
@@ -4359,45 +3823,45 @@ func b3MergeSolverSets(tls *_Stack, world uintptr, setId1 int32, setId2 int32) {
 		if !(i2 < jointCount) {
 			break
 		}
-		jointSrc = (*b3SolverSet)(unsafe.Pointer(set2)).JointSims.Data + uintptr(i2)*444
-		if v1 = !!(0 <= (*b3JointSim)(unsafe.Pointer(jointSrc)).JointId && (*b3JointSim)(unsafe.Pointer(jointSrc)).JointId < (*b3World)(unsafe.Pointer(world)).Joints.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+36274, __ccgo_ts+34469, int32FromInt32(533))
+		jointSrc = (*b3SolverSet)(unsafe.Pointer(set2)).JointSims.Data + uintptr(i2)*460
+		if v1 = !!(0 <= (*b3JointSim)(unsafe.Pointer(jointSrc)).JointId && (*b3JointSim)(unsafe.Pointer(jointSrc)).JointId < (*b3World)(unsafe.Pointer(world1)).Joints.Count); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+40722, __ccgo_ts+39315, int32FromInt32(537))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
-		joint = (*b3World)(unsafe.Pointer(world)).Joints.Data + uintptr((*b3JointSim)(unsafe.Pointer(jointSrc)).JointId)*72
+		joint = (*b3World)(unsafe.Pointer(world1)).Joints.Data + uintptr((*b3JointSim)(unsafe.Pointer(jointSrc)).JointId)*72
 		if v2 = !!((*b3Joint)(unsafe.Pointer(joint)).SetIndex == setId2); !v2 {
-			b3InternalAssert(tls, __ccgo_ts+36352, __ccgo_ts+34469, int32FromInt32(534))
+			b3InternalAssert(tls, __ccgo_ts+40800, __ccgo_ts+39315, int32FromInt32(538))
 		}
 		_ = v2 || bool(int32FromInt32(0) != 0)
 		(*b3Joint)(unsafe.Pointer(joint)).SetIndex = setId1
 		(*b3Joint)(unsafe.Pointer(joint)).LocalIndex = (*b3SolverSet)(unsafe.Pointer(set1)).JointSims.Count
-		v7 = set1 + 32
-		v8 = set1 + 32 + 8
+		v3 = set1 + 32
+		v6 = set1 + 32 + 8
 		v9 = set1 + 32 + 12
-		v10 = int32(444)
-		if *(*int32)(unsafe.Add(nil, v8)) >= *(*int32)(unsafe.Add(nil, v9)) {
+		v4 = int32(460)
+		if *(*int32)(unsafe.Add(nil, v6)) >= *(*int32)(unsafe.Add(nil, v9)) {
 			oldCapacity = *(*int32)(unsafe.Add(nil, v9))
-			oldSize = oldCapacity * v10
+			oldSize = oldCapacity * v4
 			if oldCapacity == 0 {
-				v11 = int32(16)
+				v10 = int32(16)
 			} else {
-				v11 = int32(2) * oldCapacity
+				v10 = int32(2) * oldCapacity
 			}
-			newCapacity = v11
-			newSize = newCapacity * v10
-			*(*uintptr)(unsafe.Add(nil, v7)) = b3GrowAlloc(tls, *(*uintptr)(unsafe.Add(nil, v7)), oldSize, newSize)
+			newCapacity = v10
+			newSize = newCapacity * v4
+			*(*uintptr)(unsafe.Add(nil, v3)) = b3GrowAlloc(tls, *(*uintptr)(unsafe.Add(nil, v3)), oldSize, newSize)
 			*(*int32)(unsafe.Add(nil, v9)) = newCapacity
 		}
-		v15 = v8
-		v14 = *(*int32)(unsafe.Pointer(v15))
-		*(*int32)(unsafe.Pointer(v15)) = *(*int32)(unsafe.Pointer(v15)) + 1
-		v12 = *(*uintptr)(unsafe.Add(nil, v7)) + uintptr(v14*v10)
-		goto _31
-	_31:
+		v17 = v6
+		v20 = *(*int32)(unsafe.Pointer(v17))
+		*(*int32)(unsafe.Pointer(v17)) = *(*int32)(unsafe.Pointer(v17)) + 1
+		v12 = *(*uintptr)(unsafe.Add(nil, v3)) + uintptr(v20*v4)
+		goto _41
+	_41:
 		jointDst = v12
-		memcpy(tls, jointDst, jointSrc, uint64(444))
-		goto _22
-	_22:
+		memcpy(tls, jointDst, jointSrc, uint64(460))
+		goto _32
+	_32:
 		;
 		i2 = i2 + 1
 	}
@@ -4410,47 +3874,47 @@ func b3MergeSolverSets(tls *_Stack, world uintptr, setId1 int32, setId2 int32) {
 		}
 		islandSrc = (*b3SolverSet)(unsafe.Pointer(set2)).IslandSims.Data + uintptr(i3)*4
 		islandId = (*b3IslandSim)(unsafe.Pointer(islandSrc)).IslandId
-		if v1 = !!(0 <= islandId && islandId < (*b3World)(unsafe.Pointer(world)).Islands.Count); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+1108, __ccgo_ts+34469, int32FromInt32(551))
+		if v1 = !!(0 <= islandId && islandId < (*b3World)(unsafe.Pointer(world1)).Islands.Count); !v1 {
+			b3InternalAssert(tls, __ccgo_ts+1117, __ccgo_ts+39315, int32FromInt32(555))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
-		island = (*b3World)(unsafe.Pointer(world)).Islands.Data + uintptr(islandId)*64
+		island = (*b3World)(unsafe.Pointer(world1)).Islands.Data + uintptr(islandId)*64
 		(*b3Island)(unsafe.Pointer(island)).SetIndex = setId1
 		(*b3Island)(unsafe.Pointer(island)).LocalIndex = (*b3SolverSet)(unsafe.Pointer(set1)).IslandSims.Count
-		v7 = set1 + 64
-		v8 = set1 + 64 + 8
+		v3 = set1 + 64
+		v6 = set1 + 64 + 8
 		v9 = set1 + 64 + 12
-		v10 = int32(4)
-		if *(*int32)(unsafe.Add(nil, v8)) >= *(*int32)(unsafe.Add(nil, v9)) {
+		v4 = int32(4)
+		if *(*int32)(unsafe.Add(nil, v6)) >= *(*int32)(unsafe.Add(nil, v9)) {
 			oldCapacity = *(*int32)(unsafe.Add(nil, v9))
-			oldSize = oldCapacity * v10
+			oldSize = oldCapacity * v4
 			if oldCapacity == 0 {
-				v11 = int32(16)
+				v10 = int32(16)
 			} else {
-				v11 = int32(2) * oldCapacity
+				v10 = int32(2) * oldCapacity
 			}
-			newCapacity = v11
-			newSize = newCapacity * v10
-			*(*uintptr)(unsafe.Add(nil, v7)) = b3GrowAlloc(tls, *(*uintptr)(unsafe.Add(nil, v7)), oldSize, newSize)
+			newCapacity = v10
+			newSize = newCapacity * v4
+			*(*uintptr)(unsafe.Add(nil, v3)) = b3GrowAlloc(tls, *(*uintptr)(unsafe.Add(nil, v3)), oldSize, newSize)
 			*(*int32)(unsafe.Add(nil, v9)) = newCapacity
 		}
-		v15 = v8
-		v14 = *(*int32)(unsafe.Pointer(v15))
-		*(*int32)(unsafe.Pointer(v15)) = *(*int32)(unsafe.Pointer(v15)) + 1
-		v12 = *(*uintptr)(unsafe.Add(nil, v7)) + uintptr(v14*v10)
-		goto _42
-	_42:
+		v17 = v6
+		v20 = *(*int32)(unsafe.Pointer(v17))
+		*(*int32)(unsafe.Pointer(v17)) = *(*int32)(unsafe.Pointer(v17)) + 1
+		v12 = *(*uintptr)(unsafe.Add(nil, v3)) + uintptr(v20*v4)
+		goto _52
+	_52:
 		islandDst = v12
 		memcpy(tls, islandDst, islandSrc, uint64(4))
-		goto _34
-	_34:
+		goto _44
+	_44:
 		;
 		i3 = i3 + 1
 	}
 	// destroy the merged set
 	// Warning: need to be careful not to destroy things that got transferred, like triangle caches.
-	b3DestroySolverSet(tls, world, setId2)
-	b3ValidateSolverSets(tls, world)
+	b3DestroySolverSet(tls, world1, setId2)
+	b3ValidateSolverSets(tls, world1)
 }
 
 // C documentation
@@ -4940,7 +4404,7 @@ func b3SerSolverSet(tls *_Stack, buf uintptr, set uintptr) {
 	}
 	b3SnapW_I32(tls, buf, (*b3SolverSet)(unsafe.Pointer(set)).JointSims.Count)
 	if (*b3SolverSet)(unsafe.Pointer(set)).JointSims.Count > 0 {
-		b3SnapW_Bytes(tls, buf, (*b3SolverSet)(unsafe.Pointer(set)).JointSims.Data, (*b3SolverSet)(unsafe.Pointer(set)).JointSims.Count*int32FromInt64(444))
+		b3SnapW_Bytes(tls, buf, (*b3SolverSet)(unsafe.Pointer(set)).JointSims.Data, (*b3SolverSet)(unsafe.Pointer(set)).JointSims.Count*int32FromInt64(460))
 	}
 	b3SnapW_I32(tls, buf, (*b3SolverSet)(unsafe.Pointer(set)).ContactIndices.Count)
 	if (*b3SolverSet)(unsafe.Pointer(set)).ContactIndices.Count > 0 {
@@ -4995,14 +4459,14 @@ func b3DesSolverSet(tls *_Stack, r uintptr, set uintptr) {
 		}
 	}
 	cnt2 = b3SnapR_I32(tls, r)
-	elemSize2 = int32FromInt64(444)
+	elemSize2 = int32FromInt64(460)
 	if (*b3SnapReader)(unsafe.Pointer(r)).Ok != 0 && int32FromUint8(b3SnapCheckCount(tls, r, cnt2, elemSize2, elemSize2)) == false1 {
 		(*b3SnapReader)(unsafe.Pointer(r)).Ok = boolUint8(false1 != 0)
 	}
 	if (*b3SnapReader)(unsafe.Pointer(r)).Ok != 0 && cnt2 > 0 {
 		if (*b3SolverSet)(unsafe.Pointer(set)).JointSims.Capacity < cnt2 {
-			oldSize2 = int32FromUint64(uint64FromInt32((*b3SolverSet)(unsafe.Pointer(set)).JointSims.Capacity) * uint64(444))
-			newSize2 = int32FromUint64(uint64FromInt32(cnt2) * uint64(444))
+			oldSize2 = int32FromUint64(uint64FromInt32((*b3SolverSet)(unsafe.Pointer(set)).JointSims.Capacity) * uint64(460))
+			newSize2 = int32FromUint64(uint64FromInt32(cnt2) * uint64(460))
 			(*b3SolverSet)(unsafe.Pointer(set)).JointSims.Data = b3GrowAlloc(tls, (*b3SolverSet)(unsafe.Pointer(set)).JointSims.Data, oldSize2, newSize2)
 			(*b3SolverSet)(unsafe.Pointer(set)).JointSims.Capacity = cnt2
 		}

@@ -75,6 +75,14 @@ type _QuerySpawnData struct {
 	LastSpawnPosition Pos
 }
 
+type _FallingHingeData struct {
+	BodyIds   uintptr
+	BodyCount int32
+	StepCount int32
+	SleepStep int32
+	Hash      uint32
+}
+
 func _CreateGroup1(tls *_Stack, data uintptr, worldId WorldId, rowIndex int32, columnIndex int32) {
 	var colorize uint8
 	var dampingRatio, frictionTorque, groupDistance, hertz, span float32
@@ -1138,9 +1146,195 @@ func _DestroyQuerySpawn(tls *_Stack, data uintptr) {
 	_ = data
 }
 
+func _CreateFallingHinges(tls *_Stack, worldId WorldId) (r _FallingHingeData) {
+	bp := tls.Alloc(2016)
+	defer tls.Free(2016)
+	var aa, angle, dx, h, offset, x, xBase, v12, v13, v15, v3, v8 float32
+	var bodyCount, bodyIndex, columnCount, i, j, rowCount int32
+	var bodyId, groundId, prevBodyId BodyId
+	var bodyIds uintptr
+	var cs CosSin
+	var data _FallingHingeData
+	var q, v17 Quat
+	var v10 uint8
+	var v16 bool
+	var v4, v5, v6, v7 Vec3
+	var _ /* bodyDef at bp+0 */ BodyDef
+	var _ /* bodyDef at bp+1904 */ BodyDef
+	var _ /* box at bp+112 */ BoxHull
+	var _ /* box at bp+928 */ BoxHull
+	var _ /* jointDef at bp+1744 */ RevoluteJointDef
+	var _ /* shapeDef at bp+1624 */ cShapeDef
+	var _ /* shapeDef at bp+808 */ cShapeDef
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = aa, angle, bodyCount, bodyId, bodyIds, bodyIndex, columnCount, cs, data, dx, groundId, h, i, j, offset, prevBodyId, q, rowCount, x, xBase, v10, v12, v13, v15, v16, v17, v3, v4, v5, v6, v7, v8
+	*(*BodyDef)(unsafe.Add(nil, bp)) = b3DefaultBodyDef(tls)
+	(*(*BodyDef)(unsafe.Add(nil, bp))).Position = Pos{
+		Y: -float32FromFloat32(1),
+	}
+	groundId = b3CreateBody(tls, worldId, bp)
+	*(*BoxHull)(unsafe.Add(nil, bp+112)) = b3MakeBoxHull(tls, float32FromFloat32(40), float32FromFloat32(1), float32FromFloat32(40))
+	*(*cShapeDef)(unsafe.Add(nil, bp+808)) = b3DefaultShapeDef(tls)
+	b3CreateHullShape(tls, groundId, bp+808, bp+112)
+	columnCount = int32(4)
+	rowCount = int32(20)
+	bodyCount = rowCount * columnCount
+	bodyIds = calloc(tls, uint64FromInt32(bodyCount), uint64(8))
+	h = float32FromFloat32(0.25)
+	*(*BoxHull)(unsafe.Add(nil, bp+928)) = b3MakeBoxHull(tls, h, h, h)
+	*(*cShapeDef)(unsafe.Add(nil, bp+1624)) = b3DefaultShapeDef(tls)
+	*(*RevoluteJointDef)(unsafe.Add(nil, bp+1744)) = b3DefaultRevoluteJointDef(tls)
+	(*(*RevoluteJointDef)(unsafe.Add(nil, bp+1744))).EnableLimit = boolUint8(true1 != 0)
+	(*(*RevoluteJointDef)(unsafe.Add(nil, bp+1744))).LowerAngle = float32(-float32FromFloat32(0.1) * float32FromFloat32(3.14159265359))
+	(*(*RevoluteJointDef)(unsafe.Add(nil, bp+1744))).UpperAngle = float32(float32FromFloat32(0.2) * float32FromFloat32(3.14159265359))
+	(*(*RevoluteJointDef)(unsafe.Add(nil, bp+1744))).EnableSpring = boolUint8(true1 != 0)
+	(*(*RevoluteJointDef)(unsafe.Add(nil, bp+1744))).Hertz = float32FromFloat32(1)
+	(*(*RevoluteJointDef)(unsafe.Add(nil, bp+1744))).DampingRatio = float32FromFloat32(1)
+	(*(*RevoluteJointDef)(unsafe.Add(nil, bp+1744))).EnableMotor = boolUint8(true1 != 0)
+	(*(*RevoluteJointDef)(unsafe.Add(nil, bp+1744))).MaxMotorTorque = float32FromFloat32(0.25)
+	(*(*RevoluteJointDef)(unsafe.Add(nil, bp+1744))).Base.LocalFrameA.P = Vec3{
+		X: -h,
+		Y: h,
+	}
+	(*(*RevoluteJointDef)(unsafe.Add(nil, bp+1744))).Base.LocalFrameB.P = Vec3{
+		X: -h,
+		Y: -h,
+	}
+	(*(*RevoluteJointDef)(unsafe.Add(nil, bp+1744))).Base.ConstraintHertz = float32FromFloat32(60)
+	(*(*RevoluteJointDef)(unsafe.Add(nil, bp+1744))).Base.ConstraintDampingRatio = float32FromFloat32(0)
+	(*(*RevoluteJointDef)(unsafe.Add(nil, bp+1744))).Base.DrawScale = float32FromFloat32(0.5)
+	bodyIndex = 0
+	offset = float32(float32FromFloat32(0.4) * h)
+	dx = float32(float32FromFloat32(10) * h)
+	xBase = float32(float32(-float32FromFloat32(0.5)*dx) * (float32(columnCount) - float32FromFloat32(1)))
+	j = 0
+	for {
+		if !(j < columnCount) {
+			break
+		}
+		x = xBase + float32(float32(j)*dx)
+		prevBodyId = b3_nullBodyId
+		i = 0
+		for {
+			if !(i < rowCount) {
+				break
+			}
+			*(*BodyDef)(unsafe.Add(nil, bp+1904)) = b3DefaultBodyDef(tls)
+			(*(*BodyDef)(unsafe.Add(nil, bp+1904))).Type1 = int32(b3_dynamicBody)
+			(*(*BodyDef)(unsafe.Add(nil, bp+1904))).Position.X = x + float32(offset*float32(i))
+			(*(*BodyDef)(unsafe.Add(nil, bp+1904))).Position.Y = h + float32(float32(float32FromFloat32(2)*h)*float32(i))
+			if i&int32(1) == 0 {
+				v3 = -float32FromFloat32(0.1)
+			} else {
+				v3 = float32FromFloat32(0.1)
+			}
+			// this tests the deterministic cosine and sine functions
+			angle = v3
+			v4 = b3Vec3_axisZ
+			v5 = v4
+			v6 = v5
+			v7 = v5
+			v8 = float32(v6.X*v7.X) + float32(v6.Y*v7.Y) + float32(v6.Z*v7.Z)
+			goto _9
+		_9:
+			aa = v8
+			v12 = float32FromFloat32(1) - aa
+			if v12 < float32FromInt32(0) {
+				v15 = -v12
+			} else {
+				v15 = v12
+			}
+			v13 = v15
+			goto _14
+		_14:
+			v10 = boolUint8(v13 < float32(float32FromFloat32(100)*float32FromFloat32(1.1920928955078125e-07)))
+			goto _11
+		_11:
+			;
+			if v16 = !!(v10 != 0); !v16 {
+				b3InternalAssert(tls, __ccgo_ts+43099, __ccgo_ts+6108, int32FromInt32(561))
+			}
+			_ = v16 || bool(int32FromInt32(0) != 0)
+			cs = b3ComputeCosSin(tls, float32(float32FromFloat32(0.5)*angle))
+			q = Quat{
+				V: Vec3{
+					X: float32(cs.Sine * v4.X),
+					Y: float32(cs.Sine * v4.Y),
+					Z: float32(cs.Sine * v4.Z),
+				},
+				S: cs.Cosine,
+			}
+			v17 = q
+			goto _18
+		_18:
+			(*(*BodyDef)(unsafe.Add(nil, bp+1904))).Rotation = v17
+			bodyId = b3CreateBody(tls, worldId, bp+1904)
+			if i&int32(1) == 0 {
+				prevBodyId = bodyId
+			} else {
+				(*(*RevoluteJointDef)(unsafe.Add(nil, bp+1744))).Base.BodyIdA = prevBodyId
+				(*(*RevoluteJointDef)(unsafe.Add(nil, bp+1744))).Base.BodyIdB = bodyId
+				b3CreateRevoluteJoint(tls, worldId, bp+1744)
+				prevBodyId = b3_nullBodyId
+			}
+			b3CreateHullShape(tls, bodyId, bp+1624, bp+928)
+			*(*BodyId)(unsafe.Add(nil, bodyIds+uintptr(bodyIndex)*8)) = bodyId
+			bodyIndex = bodyIndex + int32(1)
+			goto _2
+		_2:
+			;
+			i = i + 1
+		}
+		goto _1
+	_1:
+		;
+		j = j + 1
+	}
+	data = _FallingHingeData{
+		BodyIds:   bodyIds,
+		BodyCount: bodyCount,
+		SleepStep: -int32(1),
+	}
+	return data
+}
+
+func _UpdateFallingHinges(tls *_Stack, worldId WorldId, data uintptr) (r uint8) {
+	bp := tls.Alloc(32)
+	defer tls.Free(32)
+	var bodyEvents b3BodyEvents
+	var i int32
+	var _ /* transform at bp+0 */ WorldTransform
+	_, _ = bodyEvents, i
+	if (*_FallingHingeData)(unsafe.Pointer(data)).Hash == uint32(0) {
+		bodyEvents = b3World_GetBodyEvents(tls, worldId)
+		if bodyEvents.MoveCount == 0 {
+			(*_FallingHingeData)(unsafe.Pointer(data)).Hash = uint32(_B3_HASH_INIT)
+			i = 0
+			for {
+				if !(i < (*_FallingHingeData)(unsafe.Pointer(data)).BodyCount) {
+					break
+				}
+				*(*WorldTransform)(unsafe.Add(nil, bp)) = b3Body_GetTransform(tls, *(*BodyId)(unsafe.Add(nil, (*_FallingHingeData)(unsafe.Pointer(data)).BodyIds+uintptr(i)*8)))
+				(*_FallingHingeData)(unsafe.Pointer(data)).Hash = b3Hash(tls, (*_FallingHingeData)(unsafe.Pointer(data)).Hash, bp, int32(28))
+				goto _1
+			_1:
+				;
+				i = i + 1
+			}
+			(*_FallingHingeData)(unsafe.Pointer(data)).SleepStep = (*_FallingHingeData)(unsafe.Pointer(data)).StepCount
+		}
+	}
+	*(*int32)(unsafe.Add(nil, data+12)) += int32(1)
+	return boolUint8((*_FallingHingeData)(unsafe.Pointer(data)).Hash != uint32(0))
+}
+
+func _DestroyFallingHinges(tls *_Stack, data uintptr) {
+	free(tls, (*_FallingHingeData)(unsafe.Pointer(data)).BodyIds)
+	(*_FallingHingeData)(unsafe.Pointer(data)).BodyIds = uintptrFromInt32(0)
+}
+
 func _CreateHuman(tls *_Stack, human uintptr, worldId WorldId, position Pos, frictionTorque float32, hertz float32, dampingRatio float32, groupIndex int32, userData uintptr, colorize uint8) {
-	bp := tls.Alloc(1072)
-	defer tls.Free(1072)
+	bp := tls.Alloc(1088)
+	defer tls.Free(1088)
 	var bodyIdA, bodyIdB BodyId
 	var bone, bone1, bone10, bone11, bone12, bone2, bone3, bone4, bone5, bone6, bone7, bone8, bone9, parent, v79 uintptr
 	var defaultDensity, lengthSq, s, v67 float32
@@ -1160,12 +1354,12 @@ func _CreateHuman(tls *_Stack, human uintptr, worldId WorldId, position Pos, fri
 	var _ /* capsule at bp+540 */ Capsule
 	var _ /* capsule at bp+568 */ Capsule
 	var _ /* capsule at bp+596 */ Capsule
-	var _ /* filterDef at bp+960 */ FilterJointDef
+	var _ /* filterDef at bp+968 */ FilterJointDef
 	var _ /* foot at bp+400 */ Capsule
 	var _ /* foot at bp+484 */ Capsule
 	var _ /* head at bp+316 */ Capsule
 	var _ /* jointDef at bp+624 */ RevoluteJointDef
-	var _ /* jointDef at bp+776 */ SphericalJointDef
+	var _ /* jointDef at bp+784 */ SphericalJointDef
 	var _ /* shapeDef at bp+112 */ cShapeDef
 	var _ /* shin at bp+372 */ Capsule
 	var _ /* shin at bp+456 */ Capsule
@@ -1213,7 +1407,7 @@ func _CreateHuman(tls *_Stack, human uintptr, worldId WorldId, position Pos, fri
 	skinColor = skinColors[groupIndex%int32(4)]
 	bone = human + uintptr(bone_pelvis)*140
 	(*_Bone)(unsafe.Pointer(bone)).ParentIndex = -int32(1)
-	(*(*BodyDef)(unsafe.Add(nil, bp))).name = __ccgo_ts + 38281
+	(*(*BodyDef)(unsafe.Add(nil, bp))).name = __ccgo_ts + 43122
 	(*_Bone)(unsafe.Pointer(bone)).ReferenceFrame = Transform{
 		P: Vec3{
 			Y: float32FromFloat32(0.996219),
@@ -1260,7 +1454,7 @@ _6:
 	b3CreateCapsuleShape(tls, (*_Bone)(unsafe.Pointer(bone)).BodyId, bp+112, bp+232)
 	bone1 = human + uintptr(bone_spine_01)*140
 	(*_Bone)(unsafe.Pointer(bone1)).ParentIndex = int32(bone_pelvis)
-	(*(*BodyDef)(unsafe.Add(nil, bp))).name = __ccgo_ts + 38288
+	(*(*BodyDef)(unsafe.Add(nil, bp))).name = __ccgo_ts + 43129
 	(*_Bone)(unsafe.Pointer(bone1)).ReferenceFrame = Transform{
 		P: Vec3{
 			Y: float32FromFloat32(1.017288),
@@ -1335,7 +1529,7 @@ _11:
 	}
 	bone2 = human + uintptr(bone_spine_03)*140
 	(*_Bone)(unsafe.Pointer(bone2)).ParentIndex = int32(bone_spine_01)
-	(*(*BodyDef)(unsafe.Add(nil, bp))).name = __ccgo_ts + 38297
+	(*(*BodyDef)(unsafe.Add(nil, bp))).name = __ccgo_ts + 43138
 	(*_Bone)(unsafe.Pointer(bone2)).ReferenceFrame = Transform{
 		P: Vec3{
 			Y: float32FromFloat32(1.267766),
@@ -1410,7 +1604,7 @@ _16:
 	}
 	bone3 = human + uintptr(bone_neck)*140
 	(*_Bone)(unsafe.Pointer(bone3)).ParentIndex = int32(bone_spine_03)
-	(*(*BodyDef)(unsafe.Add(nil, bp))).name = __ccgo_ts + 38306
+	(*(*BodyDef)(unsafe.Add(nil, bp))).name = __ccgo_ts + 43147
 	(*_Bone)(unsafe.Pointer(bone3)).ReferenceFrame = Transform{
 		P: Vec3{
 			Y: float32FromFloat32(1.498783),
@@ -1486,7 +1680,7 @@ _21:
 	}
 	bone4 = human + uintptr(bone_thigh_l)*140
 	(*_Bone)(unsafe.Pointer(bone4)).ParentIndex = int32(bone_pelvis)
-	(*(*BodyDef)(unsafe.Add(nil, bp))).name = __ccgo_ts + 38314
+	(*(*BodyDef)(unsafe.Add(nil, bp))).name = __ccgo_ts + 43155
 	(*_Bone)(unsafe.Pointer(bone4)).ReferenceFrame = Transform{
 		P: Vec3{
 			X: float32FromFloat32(0.092175),
@@ -1568,7 +1762,7 @@ _26:
 	}
 	bone5 = human + uintptr(bone_calf_l)*140
 	(*_Bone)(unsafe.Pointer(bone5)).ParentIndex = int32(bone_thigh_l)
-	(*(*BodyDef)(unsafe.Add(nil, bp))).name = __ccgo_ts + 38322
+	(*(*BodyDef)(unsafe.Add(nil, bp))).name = __ccgo_ts + 43163
 	(*_Bone)(unsafe.Pointer(bone5)).ReferenceFrame = Transform{
 		P: Vec3{
 			X: float32FromFloat32(0.11872),
@@ -1664,7 +1858,7 @@ _31:
 	}
 	bone6 = human + uintptr(bone_thigh_r)*140
 	(*_Bone)(unsafe.Pointer(bone6)).ParentIndex = int32(bone_pelvis)
-	(*(*BodyDef)(unsafe.Add(nil, bp))).name = __ccgo_ts + 38329
+	(*(*BodyDef)(unsafe.Add(nil, bp))).name = __ccgo_ts + 43170
 	(*_Bone)(unsafe.Pointer(bone6)).ReferenceFrame = Transform{
 		P: Vec3{
 			X: -float32FromFloat32(0.092175),
@@ -1746,7 +1940,7 @@ _36:
 	}
 	bone7 = human + uintptr(bone_calf_r)*140
 	(*_Bone)(unsafe.Pointer(bone7)).ParentIndex = int32(bone_thigh_r)
-	(*(*BodyDef)(unsafe.Add(nil, bp))).name = __ccgo_ts + 38337
+	(*(*BodyDef)(unsafe.Add(nil, bp))).name = __ccgo_ts + 43178
 	(*_Bone)(unsafe.Pointer(bone7)).ReferenceFrame = Transform{
 		P: Vec3{
 			X: -float32FromFloat32(0.11872),
@@ -1843,7 +2037,7 @@ _41:
 	}
 	bone8 = human + uintptr(bone_upper_arm_l)*140
 	(*_Bone)(unsafe.Pointer(bone8)).ParentIndex = int32(bone_spine_03)
-	(*(*BodyDef)(unsafe.Add(nil, bp))).name = __ccgo_ts + 38344
+	(*(*BodyDef)(unsafe.Add(nil, bp))).name = __ccgo_ts + 43185
 	(*_Bone)(unsafe.Pointer(bone8)).ReferenceFrame = Transform{
 		P: Vec3{
 			X: float32FromFloat32(0.185817),
@@ -1928,7 +2122,7 @@ _46:
 	(*_Bone)(unsafe.Pointer(bone8)).JointFriction = float32FromFloat32(0.8)
 	bone9 = human + uintptr(bone_lower_arm_l)*140
 	(*_Bone)(unsafe.Pointer(bone9)).ParentIndex = int32(bone_upper_arm_l)
-	(*(*BodyDef)(unsafe.Add(nil, bp))).name = __ccgo_ts + 38355
+	(*(*BodyDef)(unsafe.Add(nil, bp))).name = __ccgo_ts + 43196
 	(*_Bone)(unsafe.Pointer(bone9)).ReferenceFrame = Transform{
 		P: Vec3{
 			X: float32FromFloat32(0.347683),
@@ -2011,7 +2205,7 @@ _51:
 	(*_Bone)(unsafe.Pointer(bone9)).JointFriction = float32FromFloat32(0.06)
 	bone10 = human + uintptr(bone_upper_arm_r)*140
 	(*_Bone)(unsafe.Pointer(bone10)).ParentIndex = int32(bone_spine_03)
-	(*(*BodyDef)(unsafe.Add(nil, bp))).name = __ccgo_ts + 38366
+	(*(*BodyDef)(unsafe.Add(nil, bp))).name = __ccgo_ts + 43207
 	(*_Bone)(unsafe.Pointer(bone10)).ReferenceFrame = Transform{
 		P: Vec3{
 			X: -float32FromFloat32(0.185817),
@@ -2096,7 +2290,7 @@ _56:
 	(*_Bone)(unsafe.Pointer(bone10)).JointFriction = float32FromFloat32(0.8)
 	bone11 = human + uintptr(bone_lower_arm_r)*140
 	(*_Bone)(unsafe.Pointer(bone11)).ParentIndex = int32(bone_upper_arm_r)
-	(*(*BodyDef)(unsafe.Add(nil, bp))).name = __ccgo_ts + 38377
+	(*(*BodyDef)(unsafe.Add(nil, bp))).name = __ccgo_ts + 43218
 	(*_Bone)(unsafe.Pointer(bone11)).ReferenceFrame = Transform{
 		P: Vec3{
 			X: -float32FromFloat32(0.347683),
@@ -2250,22 +2444,22 @@ _61:
 			(*_Bone)(unsafe.Pointer(bone12)).JointId = b3CreateRevoluteJoint(tls, worldId, bp+624)
 		} else {
 			if (*_Bone)(unsafe.Pointer(bone12)).JointType == int32(b3_sphericalJoint) {
-				*(*SphericalJointDef)(unsafe.Add(nil, bp+776)) = b3DefaultSphericalJointDef(tls)
-				(*(*SphericalJointDef)(unsafe.Add(nil, bp+776))).Base.BodyIdA = bodyIdA
-				(*(*SphericalJointDef)(unsafe.Add(nil, bp+776))).Base.BodyIdB = bodyIdB
-				(*(*SphericalJointDef)(unsafe.Add(nil, bp+776))).Base.LocalFrameA = (*_Bone)(unsafe.Pointer(bone12)).LocalFrameA
-				(*(*SphericalJointDef)(unsafe.Add(nil, bp+776))).Base.LocalFrameB = (*_Bone)(unsafe.Pointer(bone12)).LocalFrameB
-				(*(*SphericalJointDef)(unsafe.Add(nil, bp+776))).EnableConeLimit = boolUint8(true1 != 0)
-				(*(*SphericalJointDef)(unsafe.Add(nil, bp+776))).ConeAngle = (*_Bone)(unsafe.Pointer(bone12)).SwingLimit
-				(*(*SphericalJointDef)(unsafe.Add(nil, bp+776))).EnableTwistLimit = boolUint8(true1 != 0)
-				(*(*SphericalJointDef)(unsafe.Add(nil, bp+776))).LowerTwistAngle = (*_Bone)(unsafe.Pointer(bone12)).TwistLimit.X
-				(*(*SphericalJointDef)(unsafe.Add(nil, bp+776))).UpperTwistAngle = (*_Bone)(unsafe.Pointer(bone12)).TwistLimit.Y
-				(*(*SphericalJointDef)(unsafe.Add(nil, bp+776))).EnableSpring = boolUint8(hertz > float32FromFloat32(0))
-				(*(*SphericalJointDef)(unsafe.Add(nil, bp+776))).Hertz = hertz
-				(*(*SphericalJointDef)(unsafe.Add(nil, bp+776))).DampingRatio = dampingRatio
-				(*(*SphericalJointDef)(unsafe.Add(nil, bp+776))).EnableMotor = boolUint8(true1 != 0)
-				(*(*SphericalJointDef)(unsafe.Add(nil, bp+776))).MaxMotorTorque = float32((*_Bone)(unsafe.Pointer(bone12)).JointFriction * frictionTorque)
-				(*_Bone)(unsafe.Pointer(bone12)).JointId = b3CreateSphericalJoint(tls, worldId, bp+776)
+				*(*SphericalJointDef)(unsafe.Add(nil, bp+784)) = b3DefaultSphericalJointDef(tls)
+				(*(*SphericalJointDef)(unsafe.Add(nil, bp+784))).Base.BodyIdA = bodyIdA
+				(*(*SphericalJointDef)(unsafe.Add(nil, bp+784))).Base.BodyIdB = bodyIdB
+				(*(*SphericalJointDef)(unsafe.Add(nil, bp+784))).Base.LocalFrameA = (*_Bone)(unsafe.Pointer(bone12)).LocalFrameA
+				(*(*SphericalJointDef)(unsafe.Add(nil, bp+784))).Base.LocalFrameB = (*_Bone)(unsafe.Pointer(bone12)).LocalFrameB
+				(*(*SphericalJointDef)(unsafe.Add(nil, bp+784))).EnableConeLimit = boolUint8(true1 != 0)
+				(*(*SphericalJointDef)(unsafe.Add(nil, bp+784))).ConeAngle = (*_Bone)(unsafe.Pointer(bone12)).SwingLimit
+				(*(*SphericalJointDef)(unsafe.Add(nil, bp+784))).EnableTwistLimit = boolUint8(true1 != 0)
+				(*(*SphericalJointDef)(unsafe.Add(nil, bp+784))).LowerTwistAngle = (*_Bone)(unsafe.Pointer(bone12)).TwistLimit.X
+				(*(*SphericalJointDef)(unsafe.Add(nil, bp+784))).UpperTwistAngle = (*_Bone)(unsafe.Pointer(bone12)).TwistLimit.Y
+				(*(*SphericalJointDef)(unsafe.Add(nil, bp+784))).EnableSpring = boolUint8(hertz > float32FromFloat32(0))
+				(*(*SphericalJointDef)(unsafe.Add(nil, bp+784))).Hertz = hertz
+				(*(*SphericalJointDef)(unsafe.Add(nil, bp+784))).DampingRatio = dampingRatio
+				(*(*SphericalJointDef)(unsafe.Add(nil, bp+784))).EnableMotor = boolUint8(true1 != 0)
+				(*(*SphericalJointDef)(unsafe.Add(nil, bp+784))).MaxMotorTorque = float32((*_Bone)(unsafe.Pointer(bone12)).JointFriction * frictionTorque)
+				(*_Bone)(unsafe.Pointer(bone12)).JointId = b3CreateSphericalJoint(tls, worldId, bp+784)
 			}
 		}
 		goto _63
@@ -2275,25 +2469,25 @@ _61:
 	}
 	// Disable some collisions
 	(*_Human)(unsafe.Pointer(human)).FilterJointCount = 0
-	*(*FilterJointDef)(unsafe.Add(nil, bp+960)) = b3DefaultFilterJointDef(tls)
-	(*(*FilterJointDef)(unsafe.Add(nil, bp+960))).Base.BodyIdA = (*(*_Bone)(unsafe.Add(nil, human+uintptr(bone_thigh_l)*140))).BodyId
-	(*(*FilterJointDef)(unsafe.Add(nil, bp+960))).Base.BodyIdB = (*(*_Bone)(unsafe.Add(nil, human+uintptr(bone_thigh_r)*140))).BodyId
+	*(*FilterJointDef)(unsafe.Add(nil, bp+968)) = b3DefaultFilterJointDef(tls)
+	(*(*FilterJointDef)(unsafe.Add(nil, bp+968))).Base.BodyIdA = (*(*_Bone)(unsafe.Add(nil, human+uintptr(bone_thigh_l)*140))).BodyId
+	(*(*FilterJointDef)(unsafe.Add(nil, bp+968))).Base.BodyIdB = (*(*_Bone)(unsafe.Add(nil, human+uintptr(bone_thigh_r)*140))).BodyId
 	v79 = human + 1752
 	v7 = *(*int32)(unsafe.Pointer(v79))
 	*(*int32)(unsafe.Pointer(v79)) = *(*int32)(unsafe.Pointer(v79)) + 1
-	*(*JointId)(unsafe.Add(nil, human+1680+uintptr(v7)*8)) = b3CreateFilterJoint(tls, worldId, bp+960)
-	(*(*FilterJointDef)(unsafe.Add(nil, bp+960))).Base.BodyIdA = (*(*_Bone)(unsafe.Add(nil, human+uintptr(bone_neck)*140))).BodyId
-	(*(*FilterJointDef)(unsafe.Add(nil, bp+960))).Base.BodyIdB = (*(*_Bone)(unsafe.Add(nil, human+uintptr(bone_upper_arm_l)*140))).BodyId
+	*(*JointId)(unsafe.Add(nil, human+1680+uintptr(v7)*8)) = b3CreateFilterJoint(tls, worldId, bp+968)
+	(*(*FilterJointDef)(unsafe.Add(nil, bp+968))).Base.BodyIdA = (*(*_Bone)(unsafe.Add(nil, human+uintptr(bone_neck)*140))).BodyId
+	(*(*FilterJointDef)(unsafe.Add(nil, bp+968))).Base.BodyIdB = (*(*_Bone)(unsafe.Add(nil, human+uintptr(bone_upper_arm_l)*140))).BodyId
 	v79 = human + 1752
 	v7 = *(*int32)(unsafe.Pointer(v79))
 	*(*int32)(unsafe.Pointer(v79)) = *(*int32)(unsafe.Pointer(v79)) + 1
-	*(*JointId)(unsafe.Add(nil, human+1680+uintptr(v7)*8)) = b3CreateFilterJoint(tls, worldId, bp+960)
-	(*(*FilterJointDef)(unsafe.Add(nil, bp+960))).Base.BodyIdA = (*(*_Bone)(unsafe.Add(nil, human+uintptr(bone_neck)*140))).BodyId
-	(*(*FilterJointDef)(unsafe.Add(nil, bp+960))).Base.BodyIdB = (*(*_Bone)(unsafe.Add(nil, human+uintptr(bone_upper_arm_r)*140))).BodyId
+	*(*JointId)(unsafe.Add(nil, human+1680+uintptr(v7)*8)) = b3CreateFilterJoint(tls, worldId, bp+968)
+	(*(*FilterJointDef)(unsafe.Add(nil, bp+968))).Base.BodyIdA = (*(*_Bone)(unsafe.Add(nil, human+uintptr(bone_neck)*140))).BodyId
+	(*(*FilterJointDef)(unsafe.Add(nil, bp+968))).Base.BodyIdB = (*(*_Bone)(unsafe.Add(nil, human+uintptr(bone_upper_arm_r)*140))).BodyId
 	v79 = human + 1752
 	v7 = *(*int32)(unsafe.Pointer(v79))
 	*(*int32)(unsafe.Pointer(v79)) = *(*int32)(unsafe.Pointer(v79)) + 1
-	*(*JointId)(unsafe.Add(nil, human+1680+uintptr(v7)*8)) = b3CreateFilterJoint(tls, worldId, bp+960)
+	*(*JointId)(unsafe.Add(nil, human+1680+uintptr(v7)*8)) = b3CreateFilterJoint(tls, worldId, bp+968)
 	(*_Human)(unsafe.Pointer(human)).IsSpawned = boolUint8(true1 != 0)
 }
 
@@ -3615,8 +3809,8 @@ func _GetWasherCapacity(tls *_Stack, capacity uintptr) {
 }
 
 func _CreateWasher(tls *_Stack, worldId WorldId) {
-	bp := tls.Alloc(2432)
-	defer tls.Free(2432)
+	bp := tls.Alloc(2448)
+	defer tls.Free(2448)
 	var a11, a21, c, nd, p1, p11, p2, p21, p3, p31, p4, p41, p5, p51, p6, p61, p7, p71, p8, p81, pd, t1, t11, t2, t21, t3, t31, u1, u2, v1, v100, v16, v17, v18, v19, v2, v3, v33, v34, v35, v36, v38, v4, v40, v41, v43, v44, v45, v47, v49, v51, v52, v55, v56, v57, v58, v60, v62, v63, v65, v66, v67, v69, v71, v73, v74, v77, v78, v79, v80, v82, v84, v85, v87, v88, v89, v91, v93, v95, v96, v98 Vec3
 	var a6, aa, angle, motorSpeed, r0, r1, r2, x, y, z, v10, v12, v20, v24, v25, v27, v39, v5, v50, v61, v72, v9 float32
 	var bodyId, bodyId1, groundId BodyId
@@ -3627,15 +3821,15 @@ func _CreateWasher(tls *_Stack, worldId WorldId) {
 	var q2, q3, qo, v14, v29 Quat
 	var v13, v28 bool
 	var _ /* bodyDef at bp+0 */ BodyDef
-	var _ /* bodyDef at bp+2200 */ BodyDef
+	var _ /* bodyDef at bp+2208 */ BodyDef
 	var _ /* bodyDef at bp+928 */ BodyDef
 	var _ /* box at bp+112 */ BoxHull
-	var _ /* cube at bp+1504 */ BoxHull
+	var _ /* cube at bp+1512 */ BoxHull
 	var _ /* jointDef at bp+1352 */ RevoluteJointDef
 	var _ /* points at bp+1160 */ [8]Vec3
 	var _ /* points at bp+1256 */ [8]Vec3
 	var _ /* shapeDef at bp+1040 */ cShapeDef
-	var _ /* shapeDef at bp+2312 */ cShapeDef
+	var _ /* shapeDef at bp+2320 */ cShapeDef
 	var _ /* shapeDef at bp+808 */ cShapeDef
 	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = a11, a21, a6, aa, angle, bodyId, bodyId1, c, cs, gridCount, groundId, hull, hull1, i, i1, j, k, kinematic, motorSpeed, nd, p1, p11, p2, p21, p3, p31, p4, p41, p5, p51, p6, p61, p7, p71, p8, p81, pd, q2, q3, qo, r0, r1, r2, t1, t11, t2, t21, t3, t31, u1, u2, x, y, z, v1, v10, v100, v12, v13, v14, v16, v17, v18, v19, v2, v20, v22, v24, v25, v27, v28, v29, v3, v33, v34, v35, v36, v38, v39, v4, v40, v41, v43, v44, v45, v47, v49, v5, v50, v51, v52, v55, v56, v57, v58, v60, v61, v62, v63, v65, v66, v67, v69, v7, v71, v72, v73, v74, v77, v78, v79, v80, v82, v84, v85, v87, v88, v89, v9, v91, v93, v95, v96, v98
 	kinematic = boolUint8(true1 != 0)
@@ -3696,7 +3890,7 @@ _11:
 _8:
 	;
 	if v13 = !!(v7 != 0); !v13 {
-		b3InternalAssert(tls, __ccgo_ts+38258, __ccgo_ts+6355, int32FromInt32(520))
+		b3InternalAssert(tls, __ccgo_ts+43099, __ccgo_ts+6108, int32FromInt32(561))
 	}
 	_ = v13 || bool(int32FromInt32(0) != 0)
 	cs = b3ComputeCosSin(tls, float32(float32FromFloat32(0.5)*angle))
@@ -3734,7 +3928,7 @@ _26:
 _23:
 	;
 	if v28 = !!(v22 != 0); !v28 {
-		b3InternalAssert(tls, __ccgo_ts+38258, __ccgo_ts+6355, int32FromInt32(520))
+		b3InternalAssert(tls, __ccgo_ts+43099, __ccgo_ts+6108, int32FromInt32(561))
 	}
 	_ = v28 || bool(int32FromInt32(0) != 0)
 	cs = b3ComputeCosSin(tls, float32(float32FromFloat32(0.5)*float32(float32FromFloat32(0.1)*angle)))
@@ -4121,10 +4315,10 @@ _30:
 	}
 	gridCount = int32(20)
 	a6 = float32FromFloat32(0.2)
-	*(*BoxHull)(unsafe.Add(nil, bp+1504)) = b3MakeBoxHull(tls, a6, a6, a6)
-	*(*BodyDef)(unsafe.Add(nil, bp+2200)) = b3DefaultBodyDef(tls)
-	(*(*BodyDef)(unsafe.Add(nil, bp+2200))).Type1 = int32(b3_dynamicBody)
-	*(*cShapeDef)(unsafe.Add(nil, bp+2312)) = b3DefaultShapeDef(tls)
+	*(*BoxHull)(unsafe.Add(nil, bp+1512)) = b3MakeBoxHull(tls, a6, a6, a6)
+	*(*BodyDef)(unsafe.Add(nil, bp+2208)) = b3DefaultBodyDef(tls)
+	(*(*BodyDef)(unsafe.Add(nil, bp+2208))).Type1 = int32(b3_dynamicBody)
+	*(*cShapeDef)(unsafe.Add(nil, bp+2320)) = b3DefaultShapeDef(tls)
 	x = float32(float32(-float32FromFloat32(2)*a6) * float32(gridCount))
 	i1 = 0
 	for {
@@ -4143,13 +4337,13 @@ _30:
 				if !(k < gridCount) {
 					break
 				}
-				(*(*BodyDef)(unsafe.Add(nil, bp+2200))).Position = Pos{
+				(*(*BodyDef)(unsafe.Add(nil, bp+2208))).Position = Pos{
 					X: x,
 					Y: y,
 					Z: z,
 				}
-				bodyId1 = b3CreateBody(tls, worldId, bp+2200)
-				b3CreateHullShape(tls, bodyId1, bp+2312, bp+1504)
+				bodyId1 = b3CreateBody(tls, worldId, bp+2208)
+				b3CreateHullShape(tls, bodyId1, bp+2320, bp+1512)
 				z = z + float32(float32FromFloat32(4)*a6)
 				goto _180
 			_180:
@@ -4170,31 +4364,40 @@ _30:
 	}
 }
 
-func _CreateTrees(tls *_Stack, worldId WorldId, scale int32) {
-	bp := tls.Alloc(240)
-	defer tls.Free(240)
-	var aa, amplitude, angularVelocity, cellWidth, columnHz, l, r, rowHz, tilt, velocityScale, y, yTilt, z, v10, v12, v5, v9 float32
-	var bodyCount, bodyIndex, hullCount, i, i1, shapeIndex, xCount, zCount int32
+func _CreateTrees(tls *_Stack, worldId WorldId, scale int32, useHeightField uint8) {
+	bp := tls.Alloc(288)
+	defer tls.Free(288)
+	var aa, amplitude, angularVelocity, cellWidth, columnHz, l, omegaX, omegaZ, r, rowHz, sx, sz, tilt, velocityScale, y, yTilt, z, v10, v12, v5, v9 float32
+	var bodyCount, bodyIndex, countX, countZ, hullCount, i, i1, ix, iz, shapeIndex, xCount, zCount int32
 	var bodyId, groundId BodyId
-	var c, omega, v, v1, v2, v3, v4 Vec3
-	var center, v19, v20 Pos
+	var c, corner, omega, t1, t2, t3, v1, v11, v17, v18, v19, v2, v20, v22, v24, v25, v27, v28, v29, v3, v4 Vec3
+	var center, v43, v44 Pos
 	var cs, cs1 CosSin
+	var heights, materialIndices uintptr
 	var hulls [22]uintptr
-	var q, v14 Quat
+	var q1, v14 Quat
 	var v13 bool
 	var v7 uint8
 	var _ /* bodyDef at bp+0 */ BodyDef
+	var _ /* hfDef at bp+232 */ HeightFieldDef
 	var _ /* shapeDef at bp+112 */ cShapeDef
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = aa, amplitude, angularVelocity, bodyCount, bodyId, bodyIndex, c, cellWidth, center, columnHz, cs, cs1, groundId, hullCount, hulls, i, i1, l, omega, q, r, rowHz, shapeIndex, tilt, v, velocityScale, xCount, y, yTilt, z, zCount, v1, v10, v12, v13, v14, v19, v2, v20, v3, v4, v5, v7, v9
-	memset(tls, uintptr(unsafe.Pointer(&g_treeData)), 0, uint64(8))
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = aa, amplitude, angularVelocity, bodyCount, bodyId, bodyIndex, c, cellWidth, center, columnHz, corner, countX, countZ, cs, cs1, groundId, heights, hullCount, hulls, i, i1, ix, iz, l, materialIndices, omega, omegaX, omegaZ, q1, r, rowHz, shapeIndex, sx, sz, t1, t2, t3, tilt, v1, velocityScale, xCount, y, yTilt, z, zCount, v11, v10, v12, v13, v14, v17, v18, v19, v2, v20, v22, v24, v25, v27, v28, v29, v3, v4, v43, v44, v5, v7, v9
+	memset(tls, uintptr(unsafe.Pointer(&g_treeData)), 0, uint64(16))
 	// float tilt = 0.15f * B3_PI;
 	tilt = float32(float32FromFloat32(0) * float32FromFloat32(3.14159265359))
+	xCount = scale * int32(150)
+	// int zCount = BENCHMARK_DEBUG ? 100 : 400;
+	zCount = scale * int32(200)
+	cellWidth = float32FromFloat32(1) / float32(scale)
+	amplitude = float32FromFloat32(0.4)
+	rowHz = float32FromFloat32(0.05)
+	columnHz = float32FromFloat32(0.1)
 	*(*BodyDef)(unsafe.Add(nil, bp)) = b3DefaultBodyDef(tls)
 	(*(*BodyDef)(unsafe.Add(nil, bp))).Position = Pos{}
-	v1 = Vec3{
+	v11 = Vec3{
 		X: float32FromFloat32(1),
 	}
-	v2 = v1
+	v2 = v11
 	v3 = v2
 	v4 = v2
 	v5 = float32(v3.X*v4.X) + float32(v3.Y*v4.Y) + float32(v3.Z*v4.Z)
@@ -4215,33 +4418,131 @@ _11:
 _8:
 	;
 	if v13 = !!(v7 != 0); !v13 {
-		b3InternalAssert(tls, __ccgo_ts+38258, __ccgo_ts+6355, int32FromInt32(520))
+		b3InternalAssert(tls, __ccgo_ts+43099, __ccgo_ts+6108, int32FromInt32(561))
 	}
 	_ = v13 || bool(int32FromInt32(0) != 0)
 	cs = b3ComputeCosSin(tls, float32(float32FromFloat32(0.5)*tilt))
-	q = Quat{
+	q1 = Quat{
 		V: Vec3{
-			X: float32(cs.Sine * v1.X),
-			Y: float32(cs.Sine * v1.Y),
-			Z: float32(cs.Sine * v1.Z),
+			X: float32(cs.Sine * v11.X),
+			Y: float32(cs.Sine * v11.Y),
+			Z: float32(cs.Sine * v11.Z),
 		},
 		S: cs.Cosine,
 	}
-	v14 = q
+	v14 = q1
 	goto _15
 _15:
 	(*(*BodyDef)(unsafe.Add(nil, bp))).Rotation = v14
+	if useHeightField != 0 {
+		corner = Vec3{
+			X: float32(float32(-float32FromFloat32(0.5)*cellWidth) * float32(xCount)),
+			Z: float32(float32(-float32FromFloat32(0.5)*cellWidth) * float32(zCount)),
+		}
+		v14 = (*(*BodyDef)(unsafe.Add(nil, bp))).Rotation
+		v11 = corner
+		v2 = v14.V
+		v3 = v11
+		c.X = float32(v2.Y*v3.Z) - float32(v2.Z*v3.Y)
+		c.Y = float32(v2.Z*v3.X) - float32(v2.X*v3.Z)
+		c.Z = float32(v2.X*v3.Y) - float32(v2.Y*v3.X)
+		v4 = c
+		goto _21
+	_21:
+		t1 = v4
+		v17 = t1
+		v5 = v14.S
+		v18 = v11
+		v19 = Vec3{
+			X: v17.X + float32(v5*v18.X),
+			Y: v17.Y + float32(v5*v18.Y),
+			Z: v17.Z + float32(v5*v18.Z),
+		}
+		goto _26
+	_26:
+		t2 = v19
+		v20 = v14.V
+		v22 = t2
+		c.X = float32(v20.Y*v22.Z) - float32(v20.Z*v22.Y)
+		c.Y = float32(v20.Z*v22.X) - float32(v20.X*v22.Z)
+		c.Z = float32(v20.X*v22.Y) - float32(v20.Y*v22.X)
+		v24 = c
+		goto _30
+	_30:
+		t3 = v24
+		v27 = v11
+		v9 = float32FromFloat32(2)
+		v28 = t3
+		v29 = Vec3{
+			X: v27.X + float32(v9*v28.X),
+			Y: v27.Y + float32(v9*v28.Y),
+			Z: v27.Z + float32(v9*v28.Z),
+		}
+		goto _37
+	_37:
+		v25 = v29
+		goto _32
+	_32:
+		corner = v25
+		(*(*BodyDef)(unsafe.Add(nil, bp))).Position = Pos{
+			X: corner.X,
+			Y: corner.Y,
+			Z: corner.Z,
+		}
+	}
 	groundId = b3CreateBody(tls, worldId, bp)
-	xCount = scale * int32(150)
-	// int zCount = BENCHMARK_DEBUG ? 100 : 400;
-	zCount = scale * int32(200)
-	cellWidth = float32FromFloat32(1) / float32(scale)
-	amplitude = float32FromFloat32(0.4)
-	rowHz = float32FromFloat32(0.05)
-	columnHz = float32FromFloat32(0.1)
-	g_treeData.MeshData = b3CreateWaveMesh(tls, xCount, zCount, cellWidth, amplitude, rowHz, columnHz)
 	*(*cShapeDef)(unsafe.Add(nil, bp+112)) = b3DefaultShapeDef(tls)
-	b3CreateMeshShape(tls, groundId, bp+112, g_treeData.MeshData, b3Vec3_one)
+	if useHeightField != 0 {
+		countX = xCount + int32(1)
+		countZ = zCount + int32(1)
+		heights = malloc(tls, uint64FromInt32(countX*countZ)*uint64(4))
+		materialIndices = calloc(tls, uint64FromInt32(xCount*zCount), uint64(1))
+		omegaX = float32(float32(float32(float32FromFloat32(2)*float32FromFloat32(3.14159265359))*columnHz) * cellWidth)
+		omegaZ = float32(float32(float32(float32FromFloat32(2)*float32FromFloat32(3.14159265359))*rowHz) * cellWidth)
+		iz = 0
+		for {
+			if !(iz < countZ) {
+				break
+			}
+			sz = b3ComputeCosSin(tls, float32(omegaZ*float32(iz))).Sine
+			ix = 0
+			for {
+				if !(ix < countX) {
+					break
+				}
+				sx = b3ComputeCosSin(tls, float32(omegaX*float32(ix))).Sine
+				*(*float32)(unsafe.Add(nil, heights+uintptr(iz*countX+ix)*4)) = float32(sx * sz)
+				goto _39
+			_39:
+				;
+				ix = ix + 1
+			}
+			goto _38
+		_38:
+			;
+			iz = iz + 1
+		}
+		*(*HeightFieldDef)(unsafe.Add(nil, bp+232)) = HeightFieldDef{}
+		(*(*HeightFieldDef)(unsafe.Add(nil, bp+232))).heights = heights
+		(*(*HeightFieldDef)(unsafe.Add(nil, bp+232))).materialIndices = materialIndices
+		(*(*HeightFieldDef)(unsafe.Add(nil, bp+232))).Scale = Vec3{
+			X: cellWidth,
+			Y: amplitude,
+			Z: cellWidth,
+		}
+		(*(*HeightFieldDef)(unsafe.Add(nil, bp+232))).CountX = countX
+		(*(*HeightFieldDef)(unsafe.Add(nil, bp+232))).CountZ = countZ
+		(*(*HeightFieldDef)(unsafe.Add(nil, bp+232))).GlobalMinimumHeight = -float32FromFloat32(1)
+		(*(*HeightFieldDef)(unsafe.Add(nil, bp+232))).GlobalMaximumHeight = float32FromFloat32(1)
+		(*(*HeightFieldDef)(unsafe.Add(nil, bp+232))).ClockwiseWinding = boolUint8(false1 != 0)
+		g_treeData.HeightField = b3CreateHeightField(tls, bp+232)
+		free(tls, heights)
+		free(tls, materialIndices)
+		b3CreateHeightFieldShape(tls, groundId, bp+112, g_treeData.HeightField)
+	} else {
+		g_treeData.MeshData = b3CreateWaveMesh(tls, xCount, zCount, cellWidth, amplitude, rowHz, columnHz)
+		b3CreateMeshShape(tls, groundId, bp+112, g_treeData.MeshData, b3Vec3_one)
+	}
 	(*(*BodyDef)(unsafe.Add(nil, bp))).Type1 = int32(b3_dynamicBody)
 	(*(*BodyDef)(unsafe.Add(nil, bp))).SleepThreshold = float32FromFloat32(0.2)
 	(*(*BodyDef)(unsafe.Add(nil, bp))).Rotation = b3Quat_identity
@@ -4263,8 +4564,8 @@ _15:
 		hulls[i] = b3CreateCylinder(tls, l+float32(float32FromFloat32(2)*r), r, y-r, int32(6))
 		y = y + (l + float32(float32FromFloat32(2)*r))
 		r = float32(float32FromFloat32(0.95) * r)
-		goto _16
-	_16:
+		goto _40
+	_40:
 		;
 		i = i + 1
 	}
@@ -4295,8 +4596,8 @@ _15:
 			// b3Vec3 scale = {1.0f, 1.0f, 1.0f};
 			// b3CreateTransformedHullShape( bodyId, &shapeDef, hulls[shapeIndex], xf, scale );
 			b3CreateHullShape(tls, bodyId, bp+112, hulls[shapeIndex])
-			goto _18
-		_18:
+			goto _42
+		_42:
 			;
 			shapeIndex = shapeIndex + 1
 		}
@@ -4306,30 +4607,30 @@ _15:
 		omega = Vec3{
 			Z: float32(velocityScale * angularVelocity),
 		}
-		v19 = center
-		v20 = (*(*BodyDef)(unsafe.Add(nil, bp))).Position
-		v1 = Vec3{
-			X: v19.X - v20.X,
-			Y: v19.Y - v20.Y,
-			Z: v19.Z - v20.Z,
+		v43 = center
+		v44 = (*(*BodyDef)(unsafe.Add(nil, bp))).Position
+		v11 = Vec3{
+			X: v43.X - v44.X,
+			Y: v43.Y - v44.Y,
+			Z: v43.Z - v44.Z,
 		}
-		goto _22
-	_22:
+		goto _46
+	_46:
 		v2 = omega
-		v3 = v1
+		v3 = v11
 		c.X = float32(v2.Y*v3.Z) - float32(v2.Z*v3.Y)
 		c.Y = float32(v2.Z*v3.X) - float32(v2.X*v3.Z)
 		c.Z = float32(v2.X*v3.Y) - float32(v2.Y*v3.X)
 		v4 = c
-		goto _26
-	_26:
-		v = v4
+		goto _50
+	_50:
+		v1 = v4
 		b3Body_SetAngularVelocity(tls, bodyId, omega)
-		b3Body_SetLinearVelocity(tls, bodyId, v)
+		b3Body_SetLinearVelocity(tls, bodyId, v1)
 		z = z + float32FromFloat32(3)
 		angularVelocity = -angularVelocity
-		goto _17
-	_17:
+		goto _41
+	_41:
 		;
 		bodyIndex = bodyIndex + 1
 	}
@@ -4339,28 +4640,45 @@ _15:
 			break
 		}
 		b3DestroyHull(tls, hulls[i1])
-		goto _27
-	_27:
+		goto _51
+	_51:
 		;
 		i1 = i1 + 1
 	}
 }
 
 func _CreateTrees25(tls *_Stack, worldId WorldId) {
-	_CreateTrees(tls, worldId, int32(4))
+	_CreateTrees(tls, worldId, int32(4), boolUint8(false1 != 0))
 }
 
 func _CreateTrees50(tls *_Stack, worldId WorldId) {
-	_CreateTrees(tls, worldId, int32(2))
+	_CreateTrees(tls, worldId, int32(2), boolUint8(false1 != 0))
 }
 
 func _CreateTrees100(tls *_Stack, worldId WorldId) {
-	_CreateTrees(tls, worldId, int32(1))
+	_CreateTrees(tls, worldId, int32(1), boolUint8(false1 != 0))
+}
+
+func _CreateTrees25HeightField(tls *_Stack, worldId WorldId) {
+	_CreateTrees(tls, worldId, int32(4), boolUint8(true1 != 0))
+}
+
+func _CreateTrees50HeightField(tls *_Stack, worldId WorldId) {
+	_CreateTrees(tls, worldId, int32(2), boolUint8(true1 != 0))
+}
+
+func _CreateTrees100HeightField(tls *_Stack, worldId WorldId) {
+	_CreateTrees(tls, worldId, int32(1), boolUint8(true1 != 0))
 }
 
 func _DestroyTrees(tls *_Stack) {
-	b3DestroyMesh(tls, g_treeData.MeshData)
-	memset(tls, uintptr(unsafe.Pointer(&g_treeData)), 0, uint64(8))
+	if g_treeData.MeshData != uintptrFromInt32(0) {
+		b3DestroyMesh(tls, g_treeData.MeshData)
+	}
+	if g_treeData.HeightField != uintptrFromInt32(0) {
+		b3DestroyHeightField(tls, g_treeData.HeightField)
+	}
+	memset(tls, uintptr(unsafe.Pointer(&g_treeData)), 0, uint64(16))
 }
 
 func _CreateMeshDropBenchmark(tls *_Stack, worldId WorldId) {
@@ -4917,14 +5235,14 @@ func _CreateSpinner(tls *_Stack, worldId WorldId) {
 	var bodyId, groundId, spinnerId BodyId
 	var chordHalfWidth, halfDepth, halfLength, radius, spacing, x, xLimit, y, yCenter, yStart, z, zLimit float32
 	var _ /* bodyDef at bp+0 */ BodyDef
-	var _ /* bodyDef at bp+1328 */ BodyDef
+	var _ /* bodyDef at bp+1336 */ BodyDef
 	var _ /* bodyDef at bp+232 */ BodyDef
 	var _ /* jointDef at bp+1160 */ RevoluteJointDef
 	var _ /* paddle at bp+344 */ BoxHull
 	var _ /* shapeDef at bp+1040 */ cShapeDef
 	var _ /* shapeDef at bp+112 */ cShapeDef
-	var _ /* shapeDef at bp+1440 */ cShapeDef
-	var _ /* sphere at bp+1312 */ Sphere
+	var _ /* shapeDef at bp+1448 */ cShapeDef
+	var _ /* sphere at bp+1320 */ Sphere
 	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = bodyCount, bodyId, chordHalfWidth, groundId, halfDepth, halfLength, i, radius, spacing, spinnerId, x, xLimit, y, yCenter, yStart, z, zLimit
 	g_spinnerData = _SpinnerData{}
 	radius = float32FromFloat32(12)
@@ -4958,22 +5276,22 @@ func _CreateSpinner(tls *_Stack, worldId WorldId) {
 	(*(*RevoluteJointDef)(unsafe.Add(nil, bp+1160))).MotorSpeed = float32FromFloat32(8)
 	(*(*RevoluteJointDef)(unsafe.Add(nil, bp+1160))).MaxMotorTorque = float32FromFloat32(3.4028234663852886e+38)
 	g_spinnerData.SpinnerId = b3CreateRevoluteJoint(tls, worldId, bp+1160)
-	*(*Sphere)(unsafe.Add(nil, bp+1312)) = Sphere{
+	*(*Sphere)(unsafe.Add(nil, bp+1320)) = Sphere{
 		Radius: float32FromFloat32(0.2),
 	}
-	*(*BodyDef)(unsafe.Add(nil, bp+1328)) = b3DefaultBodyDef(tls)
-	(*(*BodyDef)(unsafe.Add(nil, bp+1328))).Type1 = int32(b3_dynamicBody)
-	*(*cShapeDef)(unsafe.Add(nil, bp+1440)) = b3DefaultShapeDef(tls)
-	(*(*cShapeDef)(unsafe.Add(nil, bp+1440))).BaseMaterial.Friction = float32FromFloat32(0.1)
-	(*(*cShapeDef)(unsafe.Add(nil, bp+1440))).BaseMaterial.Restitution = float32FromFloat32(0.1)
-	(*(*cShapeDef)(unsafe.Add(nil, bp+1440))).Density = float32FromFloat32(0.25)
+	*(*BodyDef)(unsafe.Add(nil, bp+1336)) = b3DefaultBodyDef(tls)
+	(*(*BodyDef)(unsafe.Add(nil, bp+1336))).Type1 = int32(b3_dynamicBody)
+	*(*cShapeDef)(unsafe.Add(nil, bp+1448)) = b3DefaultShapeDef(tls)
+	(*(*cShapeDef)(unsafe.Add(nil, bp+1448))).BaseMaterial.Friction = float32FromFloat32(0.1)
+	(*(*cShapeDef)(unsafe.Add(nil, bp+1448))).BaseMaterial.Restitution = float32FromFloat32(0.1)
+	(*(*cShapeDef)(unsafe.Add(nil, bp+1448))).Density = float32FromFloat32(0.25)
 	bodyCount = int32(1500)
 	// The grid starts low where the cylinder is narrow, so the span has to fit the chord there
 	spacing = float32FromFloat32(0.55)
 	yStart = float32FromFloat32(2)
 	chordHalfWidth = sqrtf(tls, float32(radius*radius)-float32((yCenter-yStart)*(yCenter-yStart)))
 	xLimit = chordHalfWidth - float32(float32FromFloat32(2)*spacing)
-	zLimit = halfDepth - float32(float32FromFloat32(2)*(*(*Sphere)(unsafe.Add(nil, bp+1312))).Radius)
+	zLimit = halfDepth - float32(float32FromFloat32(2)*(*(*Sphere)(unsafe.Add(nil, bp+1320))).Radius)
 	x = -xLimit
 	y = yStart
 	z = -zLimit
@@ -4982,13 +5300,13 @@ func _CreateSpinner(tls *_Stack, worldId WorldId) {
 		if !(i < bodyCount) {
 			break
 		}
-		(*(*BodyDef)(unsafe.Add(nil, bp+1328))).Position = Pos{
+		(*(*BodyDef)(unsafe.Add(nil, bp+1336))).Position = Pos{
 			X: x,
 			Y: y,
 			Z: z,
 		}
-		bodyId = b3CreateBody(tls, worldId, bp+1328)
-		b3CreateSphereShape(tls, bodyId, bp+1440, bp+1312)
+		bodyId = b3CreateBody(tls, worldId, bp+1336)
+		b3CreateSphereShape(tls, bodyId, bp+1448, bp+1320)
 		z = z + spacing
 		if z > zLimit {
 			z = -zLimit
@@ -5368,7 +5686,7 @@ _13:
 _10:
 	;
 	if v15 = !!(v9 != 0); !v15 {
-		b3InternalAssert(tls, __ccgo_ts+38258, __ccgo_ts+6355, int32FromInt32(520))
+		b3InternalAssert(tls, __ccgo_ts+43099, __ccgo_ts+6108, int32FromInt32(561))
 	}
 	_ = v15 || bool(int32FromInt32(0) != 0)
 	cs = b3ComputeCosSin(tls, float32(float32FromFloat32(0.5)*float32(-float32FromFloat32(1.15)*float32FromFloat32(3.14159265359))))
@@ -5720,5 +6038,6 @@ var g_rainData _RainData
 var g_randomSeed = uint32(_RAND_SEED)
 
 var g_treeData struct {
-	MeshData uintptr
+	MeshData    uintptr
+	HeightField uintptr
 }

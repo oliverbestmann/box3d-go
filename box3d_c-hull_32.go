@@ -17,7 +17,7 @@ func b3GetCompoundHull(tls *_Stack, compound uintptr, index int32) (r cCompoundH
 	var v1 bool
 	_, _, _, _ = hullInstances, hullOffset, result, v1
 	if v1 = !!(0 <= index && index < (*CompoundData)(unsafe.Pointer(compound)).HullCount && (*CompoundData)(unsafe.Pointer(compound)).HullOffset > 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+5349, __ccgo_ts+5323, int32FromInt32(81))
+		b3InternalAssert(tls, __ccgo_ts+5102, __ccgo_ts+5076, int32FromInt32(81))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	result = cCompoundHull{}
@@ -27,7 +27,7 @@ func b3GetCompoundHull(tls *_Stack, compound uintptr, index int32) (r cCompoundH
 	hullInstances = uintptr(int32(compound) + (*CompoundData)(unsafe.Pointer(compound)).HullOffset)
 	hullOffset = (*(*b3HullInstance)(unsafe.Add(nil, hullInstances+uintptr(index)*36))).HullOffset
 	if v1 = !!(hullOffset >= uint32FromInt32((*CompoundData)(unsafe.Pointer(compound)).HullOffset)+uint32FromInt32((*CompoundData)(unsafe.Pointer(compound)).HullCount)*uint32FromInt64(36)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+5419, __ccgo_ts+5323, int32FromInt32(91))
+		b3InternalAssert(tls, __ccgo_ts+5172, __ccgo_ts+5076, int32FromInt32(91))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	result.Hull = uintptr(uint32FromInt32(int32(compound)) + hullOffset)
@@ -510,7 +510,7 @@ _71:
 		edge = edges + uintptr(index)*4
 		twin = edges + uintptr(index)*4 + uintptr(1)*4
 		if v73 = !!(int32FromUint8((*HullHalfEdge)(unsafe.Pointer(edge)).Twin) == index+int32(1) && int32FromUint8((*HullHalfEdge)(unsafe.Pointer(twin)).Twin) == index); !v73 {
-			b3InternalAssert(tls, __ccgo_ts+9703, __ccgo_ts+9750, int32FromInt32(146))
+			b3InternalAssert(tls, __ccgo_ts+9330, __ccgo_ts+9377, int32FromInt32(146))
 		}
 		_ = v73 || bool(int32FromInt32(0) != 0)
 		qB = *(*Vec3)(unsafe.Add(nil, points+uintptr((*HullHalfEdge)(unsafe.Pointer(twin)).Origin)*12))
@@ -569,7 +569,7 @@ _71:
 			v4 = vB
 			v9 = t1
 			if v73 = !!(float32FromFloat32(0) <= v9 && v9 <= float32FromFloat32(1)); !v73 {
-				b3InternalAssert(tls, __ccgo_ts+9783, __ccgo_ts+6355, int32FromInt32(354))
+				b3InternalAssert(tls, __ccgo_ts+9410, __ccgo_ts+6108, int32FromInt32(395))
 			}
 			_ = v73 || bool(int32FromInt32(0) != 0)
 			c1 = Vec3{
@@ -834,11 +834,11 @@ _71:
 		// Manifold in frame A
 		(*LocalManifold)(unsafe.Pointer(manifold)).Normal = normal
 		(*LocalManifold)(unsafe.Pointer(manifold)).PointCount = int32(2)
-		pt1 = (*LocalManifold)(unsafe.Pointer(manifold)).points + uintptr(0)*24
+		pt1 = (*LocalManifold)(unsafe.Pointer(manifold)).points + uintptr(0)*28
 		(*LocalManifoldPoint)(unsafe.Pointer(pt1)).Point = point1
 		(*LocalManifoldPoint)(unsafe.Pointer(pt1)).Separation = distance1 - (*Capsule)(unsafe.Pointer(capsuleB)).Radius
 		(*LocalManifoldPoint)(unsafe.Pointer(pt1)).Pair = (*(*[2]b3ClipVertex)(unsafe.Add(nil, bp)))[0].Pair
-		pt2 = (*LocalManifold)(unsafe.Pointer(manifold)).points + uintptr(1)*24
+		pt2 = (*LocalManifold)(unsafe.Pointer(manifold)).points + uintptr(1)*28
 		(*LocalManifoldPoint)(unsafe.Pointer(pt2)).Point = point2
 		(*LocalManifoldPoint)(unsafe.Pointer(pt2)).Separation = distance2 - (*Capsule)(unsafe.Pointer(capsuleB)).Radius
 		(*LocalManifoldPoint)(unsafe.Pointer(pt2)).Pair = (*(*[2]b3ClipVertex)(unsafe.Add(nil, bp)))[int32(1)].Pair
@@ -1079,7 +1079,7 @@ _96:
 	// Manifold in frame A
 	(*LocalManifold)(unsafe.Pointer(manifold)).Normal = normal
 	(*LocalManifold)(unsafe.Pointer(manifold)).PointCount = int32(1)
-	pt = (*LocalManifold)(unsafe.Pointer(manifold)).points + uintptr(0)*24
+	pt = (*LocalManifold)(unsafe.Pointer(manifold)).points + uintptr(0)*28
 	(*LocalManifoldPoint)(unsafe.Pointer(pt)).Point = point
 	(*LocalManifoldPoint)(unsafe.Pointer(pt)).Separation = separation - (*Capsule)(unsafe.Pointer(capsuleB)).Radius
 	(*LocalManifoldPoint)(unsafe.Pointer(pt)).Pair = b3MakeFeaturePair(tls, int32(b3_featureShapeA), query.IndexA, int32(b3_featureShapeB), query.IndexB)
@@ -1092,7 +1092,7 @@ func b3HullBuilder_NewVertex(tls *_Stack, b uintptr, position Vec3) (r uintptr) 
 	var v2 int32
 	_, _, _, _ = vertex, v1, v2, v3
 	if v1 = !!((*b3HullBuilder)(unsafe.Pointer(b)).VertexCount < (*b3HullBuilder)(unsafe.Pointer(b)).VertexCapacity); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+13859, __ccgo_ts+13811, int32FromInt32(202))
+		b3InternalAssert(tls, __ccgo_ts+13728, __ccgo_ts+13680, int32FromInt32(205))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	v3 = b + 192
@@ -1118,7 +1118,7 @@ func b3HullBuilder_NewEdge(tls *_Stack, b uintptr) (r uintptr) {
 		(*b3HullBuilder)(unsafe.Pointer(b)).EdgeFreeHead = (*b3QHHalfEdge)(unsafe.Pointer(edge)).Next
 	} else {
 		if v1 = !!((*b3HullBuilder)(unsafe.Pointer(b)).EdgeCount < (*b3HullBuilder)(unsafe.Pointer(b)).EdgeCapacity); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+13894, __ccgo_ts+13811, int32FromInt32(225))
+			b3InternalAssert(tls, __ccgo_ts+13763, __ccgo_ts+13680, int32FromInt32(228))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		v3 = b + 204
@@ -1153,7 +1153,7 @@ func b3HullBuilder_NewFace(tls *_Stack, b4 uintptr, v1 uintptr, v2 uintptr, v3 u
 		(*b3HullBuilder)(unsafe.Pointer(b4)).FaceFreeHead = (*b3QHFace)(unsafe.Pointer(face)).Link.Next
 	} else {
 		if v11 = !!((*b3HullBuilder)(unsafe.Pointer(b4)).FaceCount < (*b3HullBuilder)(unsafe.Pointer(b4)).FaceCapacity); !v11 {
-			b3InternalAssert(tls, __ccgo_ts+13925, __ccgo_ts+13811, int32FromInt32(250))
+			b3InternalAssert(tls, __ccgo_ts+13794, __ccgo_ts+13680, int32FromInt32(253))
 		}
 		_ = v11 || bool(int32FromInt32(0) != 0)
 		v31 = b4 + 220
@@ -1458,7 +1458,7 @@ _63:
 	(*b3HullBuilder)(unsafe.Pointer(b3)).MinRadius = float32(float32FromFloat32(4) * (*b3HullBuilder)(unsafe.Pointer(b3)).Tolerance)
 	(*b3HullBuilder)(unsafe.Pointer(b3)).MinOutside = float32(float32FromFloat32(2) * (*b3HullBuilder)(unsafe.Pointer(b3)).MinRadius)
 	if v65 = !!((*b3HullBuilder)(unsafe.Pointer(b3)).MinRadius < (*b3HullBuilder)(unsafe.Pointer(b3)).MinOutside+float32(float32FromFloat32(3)*float32FromFloat32(1.1920928955078125e-07))); !v65 {
-		b3InternalAssert(tls, __ccgo_ts+14075, __ccgo_ts+13811, int32FromInt32(646))
+		b3InternalAssert(tls, __ccgo_ts+13944, __ccgo_ts+13680, int32FromInt32(651))
 	}
 	_ = v65 || bool(int32FromInt32(0) != 0)
 }
@@ -1737,7 +1737,7 @@ func b3HullBuilder_DrainConflictList(tls *_Stack, b uintptr, face uintptr) {
 		b3QHList_PushBack(tls, b+24, orphan)
 	}
 	if v1 = !!((*b3QHListNode)(unsafe.Pointer(face+52)).Next == face+52); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+14125, __ccgo_ts+13811, int32FromInt32(813))
+		b3InternalAssert(tls, __ccgo_ts+13994, __ccgo_ts+13680, int32FromInt32(820))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 }
@@ -1773,7 +1773,7 @@ func b3HullBuilder_BuildHorizon(tls *_Stack, b1 uintptr, apex uintptr, seed uint
 	stack = (*b3HullBuilder)(unsafe.Pointer(b1)).HorizonStack
 	top = 0
 	if v1 = !!(top < (*b3HullBuilder)(unsafe.Pointer(b1)).HorizonStackCapacity); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+14171, __ccgo_ts+13811, int32FromInt32(844))
+		b3InternalAssert(tls, __ccgo_ts+14040, __ccgo_ts+13680, int32FromInt32(852))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	v2 = top
@@ -1804,7 +1804,7 @@ func b3HullBuilder_BuildHorizon(tls *_Stack, b1 uintptr, apex uintptr, seed uint
 		distance = v4
 		if distance > (*b3HullBuilder)(unsafe.Pointer(b1)).MinRadius {
 			if v1 = !!(top < (*b3HullBuilder)(unsafe.Pointer(b1)).HorizonStackCapacity); !v1 {
-				b3InternalAssert(tls, __ccgo_ts+14171, __ccgo_ts+13811, int32FromInt32(870))
+				b3InternalAssert(tls, __ccgo_ts+14040, __ccgo_ts+13680, int32FromInt32(878))
 			}
 			_ = v1 || bool(int32FromInt32(0) != 0)
 			v2 = top
@@ -1812,7 +1812,7 @@ func b3HullBuilder_BuildHorizon(tls *_Stack, b1 uintptr, apex uintptr, seed uint
 			b3HullBuilder_EnterHorizonFace(tls, b1, (*b3QHHalfEdge)(unsafe.Pointer(twin)).Face, twin, stack+uintptr(v2)*16)
 		} else {
 			if v1 = !!((*b3HullBuilder)(unsafe.Pointer(b1)).HorizonCount < (*b3HullBuilder)(unsafe.Pointer(b1)).HorizonCapacity); !v1 {
-				b3InternalAssert(tls, __ccgo_ts+14201, __ccgo_ts+13811, int32FromInt32(875))
+				b3InternalAssert(tls, __ccgo_ts+14070, __ccgo_ts+13680, int32FromInt32(883))
 			}
 			_ = v1 || bool(int32FromInt32(0) != 0)
 			v14 = b1 + 236
@@ -1835,12 +1835,12 @@ func b3HullBuilder_BuildCone(tls *_Stack, b uintptr, apex uintptr) {
 		}
 		edge = *(*uintptr)(unsafe.Add(nil, (*b3HullBuilder)(unsafe.Pointer(b)).Horizon+uintptr(i)*4))
 		if v2 = !!((*b3QHHalfEdge)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer(edge)).Twin)).Twin == edge); !v2 {
-			b3InternalAssert(tls, __ccgo_ts+14238, __ccgo_ts+13811, int32FromInt32(886))
+			b3InternalAssert(tls, __ccgo_ts+14107, __ccgo_ts+13680, int32FromInt32(894))
 		}
 		_ = v2 || bool(int32FromInt32(0) != 0)
 		face = b3HullBuilder_NewFace(tls, b, apex, (*b3QHHalfEdge)(unsafe.Pointer(edge)).Origin, (*b3QHHalfEdge)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer(edge)).Twin)).Origin)
 		if v2 = !!((*b3HullBuilder)(unsafe.Pointer(b)).ConeCount < (*b3HullBuilder)(unsafe.Pointer(b)).ConeCapacity); !v2 {
-			b3InternalAssert(tls, __ccgo_ts+14263, __ccgo_ts+13811, int32FromInt32(889))
+			b3InternalAssert(tls, __ccgo_ts+14132, __ccgo_ts+13680, int32FromInt32(897))
 		}
 		_ = v2 || bool(int32FromInt32(0) != 0)
 		v5 = b + 248
@@ -1891,11 +1891,11 @@ func b3HullBuilder_ConnectEdges(tls *_Stack, b uintptr, prev uintptr, next uintp
 	var v5 int32
 	_, _, _, _, _, _, _, _ = deadEdge0, deadEdge1, deadEdge2, opposingFace, twin, v1, v5, v6
 	if v1 = !!(prev != next); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+14294, __ccgo_ts+13811, int32FromInt32(920))
+		b3InternalAssert(tls, __ccgo_ts+14163, __ccgo_ts+13680, int32FromInt32(928))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	if v1 = !!((*b3QHHalfEdge)(unsafe.Pointer(prev)).Face == (*b3QHHalfEdge)(unsafe.Pointer(next)).Face); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+14307, __ccgo_ts+13811, int32FromInt32(921))
+		b3InternalAssert(tls, __ccgo_ts+14176, __ccgo_ts+13680, int32FromInt32(929))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	// If both shared neighbors are the same face, prev and next together would orphan that face.
@@ -1911,13 +1911,17 @@ func b3HullBuilder_ConnectEdges(tls *_Stack, b uintptr, prev uintptr, next uintp
 			deadEdge2 = (*b3QHHalfEdge)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer(next)).Twin)).Prev // third edge of the dead triangle
 			twin = (*b3QHHalfEdge)(unsafe.Pointer(deadEdge2)).Twin
 			if v1 = !!((*b3QHFace)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer(twin)).Face)).Mark != int32FromInt32(_B3_MARK_DELETE)); !v1 {
-				b3InternalAssert(tls, __ccgo_ts+14332, __ccgo_ts+13811, int32FromInt32(941))
+				b3InternalAssert(tls, __ccgo_ts+14201, __ccgo_ts+13680, int32FromInt32(949))
 			}
 			_ = v1 || bool(int32FromInt32(0) != 0)
+			if (*b3QHHalfEdge)(unsafe.Pointer(twin)).Face == (*b3QHHalfEdge)(unsafe.Pointer(prev)).Face {
+				(*b3HullBuilder)(unsafe.Pointer(b)).Failed = boolUint8(true1 != 0)
+				return
+			}
 			opposingFace = (*b3QHHalfEdge)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer(prev)).Twin)).Face
 			(*b3QHFace)(unsafe.Pointer(opposingFace)).Mark = int32(_B3_MARK_DELETE)
 			if v1 = !!((*b3HullBuilder)(unsafe.Pointer(b)).MergedFacesCount < (*b3HullBuilder)(unsafe.Pointer(b)).MergedFacesCapacity); !v1 {
-				b3InternalAssert(tls, __ccgo_ts+14367, __ccgo_ts+13811, int32FromInt32(945))
+				b3InternalAssert(tls, __ccgo_ts+14236, __ccgo_ts+13680, int32FromInt32(959))
 			}
 			_ = v1 || bool(int32FromInt32(0) != 0)
 			v6 = b + 260
@@ -1951,7 +1955,10 @@ func b3HullBuilder_ConnectEdges(tls *_Stack, b uintptr, prev uintptr, next uintp
 			b3QHList_Remove(tls, (*b3QHHalfEdge)(unsafe.Pointer(next)).Origin)
 		}
 		// Twin->face changed shape; recompute its plane and refresh its cached max conflict.
-		b3NewellPlane(tls, (*b3QHHalfEdge)(unsafe.Pointer(twin)).Face)
+		if int32FromUint8(b3NewellPlane(tls, (*b3QHHalfEdge)(unsafe.Pointer(twin)).Face)) == false1 {
+			(*b3HullBuilder)(unsafe.Pointer(b)).Failed = boolUint8(true1 != 0)
+			return
+		}
 		b3HullBuilder_RecacheConflicts(tls, (*b3QHHalfEdge)(unsafe.Pointer(twin)).Face, (*b3HullBuilder)(unsafe.Pointer(b)).MinOutside)
 	} else {
 		(*b3QHHalfEdge)(unsafe.Pointer(prev)).Next = next
@@ -1973,7 +1980,7 @@ func b3HullBuilder_AbsorbFaces(tls *_Stack, b1 uintptr, face uintptr) {
 			break
 		}
 		if v2 = !!((*b3QHFace)(unsafe.Pointer(*(*uintptr)(unsafe.Add(nil, (*b3HullBuilder)(unsafe.Pointer(b1)).MergedFaces+uintptr(i)*4)))).Mark == int32FromInt32(_B3_MARK_DELETE)); !v2 {
-			b3InternalAssert(tls, __ccgo_ts+14412, __ccgo_ts+13811, int32FromInt32(1001))
+			b3InternalAssert(tls, __ccgo_ts+14281, __ccgo_ts+13680, int32FromInt32(1020))
 		}
 		_ = v2 || bool(int32FromInt32(0) != 0)
 		head = *(*uintptr)(unsafe.Add(nil, (*b3HullBuilder)(unsafe.Pointer(b1)).MergedFaces+uintptr(i)*4)) + 52
@@ -2005,7 +2012,7 @@ func b3HullBuilder_AbsorbFaces(tls *_Stack, b1 uintptr, face uintptr) {
 			}
 		}
 		if v2 = !!((*b3QHListNode)(unsafe.Pointer(head)).Next == head); !v2 {
-			b3InternalAssert(tls, __ccgo_ts+14454, __ccgo_ts+13811, int32FromInt32(1030))
+			b3InternalAssert(tls, __ccgo_ts+14323, __ccgo_ts+13680, int32FromInt32(1049))
 		}
 		_ = v2 || bool(int32FromInt32(0) != 0)
 		// Conflict list is now drained. Retire this face to the free list.
@@ -2030,41 +2037,49 @@ func b3HullBuilder_ConnectFaces(tls *_Stack, b uintptr, edge uintptr) {
 	twinNext = (*b3QHHalfEdge)(unsafe.Pointer(twin)).Next
 	for (*b3QHHalfEdge)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer(edgePrev)).Twin)).Face == (*b3QHHalfEdge)(unsafe.Pointer(twin)).Face {
 		if v1 = !!((*b3QHHalfEdge)(unsafe.Pointer(edgePrev)).Twin == twinNext); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+14476, __ccgo_ts+13811, int32FromInt32(1050))
+			b3InternalAssert(tls, __ccgo_ts+14345, __ccgo_ts+13680, int32FromInt32(1069))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		if v1 = !!((*b3QHHalfEdge)(unsafe.Pointer(twinNext)).Twin == edgePrev); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+14503, __ccgo_ts+13811, int32FromInt32(1051))
+			b3InternalAssert(tls, __ccgo_ts+14372, __ccgo_ts+13680, int32FromInt32(1070))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		edgePrev = (*b3QHHalfEdge)(unsafe.Pointer(edgePrev)).Prev
 		twinNext = (*b3QHHalfEdge)(unsafe.Pointer(twinNext)).Next
+		if edgePrev == edge {
+			(*b3HullBuilder)(unsafe.Pointer(b)).Failed = boolUint8(true1 != 0)
+			return
+		}
 	}
 	if v1 = !!((*b3QHHalfEdge)(unsafe.Pointer(edgePrev)).Face != (*b3QHHalfEdge)(unsafe.Pointer(twinNext)).Face); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+14530, __ccgo_ts+13811, int32FromInt32(1056))
+		b3InternalAssert(tls, __ccgo_ts+14399, __ccgo_ts+13680, int32FromInt32(1081))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	for (*b3QHHalfEdge)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer(edgeNext)).Twin)).Face == (*b3QHHalfEdge)(unsafe.Pointer(twin)).Face {
 		if v1 = !!((*b3QHHalfEdge)(unsafe.Pointer(edgeNext)).Twin == twinPrev); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+14563, __ccgo_ts+13811, int32FromInt32(1060))
+			b3InternalAssert(tls, __ccgo_ts+14432, __ccgo_ts+13680, int32FromInt32(1085))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		if v1 = !!((*b3QHHalfEdge)(unsafe.Pointer(twinPrev)).Twin == edgeNext); !v1 {
-			b3InternalAssert(tls, __ccgo_ts+14590, __ccgo_ts+13811, int32FromInt32(1061))
+			b3InternalAssert(tls, __ccgo_ts+14459, __ccgo_ts+13680, int32FromInt32(1086))
 		}
 		_ = v1 || bool(int32FromInt32(0) != 0)
 		edgeNext = (*b3QHHalfEdge)(unsafe.Pointer(edgeNext)).Next
 		twinPrev = (*b3QHHalfEdge)(unsafe.Pointer(twinPrev)).Prev
+		if edgeNext == edge {
+			(*b3HullBuilder)(unsafe.Pointer(b)).Failed = boolUint8(true1 != 0)
+			return
+		}
 	}
 	if v1 = !!((*b3QHHalfEdge)(unsafe.Pointer(edgeNext)).Face != (*b3QHHalfEdge)(unsafe.Pointer(twinPrev)).Face); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+14617, __ccgo_ts+13811, int32FromInt32(1066))
+		b3InternalAssert(tls, __ccgo_ts+14486, __ccgo_ts+13680, int32FromInt32(1097))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	(*b3QHFace)(unsafe.Pointer(face)).Edge = edgePrev
 	// Discard opposing face. mergedFaces is single-buffered: ConnectFaces does not nest.
 	(*b3HullBuilder)(unsafe.Pointer(b)).MergedFacesCount = 0
 	if v1 = !!((*b3HullBuilder)(unsafe.Pointer(b)).MergedFacesCount < (*b3HullBuilder)(unsafe.Pointer(b)).MergedFacesCapacity); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+14367, __ccgo_ts+13811, int32FromInt32(1072))
+		b3InternalAssert(tls, __ccgo_ts+14236, __ccgo_ts+13680, int32FromInt32(1103))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	v9 = b + 260
@@ -2086,9 +2101,19 @@ func b3HullBuilder_ConnectFaces(tls *_Stack, b uintptr, edge uintptr) {
 	}
 	b3HullBuilder_DestroyEdges(tls, b, (*b3QHHalfEdge)(unsafe.Pointer(edgePrev)).Next, edgeNext)
 	b3HullBuilder_DestroyEdges(tls, b, (*b3QHHalfEdge)(unsafe.Pointer(twinPrev)).Next, twinNext)
+	if twinNext == twinPrev && (*b3QHHalfEdge)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer(edgePrev)).Twin)).Face == (*b3QHHalfEdge)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer(twinNext)).Twin)).Face {
+		(*b3HullBuilder)(unsafe.Pointer(b)).Failed = boolUint8(true1 != 0)
+		return
+	}
 	b3HullBuilder_ConnectEdges(tls, b, edgePrev, twinNext)
+	if (*b3HullBuilder)(unsafe.Pointer(b)).Failed != 0 {
+		return
+	}
 	b3HullBuilder_ConnectEdges(tls, b, twinPrev, edgeNext)
-	b3NewellPlane(tls, face)
+	if (*b3HullBuilder)(unsafe.Pointer(b)).Failed != 0 || int32FromUint8(b3NewellPlane(tls, face)) == false1 {
+		(*b3HullBuilder)(unsafe.Pointer(b)).Failed = boolUint8(true1 != 0)
+		return
+	}
 	// Existing conflicts now have stale distances under the new plane; AbsorbFaces will then
 	// add more incrementally and update the cache as it goes.
 	b3HullBuilder_RecacheConflicts(tls, face, (*b3HullBuilder)(unsafe.Pointer(b)).MinOutside)
@@ -2103,7 +2128,7 @@ func b3HullBuilder_MergeConcave(tls *_Stack, b uintptr, face uintptr) (r uint8) 
 		twin = (*b3QHHalfEdge)(unsafe.Pointer(edge)).Twin
 		if b3IsEdgeConcave(tls, edge, (*b3HullBuilder)(unsafe.Pointer(b)).MinRadius) != 0 || b3IsEdgeConcave(tls, twin, (*b3HullBuilder)(unsafe.Pointer(b)).MinRadius) != 0 {
 			b3HullBuilder_ConnectFaces(tls, b, edge)
-			return boolUint8(true1 != 0)
+			return boolUint8(int32FromUint8((*b3HullBuilder)(unsafe.Pointer(b)).Failed) == false1)
 		}
 		edge = (*b3QHHalfEdge)(unsafe.Pointer(edge)).Next
 	}
@@ -2118,7 +2143,7 @@ func b3HullBuilder_MergeCoplanar(tls *_Stack, b uintptr, face uintptr) (r uint8)
 		twin = (*b3QHHalfEdge)(unsafe.Pointer(edge)).Twin
 		if !(b3IsEdgeConvex(tls, edge, (*b3HullBuilder)(unsafe.Pointer(b)).MinRadius) != 0) || !(b3IsEdgeConvex(tls, twin, (*b3HullBuilder)(unsafe.Pointer(b)).MinRadius) != 0) {
 			b3HullBuilder_ConnectFaces(tls, b, edge)
-			return boolUint8(true1 != 0)
+			return boolUint8(int32FromUint8((*b3HullBuilder)(unsafe.Pointer(b)).Failed) == false1)
 		}
 		edge = (*b3QHHalfEdge)(unsafe.Pointer(edge)).Next
 	}
@@ -2152,10 +2177,13 @@ func b3HullBuilder_MergeFaces(tls *_Stack, b uintptr) {
 				edge = (*b3QHHalfEdge)(unsafe.Pointer(edge)).Next
 			}
 			if v2 = !!(bestEdge != uintptrFromInt32(0)); !v2 {
-				b3InternalAssert(tls, __ccgo_ts+14650, __ccgo_ts+13811, int32FromInt32(1168))
+				b3InternalAssert(tls, __ccgo_ts+14519, __ccgo_ts+13680, int32FromInt32(1214))
 			}
 			_ = v2 || bool(int32FromInt32(0) != 0)
 			b3HullBuilder_ConnectFaces(tls, b, bestEdge)
+			if (*b3HullBuilder)(unsafe.Pointer(b)).Failed != 0 {
+				return
+			}
 		}
 		goto _1
 	_1:
@@ -2171,6 +2199,9 @@ func b3HullBuilder_MergeFaces(tls *_Stack, b uintptr) {
 		if (*b3QHFace)(unsafe.Pointer(face1)).Mark == _B3_MARK_VISIBLE {
 			for b3HullBuilder_MergeConcave(tls, b, face1) != 0 {
 			}
+			if (*b3HullBuilder)(unsafe.Pointer(b)).Failed != 0 {
+				return
+			}
 		}
 		goto _3
 	_3:
@@ -2185,6 +2216,9 @@ func b3HullBuilder_MergeFaces(tls *_Stack, b uintptr) {
 		face2 = *(*uintptr)(unsafe.Add(nil, (*b3HullBuilder)(unsafe.Pointer(b)).Cone+uintptr(i2)*4))
 		if (*b3QHFace)(unsafe.Pointer(face2)).Mark == _B3_MARK_VISIBLE {
 			for b3HullBuilder_MergeCoplanar(tls, b, face2) != 0 {
+			}
+			if (*b3HullBuilder)(unsafe.Pointer(b)).Failed != 0 {
+				return
 			}
 		}
 		goto _4
@@ -2237,7 +2271,7 @@ func b3HullBuilder_ResolveVertices(tls *_Stack, b1 uintptr) {
 		}
 		if maxFace != uintptrFromInt32(0) {
 			if v9 = !!((*b3QHFace)(unsafe.Pointer(maxFace)).Mark == int32FromInt32(_B3_MARK_VISIBLE)); !v9 {
-				b3InternalAssert(tls, __ccgo_ts+14667, __ccgo_ts+13811, int32FromInt32(1223))
+				b3InternalAssert(tls, __ccgo_ts+14536, __ccgo_ts+13680, int32FromInt32(1283))
 			}
 			_ = v9 || bool(int32FromInt32(0) != 0)
 			b3QHList_PushBack(tls, maxFace+52, vertex)
@@ -2250,7 +2284,7 @@ func b3HullBuilder_ResolveVertices(tls *_Stack, b1 uintptr) {
 		// Otherwise: vertex is interior to the hull. Its slot in the bump pool is abandoned.
 	}
 	if v9 = !!((*b3QHListNode)(unsafe.Pointer(b1+24)).Next == b1+24); !v9 {
-		b3InternalAssert(tls, __ccgo_ts+14700, __ccgo_ts+13811, int32FromInt32(1235))
+		b3InternalAssert(tls, __ccgo_ts+14569, __ccgo_ts+13680, int32FromInt32(1295))
 	}
 	_ = v9 || bool(int32FromInt32(0) != 0)
 }
@@ -2268,7 +2302,7 @@ func b3HullBuilder_ResolveFaces(tls *_Stack, b uintptr) {
 		node = (*b3QHListNode)(unsafe.Pointer(node)).Next
 		if (*b3QHFace)(unsafe.Pointer(face)).Mark == int32(_B3_MARK_DELETE) && b3QHList_Contains(tls, face) != 0 {
 			if v1 = !!((*b3QHListNode)(unsafe.Pointer(face+52)).Next == face+52); !v1 {
-				b3InternalAssert(tls, __ccgo_ts+14125, __ccgo_ts+13811, int32FromInt32(1250))
+				b3InternalAssert(tls, __ccgo_ts+13994, __ccgo_ts+13680, int32FromInt32(1310))
 			}
 			_ = v1 || bool(int32FromInt32(0) != 0)
 			// Each half-edge is owned by exactly one face, so ring walks over the
@@ -2312,16 +2346,19 @@ func b3HullBuilder_AddVertexToHull(tls *_Stack, b uintptr, vertex uintptr) {
 	(*b3HullBuilder)(unsafe.Pointer(b)).HorizonCount = 0
 	b3HullBuilder_BuildHorizon(tls, b, vertex, face)
 	if v1 = !!((*b3HullBuilder)(unsafe.Pointer(b)).HorizonCount >= int32FromInt32(3)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+14739, __ccgo_ts+13811, int32FromInt32(1289))
+		b3InternalAssert(tls, __ccgo_ts+14608, __ccgo_ts+13680, int32FromInt32(1349))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	(*b3HullBuilder)(unsafe.Pointer(b)).ConeCount = 0
 	b3HullBuilder_BuildCone(tls, b, vertex)
 	if v1 = !!((*b3HullBuilder)(unsafe.Pointer(b)).ConeCount >= int32FromInt32(3)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+14760, __ccgo_ts+13811, int32FromInt32(1293))
+		b3InternalAssert(tls, __ccgo_ts+14629, __ccgo_ts+13680, int32FromInt32(1353))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	b3HullBuilder_MergeFaces(tls, b)
+	if (*b3HullBuilder)(unsafe.Pointer(b)).Failed != 0 {
+		return
+	}
 	b3HullBuilder_ResolveVertices(tls, b)
 	b3HullBuilder_ResolveFaces(tls, b)
 }
@@ -2404,18 +2441,286 @@ _17:
 	(*b3HullBuilder)(unsafe.Pointer(b2)).FinalFaceCount = faceCount
 }
 
-func b3HullBuilder_HasHull(tls *_Stack, b uintptr) (r uint8) {
+func b3HullBuilder_IsConsistent(tls *_Stack, b2 uintptr) (r uint8) {
+	var dv, v5, v6 Vec3
 	var e, f, v int32
-	_, _, _ = e, f, v
-	v = (*b3HullBuilder)(unsafe.Pointer(b)).FinalVertexCount
-	e = (*b3HullBuilder)(unsafe.Pointer(b)).FinalHalfEdgeCount / int32(2)
-	f = (*b3HullBuilder)(unsafe.Pointer(b)).FinalFaceCount
-	return boolUint8(v-e+f == int32(2) && f >= int32(4))
+	var edge, face, faceNode uintptr
+	var v3, v7 float32
+	var v2 Plane
+	_, _, _, _, _, _, _, _, _, _, _, _ = dv, e, edge, f, face, faceNode, v, v2, v3, v5, v6, v7
+	v = (*b3HullBuilder)(unsafe.Pointer(b2)).FinalVertexCount
+	e = (*b3HullBuilder)(unsafe.Pointer(b2)).FinalHalfEdgeCount / int32(2)
+	f = (*b3HullBuilder)(unsafe.Pointer(b2)).FinalFaceCount
+	if v-e+f != int32(2) || f < int32(4) {
+		return boolUint8(false1 != 0)
+	}
+	faceNode = (*b3HullBuilder)(unsafe.Pointer(b2)).FaceList.Link.Next
+	for {
+		if !(faceNode != b2+88) {
+			break
+		}
+		face = faceNode
+		if (*b3QHHalfEdge)(unsafe.Pointer((*b3QHFace)(unsafe.Pointer(face)).Edge)).Face != face {
+			return boolUint8(false1 != 0)
+		}
+		if !(b3CheckConsistency(tls, face) != 0) {
+			return boolUint8(false1 != 0)
+		}
+		v2 = (*b3QHFace)(unsafe.Pointer(face)).Plane
+		v5 = v2.Normal
+		v6 = (*b3HullBuilder)(unsafe.Pointer(b2)).InteriorPoint
+		v7 = float32(v5.X*v6.X) + float32(v5.Y*v6.Y) + float32(v5.Z*v6.Z)
+		goto _8
+	_8:
+		v3 = v7 - v2.Offset
+		goto _4
+	_4:
+		if v3 > float32FromInt32(0) {
+			return boolUint8(false1 != 0)
+		}
+		if (*b3QHFace)(unsafe.Pointer(face)).Mark != _B3_MARK_VISIBLE {
+			return boolUint8(false1 != 0)
+		}
+		edge = (*b3QHFace)(unsafe.Pointer(face)).Edge
+		for cond := true; cond; cond = edge != (*b3QHFace)(unsafe.Pointer(face)).Edge {
+			if (*b3QHHalfEdge)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer(edge)).Next)).Origin != (*b3QHHalfEdge)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer(edge)).Twin)).Origin {
+				return boolUint8(false1 != 0)
+			}
+			if (*b3QHHalfEdge)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer(edge)).Prev)).Next != edge {
+				return boolUint8(false1 != 0)
+			}
+			if (*b3QHHalfEdge)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer(edge)).Next)).Prev != edge {
+				return boolUint8(false1 != 0)
+			}
+			if (*b3QHHalfEdge)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer(edge)).Twin)).Twin != edge {
+				return boolUint8(false1 != 0)
+			}
+			if (*b3QHHalfEdge)(unsafe.Pointer(edge)).Face != face {
+				return boolUint8(false1 != 0)
+			}
+			v5 = (*b3QHVertex)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer(edge)).Origin)).Position
+			v6 = (*b3QHVertex)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer(edge)).Twin)).Origin)).Position
+			dv = Vec3{
+				X: v6.X - v5.X,
+				Y: v6.Y - v5.Y,
+				Z: v6.Z - v5.Z,
+			}
+			v3 = float32(dv.X*dv.X) + float32(dv.Y*dv.Y) + float32(dv.Z*dv.Z)
+			goto _12
+		_12:
+			if v3 < float32(float32FromFloat32(1000)*float32FromFloat32(1.1754943508222875e-38)) {
+				return boolUint8(false1 != 0)
+			}
+			edge = (*b3QHHalfEdge)(unsafe.Pointer(edge)).Next
+		}
+		goto _1
+	_1:
+		;
+		faceNode = (*b3QHListNode)(unsafe.Pointer(faceNode)).Next
+	}
+	return boolUint8(true1 != 0)
 }
 
 // C documentation
 //
-//	// Build the entire hull. Returns true iff the result satisfies Euler's identity.
+//	// Determine if this hull is too thin to be usable as a collision shape.
+func b3HullBuilder_IsThin(tls *_Stack, b6 uintptr) (r uint8) {
+	var extent, lower, upper, v2, v21, v22, v3, v4 Vec3
+	var face, faceNode, first, node, node1, vertex, vertex1 uintptr
+	var maxExtent, minWidth, width, v10, v11, v12, v13, v15, v16, v17, v18, v20, v25, v26, v27, v29, v30, v31, v6, v7, v8 float32
+	var v61 Plane
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = extent, face, faceNode, first, lower, maxExtent, minWidth, node, node1, upper, vertex, vertex1, width, v10, v11, v12, v13, v15, v16, v17, v18, v2, v20, v21, v22, v25, v26, v27, v29, v3, v30, v31, v4, v6, v61, v7, v8
+	first = (*b3HullBuilder)(unsafe.Pointer(b6)).VertexList.Link.Next
+	lower = (*b3QHVertex)(unsafe.Pointer(first)).Position
+	upper = (*b3QHVertex)(unsafe.Pointer(first)).Position
+	node = (*b3HullBuilder)(unsafe.Pointer(b6)).VertexList.Link.Next
+	for {
+		if !(node != b6+56) {
+			break
+		}
+		vertex = node
+		v2 = lower
+		v3 = (*b3QHVertex)(unsafe.Pointer(vertex)).Position
+		v6 = v2.X
+		v7 = v3.X
+		if v6 < v7 {
+			v10 = v6
+		} else {
+			v10 = v7
+		}
+		v8 = v10
+		goto _9
+	_9:
+		v11 = v2.Y
+		v12 = v3.Y
+		if v11 < v12 {
+			v15 = v11
+		} else {
+			v15 = v12
+		}
+		v13 = v15
+		goto _14
+	_14:
+		v16 = v2.Z
+		v17 = v3.Z
+		if v16 < v17 {
+			v20 = v16
+		} else {
+			v20 = v17
+		}
+		v18 = v20
+		goto _19
+	_19:
+		v4 = Vec3{
+			X: v8,
+			Y: v13,
+			Z: v18,
+		}
+		goto _5
+	_5:
+		lower = v4
+		v2 = upper
+		v3 = (*b3QHVertex)(unsafe.Pointer(vertex)).Position
+		v6 = v2.X
+		v7 = v3.X
+		if v6 > v7 {
+			v10 = v6
+		} else {
+			v10 = v7
+		}
+		v8 = v10
+		goto _28
+	_28:
+		v11 = v2.Y
+		v12 = v3.Y
+		if v11 > v12 {
+			v15 = v11
+		} else {
+			v15 = v12
+		}
+		v13 = v15
+		goto _33
+	_33:
+		v16 = v2.Z
+		v17 = v3.Z
+		if v16 > v17 {
+			v20 = v16
+		} else {
+			v20 = v17
+		}
+		v18 = v20
+		goto _38
+	_38:
+		v4 = Vec3{
+			X: v8,
+			Y: v13,
+			Z: v18,
+		}
+		goto _24
+	_24:
+		upper = v4
+		goto _1
+	_1:
+		;
+		node = (*b3QHListNode)(unsafe.Pointer(node)).Next
+	}
+	v2 = upper
+	v3 = lower
+	v4 = Vec3{
+		X: v2.X - v3.X,
+		Y: v2.Y - v3.Y,
+		Z: v2.Z - v3.Z,
+	}
+	goto _43
+_43:
+	extent = v4
+	v6 = extent.Y
+	v7 = extent.Z
+	if v6 > v7 {
+		v10 = v6
+	} else {
+		v10 = v7
+	}
+	v8 = v10
+	goto _47
+_47:
+	v11 = extent.X
+	v12 = v8
+	if v11 > v12 {
+		v15 = v11
+	} else {
+		v15 = v12
+	}
+	v13 = v15
+	goto _52
+_52:
+	maxExtent = v13
+	v16 = float32(float32FromFloat32(0.001) * maxExtent)
+	v17 = float32(float32FromFloat32(0.005) * b3GetLengthUnitsPerMeter(tls))
+	if v16 > v17 {
+		v20 = v16
+	} else {
+		v20 = v17
+	}
+	v18 = v20
+	goto _57
+_57:
+	minWidth = v18
+	faceNode = (*b3HullBuilder)(unsafe.Pointer(b6)).FaceList.Link.Next
+	for {
+		if !(faceNode != b6+88) {
+			break
+		}
+		face = faceNode
+		width = float32FromFloat32(0)
+		node1 = (*b3HullBuilder)(unsafe.Pointer(b6)).VertexList.Link.Next
+		for {
+			if !(node1 != b6+56) {
+				break
+			}
+			vertex1 = node1
+			v61 = (*b3QHFace)(unsafe.Pointer(face)).Plane
+			v21 = v61.Normal
+			v22 = (*b3QHVertex)(unsafe.Pointer(vertex1)).Position
+			v26 = float32(v21.X*v22.X) + float32(v21.Y*v22.Y) + float32(v21.Z*v22.Z)
+			goto _67
+		_67:
+			v25 = v26 - v61.Offset
+			goto _63
+		_63:
+			v27 = width
+			v29 = -v25
+			if v27 > v29 {
+				v31 = v27
+			} else {
+				v31 = v29
+			}
+			v30 = v31
+			goto _71
+		_71:
+			width = v30
+			if width >= minWidth {
+				break
+			}
+			goto _60
+		_60:
+			;
+			node1 = (*b3QHListNode)(unsafe.Pointer(node1)).Next
+		}
+		if width < minWidth {
+			return boolUint8(true1 != 0)
+		}
+		goto _59
+	_59:
+		;
+		faceNode = (*b3QHListNode)(unsafe.Pointer(faceNode)).Next
+	}
+	return boolUint8(false1 != 0)
+}
+
+// C documentation
+//
+//	// Returns false if hull creation failed.
 func b3HullBuilder_Construct(tls *_Stack, b1 uintptr, points uintptr, pointCount int32, maxVertexCount int32, origin Vec3, shiftedPoints uintptr) (r uint8) {
 	var budget, i, v11, v12, v6, v7, v8, v9 int32
 	var haveInitialHull uint8
@@ -2470,15 +2775,21 @@ _10:
 	vertex = b3HullBuilder_NextConflictVertex(tls, b1)
 	for vertex != 0 && budget > 0 {
 		b3HullBuilder_AddVertexToHull(tls, b1, vertex)
+		if (*b3HullBuilder)(unsafe.Pointer(b1)).Failed != 0 {
+			return boolUint8(false1 != 0)
+		}
 		vertex = b3HullBuilder_NextConflictVertex(tls, b1)
 		budget = budget - int32(1)
 	}
+	if b3HullBuilder_IsThin(tls, b1) != 0 {
+		return boolUint8(false1 != 0)
+	}
 	b3HullBuilder_CleanHull(tls, b1, origin)
-	return b3HullBuilder_HasHull(tls, b1)
+	return b3HullBuilder_IsConsistent(tls, b1)
 }
 
 func b3HullBuilder_Init(tls *_Stack, b uintptr, mem uintptr, s uintptr) {
-	memset(tls, b, 0, uint32(284))
+	memset(tls, b, 0, uint32(288))
 	b3QHList_Init(tls, b+24)
 	b3QHList_Init(tls, b+56)
 	b3QHList_Init(tls, b+88)
@@ -2655,7 +2966,7 @@ _5:
 		lane = lane + 1
 	}
 	if v8 = !!(0 <= bestIndex && bestIndex < vertexCount); !v8 {
-		b3InternalAssert(tls, __ccgo_ts+14778, __ccgo_ts+13811, int32FromInt32(1691))
+		b3InternalAssert(tls, __ccgo_ts+14647, __ccgo_ts+13680, int32FromInt32(1792))
 	}
 	_ = v8 || bool(int32FromInt32(0) != 0)
 	return bestIndex
@@ -2701,7 +3012,7 @@ _3:
 		index = index + 1
 	}
 	if v9 = !!(bestIndex >= int32FromInt32(0)); !v9 {
-		b3InternalAssert(tls, __ccgo_ts+9814, __ccgo_ts+13811, int32FromInt32(1712))
+		b3InternalAssert(tls, __ccgo_ts+9441, __ccgo_ts+13680, int32FromInt32(1813))
 	}
 	_ = v9 || bool(int32FromInt32(0) != 0)
 	return bestIndex
@@ -2809,7 +3120,7 @@ _3:
 	points = v2
 	vertexCount = (*HullData)(unsafe.Pointer(hull1)).VertexCount
 	if v4 = !!(vertexCount > int32FromInt32(0)); !v4 {
-		b3InternalAssert(tls, __ccgo_ts+15082, __ccgo_ts+13811, int32FromInt32(1988))
+		b3InternalAssert(tls, __ccgo_ts+14951, __ccgo_ts+13680, int32FromInt32(2089))
 	}
 	_ = v4 || bool(int32FromInt32(0) != 0)
 	bounds.LowerBound = *(*Vec3)(unsafe.Add(nil, points))
@@ -2978,11 +3289,11 @@ _12:
 		edge2 = edges + uintptr((*HullHalfEdge)(unsafe.Pointer(edge1)).Next)*4
 		edge3 = edges + uintptr((*HullHalfEdge)(unsafe.Pointer(edge2)).Next)*4
 		if v14 = !!(edge1 != edge3); !v14 {
-			b3InternalAssert(tls, __ccgo_ts+15098, __ccgo_ts+13811, int32FromInt32(2034))
+			b3InternalAssert(tls, __ccgo_ts+14967, __ccgo_ts+13680, int32FromInt32(2135))
 		}
 		_ = v14 || bool(int32FromInt32(0) != 0)
 		if v14 = !!(int32FromUint8((*HullHalfEdge)(unsafe.Pointer(edge1)).Origin) < (*HullData)(unsafe.Pointer(hull4)).VertexCount); !v14 {
-			b3InternalAssert(tls, __ccgo_ts+15113, __ccgo_ts+13811, int32FromInt32(2035))
+			b3InternalAssert(tls, __ccgo_ts+14982, __ccgo_ts+13680, int32FromInt32(2136))
 		}
 		_ = v14 || bool(int32FromInt32(0) != 0)
 		v16 = *(*Vec3)(unsafe.Add(nil, points+uintptr((*HullHalfEdge)(unsafe.Pointer(edge1)).Origin)*12))
@@ -2997,11 +3308,11 @@ _12:
 		v1 = v18
 		for cond := true; cond; cond = edge1 != edge3 {
 			if v14 = !!(int32FromUint8((*HullHalfEdge)(unsafe.Pointer(edge2)).Origin) < (*HullData)(unsafe.Pointer(hull4)).VertexCount); !v14 {
-				b3InternalAssert(tls, __ccgo_ts+15147, __ccgo_ts+13811, int32FromInt32(2041))
+				b3InternalAssert(tls, __ccgo_ts+15016, __ccgo_ts+13680, int32FromInt32(2142))
 			}
 			_ = v14 || bool(int32FromInt32(0) != 0)
 			if v14 = !!(int32FromUint8((*HullHalfEdge)(unsafe.Pointer(edge3)).Origin) < (*HullData)(unsafe.Pointer(hull4)).VertexCount); !v14 {
-				b3InternalAssert(tls, __ccgo_ts+15181, __ccgo_ts+13811, int32FromInt32(2042))
+				b3InternalAssert(tls, __ccgo_ts+15050, __ccgo_ts+13680, int32FromInt32(2143))
 			}
 			_ = v14 || bool(int32FromInt32(0) != 0)
 			v16 = *(*Vec3)(unsafe.Add(nil, points+uintptr((*HullHalfEdge)(unsafe.Pointer(edge2)).Origin)*12))
@@ -3300,18 +3611,18 @@ _5:
 		return uintptrFromInt32(0)
 	}
 	if (*(*b3HullBuilder)(unsafe.Add(nil, bp+72))).FinalVertexCount > int32(_B3_MAX_HULL_VERTICES) {
-		b3Log(tls, __ccgo_ts+15215, vaList(bp+368, (*(*b3HullBuilder)(unsafe.Add(nil, bp+72))).FinalVertexCount, int32(_B3_MAX_HULL_VERTICES)))
+		b3Log(tls, __ccgo_ts+15084, vaList(bp+368, (*(*b3HullBuilder)(unsafe.Add(nil, bp+72))).FinalVertexCount, int32(_B3_MAX_HULL_VERTICES)))
 		b3Free(tls, work, (*(*b3HullWorkSizes)(unsafe.Add(nil, bp))).TotalBytes)
 		return uintptrFromInt32(0)
 	}
 	if (*(*b3HullBuilder)(unsafe.Add(nil, bp+72))).FinalFaceCount > int32(_B3_MAX_HULL_FACES) {
-		b3Log(tls, __ccgo_ts+15265, vaList(bp+368, (*(*b3HullBuilder)(unsafe.Add(nil, bp+72))).FinalFaceCount, int32(_B3_MAX_HULL_FACES)))
+		b3Log(tls, __ccgo_ts+15134, vaList(bp+368, (*(*b3HullBuilder)(unsafe.Add(nil, bp+72))).FinalFaceCount, int32(_B3_MAX_HULL_FACES)))
 		b3Free(tls, work, (*(*b3HullWorkSizes)(unsafe.Add(nil, bp))).TotalBytes)
 		return uintptrFromInt32(0)
 	}
 	maxHalfEdgeCount = int32FromInt32(2) * int32FromInt32(_B3_MAX_HULL_EDGES)
 	if (*(*b3HullBuilder)(unsafe.Add(nil, bp+72))).FinalHalfEdgeCount > maxHalfEdgeCount {
-		b3Log(tls, __ccgo_ts+15313, vaList(bp+368, (*(*b3HullBuilder)(unsafe.Add(nil, bp+72))).FinalHalfEdgeCount, maxHalfEdgeCount))
+		b3Log(tls, __ccgo_ts+15182, vaList(bp+368, (*(*b3HullBuilder)(unsafe.Add(nil, bp+72))).FinalHalfEdgeCount, maxHalfEdgeCount))
 		b3Free(tls, work, (*(*b3HullWorkSizes)(unsafe.Add(nil, bp))).TotalBytes)
 		return uintptrFromInt32(0)
 	}
@@ -3322,7 +3633,7 @@ _5:
 			break
 		}
 		if v9 = !!(vertexCount < int32FromInt32(_UINT8_MAX1)+int32FromInt32(1)); !v9 {
-			b3InternalAssert(tls, __ccgo_ts+15366, __ccgo_ts+13811, int32FromInt32(2185))
+			b3InternalAssert(tls, __ccgo_ts+15235, __ccgo_ts+13680, int32FromInt32(2286))
 		}
 		_ = v9 || bool(int32FromInt32(0) != 0)
 		vertex = node
@@ -3343,7 +3654,7 @@ _5:
 			break
 		}
 		if v9 = !!(faceCount < int32FromInt32(_UINT8_MAX1)+int32FromInt32(1)); !v9 {
-			b3InternalAssert(tls, __ccgo_ts+15398, __ccgo_ts+13811, int32FromInt32(2200))
+			b3InternalAssert(tls, __ccgo_ts+15267, __ccgo_ts+13680, int32FromInt32(2302))
 		}
 		_ = v9 || bool(int32FromInt32(0) != 0)
 		face = faceNode
@@ -3355,7 +3666,7 @@ _5:
 		for cond := true; cond; cond = edge != (*b3QHFace)(unsafe.Pointer(face)).Edge {
 			if (*b3QHHalfEdge)(unsafe.Pointer(edge)).FinalIndex < 0 {
 				if v9 = !!(edgeCount+int32FromInt32(1) < int32FromInt32(_UINT8_MAX1)+int32FromInt32(1)); !v9 {
-					b3InternalAssert(tls, __ccgo_ts+15428, __ccgo_ts+13811, int32FromInt32(2211))
+					b3InternalAssert(tls, __ccgo_ts+15297, __ccgo_ts+13680, int32FromInt32(2313))
 				}
 				_ = v9 || bool(int32FromInt32(0) != 0)
 				(*b3QHHalfEdge)(unsafe.Pointer(edge)).FinalIndex = edgeCount
@@ -3488,19 +3799,19 @@ _38:
 		}
 		edge1 = tempEdges[index2]
 		if v9 = !!(0 <= (*b3QHHalfEdge)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer(edge1)).Next)).FinalIndex && (*b3QHHalfEdge)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer(edge1)).Next)).FinalIndex <= int32(_UINT8_MAX1)); !v9 {
-			b3InternalAssert(tls, __ccgo_ts+15462, __ccgo_ts+13811, int32FromInt32(2297))
+			b3InternalAssert(tls, __ccgo_ts+15331, __ccgo_ts+13680, int32FromInt32(2399))
 		}
 		_ = v9 || bool(int32FromInt32(0) != 0)
 		if v9 = !!(0 <= (*b3QHHalfEdge)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer(edge1)).Twin)).FinalIndex && (*b3QHHalfEdge)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer(edge1)).Twin)).FinalIndex <= int32(_UINT8_MAX1)); !v9 {
-			b3InternalAssert(tls, __ccgo_ts+15529, __ccgo_ts+13811, int32FromInt32(2298))
+			b3InternalAssert(tls, __ccgo_ts+15398, __ccgo_ts+13680, int32FromInt32(2400))
 		}
 		_ = v9 || bool(int32FromInt32(0) != 0)
 		if v9 = !!(0 <= (*b3QHFace)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer(edge1)).Face)).FinalIndex && (*b3QHFace)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer(edge1)).Face)).FinalIndex <= int32(_UINT8_MAX1)); !v9 {
-			b3InternalAssert(tls, __ccgo_ts+15596, __ccgo_ts+13811, int32FromInt32(2299))
+			b3InternalAssert(tls, __ccgo_ts+15465, __ccgo_ts+13680, int32FromInt32(2401))
 		}
 		_ = v9 || bool(int32FromInt32(0) != 0)
 		if v9 = !!(0 <= (*b3QHVertex)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer(edge1)).Origin)).FinalIndex && (*b3QHVertex)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer(edge1)).Origin)).FinalIndex <= int32(_UINT8_MAX1)); !v9 {
-			b3InternalAssert(tls, __ccgo_ts+15663, __ccgo_ts+13811, int32FromInt32(2300))
+			b3InternalAssert(tls, __ccgo_ts+15532, __ccgo_ts+13680, int32FromInt32(2402))
 		}
 		_ = v9 || bool(int32FromInt32(0) != 0)
 		(*(*HullHalfEdge)(unsafe.Add(nil, edges+uintptr(index2)*4))).Next = uint8FromInt32((*b3QHHalfEdge)(unsafe.Pointer((*b3QHHalfEdge)(unsafe.Pointer(edge1)).Next)).FinalIndex)
@@ -3523,7 +3834,7 @@ _38:
 		}
 		face1 = tempFaces[index3]
 		if v9 = !!(0 <= (*b3QHHalfEdge)(unsafe.Pointer((*b3QHFace)(unsafe.Pointer(face1)).Edge)).FinalIndex && (*b3QHHalfEdge)(unsafe.Pointer((*b3QHFace)(unsafe.Pointer(face1)).Edge)).FinalIndex <= int32(_UINT8_MAX1)); !v9 {
-			b3InternalAssert(tls, __ccgo_ts+15734, __ccgo_ts+13811, int32FromInt32(2317))
+			b3InternalAssert(tls, __ccgo_ts+15603, __ccgo_ts+13680, int32FromInt32(2419))
 		}
 		_ = v9 || bool(int32FromInt32(0) != 0)
 		(*(*HullFace)(unsafe.Add(nil, faces+uintptr(index3)))).Edge = uint8FromInt32((*b3QHHalfEdge)(unsafe.Pointer((*b3QHFace)(unsafe.Pointer(face1)).Edge)).FinalIndex)
@@ -5647,7 +5958,7 @@ _50:
 				currentEdgeIndex = int32FromUint8((*HullHalfEdge)(unsafe.Pointer(edge)).Next)
 			}
 			if v52 = !!(prevEdgeIndex != -int32FromInt32(1)); !v52 {
-				b3InternalAssert(tls, __ccgo_ts+15801, __ccgo_ts+13811, int32FromInt32(2462))
+				b3InternalAssert(tls, __ccgo_ts+15670, __ccgo_ts+13680, int32FromInt32(2564))
 			}
 			_ = v52 || bool(int32FromInt32(0) != 0)
 			currentEdgeIndex = startEdgeIndex
@@ -5799,11 +6110,11 @@ _74:
 		currentEdgeIndex1 = startEdgeIndex1
 		startEdge = edges + uintptr(currentEdgeIndex1)*4
 		if v52 = !!(int32FromUint8((*HullHalfEdge)(unsafe.Pointer(startEdge)).Face) == i4); !v52 {
-			b3InternalAssert(tls, __ccgo_ts+15832, __ccgo_ts+13811, int32FromInt32(2535))
+			b3InternalAssert(tls, __ccgo_ts+15701, __ccgo_ts+13680, int32FromInt32(2637))
 		}
 		_ = v52 || bool(int32FromInt32(0) != 0)
 		if v52 = !!(int32FromUint8((*HullHalfEdge)(unsafe.Pointer(startEdge)).Origin) < vertexCount); !v52 {
-			b3InternalAssert(tls, __ccgo_ts+15853, __ccgo_ts+13811, int32FromInt32(2536))
+			b3InternalAssert(tls, __ccgo_ts+15722, __ccgo_ts+13680, int32FromInt32(2638))
 		}
 		_ = v52 || bool(int32FromInt32(0) != 0)
 		origin = *(*Vec3)(unsafe.Add(nil, points+uintptr((*HullHalfEdge)(unsafe.Pointer(startEdge)).Origin)*12))
@@ -5811,7 +6122,7 @@ _74:
 			edge3 = edges + uintptr(currentEdgeIndex1)*4
 			twin1 = edges + uintptr((*HullHalfEdge)(unsafe.Pointer(edge3)).Twin)*4
 			if v52 = !!(int32FromUint8((*HullHalfEdge)(unsafe.Pointer(twin1)).Twin) == int32FromUint8(currentEdgeIndex1)); !v52 {
-				b3InternalAssert(tls, __ccgo_ts+15885, __ccgo_ts+13811, int32FromInt32(2544))
+				b3InternalAssert(tls, __ccgo_ts+15754, __ccgo_ts+13680, int32FromInt32(2646))
 			}
 			_ = v52 || bool(int32FromInt32(0) != 0)
 			v11 = *(*Vec3)(unsafe.Add(nil, points+uintptr((*HullHalfEdge)(unsafe.Pointer(edge3)).Origin)*12))
@@ -5851,7 +6162,7 @@ _74:
 			currentEdgeIndex1 = (*HullHalfEdge)(unsafe.Pointer(edge3)).Next
 		}
 		if v52 = !!(count1 > int32FromInt32(0)); !v52 {
-			b3InternalAssert(tls, __ccgo_ts+6345, __ccgo_ts+13811, int32FromInt32(2559))
+			b3InternalAssert(tls, __ccgo_ts+6098, __ccgo_ts+13680, int32FromInt32(2661))
 		}
 		_ = v52 || bool(int32FromInt32(0) != 0)
 		v5 = float32FromFloat32(1) / float32(count1)
@@ -5885,7 +6196,7 @@ _74:
 	_102:
 		area = v5
 		if v52 = !!(area > float32FromFloat32(0)); !v52 {
-			b3InternalAssert(tls, __ccgo_ts+15916, __ccgo_ts+13811, int32FromInt32(2564))
+			b3InternalAssert(tls, __ccgo_ts+15785, __ccgo_ts+13680, int32FromInt32(2666))
 		}
 		_ = v52 || bool(int32FromInt32(0) != 0)
 		v5 = float32FromFloat32(1) / area
@@ -5946,6 +6257,9 @@ _74:
 }
 
 func b3DestroyHull(tls *_Stack, hull uintptr) {
+	if hull == uintptrFromInt32(0) {
+		return
+	}
 	b3Free(tls, hull, uint32FromInt32((*HullData)(unsafe.Pointer(hull)).ByteCount))
 }
 
@@ -6097,7 +6411,7 @@ func b3RayCastHull(tls *_Stack, shape uintptr, input uintptr) (r CastOutput) {
 	var v10, v11, v15, v6, v7 Vec3
 	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = bestFace, denominator, distance, faceIndex, fraction, lower, output, plane, planes, upper, v1, v10, v11, v12, v15, v2, v3, v6, v7, v8
 	if v1 = !!(b3IsValidRay(tls, input) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+5200, __ccgo_ts+13811, int32FromInt32(2645))
+		b3InternalAssert(tls, __ccgo_ts+4953, __ccgo_ts+13680, int32FromInt32(2752))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	output = CastOutput{}
@@ -6200,7 +6514,7 @@ func b3MakeTransformedBoxHull(tls *_Stack, hx float32, hy float32, hz float32, t
 	var _ /* boxHull at bp+0 */ BoxHull
 	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = b8, boxInertia, c, center, extent, h, inertia, lower, m3, minH, normal1, out, out1, out2, out3, rotationMatrix, rv, t1, t2, t3, upper, xw, xx, xy, xz, yw, yy, yz, zw, zz, v1, v10, v100, v101, v103, v104, v106, v107, v108, v11, v110, v111, v112, v114, v115, v117, v118, v12, v120, v121, v122, v124, v125, v126, v128, v129, v13, v130, v132, v133, v134, v136, v137, v138, v140, v15, v156, v158, v159, v16, v161, v162, v163, v167, v17, v171, v175, v177, v178, v179, v18, v2, v20, v202, v209, v21, v22, v232, v24, v25, v26, v27, v29, v3, v30, v31, v33, v34, v35, v37, v38, v39, v4, v40, v41, v42, v44, v45, v46, v47, v49, v50, v51, v53, v55, v56, v57, v58, v6, v60, v62, v63, v64, v66, v67, v69, v7, v70, v71, v73, v74, v76, v77, v78, v8, v80, v81, v82, v84, v85, v86, v88, v89, v91, v92, v93, v95, v96, v97, v99
 	if v1 = !!(b3IsValidTransform(tls, transform2) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+15928, __ccgo_ts+13811, int32FromInt32(2872))
+		b3InternalAssert(tls, __ccgo_ts+15797, __ccgo_ts+13680, int32FromInt32(2979))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	*(*BoxHull)(unsafe.Add(nil, bp)) = s_boxHull
@@ -7759,7 +8073,7 @@ func b3MakeScaledBoxHull(tls *_Stack, halfWidths Vec3, transform Transform, post
 	var _ /* xf at bp+12 */ Transform
 	_ = v1
 	if v1 = !!(b3IsValidTransform(tls, transform) != 0); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+15928, __ccgo_ts+13811, int32FromInt32(3037))
+		b3InternalAssert(tls, __ccgo_ts+15797, __ccgo_ts+13680, int32FromInt32(3144))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	*(*Vec3)(unsafe.Add(nil, bp)) = halfWidths
@@ -7777,7 +8091,7 @@ func b3SimplifyHull2D(tls *_Stack, hull uintptr, count1 int32, target int32) (r 
 	var v1 bool
 	_, _, _, _, _, _, _, _, _, _ = area, areaTol, count2, i, linearSlop, minArea, minIndex, next, prev, v1
 	if v1 = !!(target >= int32FromInt32(3)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+16014, __ccgo_ts+13811, int32FromInt32(3056))
+		b3InternalAssert(tls, __ccgo_ts+15883, __ccgo_ts+13680, int32FromInt32(3163))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	if count1 <= int32(3) {
@@ -7823,70 +8137,800 @@ func b3SimplifyHull2D(tls *_Stack, hull uintptr, count1 int32, target int32) (r 
 //
 //	// Andrew's monotone chain convex hull algorithm
 //	// hull must have space for 2 * count1 points
-func b3Hull2D(tls *_Stack, pts uintptr, count int32, hull uintptr) (r int32) {
+func b3Hull2D(tls *_Stack, pts uintptr, count int32, hull uintptr, flags int32) (r int32) {
 	var area, area1 float32
-	var count1, count2, i, i1, lowerCount int32
-	_, _, _, _, _, _, _ = area, area1, count1, count2, i, i1, lowerCount
-	count1 = count
-	if count1 <= 0 {
+	var count1, count2, i, i1, i2, lowerCount, lowerIndex int32
+	var keepCollinear uint8
+	var q_i, q_i1, q_i2, q_i3, q_j, q_j1, q_j2, q_j3, q_l, q_l1, q_m, q_m1, q_r, q_r1, q_sp, q_sp1 uint32
+	var q_st, q_st1 [32]struct {
+		Q_l uint32
+		Q_r uint32
+	}
+	var swapPoint, swapPoint1, swapPoint10, swapPoint11, swapPoint12, swapPoint13, swapPoint14, swapPoint15, swapPoint16, swapPoint17, swapPoint2, swapPoint3, swapPoint4, swapPoint5, swapPoint6, swapPoint7, swapPoint8, swapPoint9 Point2D
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = area, area1, count1, count2, i, i1, i2, keepCollinear, lowerCount, lowerIndex, q_i, q_i1, q_i2, q_i3, q_j, q_j1, q_j2, q_j3, q_l, q_l1, q_m, q_m1, q_r, q_r1, q_sp, q_sp1, q_st, q_st1, swapPoint, swapPoint1, swapPoint10, swapPoint11, swapPoint12, swapPoint13, swapPoint14, swapPoint15, swapPoint16, swapPoint17, swapPoint2, swapPoint3, swapPoint4, swapPoint5, swapPoint6, swapPoint7, swapPoint8, swapPoint9
+	if count <= 0 {
 		return 0
 	}
-	if count1 == int32(1) {
-		*(*Point2D)(unsafe.Add(nil, hull)) = *(*Point2D)(unsafe.Add(nil, pts))
-		return int32(1)
-	}
-	b3Sort2D(tls, pts, count1)
-	count1 = b3Weld2D(tls, pts, count1)
-	if count1 == int32(1) {
-		*(*Point2D)(unsafe.Add(nil, hull)) = *(*Point2D)(unsafe.Add(nil, pts))
-		return int32(1)
-	}
-	if count1 == int32(2) {
-		*(*Point2D)(unsafe.Add(nil, hull)) = *(*Point2D)(unsafe.Add(nil, pts))
-		*(*Point2D)(unsafe.Add(nil, hull+1*16)) = *(*Point2D)(unsafe.Add(nil, pts+1*16))
-		return int32(2)
-	}
-	count2 = 0
-	i = 0
-	for {
-		if !(i < count1) {
-			break
+	if count > int32(1) {
+		q_l = uint32(0)
+		q_r = uint32FromInt32(count - int32(1))
+		q_sp = uint32(0)
+		for int32(1) != 0 {
+			if q_r-q_l+uint32(1) >= uint32(_Q_THRESH) {
+				q_m = q_l + (q_r-q_l)>>int32(1)
+				if b3IsPoint2DLess(tls, pts+uintptr(int32FromUint32(q_m))*16, pts+uintptr(int32FromUint32(q_l+uint32FromInt32(1)))*16) != 0 {
+					if b3IsPoint2DLess(tls, pts+uintptr(int32FromUint32(q_r))*16, pts+uintptr(int32FromUint32(q_m))*16) != 0 {
+						swapPoint = *(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_l+uint32FromInt32(1)))*16))
+						*(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_l+uint32FromInt32(1)))*16)) = *(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_r))*16))
+						*(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_r))*16)) = swapPoint
+					} else {
+						swapPoint1 = *(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_l+uint32FromInt32(1)))*16))
+						*(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_l+uint32FromInt32(1)))*16)) = *(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_m))*16))
+						*(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_m))*16)) = swapPoint1
+						if b3IsPoint2DLess(tls, pts+uintptr(int32FromUint32(q_r))*16, pts+uintptr(int32FromUint32(q_m))*16) != 0 {
+							swapPoint2 = *(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_m))*16))
+							*(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_m))*16)) = *(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_r))*16))
+							*(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_r))*16)) = swapPoint2
+						}
+					}
+				} else {
+					if b3IsPoint2DLess(tls, pts+uintptr(int32FromUint32(q_r))*16, pts+uintptr(int32FromUint32(q_m))*16) != 0 {
+						swapPoint3 = *(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_m))*16))
+						*(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_m))*16)) = *(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_r))*16))
+						*(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_r))*16)) = swapPoint3
+						if b3IsPoint2DLess(tls, pts+uintptr(int32FromUint32(q_m))*16, pts+uintptr(int32FromUint32(q_l+uint32FromInt32(1)))*16) != 0 {
+							swapPoint4 = *(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_l+uint32FromInt32(1)))*16))
+							*(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_l+uint32FromInt32(1)))*16)) = *(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_m))*16))
+							*(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_m))*16)) = swapPoint4
+						}
+					}
+				}
+				swapPoint5 = *(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_l))*16))
+				*(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_l))*16)) = *(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_m))*16))
+				*(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_m))*16)) = swapPoint5
+				q_i = q_l + uint32(1)
+				q_j = q_r
+				for int32(1) != 0 {
+					for cond := true; cond; cond = b3IsPoint2DLess(tls, pts+uintptr(int32FromUint32(q_i))*16, pts+uintptr(int32FromUint32(q_l))*16) != 0 {
+						q_i = q_i + 1
+					}
+					for cond := true; cond; cond = b3IsPoint2DLess(tls, pts+uintptr(int32FromUint32(q_l))*16, pts+uintptr(int32FromUint32(q_j))*16) != 0 {
+						q_j = q_j - 1
+					}
+					if q_i >= q_j {
+						break
+					}
+					swapPoint6 = *(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_i))*16))
+					*(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_i))*16)) = *(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_j))*16))
+					*(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_j))*16)) = swapPoint6
+				}
+				q_i = q_j + uint32(1)
+				swapPoint7 = *(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_l))*16))
+				*(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_l))*16)) = *(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_j))*16))
+				*(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_j))*16)) = swapPoint7
+				q_j = q_j - 1           /* Now have two subfiles: [q_l,q_j] and [q_i,q_r].			     * Dealing with them depends on which one is bigger. */
+				if q_j-q_l >= q_r-q_i { /* If the second subfile is only a single element, it needs		     * no further processing.  The first subfile will be processed	     * on the next iteration (both subfiles cannot be only a single	     * element, due to Q_THRESH). */
+					if q_i == q_r {
+						q_r = q_j
+					} else { /* Otherwise, both subfiles need processing.				 * Push the larger subfile onto the stack. */
+						q_st[q_sp].Q_l = q_l
+						q_st[q_sp].Q_r = q_j
+						q_sp = q_sp + 1 /* Process the smaller subfile on the next iteration. */
+						q_l = q_i
+					}
+				} else { /* If the second subfile is only a single element, it needs		     * no further processing.  The first subfile will be processed	     * on the next iteration (both subfiles cannot be only a single	     * element, due to Q_THRESH). */
+					if q_l == q_j {
+						q_l = q_i
+					} else { /* Otherwise, both subfiles need processing.				 * Push the larger subfile onto the stack. */
+						q_st[q_sp].Q_l = q_i
+						q_st[q_sp].Q_r = q_r
+						q_sp = q_sp + 1 /* Process the smaller subfile on the next iteration. */
+						q_r = q_j
+					}
+				}
+			} else { /* For each item starting with the second... */
+				q_i1 = q_l + uint32(1)
+				for {
+					if !(q_i1 <= q_r) {
+						break
+					} /* move it down the array so that the first part is sorted. */
+					q_j1 = q_i1
+					for {
+						if !(q_j1 > q_l && b3IsPoint2DLess(tls, pts+uintptr(int32FromUint32(q_j1))*16, pts+uintptr(int32FromUint32(q_j1-uint32FromInt32(1)))*16) != 0) {
+							break
+						}
+						swapPoint8 = *(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_j1))*16))
+						*(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_j1))*16)) = *(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_j1-uint32FromInt32(1)))*16))
+						*(*Point2D)(unsafe.Add(nil, pts+uintptr(int32FromUint32(q_j1-uint32FromInt32(1)))*16)) = swapPoint8
+						goto _2
+					_2:
+						;
+						q_j1 = q_j1 - 1
+					}
+					goto _1
+				_1:
+					;
+					q_i1 = q_i1 + 1
+				} /* Pop subfiles from the stack, until it gets empty. */
+				if q_sp == uint32(0) {
+					break
+				}
+				q_sp = q_sp - 1
+				q_l = q_st[q_sp].Q_l
+				q_r = q_st[q_sp].Q_r
+			}
 		}
-		for count2 >= int32(2) {
-			area = b3Cross2D(tls, (*(*Point2D)(unsafe.Add(nil, hull+uintptr(count2-int32(2))*16))).P, (*(*Point2D)(unsafe.Add(nil, hull+uintptr(count2-int32(1))*16))).P, (*(*Point2D)(unsafe.Add(nil, pts+uintptr(i)*16))).P)
-			if area > float32FromFloat32(0) {
+	}
+	if flags&int32(b3_hull2DExactMerge) != 0 {
+		count1 = b3MergeExact2D(tls, pts, count)
+	} else {
+		count1 = b3Weld2D(tls, pts, count)
+	}
+	keepCollinear = boolUint8(flags&int32(b3_hull2DKeepCollinear) != 0)
+	count2 = 0
+	if count1 <= int32(2) {
+		i = 0
+		for {
+			if !(i < count1) {
 				break
 			}
-			count2 = count2 - int32(1)
+			*(*Point2D)(unsafe.Add(nil, hull+uintptr(i)*16)) = *(*Point2D)(unsafe.Add(nil, pts+uintptr(i)*16))
+			goto _3
+		_3:
+			;
+			i = i + 1
 		}
-		*(*Point2D)(unsafe.Add(nil, hull+uintptr(count2)*16)) = *(*Point2D)(unsafe.Add(nil, pts+uintptr(i)*16))
-		count2 = count2 + int32(1)
-		goto _1
-	_1:
+		count2 = count1
+	} else {
+		i1 = 0
+		for {
+			if !(i1 < count1) {
+				break
+			}
+			for count2 >= int32(2) {
+				area = b3Cross2D(tls, (*(*Point2D)(unsafe.Add(nil, hull+uintptr(count2-int32(2))*16))).P, (*(*Point2D)(unsafe.Add(nil, hull+uintptr(count2-int32(1))*16))).P, (*(*Point2D)(unsafe.Add(nil, pts+uintptr(i1)*16))).P)
+				if area > float32FromFloat32(0) || keepCollinear != 0 && area == float32FromFloat32(0) {
+					break
+				}
+				count2 = count2 - int32(1)
+			}
+			*(*Point2D)(unsafe.Add(nil, hull+uintptr(count2)*16)) = *(*Point2D)(unsafe.Add(nil, pts+uintptr(i1)*16))
+			count2 = count2 + int32(1)
+			goto _4
+		_4:
+			;
+			i1 = i1 + 1
+		}
+		lowerCount = count2 + int32(1)
+		lowerIndex = count2 - int32(2)
+		i2 = count1 - int32(2)
+		for {
+			if !(i2 >= 0) {
+				break
+			}
+			if lowerIndex >= 0 && (*(*Point2D)(unsafe.Add(nil, hull+uintptr(lowerIndex)*16))).P.X == (*(*Point2D)(unsafe.Add(nil, pts+uintptr(i2)*16))).P.X && (*(*Point2D)(unsafe.Add(nil, hull+uintptr(lowerIndex)*16))).P.Y == (*(*Point2D)(unsafe.Add(nil, pts+uintptr(i2)*16))).P.Y {
+				lowerIndex = lowerIndex - int32(1)
+				if i2 > 0 {
+					goto _5
+				}
+			}
+			for count2 >= lowerCount {
+				area1 = b3Cross2D(tls, (*(*Point2D)(unsafe.Add(nil, hull+uintptr(count2-int32(2))*16))).P, (*(*Point2D)(unsafe.Add(nil, hull+uintptr(count2-int32(1))*16))).P, (*(*Point2D)(unsafe.Add(nil, pts+uintptr(i2)*16))).P)
+				if area1 > float32FromFloat32(0) || keepCollinear != 0 && area1 == float32FromFloat32(0) {
+					break
+				}
+				count2 = count2 - int32(1)
+			}
+			*(*Point2D)(unsafe.Add(nil, hull+uintptr(count2)*16)) = *(*Point2D)(unsafe.Add(nil, pts+uintptr(i2)*16))
+			count2 = count2 + int32(1)
+			goto _5
+		_5:
+			;
+			i2 = i2 - 1
+		}
+		count2 = count2 - int32(1)
+	}
+	if flags&int32(b3_hull2DIndexOrder) != 0 {
+		if count2 > int32(1) {
+			q_l1 = uint32(0)
+			q_r1 = uint32FromInt32(count2 - int32(1))
+			q_sp1 = uint32(0)
+			for int32(1) != 0 {
+				if q_r1-q_l1+uint32(1) >= uint32(_Q_THRESH) {
+					q_m1 = q_l1 + (q_r1-q_l1)>>int32(1)
+					if (*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_m1))*16))).OriginalIndex < (*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_l1+uint32FromInt32(1)))*16))).OriginalIndex {
+						if (*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_r1))*16))).OriginalIndex < (*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_m1))*16))).OriginalIndex {
+							swapPoint9 = *(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_l1+uint32FromInt32(1)))*16))
+							*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_l1+uint32FromInt32(1)))*16)) = *(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_r1))*16))
+							*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_r1))*16)) = swapPoint9
+						} else {
+							swapPoint10 = *(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_l1+uint32FromInt32(1)))*16))
+							*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_l1+uint32FromInt32(1)))*16)) = *(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_m1))*16))
+							*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_m1))*16)) = swapPoint10
+							if (*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_r1))*16))).OriginalIndex < (*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_m1))*16))).OriginalIndex {
+								swapPoint11 = *(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_m1))*16))
+								*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_m1))*16)) = *(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_r1))*16))
+								*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_r1))*16)) = swapPoint11
+							}
+						}
+					} else {
+						if (*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_r1))*16))).OriginalIndex < (*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_m1))*16))).OriginalIndex {
+							swapPoint12 = *(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_m1))*16))
+							*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_m1))*16)) = *(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_r1))*16))
+							*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_r1))*16)) = swapPoint12
+							if (*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_m1))*16))).OriginalIndex < (*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_l1+uint32FromInt32(1)))*16))).OriginalIndex {
+								swapPoint13 = *(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_l1+uint32FromInt32(1)))*16))
+								*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_l1+uint32FromInt32(1)))*16)) = *(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_m1))*16))
+								*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_m1))*16)) = swapPoint13
+							}
+						}
+					}
+					swapPoint14 = *(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_l1))*16))
+					*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_l1))*16)) = *(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_m1))*16))
+					*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_m1))*16)) = swapPoint14
+					q_i2 = q_l1 + uint32(1)
+					q_j2 = q_r1
+					for int32(1) != 0 {
+						for cond := true; cond; cond = (*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_i2))*16))).OriginalIndex < (*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_l1))*16))).OriginalIndex {
+							q_i2 = q_i2 + 1
+						}
+						for cond := true; cond; cond = (*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_l1))*16))).OriginalIndex < (*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_j2))*16))).OriginalIndex {
+							q_j2 = q_j2 - 1
+						}
+						if q_i2 >= q_j2 {
+							break
+						}
+						swapPoint15 = *(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_i2))*16))
+						*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_i2))*16)) = *(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_j2))*16))
+						*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_j2))*16)) = swapPoint15
+					}
+					q_i2 = q_j2 + uint32(1)
+					swapPoint16 = *(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_l1))*16))
+					*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_l1))*16)) = *(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_j2))*16))
+					*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_j2))*16)) = swapPoint16
+					q_j2 = q_j2 - 1             /* Now have two subfiles: [q_l,q_j] and [q_i,q_r].			     * Dealing with them depends on which one is bigger. */
+					if q_j2-q_l1 >= q_r1-q_i2 { /* If the second subfile is only a single element, it needs		     * no further processing.  The first subfile will be processed	     * on the next iteration (both subfiles cannot be only a single	     * element, due to Q_THRESH). */
+						if q_i2 == q_r1 {
+							q_r1 = q_j2
+						} else { /* Otherwise, both subfiles need processing.				 * Push the larger subfile onto the stack. */
+							q_st1[q_sp1].Q_l = q_l1
+							q_st1[q_sp1].Q_r = q_j2
+							q_sp1 = q_sp1 + 1 /* Process the smaller subfile on the next iteration. */
+							q_l1 = q_i2
+						}
+					} else { /* If the second subfile is only a single element, it needs		     * no further processing.  The first subfile will be processed	     * on the next iteration (both subfiles cannot be only a single	     * element, due to Q_THRESH). */
+						if q_l1 == q_j2 {
+							q_l1 = q_i2
+						} else { /* Otherwise, both subfiles need processing.				 * Push the larger subfile onto the stack. */
+							q_st1[q_sp1].Q_l = q_i2
+							q_st1[q_sp1].Q_r = q_r1
+							q_sp1 = q_sp1 + 1 /* Process the smaller subfile on the next iteration. */
+							q_r1 = q_j2
+						}
+					}
+				} else { /* For each item starting with the second... */
+					q_i3 = q_l1 + uint32(1)
+					for {
+						if !(q_i3 <= q_r1) {
+							break
+						} /* move it down the array so that the first part is sorted. */
+						q_j3 = q_i3
+						for {
+							if !(q_j3 > q_l1 && (*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_j3))*16))).OriginalIndex < (*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_j3-uint32FromInt32(1)))*16))).OriginalIndex) {
+								break
+							}
+							swapPoint17 = *(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_j3))*16))
+							*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_j3))*16)) = *(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_j3-uint32FromInt32(1)))*16))
+							*(*Point2D)(unsafe.Add(nil, hull+uintptr(int32FromUint32(q_j3-uint32FromInt32(1)))*16)) = swapPoint17
+							goto _7
+						_7:
+							;
+							q_j3 = q_j3 - 1
+						}
+						goto _6
+					_6:
+						;
+						q_i3 = q_i3 + 1
+					} /* Pop subfiles from the stack, until it gets empty. */
+					if q_sp1 == uint32(0) {
+						break
+					}
+					q_sp1 = q_sp1 - 1
+					q_l1 = q_st1[q_sp1].Q_l
+					q_r1 = q_st1[q_sp1].Q_r
+				}
+			}
+		}
+	}
+	return count2
+}
+
+// C documentation
+//
+//	// Classify a clipped hull point relative to the triangle features. ORs into the vertex and edge masks.
+//	// Returns false if the point isn't close to an edge or vertex.
+func b3ClassifyHullFacePoint(tls *_Stack, vertices uintptr, triangleNormal Vec3, point Vec3, pair FeaturePair, vertexMask uintptr, edgeMask uintptr) (r uint8) {
+	var a5, b4, edge1, edgeCount, i, next, vertex1, v23, v3 int32
+	var c, dv, edge, inwardTangent, u, vertex, v11, v12, v13, v15, v16, v17, v19, v20, v4, v5, v6, v8, v9 Vec3
+	var edges [3]int32
+	var lengthSquared, linearSlop, s, v21 float32
+	var v1 bool
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = a5, b4, c, dv, edge, edge1, edgeCount, edges, i, inwardTangent, lengthSquared, linearSlop, next, s, u, vertex, vertex1, v1, v11, v12, v13, v15, v16, v17, v19, v20, v21, v23, v3, v4, v5, v6, v8, v9
+	if v1 = !!(int32FromUint8(pair.Owner1) != int32FromUint8(pair.Owner2) || int32FromUint8(pair.Index1) != int32FromUint8(pair.Index2)); !v1 {
+		b3InternalAssert(tls, __ccgo_ts+26136, __ccgo_ts+25723, int32FromInt32(858))
+	}
+	_ = v1 || bool(int32FromInt32(0) != 0)
+	linearSlop = float32(float32FromFloat32(0.005) * b3GetLengthUnitsPerMeter(tls))
+	edgeCount = 0
+	if int32FromUint8(pair.Owner1) == int32(b3_featureShapeA) {
+		edges[edgeCount] = int32FromUint8(pair.Index1)
+		edgeCount = edgeCount + int32(1)
+	}
+	if int32FromUint8(pair.Owner2) == int32(b3_featureShapeA) && (edgeCount == 0 || int32FromUint8(pair.Index2) != edges[0]) {
+		edges[edgeCount] = int32FromUint8(pair.Index2)
+		edgeCount = edgeCount + int32(1)
+	}
+	if edgeCount == 0 {
+		// Close to an edge?
+		i = 0
+		for {
+			if !(i < int32(3)) {
+				break
+			}
+			vertex = *(*Vec3)(unsafe.Add(nil, vertices+uintptr(i)*12))
+			if i < int32(2) {
+				v3 = i + int32(1)
+			} else {
+				v3 = 0
+			}
+			v4 = *(*Vec3)(unsafe.Add(nil, vertices+uintptr(v3)*12))
+			v5 = vertex
+			v6 = Vec3{
+				X: v4.X - v5.X,
+				Y: v4.Y - v5.Y,
+				Z: v4.Z - v5.Z,
+			}
+			goto _7
+		_7:
+			v8 = v6
+			lengthSquared = float32(v8.X*v8.X) + float32(v8.Y*v8.Y) + float32(v8.Z*v8.Z)
+			if lengthSquared > float32(float32FromFloat32(1000)*float32FromFloat32(1.1754943508222875e-38)) {
+				s = float32FromFloat32(1) / sqrtf(tls, lengthSquared)
+				u = Vec3{
+					X: float32(s * v8.X),
+					Y: float32(s * v8.Y),
+					Z: float32(s * v8.Z),
+				}
+				v9 = u
+				goto _10
+			}
+			v9 = Vec3{}
+			goto _10
+		_10:
+			edge = v9
+			v11 = triangleNormal
+			v12 = edge
+			c.X = float32(v11.Y*v12.Z) - float32(v11.Z*v12.Y)
+			c.Y = float32(v11.Z*v12.X) - float32(v11.X*v12.Z)
+			c.Z = float32(v11.X*v12.Y) - float32(v11.Y*v12.X)
+			v13 = c
+			goto _14
+		_14:
+			inwardTangent = v13
+			v15 = point
+			v16 = vertex
+			v17 = Vec3{
+				X: v15.X - v16.X,
+				Y: v15.Y - v16.Y,
+				Z: v15.Z - v16.Z,
+			}
+			goto _18
+		_18:
+			v19 = inwardTangent
+			v20 = v17
+			v21 = float32(v19.X*v20.X) + float32(v19.Y*v20.Y) + float32(v19.Z*v20.Z)
+			goto _22
+		_22:
+			if v21 <= linearSlop {
+				edges[edgeCount] = i
+				edgeCount = edgeCount + int32(1)
+			}
+			goto _2
+		_2:
+			;
+			i = i + 1
+		}
+	}
+	if edgeCount == 0 || edgeCount == int32(3) {
+		// Not close to any triangle edge or triangle is very small.
+		return boolUint8(false1 != 0)
+	}
+	if edgeCount == int32(2) {
+		// Close to two edges, mask the shared vertex.
+		a5 = edges[0]
+		b4 = edges[int32(1)]
+		if a5 < int32(2) {
+			v23 = a5 + int32(1)
+		} else {
+			v23 = 0
+		}
+		if v23 == b4 {
+			v3 = b4
+		} else {
+			v3 = a5
+		}
+		vertex1 = v3
+		*(*int32)(unsafe.Add(nil, vertexMask)) |= int32(1) << vertex1
+		return boolUint8(true1 != 0)
+	}
+	if v1 = !!(edgeCount == int32FromInt32(1)); !v1 {
+		b3InternalAssert(tls, __ccgo_ts+26193, __ccgo_ts+25723, int32FromInt32(908))
+	}
+	_ = v1 || bool(int32FromInt32(0) != 0)
+	// Close to only one edge. Determine if it should be classified as a vertex or edge point.
+	edge1 = edges[0]
+	if edge1 < int32(2) {
+		v3 = edge1 + int32(1)
+	} else {
+		v3 = 0
+	}
+	next = v3
+	v4 = point
+	v5 = *(*Vec3)(unsafe.Add(nil, vertices+uintptr(edge1)*12))
+	dv = Vec3{
+		X: v5.X - v4.X,
+		Y: v5.Y - v4.Y,
+		Z: v5.Z - v4.Z,
+	}
+	v21 = float32(dv.X*dv.X) + float32(dv.Y*dv.Y) + float32(dv.Z*dv.Z)
+	goto _30
+_30:
+	if v21 <= float32(linearSlop*linearSlop) {
+		*(*int32)(unsafe.Add(nil, vertexMask)) |= int32(1) << edge1
+	} else {
+		v4 = point
+		v5 = *(*Vec3)(unsafe.Add(nil, vertices+uintptr(next)*12))
+		dv = Vec3{
+			X: v5.X - v4.X,
+			Y: v5.Y - v4.Y,
+			Z: v5.Z - v4.Z,
+		}
+		v21 = float32(dv.X*dv.X) + float32(dv.Y*dv.Y) + float32(dv.Z*dv.Z)
+		goto _34
+	_34:
+		if v21 <= float32(linearSlop*linearSlop) {
+			*(*int32)(unsafe.Add(nil, vertexMask)) |= int32(1) << next
+		} else {
+			*(*int32)(unsafe.Add(nil, edgeMask)) |= int32(1) << edge1
+		}
+	}
+	return boolUint8(true1 != 0)
+}
+
+// C documentation
+//
+//	// Voronoi test of neighbors based on deepest point.
+//	// Ghost collisions arise when the chose manifold normal does not align with what GJK would give with slight separation.
+//	// A non-ghosting normal must be within the Voronoi regions the triangles face, edges, and vertices. However, even
+//	// normals within the Voronoi regions can ghost. So we use the deepest point as a proxy for what GJK would yield with
+//	// slight separation.
+func b3TestHullFaceNeighbors(tls *_Stack, shape uintptr, triangleIndex int32, vertices uintptr, meshToLocal Matrix3, manifold uintptr, nearFeature uintptr) (r b3NeighborResult1) {
+	bp := tls.Alloc(16)
+	defer tls.Free(16)
+	var admit, onBoundary, onFace uint8
+	var c, edge, inwardTangent, normal, normal1, point, triangleNormal, u, vertex1, v1, v10, v11, v12, v14, v16, v17, v19, v2, v20, v3, v4, v6, v7, v8 Vec3
+	var cosAngle, depthLimit, lengthSquared, minSeparation, s, tolerance, v21, v24, v25, v26 float32
+	var edgeBit, edgeCount, edgeIndex, i, i1, i2, i3, i4, next, vertex, vertexBits, v37, v38 int32
+	var edgeFeatures, vertexFeatures [3]b3TriangleFeature1
+	var edges [2]int32
+	var feature b3TriangleFeature1
+	var manifoldPoint uintptr
+	var result b3NeighborResult1
+	var v36 bool
+	var _ /* edgeMask at bp+4 */ int32
+	var _ /* ownerEdge at bp+8 */ int32
+	var _ /* vertexMask at bp+0 */ int32
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = admit, c, cosAngle, depthLimit, edge, edgeBit, edgeCount, edgeFeatures, edgeIndex, edges, feature, i, i1, i2, i3, i4, inwardTangent, lengthSquared, manifoldPoint, minSeparation, next, normal, normal1, onBoundary, onFace, point, result, s, tolerance, triangleNormal, u, vertex, vertex1, vertexBits, vertexFeatures, v1, v10, v11, v12, v14, v16, v17, v19, v2, v20, v21, v24, v25, v26, v3, v36, v37, v38, v4, v6, v7, v8
+	*(*b3TriangleFeature1)(unsafe.Add(nil, nearFeature)) = int32(b3_featureNone)
+	normal1 = (*LocalManifold)(unsafe.Pointer(manifold)).Normal
+	v1 = *(*Vec3)(unsafe.Add(nil, vertices))
+	v2 = *(*Vec3)(unsafe.Add(nil, vertices+1*12))
+	v3 = v1
+	v4 = Vec3{
+		X: v2.X - v3.X,
+		Y: v2.Y - v3.Y,
+		Z: v2.Z - v3.Z,
+	}
+	goto _5
+_5:
+	v6 = *(*Vec3)(unsafe.Add(nil, vertices+2*12))
+	v7 = v1
+	v8 = Vec3{
+		X: v6.X - v7.X,
+		Y: v6.Y - v7.Y,
+		Z: v6.Z - v7.Z,
+	}
+	goto _9
+_9:
+	v10 = v4
+	v11 = v8
+	c.X = float32(v10.Y*v11.Z) - float32(v10.Z*v11.Y)
+	c.Y = float32(v10.Z*v11.X) - float32(v10.X*v11.Z)
+	c.Z = float32(v10.X*v11.Y) - float32(v10.Y*v11.X)
+	v12 = c
+	goto _13
+_13:
+	normal = v12
+	v16 = normal
+	lengthSquared = float32(v16.X*v16.X) + float32(v16.Y*v16.Y) + float32(v16.Z*v16.Z)
+	if lengthSquared > float32(float32FromFloat32(1000)*float32FromFloat32(1.1754943508222875e-38)) {
+		s = float32FromFloat32(1) / sqrtf(tls, lengthSquared)
+		u = Vec3{
+			X: float32(s * v16.X),
+			Y: float32(s * v16.Y),
+			Z: float32(s * v16.Z),
+		}
+		v17 = u
+		goto _18
+	}
+	v17 = Vec3{}
+	goto _18
+_18:
+	v14 = v17
+	goto _15
+_15:
+	triangleNormal = v14
+	tolerance = float32FromFloat32(0.0175)
+	v19 = normal1
+	v20 = triangleNormal
+	v21 = float32(v19.X*v20.X) + float32(v19.Y*v20.Y) + float32(v19.Z*v20.Z)
+	goto _22
+_22:
+	cosAngle = v21
+	if cosAngle > float32FromFloat32(0) && float32(cosAngle*cosAngle) >= float32FromFloat32(1)-float32(tolerance*tolerance) {
+		// Face normal (flipped to point from A to B) is parallel to triangle normal.
+		return int32(b3_neighborAdmit)
+	}
+	minSeparation = (*(*LocalManifoldPoint)(unsafe.Add(nil, (*LocalManifold)(unsafe.Pointer(manifold)).points))).Separation
+	i = int32(1)
+	for {
+		if !(i < (*LocalManifold)(unsafe.Pointer(manifold)).PointCount) {
+			break
+		}
+		v21 = minSeparation
+		v24 = (*(*LocalManifoldPoint)(unsafe.Add(nil, (*LocalManifold)(unsafe.Pointer(manifold)).points+uintptr(i)*28))).Separation
+		if v21 < v24 {
+			v26 = v21
+		} else {
+			v26 = v24
+		}
+		v25 = v26
+		goto _27
+	_27:
+		minSeparation = v25
+		goto _23
+	_23:
 		;
 		i = i + 1
 	}
-	lowerCount = count2 + int32(1)
-	i1 = count1 - int32(2)
+	// Determine if the overlapped points are on the triangle face or boundary. Classify
+	// considering all points within slop of deepest point.
+	depthLimit = minSeparation + float32(float32FromFloat32(0.005)*b3GetLengthUnitsPerMeter(tls))
+	*(*int32)(unsafe.Add(nil, bp)) = 0
+	*(*int32)(unsafe.Add(nil, bp+4)) = 0
+	onFace = boolUint8(false1 != 0)
+	i1 = 0
 	for {
-		if !(i1 >= 0) {
+		if !(i1 < (*LocalManifold)(unsafe.Pointer(manifold)).PointCount) {
 			break
 		}
-		for count2 >= lowerCount {
-			area1 = b3Cross2D(tls, (*(*Point2D)(unsafe.Add(nil, hull+uintptr(count2-int32(2))*16))).P, (*(*Point2D)(unsafe.Add(nil, hull+uintptr(count2-int32(1))*16))).P, (*(*Point2D)(unsafe.Add(nil, pts+uintptr(i1)*16))).P)
-			if area1 > float32FromFloat32(0) {
+		manifoldPoint = (*LocalManifold)(unsafe.Pointer(manifold)).points + uintptr(i1)*28
+		if (*LocalManifoldPoint)(unsafe.Pointer(manifoldPoint)).Separation > depthLimit {
+			goto _29
+		}
+		v1 = (*LocalManifoldPoint)(unsafe.Pointer(manifoldPoint)).Point
+		v21 = (*LocalManifoldPoint)(unsafe.Pointer(manifoldPoint)).Separation
+		v2 = normal1
+		v3 = Vec3{
+			X: v1.X - float32(v21*v2.X),
+			Y: v1.Y - float32(v21*v2.Y),
+			Z: v1.Z - float32(v21*v2.Z),
+		}
+		goto _34
+	_34:
+		// Clip points were moved onto the hull face, step back along the normal to the triangle.
+		point = v3
+		onBoundary = b3ClassifyHullFacePoint(tls, vertices, triangleNormal, point, (*LocalManifoldPoint)(unsafe.Pointer(manifoldPoint)).Pair, bp, bp+4)
+		onFace = boolUint8(onFace != 0 || int32FromUint8(onBoundary) == false1)
+		goto _29
+	_29:
+		;
+		i1 = i1 + 1
+	}
+	vertexFeatures = [3]b3TriangleFeature1{
+		0: int32(b3_featureVertex1),
+		1: int32(b3_featureVertex2),
+		2: int32(b3_featureVertex3),
+	}
+	edgeFeatures = [3]b3TriangleFeature1{
+		0: int32(b3_featureEdge1),
+		1: int32(b3_featureEdge2),
+		2: int32(b3_featureEdge3),
+	}
+	// If the hull overlaps this triangle then determine if a deepest point is close to a vertex.
+	if minSeparation < float32FromFloat32(0) {
+		i2 = 0
+		for {
+			if !(i2 < int32(3)) {
 				break
 			}
-			count2 = count2 - int32(1)
+			if *(*int32)(unsafe.Add(nil, bp))&(int32(1)<<i2) == 0 {
+				goto _35
+			}
+			admit = b3AdmitsVertexNormal(tls, shape, triangleIndex, vertices, i2, meshToLocal, normal1)
+			if admit != 0 {
+				// This vertex tentatively accepts the normal.
+				*(*b3TriangleFeature1)(unsafe.Add(nil, nearFeature)) = vertexFeatures[i2]
+				return int32(b3_neighborAdmit)
+			}
+			goto _35
+		_35:
+			;
+			i2 = i2 + 1
 		}
-		*(*Point2D)(unsafe.Add(nil, hull+uintptr(count2)*16)) = *(*Point2D)(unsafe.Add(nil, pts+uintptr(i1)*16))
-		count2 = count2 + int32(1)
-		goto _2
-	_2:
-		;
-		i1 = i1 - 1
 	}
-	return count2 - int32(1)
+	if onFace != 0 {
+		// A tilted hull face over the triangle interior, the triangle face owns the normal.
+		return int32(b3_neighborSnap)
+	}
+	if v36 = !!(*(*int32)(unsafe.Add(nil, bp+4)) != 0 || *(*int32)(unsafe.Add(nil, bp)) != 0); !v36 {
+		b3InternalAssert(tls, __ccgo_ts+26208, __ccgo_ts+25723, int32FromInt32(1011))
+	}
+	_ = v36 || bool(int32FromInt32(0) != 0)
+	feature = int32(b3_featureNone)
+	edges = [2]int32{}
+	edgeCount = 0
+	// Is the contact point close to only one vertex?
+	if *(*int32)(unsafe.Add(nil, bp+4)) == 0 && *(*int32)(unsafe.Add(nil, bp)) != 0 && *(*int32)(unsafe.Add(nil, bp))&(*(*int32)(unsafe.Add(nil, bp))-int32(1)) == 0 {
+		if *(*int32)(unsafe.Add(nil, bp)) == int32(1) {
+			v37 = 0
+		} else {
+			if *(*int32)(unsafe.Add(nil, bp)) == int32(2) {
+				v38 = int32(1)
+			} else {
+				v38 = int32(2)
+			}
+			v37 = v38
+		}
+		vertex = v37
+		feature = vertexFeatures[vertex]
+		edges[0] = vertex
+		if vertex > 0 {
+			v37 = vertex - int32(1)
+		} else {
+			v37 = int32(2)
+		}
+		edges[int32(1)] = v37
+		edgeCount = int32(2)
+	} else {
+		// Is the contact point close to an edge
+		i3 = 0
+		for {
+			if !(i3 < int32(3)) {
+				break
+			}
+			if i3 < int32(2) {
+				v37 = i3 + int32(1)
+			} else {
+				v37 = 0
+			}
+			next = v37
+			edgeBit = int32(1) << i3
+			vertexBits = int32(1)<<i3 | int32(1)<<next
+			// Is this edge and its vertices a subset? One mask can be zero and always a subset.
+			if b3IsSubset(tls, *(*int32)(unsafe.Add(nil, bp+4)), edgeBit) != 0 && b3IsSubset(tls, *(*int32)(unsafe.Add(nil, bp)), vertexBits) != 0 {
+				feature = edgeFeatures[i3]
+				edges[0] = i3
+				edgeCount = int32(1)
+				break
+			}
+			goto _40
+		_40:
+			;
+			i3 = i3 + 1
+		}
+	}
+	if feature == int32(b3_featureNone) {
+		return int32(b3_neighborSnap)
+	}
+	i4 = 0
+	for {
+		if !(i4 < edgeCount) {
+			break
+		}
+		edgeIndex = edges[i4]
+		vertex1 = *(*Vec3)(unsafe.Add(nil, vertices+uintptr(edgeIndex)*12))
+		if edgeIndex < int32(2) {
+			v37 = edgeIndex + int32(1)
+		} else {
+			v37 = 0
+		}
+		v1 = *(*Vec3)(unsafe.Add(nil, vertices+uintptr(v37)*12))
+		v2 = vertex1
+		v3 = Vec3{
+			X: v1.X - v2.X,
+			Y: v1.Y - v2.Y,
+			Z: v1.Z - v2.Z,
+		}
+		goto _47
+	_47:
+		v4 = v3
+		lengthSquared = float32(v4.X*v4.X) + float32(v4.Y*v4.Y) + float32(v4.Z*v4.Z)
+		if lengthSquared > float32(float32FromFloat32(1000)*float32FromFloat32(1.1754943508222875e-38)) {
+			s = float32FromFloat32(1) / sqrtf(tls, lengthSquared)
+			u = Vec3{
+				X: float32(s * v4.X),
+				Y: float32(s * v4.Y),
+				Z: float32(s * v4.Z),
+			}
+			v6 = u
+			goto _50
+		}
+		v6 = Vec3{}
+		goto _50
+	_50:
+		edge = v6
+		v7 = triangleNormal
+		v8 = edge
+		c.X = float32(v7.Y*v8.Z) - float32(v7.Z*v8.Y)
+		c.Y = float32(v7.Z*v8.X) - float32(v7.X*v8.Z)
+		c.Z = float32(v7.X*v8.Y) - float32(v7.Y*v8.X)
+		v10 = c
+		goto _54
+	_54:
+		inwardTangent = v10
+		// An edge or vertex normal cone tilts outward from the triangle and an edge cone is perpendicular to the
+		// edge, a hull face normal need be neither.
+		v11 = normal1
+		v12 = inwardTangent
+		v21 = float32(v11.X*v12.X) + float32(v11.Y*v12.Y) + float32(v11.Z*v12.Z)
+		goto _58
+	_58:
+		if v21 > tolerance {
+			return int32(b3_neighborSnap)
+		}
+		if v36 = edgeCount == int32(1); v36 {
+			v1 = normal1
+			v2 = edge
+			v21 = float32(v1.X*v2.X) + float32(v1.Y*v2.Y) + float32(v1.Z*v2.Z)
+			goto _62
+		_62:
+			v24 = v21
+			if v24 < float32FromInt32(0) {
+				v26 = -v24
+			} else {
+				v26 = v24
+			}
+			v25 = v26
+			goto _65
+		_65:
+		}
+		if v36 && v25 > tolerance {
+			return int32(b3_neighborSnap)
+		}
+		goto _42
+	_42:
+		;
+		i4 = i4 + 1
+	}
+	*(*b3TriangleFeature1)(unsafe.Add(nil, nearFeature)) = feature
+	result = b3TestNeighbors(tls, shape, triangleIndex, vertices, meshToLocal, feature, normal1, bp+8)
+	if result == int32(b3_neighborSkip) || result == int32(b3_neighborDrop) {
+		v37 = int32(b3_neighborSnap)
+	} else {
+		v37 = result
+	}
+	return v37
 }
 
 func b3AddHullToDatabase(tls *_Stack, world uintptr, src uintptr) (r uintptr) {
@@ -7904,7 +8948,7 @@ func b3AddHullToDatabase(tls *_Stack, world uintptr, src uintptr) (r uintptr) {
 	}
 	clone = b3CloneHull(tls, src)
 	if v1 = !!(clone != uintptrFromInt32(0)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+24192, __ccgo_ts+24206, int32FromInt32(55))
+		b3InternalAssert(tls, __ccgo_ts+27644, __ccgo_ts+27658, int32FromInt32(55))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	// Start with reference count of 1.
@@ -7937,7 +8981,7 @@ func b3RemoveHullFromDatabase(tls *_Stack, world uintptr, data uintptr) {
 	database = (*b3World)(unsafe.Pointer(world)).HullDatabase
 	itr1 = b3HullMap_get(tls, database, data)
 	if v1 = !!(int32FromUint8(b3HullMap_is_end(tls, itr1)) == int32FromInt32(false1)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+24237, __ccgo_ts+24206, int32FromInt32(84))
+		b3InternalAssert(tls, __ccgo_ts+27689, __ccgo_ts+27658, int32FromInt32(84))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	v3 = itr1.Data + 4
@@ -8054,11 +9098,11 @@ func b3QueryTriangleAndHullEdges(tls *_Stack, triangle uintptr, hull3 uintptr) (
 	var axis, c, hullEdge, hullNormal1, hullNormal2, hullPoint, triEdge, triNormal, u, v12, v13, v14, v17, v18, v21, v22, v25, v26 Vec3
 	var bcd, cab, dab, lengthSquared, s, separation, squaredTolerance, t, v19, v23, v27, v29, v30 float32
 	var edge, hullEdges, hullPlanes, hullPoints, twin, v1, v2, v4, v5, v7, v8 uintptr
-	var edgeCount, i, j, triangleFlags int32
+	var edgeCount, i, j int32
 	var result b3SeparatingAxis
 	var triangleEdges, trianglePoints [3]Vec3
 	var v11 bool
-	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = axis, bcd, c, cab, dab, edge, edgeCount, hullEdge, hullEdges, hullNormal1, hullNormal2, hullPlanes, hullPoint, hullPoints, i, j, lengthSquared, result, s, separation, squaredTolerance, t, triEdge, triNormal, triangleEdges, triangleFlags, trianglePoints, twin, u, v1, v11, v12, v13, v14, v17, v18, v19, v2, v21, v22, v23, v25, v26, v27, v29, v30, v4, v5, v7, v8
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = axis, bcd, c, cab, dab, edge, edgeCount, hullEdge, hullEdges, hullNormal1, hullNormal2, hullPlanes, hullPoint, hullPoints, i, j, lengthSquared, result, s, separation, squaredTolerance, t, triEdge, triNormal, triangleEdges, trianglePoints, twin, u, v1, v11, v12, v13, v14, v17, v18, v19, v2, v21, v22, v23, v25, v26, v27, v29, v30, v4, v5, v7, v8
 	result = b3SeparatingAxis{
 		Normal:     b3Vec3_zero,
 		Separation: -__builtin_inff(tls),
@@ -8076,9 +9120,6 @@ func b3QueryTriangleAndHullEdges(tls *_Stack, triangle uintptr, hull3 uintptr) (
 		1: (*b3TriangleData)(unsafe.Pointer(triangle)).E2,
 		2: (*b3TriangleData)(unsafe.Pointer(triangle)).E3,
 	}
-	// int edgeFlags[] = { b3_concaveEdge1, b3_concaveEdge1, b3_concaveEdge3 };
-	triangleFlags = (*b3TriangleData)(unsafe.Pointer(triangle)).Flags
-	_ = triangleFlags
 	triNormal = (*b3TriangleData)(unsafe.Pointer(triangle)).Plane.Normal
 	v1 = hull3
 	if (*HullData)(unsafe.Pointer(v1)).EdgeOffset == int32FromInt32(0) {
@@ -8117,7 +9158,7 @@ _9:
 		edge = hullEdges + uintptr(i)*4
 		twin = hullEdges + uintptr(i)*4 + uintptr(1)*4
 		if v11 = !!(int32FromUint8((*HullHalfEdge)(unsafe.Pointer(edge)).Twin) == i+int32(1) && int32FromUint8((*HullHalfEdge)(unsafe.Pointer(twin)).Twin) == i); !v11 {
-			b3InternalAssert(tls, __ccgo_ts+37210, __ccgo_ts+37090, int32FromInt32(621))
+			b3InternalAssert(tls, __ccgo_ts+41879, __ccgo_ts+41759, int32FromInt32(613))
 		}
 		_ = v11 || bool(int32FromInt32(0) != 0)
 		hullPoint = *(*Vec3)(unsafe.Add(nil, hullPoints+uintptr((*HullHalfEdge)(unsafe.Pointer(edge)).Origin)*12))
@@ -8186,7 +9227,7 @@ _9:
 			v13 = hullNormal2
 			v19 = t
 			if v11 = !!(float32FromFloat32(0) <= v19 && v19 <= float32FromFloat32(1)); !v11 {
-				b3InternalAssert(tls, __ccgo_ts+9783, __ccgo_ts+6355, int32FromInt32(354))
+				b3InternalAssert(tls, __ccgo_ts+9410, __ccgo_ts+6108, int32FromInt32(395))
 			}
 			_ = v11 || bool(int32FromInt32(0) != 0)
 			c = Vec3{
@@ -8229,7 +9270,6 @@ _9:
 			goto _53
 		_53:
 			separation = v19
-			// if ( separation > result.separation && ( edgeFlags[j] & triangleFlags ) == 0 )
 			if separation > result.Separation {
 				// Note: We don't exit early if we find a separating axis here since we want to
 				// find the best one for caching.
@@ -8258,4 +9298,115 @@ _9:
 		i = i + int32(2)
 	}
 	return result
+}
+
+// C documentation
+//
+//	// Triangle face contact wrapper.
+func b3BuildTriangleAndHullFaceContact(tls *_Stack, manifold uintptr, capacity int32, triangle uintptr, hull uintptr, cache uintptr, enableSpeculative uint8) {
+	bp := tls.Alloc(96)
+	defer tls.Free(96)
+	var c, u, v1, v10, v11, v13, v14, v15, v16, v18, v19, v2, v20, v22, v23, v24, v26, v27, v29, v3, v30, v5, v6, v7, v9 Vec3
+	var lengthSquared, s, v31 float32
+	var plane, v33 Plane
+	var query b3SeparatingAxis
+	var _ /* faceCache at bp+88 */ b3SATCache
+	var _ /* triangleData at bp+0 */ b3TriangleData
+	_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ = c, lengthSquared, plane, query, s, u, v1, v10, v11, v13, v14, v15, v16, v18, v19, v2, v20, v22, v23, v24, v26, v27, v29, v3, v30, v31, v33, v5, v6, v7, v9
+	(*LocalManifold)(unsafe.Pointer(manifold)).PointCount = 0
+	v1 = *(*Vec3)(unsafe.Add(nil, triangle+1*12))
+	v2 = *(*Vec3)(unsafe.Add(nil, triangle))
+	v3 = Vec3{
+		X: v1.X - v2.X,
+		Y: v1.Y - v2.Y,
+		Z: v1.Z - v2.Z,
+	}
+	goto _4
+_4:
+	v5 = *(*Vec3)(unsafe.Add(nil, triangle+2*12))
+	v6 = *(*Vec3)(unsafe.Add(nil, triangle+1*12))
+	v7 = Vec3{
+		X: v5.X - v6.X,
+		Y: v5.Y - v6.Y,
+		Z: v5.Z - v6.Z,
+	}
+	goto _8
+_8:
+	v9 = *(*Vec3)(unsafe.Add(nil, triangle))
+	v10 = *(*Vec3)(unsafe.Add(nil, triangle+2*12))
+	v11 = Vec3{
+		X: v9.X - v10.X,
+		Y: v9.Y - v10.Y,
+		Z: v9.Z - v10.Z,
+	}
+	goto _12
+_12:
+	v13 = *(*Vec3)(unsafe.Add(nil, triangle))
+	v14 = *(*Vec3)(unsafe.Add(nil, triangle+1*12))
+	v15 = v13
+	v16 = Vec3{
+		X: v14.X - v15.X,
+		Y: v14.Y - v15.Y,
+		Z: v14.Z - v15.Z,
+	}
+	goto _17
+_17:
+	v18 = *(*Vec3)(unsafe.Add(nil, triangle+2*12))
+	v19 = v13
+	v20 = Vec3{
+		X: v18.X - v19.X,
+		Y: v18.Y - v19.Y,
+		Z: v18.Z - v19.Z,
+	}
+	goto _21
+_21:
+	v22 = v16
+	v23 = v20
+	c.X = float32(v22.Y*v23.Z) - float32(v22.Z*v23.Y)
+	c.Y = float32(v22.Z*v23.X) - float32(v22.X*v23.Z)
+	c.Z = float32(v22.X*v23.Y) - float32(v22.Y*v23.X)
+	v24 = c
+	goto _25
+_25:
+	plane.Normal = v24
+	v26 = plane.Normal
+	lengthSquared = float32(v26.X*v26.X) + float32(v26.Y*v26.Y) + float32(v26.Z*v26.Z)
+	if lengthSquared > float32(float32FromFloat32(1000)*float32FromFloat32(1.1754943508222875e-38)) {
+		s = float32FromFloat32(1) / sqrtf(tls, lengthSquared)
+		u = Vec3{
+			X: float32(s * v26.X),
+			Y: float32(s * v26.Y),
+			Z: float32(s * v26.Z),
+		}
+		v27 = u
+		goto _28
+	}
+	v27 = Vec3{}
+	goto _28
+_28:
+	plane.Normal = v27
+	v29 = plane.Normal
+	v30 = v13
+	v31 = float32(v29.X*v30.X) + float32(v29.Y*v30.Y) + float32(v29.Z*v30.Z)
+	goto _32
+_32:
+	plane.Offset = v31
+	v33 = plane
+	goto _34
+_34:
+	*(*b3TriangleData)(unsafe.Add(nil, bp)) = b3TriangleData{
+		V1:    *(*Vec3)(unsafe.Add(nil, triangle)),
+		V2:    *(*Vec3)(unsafe.Add(nil, triangle+1*12)),
+		V3:    *(*Vec3)(unsafe.Add(nil, triangle+2*12)),
+		E1:    v3,
+		E2:    v7,
+		E3:    v11,
+		Plane: v33,
+	}
+	query = b3QueryTriangleFace(tls, bp, hull)
+	*(*b3SATCache)(unsafe.Add(nil, bp+88)) = b3SATCache{}
+	b3CollideTriangleFace(tls, manifold, capacity, bp, hull, query, bp+88, enableSpeculative)
+	if (*LocalManifold)(unsafe.Pointer(manifold)).PointCount > 0 {
+		*(*b3SATCache)(unsafe.Add(nil, cache)) = *(*b3SATCache)(unsafe.Add(nil, bp+88))
+	}
 }

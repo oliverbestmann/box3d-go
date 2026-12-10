@@ -10,9 +10,9 @@ import (
 var _ unsafe.Pointer
 var _ reflect.Type
 
-// Used to detect bad values. In float mode positions greater than about 16km have precision
-// problems, so 100km is a safe limit. Large world mode keeps coordinates accurate much farther
-// from the origin, so the sanity limit widens to keep valid far-field positions from tripping it.
+/// Used to detect bad values. In float mode positions greater than about 16km have precision
+/// problems, so 100km is a safe limit. Large world mode keeps coordinates accurate much farther
+/// from the origin, so the sanity limit widens to keep valid far-field positions from tripping it.
 
 /// Maximum parallel workers. Used for some fixed size arrays.
 
@@ -21,16 +21,13 @@ var _ reflect.Type
 /// the maximum observed task count is 130. This allows an external task system to use a fixed
 /// size array for Box3D task, which may help with creating stable user task pointers.
 
-// Maximum number of colors in the constraint graph. Constraints that cannot
-// find a color are added to the overflow set which are solved single-threaded.
-// The compound barrel benchmark has minor overflow with 24 colors
+/// Maximum number of colors in the constraint graph. Constraints that cannot
+/// find a color are added to the overflow set which are solved single-threaded.
+/// The compound barrel benchmark has minor overflow with 24 colors
 
-// Number of contact point buckets for counting the number of contact points per
-// shape contact pair. This is just for reporting and doesn't affect simulation.
-
-// A small length used as a collision and constraint tolerance. Usually it is
-// chosen to be numerically significant, but visually insignificant. In meters.
-// @warning modifying this can have a significant impact on stability
+/// A small length used as a collision and constraint tolerance. Usually it is
+/// chosen to be numerically significant, but visually insignificant. In meters.
+/// @warning modifying this can have a significant impact on stability
 
 /// The minimum length of a capsules. Very short capsules should be created as spheres
 /// to avoid numerical problems.
@@ -71,6 +68,10 @@ var _ reflect.Type
 
 /// The maximum number of restitution iterations. Needed to avoid a solver overflow.
 
+/// The maximum number of contact manifolds between shape pairs. Excess manifolds are dropped using heuristics until
+/// this number is reached. Culling can lead to contact dither across time steps. Contact recycling mitigates the
+/// dithering.
+
 /// The maximum number of contact points between two touching shapes.
 /// The default and minimum is 4 and this case uses a fast approximate hull to reduce the
 /// point count. A larger value builds a 2D convex hull of the candidate points and then
@@ -91,10 +92,6 @@ var _ reflect.Type
 /// The maximum number points to use for shape cast proxies (swept point cloud).
 
 /// These generous limits allow for easy hashing. See b3ShapePairKey.
-
-/// This is the limit on how many mesh or heightfield triangles a single convex shape can collide with.
-/// Increasing this will increase stack usage, so be careful. I recommend to simplify your collision data
-/// before increasing this. For example, using render mesh for collision often leads to poor performance.
 
 /* Support signed or unsigned plain-char */
 
@@ -414,15 +411,6 @@ func b3RecW_MASSDATA(tls *_Stack, buf uintptr, v MassData) {
 	b3RecW_MATRIX3(tls, buf, v.Inertia)
 }
 
-func b3RecW_LOCKS(tls *_Stack, buf uintptr, v MotionLocks) {
-	b3RecW_BOOL(tls, buf, v.LinearX)
-	b3RecW_BOOL(tls, buf, v.LinearY)
-	b3RecW_BOOL(tls, buf, v.LinearZ)
-	b3RecW_BOOL(tls, buf, v.AngularX)
-	b3RecW_BOOL(tls, buf, v.AngularY)
-	b3RecW_BOOL(tls, buf, v.AngularZ)
-}
-
 func b3RecW_STR(tls *_Stack, buf uintptr, s uintptr) {
 	var len1 int32
 	_ = len1
@@ -462,7 +450,7 @@ func b3RecW_BODYDEF(tls *_Stack, buf uintptr, v BodyDef) {
 	b3RecW_STR(tls, buf, v.name)
 	// userData: not preserved
 	b3RecW_U64(tls, buf, 0)
-	b3RecW_LOCKS(tls, buf, v.MotionLocks)
+	b3RecW_BOOL(tls, buf, v.FixedRotation)
 	b3RecW_BOOL(tls, buf, v.EnableSleep)
 	b3RecW_BOOL(tls, buf, v.IsAwake)
 	b3RecW_BOOL(tls, buf, v.IsBullet)
@@ -543,6 +531,17 @@ func b3RecW_PARALLELJOINTDEF(tls *_Stack, buf uintptr, _v ParallelJointDef) {
 	b3RecW_F32(tls, buf, (*(*ParallelJointDef)(unsafe.Add(nil, bp))).MaxTorque)
 }
 
+func b3RecW_MOTIONLOCKJOINTDEF(tls *_Stack, buf uintptr, _v MotionLockJointDef) {
+	bp := tls.Alloc(128)
+	defer tls.Free(128)
+	*(*MotionLockJointDef)(unsafe.Pointer(bp)) = _v
+	b3RecW_JointBase(tls, buf, bp)
+	b3RecW_BOOL(tls, buf, (*(*MotionLockJointDef)(unsafe.Add(nil, bp))).LockLinearX)
+	b3RecW_BOOL(tls, buf, (*(*MotionLockJointDef)(unsafe.Add(nil, bp))).LockLinearY)
+	b3RecW_BOOL(tls, buf, (*(*MotionLockJointDef)(unsafe.Add(nil, bp))).LockLinearZ)
+	b3RecW_BOOL(tls, buf, (*(*MotionLockJointDef)(unsafe.Add(nil, bp))).LockAngularXY)
+}
+
 func b3RecW_DISTANCEJOINTDEF(tls *_Stack, buf uintptr, _v DistanceJointDef) {
 	bp := tls.Alloc(160)
 	defer tls.Free(160)
@@ -612,6 +611,7 @@ func b3RecW_REVOLUTEJOINTDEF(tls *_Stack, buf uintptr, _v RevoluteJointDef) {
 	b3RecW_BOOL(tls, buf, (*(*RevoluteJointDef)(unsafe.Add(nil, bp))).EnableSpring)
 	b3RecW_F32(tls, buf, (*(*RevoluteJointDef)(unsafe.Add(nil, bp))).Hertz)
 	b3RecW_F32(tls, buf, (*(*RevoluteJointDef)(unsafe.Add(nil, bp))).DampingRatio)
+	b3RecW_F32(tls, buf, (*(*RevoluteJointDef)(unsafe.Add(nil, bp))).MaxSpringTorque)
 	b3RecW_BOOL(tls, buf, (*(*RevoluteJointDef)(unsafe.Add(nil, bp))).EnableLimit)
 	b3RecW_F32(tls, buf, (*(*RevoluteJointDef)(unsafe.Add(nil, bp))).LowerAngle)
 	b3RecW_F32(tls, buf, (*(*RevoluteJointDef)(unsafe.Add(nil, bp))).UpperAngle)
@@ -698,6 +698,33 @@ func b3RecW_POGOJOINTDEF(tls *_Stack, buf uintptr, _v PogoJointDef) {
 	b3RecW_F32(tls, buf, (*(*PogoJointDef)(unsafe.Add(nil, bp))).Velocity)
 }
 
+func b3RecW_TIREJOINTDEF(tls *_Stack, buf uintptr, _v TireJointDef) {
+	bp := tls.Alloc(208)
+	defer tls.Free(208)
+	*(*TireJointDef)(unsafe.Pointer(bp)) = _v
+	b3RecW_JointBase(tls, buf, bp)
+	b3RecW_VEC3(tls, buf, (*(*TireJointDef)(unsafe.Add(nil, bp))).Normal)
+	b3RecW_F32(tls, buf, (*(*TireJointDef)(unsafe.Add(nil, bp))).Radius)
+	b3RecW_F32(tls, buf, (*(*TireJointDef)(unsafe.Add(nil, bp))).HalfWidth)
+	b3RecW_F32(tls, buf, (*(*TireJointDef)(unsafe.Add(nil, bp))).MaxSuspensionLength)
+	b3RecW_F32(tls, buf, (*(*TireJointDef)(unsafe.Add(nil, bp))).RestLength)
+	b3RecW_F32(tls, buf, (*(*TireJointDef)(unsafe.Add(nil, bp))).SuspensionHertz)
+	b3RecW_F32(tls, buf, (*(*TireJointDef)(unsafe.Add(nil, bp))).SuspensionDampingRatio)
+	b3RecW_F32(tls, buf, (*(*TireJointDef)(unsafe.Add(nil, bp))).BumpDampingRatio)
+	b3RecW_F32(tls, buf, (*(*TireJointDef)(unsafe.Add(nil, bp))).MaxSuspensionForce)
+	b3RecW_F32(tls, buf, (*(*TireJointDef)(unsafe.Add(nil, bp))).BumpStopHertz)
+	b3RecW_F32(tls, buf, (*(*TireJointDef)(unsafe.Add(nil, bp))).BumpStopDampingRatio)
+	b3RecW_F32(tls, buf, (*(*TireJointDef)(unsafe.Add(nil, bp))).LateralFriction)
+	b3RecW_F32(tls, buf, (*(*TireJointDef)(unsafe.Add(nil, bp))).RollingFriction)
+	b3RecW_F32(tls, buf, (*(*TireJointDef)(unsafe.Add(nil, bp))).RollingResistance)
+	b3RecW_F32(tls, buf, (*(*TireJointDef)(unsafe.Add(nil, bp))).BrakeForce)
+	b3RecW_F32(tls, buf, (*(*TireJointDef)(unsafe.Add(nil, bp))).TireForceHeight)
+	b3RecW_F32(tls, buf, (*(*TireJointDef)(unsafe.Add(nil, bp))).SuspensionImpulse)
+	b3RecW_F32(tls, buf, (*(*TireJointDef)(unsafe.Add(nil, bp))).StopImpulse)
+	b3RecW_F32(tls, buf, (*(*TireJointDef)(unsafe.Add(nil, bp))).LateralImpulse)
+	b3RecW_F32(tls, buf, (*(*TireJointDef)(unsafe.Add(nil, bp))).RollingImpulse)
+}
+
 // Query recording. A query collects a variable number of hits through a user callback, so the count
 // is not known until the callback stops firing. The record is built in a local buffer with a
 // reserved hit-count slot, then committed whole under the lock so concurrent query threads never
@@ -720,7 +747,7 @@ func b3RecPatchU32(tls *_Stack, buf uintptr, offset int32, v uint32) {
 	var v1 bool
 	_, _ = p, v1
 	if v1 = !!(offset >= 0 && offset+int32(4) <= (*b3RecBuffer)(unsafe.Pointer(buf)).Size); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+27416, __ccgo_ts+27455, int32FromInt32(590))
+		b3InternalAssert(tls, __ccgo_ts+31804, __ccgo_ts+31843, int32FromInt32(619))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	p = (*b3RecBuffer)(unsafe.Pointer(buf)).Data + uintptr(offset)
@@ -740,7 +767,7 @@ func b3RecCommitRecordLocked(tls *_Stack, rec uintptr, opcode uint8, payload uin
 	var _ /* sz at bp+0 */ [3]uint8_t
 	_ = v1
 	if v1 = !!(payloadSize >= 0 && payloadSize < int32FromInt32(1)<<int32FromInt32(24)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+27482, __ccgo_ts+27455, int32FromInt32(601))
+		b3InternalAssert(tls, __ccgo_ts+31870, __ccgo_ts+31843, int32FromInt32(630))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	b3RecW_U8(tls, rec, opcode)
@@ -881,7 +908,7 @@ func b3RecEndRecord(tls *_Stack, rec uintptr) {
 	_, _, _ = p, payloadSize, v1
 	payloadSize = (*b3Recording)(unsafe.Pointer(rec)).Buffer.Size - (*b3Recording)(unsafe.Pointer(rec)).RecordStart - int32(3)
 	if v1 = !!(payloadSize >= 0 && payloadSize < int32FromInt32(1)<<int32FromInt32(24)); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+27482, __ccgo_ts+27455, int32FromInt32(707))
+		b3InternalAssert(tls, __ccgo_ts+31870, __ccgo_ts+31843, int32FromInt32(736))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	p = (*b3Recording)(unsafe.Pointer(rec)).Buffer.Data + uintptr((*b3Recording)(unsafe.Pointer(rec)).RecordStart)
@@ -1136,9 +1163,9 @@ func b3RecWriteArgs_BodyEnable(tls *_Stack, rec uintptr, a uintptr) {
 	b3RecW_BODYID(tls, rec, (*b3RecArgs_BodyEnable)(unsafe.Pointer(a)).Body)
 }
 
-func b3RecWriteArgs_BodySetMotionLocks(tls *_Stack, rec uintptr, a uintptr) {
-	b3RecW_BODYID(tls, rec, (*b3RecArgs_BodySetMotionLocks)(unsafe.Pointer(a)).Body)
-	b3RecW_LOCKS(tls, rec, (*b3RecArgs_BodySetMotionLocks)(unsafe.Pointer(a)).Locks)
+func b3RecWriteArgs_BodySetFixedRotation(tls *_Stack, rec uintptr, a uintptr) {
+	b3RecW_BODYID(tls, rec, (*b3RecArgs_BodySetFixedRotation)(unsafe.Pointer(a)).Body)
+	b3RecW_BOOL(tls, rec, (*b3RecArgs_BodySetFixedRotation)(unsafe.Pointer(a)).Flag)
 }
 
 func b3RecWriteArgs_BodySetBullet(tls *_Stack, rec uintptr, a uintptr) {
@@ -1838,6 +1865,52 @@ func b3RecWriteArgs_PogoJointSetNormal(tls *_Stack, rec uintptr, a uintptr) {
 	b3RecW_VEC3(tls, rec, (*b3RecArgs_PogoJointSetNormal)(unsafe.Pointer(a)).Normal)
 }
 
+func b3RecWriteArgs_CreateMotionLockJoint(tls *_Stack, rec uintptr, a uintptr) {
+	b3RecW_WORLDID(tls, rec, (*b3RecArgs_CreateMotionLockJoint)(unsafe.Pointer(a)).World)
+	b3RecW_MOTIONLOCKJOINTDEF(tls, rec, (*b3RecArgs_CreateMotionLockJoint)(unsafe.Pointer(a)).Def)
+}
+
+func b3RecWriteArgs_MotionLockJointEnableLinearLock(tls *_Stack, rec uintptr, a uintptr) {
+	b3RecW_JOINTID(tls, rec, (*b3RecArgs_MotionLockJointEnableLinearLock)(unsafe.Pointer(a)).Joint)
+	b3RecW_I32(tls, rec, (*b3RecArgs_MotionLockJointEnableLinearLock)(unsafe.Pointer(a)).Axis)
+	b3RecW_BOOL(tls, rec, (*b3RecArgs_MotionLockJointEnableLinearLock)(unsafe.Pointer(a)).Flag)
+}
+
+func b3RecWriteArgs_MotionLockJointEnableAngularLock(tls *_Stack, rec uintptr, a uintptr) {
+	b3RecW_JOINTID(tls, rec, (*b3RecArgs_MotionLockJointEnableAngularLock)(unsafe.Pointer(a)).Joint)
+	b3RecW_BOOL(tls, rec, (*b3RecArgs_MotionLockJointEnableAngularLock)(unsafe.Pointer(a)).Flag)
+}
+
+// C documentation
+//
+//	// Tire joint
+func b3RecWriteArgs_CreateTireJoint(tls *_Stack, rec uintptr, a uintptr) {
+	b3RecW_WORLDID(tls, rec, (*b3RecArgs_CreateTireJoint)(unsafe.Pointer(a)).World)
+	b3RecW_TIREJOINTDEF(tls, rec, (*b3RecArgs_CreateTireJoint)(unsafe.Pointer(a)).Def)
+}
+
+func b3RecWriteArgs_TireJointSetContact(tls *_Stack, rec uintptr, a uintptr) {
+	b3RecW_JOINTID(tls, rec, (*b3RecArgs_TireJointSetContact)(unsafe.Pointer(a)).Joint)
+	b3RecW_VEC3(tls, rec, (*b3RecArgs_TireJointSetContact)(unsafe.Pointer(a)).LocalPoint)
+	b3RecW_VEC3(tls, rec, (*b3RecArgs_TireJointSetContact)(unsafe.Pointer(a)).Normal)
+}
+
+// C documentation
+//
+//	// Opcode scuffed due to space constraints
+func b3RecWriteArgs_TireJointSetBrakeForce(tls *_Stack, rec uintptr, a uintptr) {
+	b3RecW_JOINTID(tls, rec, (*b3RecArgs_TireJointSetBrakeForce)(unsafe.Pointer(a)).Joint)
+	b3RecW_F32(tls, rec, (*b3RecArgs_TireJointSetBrakeForce)(unsafe.Pointer(a)).Force)
+}
+
+// C documentation
+//
+//	// Revolute joint, continued
+func b3RecWriteArgs_RevoluteJointSetMaxSpringTorque(tls *_Stack, rec uintptr, a uintptr) {
+	b3RecW_JOINTID(tls, rec, (*b3RecArgs_RevoluteJointSetMaxSpringTorque)(unsafe.Pointer(a)).Joint)
+	b3RecW_F32(tls, rec, (*b3RecArgs_RevoluteJointSetMaxSpringTorque)(unsafe.Pointer(a)).Torque)
+}
+
 // C documentation
 //
 //	// Spatial queries. Inputs flow through the manifest (reader side). The hit tail and result are
@@ -2276,10 +2349,10 @@ func b3RecWrite_BodyEnable(tls *_Stack, rec uintptr, a uintptr) {
 	__builtin_b3UnlockMutex(tls, (*b3Recording)(unsafe.Pointer(rec)).Lock)
 }
 
-func b3RecWrite_BodySetMotionLocks(tls *_Stack, rec uintptr, a uintptr) {
+func b3RecWrite_BodySetFixedRotation(tls *_Stack, rec uintptr, a uintptr) {
 	__builtin_b3LockMutex(tls, (*b3Recording)(unsafe.Pointer(rec)).Lock)
 	b3RecBeginRecord(tls, rec, uint8FromInt32(int32FromInt32(0x36)))
-	b3RecWriteArgs_BodySetMotionLocks(tls, rec, a)
+	b3RecWriteArgs_BodySetFixedRotation(tls, rec, a)
 	b3RecEndRecord(tls, rec)
 	__builtin_b3UnlockMutex(tls, (*b3Recording)(unsafe.Pointer(rec)).Lock)
 }
@@ -3337,6 +3410,71 @@ func b3RecWrite_PogoJointSetNormal(tls *_Stack, rec uintptr, a uintptr) {
 	__builtin_b3UnlockMutex(tls, (*b3Recording)(unsafe.Pointer(rec)).Lock)
 }
 
+func b3RecWrite_CreateMotionLockJoint(tls *_Stack, rec uintptr, a uintptr) {
+	__builtin_b3LockMutex(tls, (*b3Recording)(unsafe.Pointer(rec)).Lock)
+	b3RecBeginRecord(tls, rec, uint8FromInt32(int32FromInt32(0x8B)))
+	b3RecWriteArgs_CreateMotionLockJoint(tls, rec, a)
+	b3RecEndRecord(tls, rec)
+	__builtin_b3UnlockMutex(tls, (*b3Recording)(unsafe.Pointer(rec)).Lock)
+}
+
+func b3RecWrite_MotionLockJointEnableLinearLock(tls *_Stack, rec uintptr, a uintptr) {
+	__builtin_b3LockMutex(tls, (*b3Recording)(unsafe.Pointer(rec)).Lock)
+	b3RecBeginRecord(tls, rec, uint8FromInt32(int32FromInt32(0x8C)))
+	b3RecWriteArgs_MotionLockJointEnableLinearLock(tls, rec, a)
+	b3RecEndRecord(tls, rec)
+	__builtin_b3UnlockMutex(tls, (*b3Recording)(unsafe.Pointer(rec)).Lock)
+}
+
+func b3RecWrite_MotionLockJointEnableAngularLock(tls *_Stack, rec uintptr, a uintptr) {
+	__builtin_b3LockMutex(tls, (*b3Recording)(unsafe.Pointer(rec)).Lock)
+	b3RecBeginRecord(tls, rec, uint8FromInt32(int32FromInt32(0x8D)))
+	b3RecWriteArgs_MotionLockJointEnableAngularLock(tls, rec, a)
+	b3RecEndRecord(tls, rec)
+	__builtin_b3UnlockMutex(tls, (*b3Recording)(unsafe.Pointer(rec)).Lock)
+}
+
+// C documentation
+//
+//	// Tire joint
+func b3RecWrite_CreateTireJoint(tls *_Stack, rec uintptr, a uintptr) {
+	__builtin_b3LockMutex(tls, (*b3Recording)(unsafe.Pointer(rec)).Lock)
+	b3RecBeginRecord(tls, rec, uint8FromInt32(int32FromInt32(0x8E)))
+	b3RecWriteArgs_CreateTireJoint(tls, rec, a)
+	b3RecEndRecord(tls, rec)
+	__builtin_b3UnlockMutex(tls, (*b3Recording)(unsafe.Pointer(rec)).Lock)
+}
+
+func b3RecWrite_TireJointSetContact(tls *_Stack, rec uintptr, a uintptr) {
+	__builtin_b3LockMutex(tls, (*b3Recording)(unsafe.Pointer(rec)).Lock)
+	b3RecBeginRecord(tls, rec, uint8FromInt32(int32FromInt32(0x8F)))
+	b3RecWriteArgs_TireJointSetContact(tls, rec, a)
+	b3RecEndRecord(tls, rec)
+	__builtin_b3UnlockMutex(tls, (*b3Recording)(unsafe.Pointer(rec)).Lock)
+}
+
+// C documentation
+//
+//	// Opcode scuffed due to space constraints
+func b3RecWrite_TireJointSetBrakeForce(tls *_Stack, rec uintptr, a uintptr) {
+	__builtin_b3LockMutex(tls, (*b3Recording)(unsafe.Pointer(rec)).Lock)
+	b3RecBeginRecord(tls, rec, uint8FromInt32(int32FromInt32(0x71)))
+	b3RecWriteArgs_TireJointSetBrakeForce(tls, rec, a)
+	b3RecEndRecord(tls, rec)
+	__builtin_b3UnlockMutex(tls, (*b3Recording)(unsafe.Pointer(rec)).Lock)
+}
+
+// C documentation
+//
+//	// Revolute joint, continued
+func b3RecWrite_RevoluteJointSetMaxSpringTorque(tls *_Stack, rec uintptr, a uintptr) {
+	__builtin_b3LockMutex(tls, (*b3Recording)(unsafe.Pointer(rec)).Lock)
+	b3RecBeginRecord(tls, rec, uint8FromInt32(int32FromInt32(0x72)))
+	b3RecWriteArgs_RevoluteJointSetMaxSpringTorque(tls, rec, a)
+	b3RecEndRecord(tls, rec)
+	__builtin_b3UnlockMutex(tls, (*b3Recording)(unsafe.Pointer(rec)).Lock)
+}
+
 // C documentation
 //
 //	// Spatial queries. Inputs flow through the manifest (reader side). The hit tail and result are
@@ -3651,6 +3789,27 @@ func b3RecWriteRet_CreatePogoJoint(tls *_Stack, rec uintptr, a uintptr, id Joint
 	__builtin_b3LockMutex(tls, (*b3Recording)(unsafe.Pointer(rec)).Lock)
 	b3RecBeginRecord(tls, rec, uint8FromInt32(int32FromInt32(0x84)))
 	b3RecWriteArgs_CreatePogoJoint(tls, rec, a)
+	b3RecW_JOINTID(tls, rec, id)
+	b3RecEndRecord(tls, rec)
+	__builtin_b3UnlockMutex(tls, (*b3Recording)(unsafe.Pointer(rec)).Lock)
+}
+
+func b3RecWriteRet_CreateMotionLockJoint(tls *_Stack, rec uintptr, a uintptr, id JointId) {
+	__builtin_b3LockMutex(tls, (*b3Recording)(unsafe.Pointer(rec)).Lock)
+	b3RecBeginRecord(tls, rec, uint8FromInt32(int32FromInt32(0x8B)))
+	b3RecWriteArgs_CreateMotionLockJoint(tls, rec, a)
+	b3RecW_JOINTID(tls, rec, id)
+	b3RecEndRecord(tls, rec)
+	__builtin_b3UnlockMutex(tls, (*b3Recording)(unsafe.Pointer(rec)).Lock)
+}
+
+// C documentation
+//
+//	// Tire joint
+func b3RecWriteRet_CreateTireJoint(tls *_Stack, rec uintptr, a uintptr, id JointId) {
+	__builtin_b3LockMutex(tls, (*b3Recording)(unsafe.Pointer(rec)).Lock)
+	b3RecBeginRecord(tls, rec, uint8FromInt32(int32FromInt32(0x8E)))
+	b3RecWriteArgs_CreateTireJoint(tls, rec, a)
 	b3RecW_JOINTID(tls, rec, id)
 	b3RecEndRecord(tls, rec)
 	__builtin_b3UnlockMutex(tls, (*b3Recording)(unsafe.Pointer(rec)).Lock)
@@ -4885,18 +5044,6 @@ func b3RecR_MASSDATA(tls *_Stack, rdr uintptr) (r MassData) {
 	return md
 }
 
-func b3RecR_LOCKS(tls *_Stack, rdr uintptr) (r MotionLocks) {
-	var locks MotionLocks
-	_ = locks
-	locks.LinearX = b3RecR_BOOL(tls, rdr)
-	locks.LinearY = b3RecR_BOOL(tls, rdr)
-	locks.LinearZ = b3RecR_BOOL(tls, rdr)
-	locks.AngularX = b3RecR_BOOL(tls, rdr)
-	locks.AngularY = b3RecR_BOOL(tls, rdr)
-	locks.AngularZ = b3RecR_BOOL(tls, rdr)
-	return locks
-}
-
 // C documentation
 //
 //	// Rotating set of static string buffers, valid until the next 4 STR reads.
@@ -4955,7 +5102,7 @@ func b3RecR_BODYDEF(tls *_Stack, rdr uintptr) (r BodyDef) {
 	def.SafetyFactor = b3RecR_F32(tls, rdr)
 	def.name = b3RecR_STR(tls, rdr)
 	b3RecR_U64(tls, rdr) // userData placeholder
-	def.MotionLocks = b3RecR_LOCKS(tls, rdr)
+	def.FixedRotation = b3RecR_BOOL(tls, rdr)
 	def.EnableSleep = b3RecR_BOOL(tls, rdr)
 	def.IsAwake = b3RecR_BOOL(tls, rdr)
 	def.IsBullet = b3RecR_BOOL(tls, rdr)
@@ -5053,6 +5200,19 @@ func b3RecR_PARALLELJOINTDEF(tls *_Stack, rdr uintptr) (r ParallelJointDef) {
 	return *(*ParallelJointDef)(unsafe.Add(nil, bp))
 }
 
+func b3RecR_MOTIONLOCKJOINTDEF(tls *_Stack, rdr uintptr) (r MotionLockJointDef) {
+	bp := tls.Alloc(128)
+	defer tls.Free(128)
+	var _ /* def at bp+0 */ MotionLockJointDef
+	*(*MotionLockJointDef)(unsafe.Add(nil, bp)) = b3DefaultMotionLockJointDef(tls)
+	b3RecR_JointBase(tls, rdr, bp)
+	(*(*MotionLockJointDef)(unsafe.Add(nil, bp))).LockLinearX = b3RecR_BOOL(tls, rdr)
+	(*(*MotionLockJointDef)(unsafe.Add(nil, bp))).LockLinearY = b3RecR_BOOL(tls, rdr)
+	(*(*MotionLockJointDef)(unsafe.Add(nil, bp))).LockLinearZ = b3RecR_BOOL(tls, rdr)
+	(*(*MotionLockJointDef)(unsafe.Add(nil, bp))).LockAngularXY = b3RecR_BOOL(tls, rdr)
+	return *(*MotionLockJointDef)(unsafe.Add(nil, bp))
+}
+
 func b3RecR_DISTANCEJOINTDEF(tls *_Stack, rdr uintptr) (r DistanceJointDef) {
 	bp := tls.Alloc(160)
 	defer tls.Free(160)
@@ -5131,6 +5291,7 @@ func b3RecR_REVOLUTEJOINTDEF(tls *_Stack, rdr uintptr) (r RevoluteJointDef) {
 	(*(*RevoluteJointDef)(unsafe.Add(nil, bp))).EnableSpring = b3RecR_BOOL(tls, rdr)
 	(*(*RevoluteJointDef)(unsafe.Add(nil, bp))).Hertz = b3RecR_F32(tls, rdr)
 	(*(*RevoluteJointDef)(unsafe.Add(nil, bp))).DampingRatio = b3RecR_F32(tls, rdr)
+	(*(*RevoluteJointDef)(unsafe.Add(nil, bp))).MaxSpringTorque = b3RecR_F32(tls, rdr)
 	(*(*RevoluteJointDef)(unsafe.Add(nil, bp))).EnableLimit = b3RecR_BOOL(tls, rdr)
 	(*(*RevoluteJointDef)(unsafe.Add(nil, bp))).LowerAngle = b3RecR_F32(tls, rdr)
 	(*(*RevoluteJointDef)(unsafe.Add(nil, bp))).UpperAngle = b3RecR_F32(tls, rdr)
@@ -5228,6 +5389,35 @@ func b3RecR_POGOJOINTDEF(tls *_Stack, rdr uintptr) (r PogoJointDef) {
 	return *(*PogoJointDef)(unsafe.Add(nil, bp))
 }
 
+func b3RecR_TIREJOINTDEF(tls *_Stack, rdr uintptr) (r TireJointDef) {
+	bp := tls.Alloc(208)
+	defer tls.Free(208)
+	var _ /* def at bp+0 */ TireJointDef
+	*(*TireJointDef)(unsafe.Add(nil, bp)) = b3DefaultTireJointDef(tls)
+	b3RecR_JointBase(tls, rdr, bp)
+	(*(*TireJointDef)(unsafe.Add(nil, bp))).Normal = b3RecR_VEC3(tls, rdr)
+	(*(*TireJointDef)(unsafe.Add(nil, bp))).Radius = b3RecR_F32(tls, rdr)
+	(*(*TireJointDef)(unsafe.Add(nil, bp))).HalfWidth = b3RecR_F32(tls, rdr)
+	(*(*TireJointDef)(unsafe.Add(nil, bp))).MaxSuspensionLength = b3RecR_F32(tls, rdr)
+	(*(*TireJointDef)(unsafe.Add(nil, bp))).RestLength = b3RecR_F32(tls, rdr)
+	(*(*TireJointDef)(unsafe.Add(nil, bp))).SuspensionHertz = b3RecR_F32(tls, rdr)
+	(*(*TireJointDef)(unsafe.Add(nil, bp))).SuspensionDampingRatio = b3RecR_F32(tls, rdr)
+	(*(*TireJointDef)(unsafe.Add(nil, bp))).BumpDampingRatio = b3RecR_F32(tls, rdr)
+	(*(*TireJointDef)(unsafe.Add(nil, bp))).MaxSuspensionForce = b3RecR_F32(tls, rdr)
+	(*(*TireJointDef)(unsafe.Add(nil, bp))).BumpStopHertz = b3RecR_F32(tls, rdr)
+	(*(*TireJointDef)(unsafe.Add(nil, bp))).BumpStopDampingRatio = b3RecR_F32(tls, rdr)
+	(*(*TireJointDef)(unsafe.Add(nil, bp))).LateralFriction = b3RecR_F32(tls, rdr)
+	(*(*TireJointDef)(unsafe.Add(nil, bp))).RollingFriction = b3RecR_F32(tls, rdr)
+	(*(*TireJointDef)(unsafe.Add(nil, bp))).RollingResistance = b3RecR_F32(tls, rdr)
+	(*(*TireJointDef)(unsafe.Add(nil, bp))).BrakeForce = b3RecR_F32(tls, rdr)
+	(*(*TireJointDef)(unsafe.Add(nil, bp))).TireForceHeight = b3RecR_F32(tls, rdr)
+	(*(*TireJointDef)(unsafe.Add(nil, bp))).SuspensionImpulse = b3RecR_F32(tls, rdr)
+	(*(*TireJointDef)(unsafe.Add(nil, bp))).StopImpulse = b3RecR_F32(tls, rdr)
+	(*(*TireJointDef)(unsafe.Add(nil, bp))).LateralImpulse = b3RecR_F32(tls, rdr)
+	(*(*TireJointDef)(unsafe.Add(nil, bp))).RollingImpulse = b3RecR_F32(tls, rdr)
+	return *(*TireJointDef)(unsafe.Add(nil, bp))
+}
+
 // C documentation
 //
 //	// A create op appends the returned id after args. index1 and generation must match;
@@ -5236,7 +5426,7 @@ func b3RecCheckId(tls *_Stack, rdr uintptr, kind uintptr, gotIndex int32, gotGen
 	bp := tls.Alloc(48)
 	defer tls.Free(48)
 	if gotIndex != recIndex || gotGen != recGen {
-		printf(tls, __ccgo_ts+27542, vaList(bp+8, kind, recIndex, recGen, gotIndex, gotGen))
+		printf(tls, __ccgo_ts+31930, vaList(bp+8, kind, recIndex, recGen, gotIndex, gotGen))
 		(*b3RecReader)(unsafe.Pointer(rdr)).Ok = boolUint8(false1 != 0)
 	}
 }
@@ -5435,8 +5625,8 @@ func b3RecDispatch_BodyEnable(tls *_Stack, a uintptr, rdr uintptr) {
 	b3Body_Enable(tls, b3RecMakeBodyId(tls, rdr, (*b3RecArgs_BodyEnable)(unsafe.Pointer(a)).Body))
 }
 
-func b3RecDispatch_BodySetMotionLocks(tls *_Stack, a uintptr, rdr uintptr) {
-	b3Body_SetMotionLocks(tls, b3RecMakeBodyId(tls, rdr, (*b3RecArgs_BodySetMotionLocks)(unsafe.Pointer(a)).Body), (*b3RecArgs_BodySetMotionLocks)(unsafe.Pointer(a)).Locks)
+func b3RecDispatch_BodySetFixedRotation(tls *_Stack, a uintptr, rdr uintptr) {
+	b3Body_SetFixedRotation(tls, b3RecMakeBodyId(tls, rdr, (*b3RecArgs_BodySetFixedRotation)(unsafe.Pointer(a)).Body), (*b3RecArgs_BodySetFixedRotation)(unsafe.Pointer(a)).Flag)
 }
 
 func b3RecDispatch_BodySetBullet(tls *_Stack, a uintptr, rdr uintptr) {
@@ -5490,7 +5680,7 @@ func b3RecDispatch_CreateHullShape(tls *_Stack, a uintptr, rdr uintptr) {
 	id = (*b3RecArgs_CreateHullShape)(unsafe.Pointer(a)).GeometryId
 	slot = b3RecGetSlot(tls, rdr, id, int32(b3_geometryHull))
 	if slot == uintptrFromInt32(0) {
-		printf(tls, __ccgo_ts+27634, vaList(bp+8, id))
+		printf(tls, __ccgo_ts+32022, vaList(bp+8, id))
 		(*b3RecReader)(unsafe.Pointer(rdr)).Ok = boolUint8(false1 != 0)
 		return
 	}
@@ -5515,7 +5705,7 @@ func b3RecDispatch_CreateMeshShape(tls *_Stack, a uintptr, rdr uintptr) {
 	id = (*b3RecArgs_CreateMeshShape)(unsafe.Pointer(a)).GeometryId
 	slot = b3RecGetSlot(tls, rdr, id, int32(b3_geometryMesh))
 	if slot == uintptrFromInt32(0) {
-		printf(tls, __ccgo_ts+27679, vaList(bp+8, id))
+		printf(tls, __ccgo_ts+32067, vaList(bp+8, id))
 		(*b3RecReader)(unsafe.Pointer(rdr)).Ok = boolUint8(false1 != 0)
 		return
 	}
@@ -5540,7 +5730,7 @@ func b3RecDispatch_CreateHeightFieldShape(tls *_Stack, a uintptr, rdr uintptr) {
 	id = (*b3RecArgs_CreateHeightFieldShape)(unsafe.Pointer(a)).GeometryId
 	slot = b3RecGetSlot(tls, rdr, id, int32(b3_geometryHeightField))
 	if slot == uintptrFromInt32(0) {
-		printf(tls, __ccgo_ts+27724, vaList(bp+8, id))
+		printf(tls, __ccgo_ts+32112, vaList(bp+8, id))
 		(*b3RecReader)(unsafe.Pointer(rdr)).Ok = boolUint8(false1 != 0)
 		return
 	}
@@ -5566,7 +5756,7 @@ func b3RecDispatch_CreateCompoundShape(tls *_Stack, a uintptr, rdr uintptr) {
 	id = (*b3RecArgs_CreateCompoundShape)(unsafe.Pointer(a)).GeometryId
 	slot = b3RecGetSlot(tls, rdr, id, int32(b3_geometryCompound))
 	if slot == uintptrFromInt32(0) {
-		printf(tls, __ccgo_ts+27776, vaList(bp+128, id))
+		printf(tls, __ccgo_ts+32164, vaList(bp+128, id))
 		(*b3RecReader)(unsafe.Pointer(rdr)).Ok = boolUint8(false1 != 0)
 		return
 	}
@@ -5644,7 +5834,7 @@ func b3RecDispatch_ShapeSetHull(tls *_Stack, a uintptr, rdr uintptr) {
 	id = (*b3RecArgs_ShapeSetHull)(unsafe.Pointer(a)).GeometryId
 	slot = b3RecGetSlot(tls, rdr, id, int32(b3_geometryHull))
 	if slot == uintptrFromInt32(0) {
-		printf(tls, __ccgo_ts+27634, vaList(bp+8, id))
+		printf(tls, __ccgo_ts+32022, vaList(bp+8, id))
 		(*b3RecReader)(unsafe.Pointer(rdr)).Ok = boolUint8(false1 != 0)
 		return
 	}
@@ -5662,7 +5852,7 @@ func b3RecDispatch_ShapeSetMesh(tls *_Stack, a uintptr, rdr uintptr) {
 	id = (*b3RecArgs_ShapeSetMesh)(unsafe.Pointer(a)).GeometryId
 	slot = b3RecGetSlot(tls, rdr, id, int32(b3_geometryMesh))
 	if slot == uintptrFromInt32(0) {
-		printf(tls, __ccgo_ts+27679, vaList(bp+8, id))
+		printf(tls, __ccgo_ts+32067, vaList(bp+8, id))
 		(*b3RecReader)(unsafe.Pointer(rdr)).Ok = boolUint8(false1 != 0)
 		return
 	}
@@ -5688,6 +5878,27 @@ func b3RecDispatch_CreateParallelJoint(tls *_Stack, a uintptr, rdr uintptr) {
 	(*(*ParallelJointDef)(unsafe.Add(nil, bp))).Base.BodyIdA = b3RecMakeBodyId(tls, rdr, (*(*ParallelJointDef)(unsafe.Add(nil, bp))).Base.BodyIdA)
 	(*(*ParallelJointDef)(unsafe.Add(nil, bp))).Base.BodyIdB = b3RecMakeBodyId(tls, rdr, (*(*ParallelJointDef)(unsafe.Add(nil, bp))).Base.BodyIdB)
 	b3RecCheckJointId(tls, rdr, b3CreateParallelJoint(tls, (*b3RecReader)(unsafe.Pointer(rdr)).ReplayWorldId, bp), recId)
+}
+
+func b3RecDispatch_CreateMotionLockJoint(tls *_Stack, a uintptr, rdr uintptr) {
+	bp := tls.Alloc(128)
+	defer tls.Free(128)
+	var recId JointId
+	var _ /* def at bp+0 */ MotionLockJointDef
+	_ = recId
+	recId = b3RecR_JOINTID(tls, rdr)
+	*(*MotionLockJointDef)(unsafe.Add(nil, bp)) = (*b3RecArgs_CreateMotionLockJoint)(unsafe.Pointer(a)).Def
+	(*(*MotionLockJointDef)(unsafe.Add(nil, bp))).Base.BodyIdA = b3RecMakeBodyId(tls, rdr, (*(*MotionLockJointDef)(unsafe.Add(nil, bp))).Base.BodyIdA)
+	(*(*MotionLockJointDef)(unsafe.Add(nil, bp))).Base.BodyIdB = b3RecMakeBodyId(tls, rdr, (*(*MotionLockJointDef)(unsafe.Add(nil, bp))).Base.BodyIdB)
+	b3RecCheckJointId(tls, rdr, b3CreateMotionLockJoint(tls, (*b3RecReader)(unsafe.Pointer(rdr)).ReplayWorldId, bp), recId)
+}
+
+func b3RecDispatch_MotionLockJointEnableLinearLock(tls *_Stack, a uintptr, rdr uintptr) {
+	b3MotionLockJoint_EnableLinearLock(tls, b3RecMakeJointId(tls, rdr, (*b3RecArgs_MotionLockJointEnableLinearLock)(unsafe.Pointer(a)).Joint), (*b3RecArgs_MotionLockJointEnableLinearLock)(unsafe.Pointer(a)).Axis, (*b3RecArgs_MotionLockJointEnableLinearLock)(unsafe.Pointer(a)).Flag)
+}
+
+func b3RecDispatch_MotionLockJointEnableAngularLock(tls *_Stack, a uintptr, rdr uintptr) {
+	b3MotionLockJoint_EnableAngularLock(tls, b3RecMakeJointId(tls, rdr, (*b3RecArgs_MotionLockJointEnableAngularLock)(unsafe.Pointer(a)).Joint), (*b3RecArgs_MotionLockJointEnableAngularLock)(unsafe.Pointer(a)).Flag)
 }
 
 func b3RecDispatch_CreateDistanceJoint(tls *_Stack, a uintptr, rdr uintptr) {
@@ -5818,6 +6029,19 @@ func b3RecDispatch_CreatePogoJoint(tls *_Stack, a uintptr, rdr uintptr) {
 	(*(*PogoJointDef)(unsafe.Add(nil, bp))).Base.BodyIdA = b3RecMakeBodyId(tls, rdr, (*(*PogoJointDef)(unsafe.Add(nil, bp))).Base.BodyIdA)
 	(*(*PogoJointDef)(unsafe.Add(nil, bp))).Base.BodyIdB = b3RecMakeBodyId(tls, rdr, (*(*PogoJointDef)(unsafe.Add(nil, bp))).Base.BodyIdB)
 	b3RecCheckJointId(tls, rdr, b3CreatePogoJoint(tls, (*b3RecReader)(unsafe.Pointer(rdr)).ReplayWorldId, bp), recId)
+}
+
+func b3RecDispatch_CreateTireJoint(tls *_Stack, a uintptr, rdr uintptr) {
+	bp := tls.Alloc(208)
+	defer tls.Free(208)
+	var recId JointId
+	var _ /* def at bp+0 */ TireJointDef
+	_ = recId
+	recId = b3RecR_JOINTID(tls, rdr)
+	*(*TireJointDef)(unsafe.Add(nil, bp)) = (*b3RecArgs_CreateTireJoint)(unsafe.Pointer(a)).Def
+	(*(*TireJointDef)(unsafe.Add(nil, bp))).Base.BodyIdA = b3RecMakeBodyId(tls, rdr, (*(*TireJointDef)(unsafe.Add(nil, bp))).Base.BodyIdA)
+	(*(*TireJointDef)(unsafe.Add(nil, bp))).Base.BodyIdB = b3RecMakeBodyId(tls, rdr, (*(*TireJointDef)(unsafe.Add(nil, bp))).Base.BodyIdB)
+	b3RecCheckJointId(tls, rdr, b3CreateTireJoint(tls, (*b3RecReader)(unsafe.Pointer(rdr)).ReplayWorldId, bp), recId)
 }
 
 func b3RecDispatch_DestroyJoint(tls *_Stack, a uintptr, rdr uintptr) {
@@ -6016,6 +6240,10 @@ func b3RecDispatch_RevoluteJointSetMaxMotorTorque(tls *_Stack, a uintptr, rdr ui
 	b3RevoluteJoint_SetMaxMotorTorque(tls, b3RecMakeJointId(tls, rdr, (*b3RecArgs_RevoluteJointSetMaxMotorTorque)(unsafe.Pointer(a)).Joint), (*b3RecArgs_RevoluteJointSetMaxMotorTorque)(unsafe.Pointer(a)).Torque)
 }
 
+func b3RecDispatch_RevoluteJointSetMaxSpringTorque(tls *_Stack, a uintptr, rdr uintptr) {
+	b3RevoluteJoint_SetMaxSpringTorque(tls, b3RecMakeJointId(tls, rdr, (*b3RecArgs_RevoluteJointSetMaxSpringTorque)(unsafe.Pointer(a)).Joint), (*b3RecArgs_RevoluteJointSetMaxSpringTorque)(unsafe.Pointer(a)).Torque)
+}
+
 func b3RecDispatch_SphericalJointEnableConeLimit(tls *_Stack, a uintptr, rdr uintptr) {
 	b3SphericalJoint_EnableConeLimit(tls, b3RecMakeJointId(tls, rdr, (*b3RecArgs_SphericalJointEnableConeLimit)(unsafe.Pointer(a)).Joint), (*b3RecArgs_SphericalJointEnableConeLimit)(unsafe.Pointer(a)).EnableLimit)
 }
@@ -6168,6 +6396,14 @@ func b3RecDispatch_PogoJointSetNormal(tls *_Stack, a uintptr, rdr uintptr) {
 	b3PogoJoint_SetNormal(tls, b3RecMakeJointId(tls, rdr, (*b3RecArgs_PogoJointSetNormal)(unsafe.Pointer(a)).Joint), (*b3RecArgs_PogoJointSetNormal)(unsafe.Pointer(a)).Normal)
 }
 
+func b3RecDispatch_TireJointSetContact(tls *_Stack, a uintptr, rdr uintptr) {
+	b3TireJoint_SetContact(tls, b3RecMakeJointId(tls, rdr, (*b3RecArgs_TireJointSetContact)(unsafe.Pointer(a)).Joint), (*b3RecArgs_TireJointSetContact)(unsafe.Pointer(a)).LocalPoint, (*b3RecArgs_TireJointSetContact)(unsafe.Pointer(a)).Normal)
+}
+
+func b3RecDispatch_TireJointSetBrakeForce(tls *_Stack, a uintptr, rdr uintptr) {
+	b3TireJoint_SetBrakeForce(tls, b3RecMakeJointId(tls, rdr, (*b3RecArgs_TireJointSetBrakeForce)(unsafe.Pointer(a)).Joint), (*b3RecArgs_TireJointSetBrakeForce)(unsafe.Pointer(a)).Force)
+}
+
 func b3RecDispatch_StateHash(tls *_Stack, a uintptr, rdr uintptr) {
 	bp := tls.Alloc(32)
 	defer tls.Free(32)
@@ -6177,7 +6413,7 @@ func b3RecDispatch_StateHash(tls *_Stack, a uintptr, rdr uintptr) {
 	world = b3GetWorldFromId(tls, (*b3RecReader)(unsafe.Pointer(rdr)).ReplayWorldId)
 	computed = b3HashWorldState(tls, world)
 	if computed != (*b3RecArgs_StateHash)(unsafe.Pointer(a)).Hash {
-		printf(tls, __ccgo_ts+27825, vaList(bp+8, (*b3RecArgs_StateHash)(unsafe.Pointer(a)).Hash, computed))
+		printf(tls, __ccgo_ts+32213, vaList(bp+8, (*b3RecArgs_StateHash)(unsafe.Pointer(a)).Hash, computed))
 		(*b3RecReader)(unsafe.Pointer(rdr)).Diverged = boolUint8(true1 != 0)
 	}
 }
@@ -6742,52 +6978,52 @@ func b3RecDispatch_QueryTag(tls *_Stack, a uintptr, rdr uintptr) {
 // Returns the opcode dispatched, or -1 when the stream is exhausted or broken.
 
 func b3RecDispatchOne(tls *_Stack, rdr uintptr) (r int32) {
-	bp := tls.Alloc(5616)
-	defer tls.Free(5616)
+	bp := tls.Alloc(6048)
+	defer tls.Free(6048)
 	var opcode uint8_t
 	var payloadSize uint32_t
 	var payloadStart int32
 	var _ /* a at bp+0 */ b3RecArgs_DestroyWorld
-	var _ /* a at bp+1016 */ b3RecArgs_CreateCapsuleShape
+	var _ /* a at bp+1008 */ b3RecArgs_CreateCapsuleShape
 	var _ /* a at bp+104 */ b3RecArgs_WorldSetContactTuning
-	var _ /* a at bp+1176 */ b3RecArgs_CreateHullShape
+	var _ /* a at bp+1168 */ b3RecArgs_CreateHullShape
 	var _ /* a at bp+120 */ b3RecArgs_WorldSetContactRecycleDistance
 	var _ /* a at bp+128 */ b3RecArgs_WorldSetMaximumLinearSpeed
-	var _ /* a at bp+1312 */ b3RecArgs_CreateMeshShape
+	var _ /* a at bp+1304 */ b3RecArgs_CreateMeshShape
 	var _ /* a at bp+138 */ b3RecArgs_WorldEnableWarmStarting
 	var _ /* a at bp+144 */ b3RecArgs_WorldRebuildStaticTree
-	var _ /* a at bp+1456 */ b3RecArgs_CreateHeightFieldShape
+	var _ /* a at bp+1448 */ b3RecArgs_CreateHeightFieldShape
 	var _ /* a at bp+150 */ b3RecArgs_WorldEnableSpeculative
-	var _ /* a at bp+1592 */ b3RecArgs_CreateCompoundShape
+	var _ /* a at bp+1584 */ b3RecArgs_CreateCompoundShape
 	var _ /* a at bp+160 */ b3RecArgs_WorldSetRestitutionIterations
 	var _ /* a at bp+168 */ b3RecArgs_WorldEnableRestitutionPropagation
-	var _ /* a at bp+1728 */ b3RecArgs_DestroyShape
-	var _ /* a at bp+1740 */ b3RecArgs_ShapeSetDensity
-	var _ /* a at bp+1756 */ b3RecArgs_ShapeSetFriction
+	var _ /* a at bp+1720 */ b3RecArgs_DestroyShape
+	var _ /* a at bp+1732 */ b3RecArgs_ShapeSetDensity
+	var _ /* a at bp+1748 */ b3RecArgs_ShapeSetFriction
 	var _ /* a at bp+176 */ b3RecArgs_WorldSetIsotropicInertiaTolerance
-	var _ /* a at bp+1768 */ b3RecArgs_ShapeSetRestitution
-	var _ /* a at bp+1784 */ b3RecArgs_ShapeSetSurfaceMaterial
+	var _ /* a at bp+1760 */ b3RecArgs_ShapeSetRestitution
+	var _ /* a at bp+1776 */ b3RecArgs_ShapeSetSurfaceMaterial
 	var _ /* a at bp+18 */ b3RecArgs_WorldEnableSleeping
-	var _ /* a at bp+1832 */ b3RecArgs_ShapeSetFilter
+	var _ /* a at bp+1824 */ b3RecArgs_ShapeSetFilter
 	var _ /* a at bp+184 */ b3RecArgs_CreateBody
-	var _ /* a at bp+1872 */ b3RecArgs_ShapeEnableSensorEvents
-	var _ /* a at bp+1884 */ b3RecArgs_ShapeEnableContactEvents
-	var _ /* a at bp+1896 */ b3RecArgs_ShapeEnablePreSolveEvents
-	var _ /* a at bp+1908 */ b3RecArgs_ShapeEnableHitEvents
-	var _ /* a at bp+1920 */ b3RecArgs_ShapeSetSphere
-	var _ /* a at bp+1944 */ b3RecArgs_ShapeSetCapsule
-	var _ /* a at bp+1980 */ b3RecArgs_ShapeApplyWind
-	var _ /* a at bp+2016 */ b3RecArgs_ShapeSetName
-	var _ /* a at bp+2032 */ b3RecArgs_ShapeSetMeshMaterial
-	var _ /* a at bp+2088 */ b3RecArgs_ShapeSetHull
-	var _ /* a at bp+2100 */ b3RecArgs_ShapeSetMesh
-	var _ /* a at bp+2128 */ b3RecArgs_CreateParallelJoint
-	var _ /* a at bp+2264 */ b3RecArgs_CreateDistanceJoint
+	var _ /* a at bp+1864 */ b3RecArgs_ShapeEnableSensorEvents
+	var _ /* a at bp+1876 */ b3RecArgs_ShapeEnableContactEvents
+	var _ /* a at bp+1888 */ b3RecArgs_ShapeEnablePreSolveEvents
+	var _ /* a at bp+1900 */ b3RecArgs_ShapeEnableHitEvents
+	var _ /* a at bp+1912 */ b3RecArgs_ShapeSetSphere
+	var _ /* a at bp+1936 */ b3RecArgs_ShapeSetCapsule
+	var _ /* a at bp+1972 */ b3RecArgs_ShapeApplyWind
+	var _ /* a at bp+2008 */ b3RecArgs_ShapeSetName
+	var _ /* a at bp+2024 */ b3RecArgs_ShapeSetMeshMaterial
+	var _ /* a at bp+2080 */ b3RecArgs_ShapeSetHull
+	var _ /* a at bp+2092 */ b3RecArgs_ShapeSetMesh
+	var _ /* a at bp+2120 */ b3RecArgs_CreateParallelJoint
+	var _ /* a at bp+2256 */ b3RecArgs_CreateDistanceJoint
 	var _ /* a at bp+24 */ b3RecArgs_WorldEnableContinuous
-	var _ /* a at bp+2432 */ b3RecArgs_CreateFilterJoint
-	var _ /* a at bp+2552 */ b3RecArgs_CreateMotorJoint
-	var _ /* a at bp+2728 */ b3RecArgs_CreatePrismaticJoint
-	var _ /* a at bp+2888 */ b3RecArgs_CreateRevoluteJoint
+	var _ /* a at bp+2424 */ b3RecArgs_CreateFilterJoint
+	var _ /* a at bp+2544 */ b3RecArgs_CreateMotorJoint
+	var _ /* a at bp+2720 */ b3RecArgs_CreatePrismaticJoint
+	var _ /* a at bp+2880 */ b3RecArgs_CreateRevoluteJoint
 	var _ /* a at bp+304 */ b3RecArgs_DestroyBody
 	var _ /* a at bp+3048 */ b3RecArgs_CreateSphericalJoint
 	var _ /* a at bp+312 */ b3RecArgs_BodySetTransform
@@ -6893,19 +7129,26 @@ func b3RecDispatchOne(tls *_Stack, rdr uintptr) (r int32) {
 	var _ /* a at bp+500 */ b3RecArgs_BodyApplyForceToCenter
 	var _ /* a at bp+5008 */ b3RecArgs_PogoJointSetMaxCompressionForce
 	var _ /* a at bp+5020 */ b3RecArgs_PogoJointSetNormal
-	var _ /* a at bp+5040 */ b3RecArgs_QueryOverlapAABB
-	var _ /* a at bp+5104 */ b3RecArgs_QueryOverlapShape
-	var _ /* a at bp+5168 */ b3RecArgs_QueryCastRay
-	var _ /* a at bp+5232 */ b3RecArgs_QueryCastShape
+	var _ /* a at bp+5040 */ b3RecArgs_CreateMotionLockJoint
+	var _ /* a at bp+5168 */ b3RecArgs_MotionLockJointEnableLinearLock
+	var _ /* a at bp+5184 */ b3RecArgs_MotionLockJointEnableAngularLock
+	var _ /* a at bp+5200 */ b3RecArgs_CreateTireJoint
 	var _ /* a at bp+524 */ b3RecArgs_BodyApplyTorque
-	var _ /* a at bp+5312 */ b3RecArgs_QueryCastRayClosest
-	var _ /* a at bp+5376 */ b3RecArgs_QueryCastMover
-	var _ /* a at bp+5464 */ b3RecArgs_QueryCollideMover
+	var _ /* a at bp+5408 */ b3RecArgs_TireJointSetContact
+	var _ /* a at bp+5440 */ b3RecArgs_TireJointSetBrakeForce
+	var _ /* a at bp+5452 */ b3RecArgs_RevoluteJointSetMaxSpringTorque
+	var _ /* a at bp+5464 */ b3RecArgs_QueryOverlapAABB
 	var _ /* a at bp+548 */ b3RecArgs_BodyApplyLinearImpulse
-	var _ /* a at bp+5544 */ b3RecArgs_QueryTag
-	var _ /* a at bp+5552 */ b3RecArgs_StateHash
-	var _ /* a at bp+5568 */ b3RecArgs_RecordingBounds
+	var _ /* a at bp+5528 */ b3RecArgs_QueryOverlapShape
+	var _ /* a at bp+5592 */ b3RecArgs_QueryCastRay
+	var _ /* a at bp+5656 */ b3RecArgs_QueryCastShape
+	var _ /* a at bp+5736 */ b3RecArgs_QueryCastRayClosest
+	var _ /* a at bp+5800 */ b3RecArgs_QueryCastMover
 	var _ /* a at bp+584 */ b3RecArgs_BodyApplyLinearImpulseToCenter
+	var _ /* a at bp+5888 */ b3RecArgs_QueryCollideMover
+	var _ /* a at bp+5968 */ b3RecArgs_QueryTag
+	var _ /* a at bp+5976 */ b3RecArgs_StateHash
+	var _ /* a at bp+5992 */ b3RecArgs_RecordingBounds
 	var _ /* a at bp+608 */ b3RecArgs_BodyApplyAngularImpulse
 	var _ /* a at bp+632 */ b3RecArgs_BodySetMassData
 	var _ /* a at bp+64 */ b3RecArgs_WorldExplode
@@ -6918,13 +7161,13 @@ func b3RecDispatchOne(tls *_Stack, rdr uintptr) (r int32) {
 	var _ /* a at bp+764 */ b3RecArgs_BodySetSleepThreshold
 	var _ /* a at bp+776 */ b3RecArgs_BodyDisable
 	var _ /* a at bp+784 */ b3RecArgs_BodyEnable
-	var _ /* a at bp+792 */ b3RecArgs_BodySetMotionLocks
-	var _ /* a at bp+808 */ b3RecArgs_BodySetBullet
-	var _ /* a at bp+820 */ b3RecArgs_BodyEnableContactRecycling
-	var _ /* a at bp+832 */ b3RecArgs_BodyEnableHitEvents
-	var _ /* a at bp+844 */ b3RecArgs_BodyAllowFastRotation
-	var _ /* a at bp+856 */ b3RecArgs_BodySetSafetyFactor
-	var _ /* a at bp+872 */ b3RecArgs_CreateSphereShape
+	var _ /* a at bp+792 */ b3RecArgs_BodySetFixedRotation
+	var _ /* a at bp+804 */ b3RecArgs_BodySetBullet
+	var _ /* a at bp+816 */ b3RecArgs_BodyEnableContactRecycling
+	var _ /* a at bp+828 */ b3RecArgs_BodyEnableHitEvents
+	var _ /* a at bp+840 */ b3RecArgs_BodyAllowFastRotation
+	var _ /* a at bp+852 */ b3RecArgs_BodySetSafetyFactor
+	var _ /* a at bp+864 */ b3RecArgs_CreateSphereShape
 	_, _, _ = opcode, payloadSize, payloadStart
 	if (*b3RecReader)(unsafe.Pointer(rdr)).Cursor >= (*b3RecReader)(unsafe.Pointer(rdr)).Size || !((*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0) {
 		return -int32(1)
@@ -7256,267 +7499,267 @@ func b3RecDispatchOne(tls *_Stack, rdr uintptr) (r int32) {
 			b3RecDispatch_BodyEnable(tls, bp+784, rdr)
 		}
 	case int32(0x36):
-		memset(tls, bp+792, 0, uint64(16))
-		(*(*b3RecArgs_BodySetMotionLocks)(unsafe.Add(nil, bp+792))).Body = b3RecR_BODYID(tls, rdr)
-		(*(*b3RecArgs_BodySetMotionLocks)(unsafe.Add(nil, bp+792))).Locks = b3RecR_LOCKS(tls, rdr)
+		memset(tls, bp+792, 0, uint64(12))
+		(*(*b3RecArgs_BodySetFixedRotation)(unsafe.Add(nil, bp+792))).Body = b3RecR_BODYID(tls, rdr)
+		(*(*b3RecArgs_BodySetFixedRotation)(unsafe.Add(nil, bp+792))).Flag = b3RecR_BOOL(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_BodySetMotionLocks(tls, bp+792, rdr)
+			b3RecDispatch_BodySetFixedRotation(tls, bp+792, rdr)
 		}
 	case int32(0x37):
-		memset(tls, bp+808, 0, uint64(12))
-		(*(*b3RecArgs_BodySetBullet)(unsafe.Add(nil, bp+808))).Body = b3RecR_BODYID(tls, rdr)
-		(*(*b3RecArgs_BodySetBullet)(unsafe.Add(nil, bp+808))).Flag = b3RecR_BOOL(tls, rdr)
+		memset(tls, bp+804, 0, uint64(12))
+		(*(*b3RecArgs_BodySetBullet)(unsafe.Add(nil, bp+804))).Body = b3RecR_BODYID(tls, rdr)
+		(*(*b3RecArgs_BodySetBullet)(unsafe.Add(nil, bp+804))).Flag = b3RecR_BOOL(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_BodySetBullet(tls, bp+808, rdr)
+			b3RecDispatch_BodySetBullet(tls, bp+804, rdr)
 		}
 	case int32(0x38):
-		memset(tls, bp+820, 0, uint64(12))
-		(*(*b3RecArgs_BodyEnableContactRecycling)(unsafe.Add(nil, bp+820))).Body = b3RecR_BODYID(tls, rdr)
-		(*(*b3RecArgs_BodyEnableContactRecycling)(unsafe.Add(nil, bp+820))).Flag = b3RecR_BOOL(tls, rdr)
+		memset(tls, bp+816, 0, uint64(12))
+		(*(*b3RecArgs_BodyEnableContactRecycling)(unsafe.Add(nil, bp+816))).Body = b3RecR_BODYID(tls, rdr)
+		(*(*b3RecArgs_BodyEnableContactRecycling)(unsafe.Add(nil, bp+816))).Flag = b3RecR_BOOL(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_BodyEnableContactRecycling(tls, bp+820, rdr)
+			b3RecDispatch_BodyEnableContactRecycling(tls, bp+816, rdr)
 		}
 	case int32(0x39):
-		memset(tls, bp+832, 0, uint64(12))
-		(*(*b3RecArgs_BodyEnableHitEvents)(unsafe.Add(nil, bp+832))).Body = b3RecR_BODYID(tls, rdr)
-		(*(*b3RecArgs_BodyEnableHitEvents)(unsafe.Add(nil, bp+832))).Flag = b3RecR_BOOL(tls, rdr)
+		memset(tls, bp+828, 0, uint64(12))
+		(*(*b3RecArgs_BodyEnableHitEvents)(unsafe.Add(nil, bp+828))).Body = b3RecR_BODYID(tls, rdr)
+		(*(*b3RecArgs_BodyEnableHitEvents)(unsafe.Add(nil, bp+828))).Flag = b3RecR_BOOL(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_BodyEnableHitEvents(tls, bp+832, rdr)
+			b3RecDispatch_BodyEnableHitEvents(tls, bp+828, rdr)
 		}
 	case int32(0x3A):
-		memset(tls, bp+844, 0, uint64(12))
-		(*(*b3RecArgs_BodyAllowFastRotation)(unsafe.Add(nil, bp+844))).Body = b3RecR_BODYID(tls, rdr)
-		(*(*b3RecArgs_BodyAllowFastRotation)(unsafe.Add(nil, bp+844))).Flag = b3RecR_BOOL(tls, rdr)
+		memset(tls, bp+840, 0, uint64(12))
+		(*(*b3RecArgs_BodyAllowFastRotation)(unsafe.Add(nil, bp+840))).Body = b3RecR_BODYID(tls, rdr)
+		(*(*b3RecArgs_BodyAllowFastRotation)(unsafe.Add(nil, bp+840))).Flag = b3RecR_BOOL(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_BodyAllowFastRotation(tls, bp+844, rdr)
+			b3RecDispatch_BodyAllowFastRotation(tls, bp+840, rdr)
 		}
 	case int32(0x3B):
-		memset(tls, bp+856, 0, uint64(12))
-		(*(*b3RecArgs_BodySetSafetyFactor)(unsafe.Add(nil, bp+856))).Body = b3RecR_BODYID(tls, rdr)
-		(*(*b3RecArgs_BodySetSafetyFactor)(unsafe.Add(nil, bp+856))).Value = b3RecR_F32(tls, rdr)
+		memset(tls, bp+852, 0, uint64(12))
+		(*(*b3RecArgs_BodySetSafetyFactor)(unsafe.Add(nil, bp+852))).Body = b3RecR_BODYID(tls, rdr)
+		(*(*b3RecArgs_BodySetSafetyFactor)(unsafe.Add(nil, bp+852))).Value = b3RecR_F32(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_BodySetSafetyFactor(tls, bp+856, rdr)
+			b3RecDispatch_BodySetSafetyFactor(tls, bp+852, rdr)
 		}
 		break
 	case int32(0x40):
-		memset(tls, bp+872, 0, uint64(144))
-		(*(*b3RecArgs_CreateSphereShape)(unsafe.Add(nil, bp+872))).Body = b3RecR_BODYID(tls, rdr)
-		(*(*b3RecArgs_CreateSphereShape)(unsafe.Add(nil, bp+872))).Def = b3RecR_SHAPEDEF(tls, rdr)
-		(*(*b3RecArgs_CreateSphereShape)(unsafe.Add(nil, bp+872))).Sphere = b3RecR_SPHERE(tls, rdr)
+		memset(tls, bp+864, 0, uint64(144))
+		(*(*b3RecArgs_CreateSphereShape)(unsafe.Add(nil, bp+864))).Body = b3RecR_BODYID(tls, rdr)
+		(*(*b3RecArgs_CreateSphereShape)(unsafe.Add(nil, bp+864))).Def = b3RecR_SHAPEDEF(tls, rdr)
+		(*(*b3RecArgs_CreateSphereShape)(unsafe.Add(nil, bp+864))).Sphere = b3RecR_SPHERE(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_CreateSphereShape(tls, bp+872, rdr)
+			b3RecDispatch_CreateSphereShape(tls, bp+864, rdr)
 		}
 	case int32(0x41):
-		memset(tls, bp+1016, 0, uint64(160))
-		(*(*b3RecArgs_CreateCapsuleShape)(unsafe.Add(nil, bp+1016))).Body = b3RecR_BODYID(tls, rdr)
-		(*(*b3RecArgs_CreateCapsuleShape)(unsafe.Add(nil, bp+1016))).Def = b3RecR_SHAPEDEF(tls, rdr)
-		(*(*b3RecArgs_CreateCapsuleShape)(unsafe.Add(nil, bp+1016))).Capsule = b3RecR_CAPSULE(tls, rdr)
+		memset(tls, bp+1008, 0, uint64(160))
+		(*(*b3RecArgs_CreateCapsuleShape)(unsafe.Add(nil, bp+1008))).Body = b3RecR_BODYID(tls, rdr)
+		(*(*b3RecArgs_CreateCapsuleShape)(unsafe.Add(nil, bp+1008))).Def = b3RecR_SHAPEDEF(tls, rdr)
+		(*(*b3RecArgs_CreateCapsuleShape)(unsafe.Add(nil, bp+1008))).Capsule = b3RecR_CAPSULE(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_CreateCapsuleShape(tls, bp+1016, rdr)
+			b3RecDispatch_CreateCapsuleShape(tls, bp+1008, rdr)
 		}
 	case int32(0x42):
-		memset(tls, bp+1176, 0, uint64(136))
-		(*(*b3RecArgs_CreateHullShape)(unsafe.Add(nil, bp+1176))).Body = b3RecR_BODYID(tls, rdr)
-		(*(*b3RecArgs_CreateHullShape)(unsafe.Add(nil, bp+1176))).Def = b3RecR_SHAPEDEF(tls, rdr)
-		(*(*b3RecArgs_CreateHullShape)(unsafe.Add(nil, bp+1176))).GeometryId = b3RecR_GEOMID(tls, rdr)
+		memset(tls, bp+1168, 0, uint64(136))
+		(*(*b3RecArgs_CreateHullShape)(unsafe.Add(nil, bp+1168))).Body = b3RecR_BODYID(tls, rdr)
+		(*(*b3RecArgs_CreateHullShape)(unsafe.Add(nil, bp+1168))).Def = b3RecR_SHAPEDEF(tls, rdr)
+		(*(*b3RecArgs_CreateHullShape)(unsafe.Add(nil, bp+1168))).GeometryId = b3RecR_GEOMID(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_CreateHullShape(tls, bp+1176, rdr)
+			b3RecDispatch_CreateHullShape(tls, bp+1168, rdr)
 		}
 	case int32(0x43):
-		memset(tls, bp+1312, 0, uint64(144))
-		(*(*b3RecArgs_CreateMeshShape)(unsafe.Add(nil, bp+1312))).Body = b3RecR_BODYID(tls, rdr)
-		(*(*b3RecArgs_CreateMeshShape)(unsafe.Add(nil, bp+1312))).Def = b3RecR_SHAPEDEF(tls, rdr)
-		(*(*b3RecArgs_CreateMeshShape)(unsafe.Add(nil, bp+1312))).GeometryId = b3RecR_GEOMID(tls, rdr)
-		(*(*b3RecArgs_CreateMeshShape)(unsafe.Add(nil, bp+1312))).Scale = b3RecR_VEC3(tls, rdr)
+		memset(tls, bp+1304, 0, uint64(144))
+		(*(*b3RecArgs_CreateMeshShape)(unsafe.Add(nil, bp+1304))).Body = b3RecR_BODYID(tls, rdr)
+		(*(*b3RecArgs_CreateMeshShape)(unsafe.Add(nil, bp+1304))).Def = b3RecR_SHAPEDEF(tls, rdr)
+		(*(*b3RecArgs_CreateMeshShape)(unsafe.Add(nil, bp+1304))).GeometryId = b3RecR_GEOMID(tls, rdr)
+		(*(*b3RecArgs_CreateMeshShape)(unsafe.Add(nil, bp+1304))).Scale = b3RecR_VEC3(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_CreateMeshShape(tls, bp+1312, rdr)
+			b3RecDispatch_CreateMeshShape(tls, bp+1304, rdr)
 		}
 	case int32(0x44):
-		memset(tls, bp+1456, 0, uint64(136))
-		(*(*b3RecArgs_CreateHeightFieldShape)(unsafe.Add(nil, bp+1456))).Body = b3RecR_BODYID(tls, rdr)
-		(*(*b3RecArgs_CreateHeightFieldShape)(unsafe.Add(nil, bp+1456))).Def = b3RecR_SHAPEDEF(tls, rdr)
-		(*(*b3RecArgs_CreateHeightFieldShape)(unsafe.Add(nil, bp+1456))).GeometryId = b3RecR_GEOMID(tls, rdr)
+		memset(tls, bp+1448, 0, uint64(136))
+		(*(*b3RecArgs_CreateHeightFieldShape)(unsafe.Add(nil, bp+1448))).Body = b3RecR_BODYID(tls, rdr)
+		(*(*b3RecArgs_CreateHeightFieldShape)(unsafe.Add(nil, bp+1448))).Def = b3RecR_SHAPEDEF(tls, rdr)
+		(*(*b3RecArgs_CreateHeightFieldShape)(unsafe.Add(nil, bp+1448))).GeometryId = b3RecR_GEOMID(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_CreateHeightFieldShape(tls, bp+1456, rdr)
+			b3RecDispatch_CreateHeightFieldShape(tls, bp+1448, rdr)
 		}
 	case int32(0x45):
-		memset(tls, bp+1592, 0, uint64(136))
-		(*(*b3RecArgs_CreateCompoundShape)(unsafe.Add(nil, bp+1592))).Body = b3RecR_BODYID(tls, rdr)
-		(*(*b3RecArgs_CreateCompoundShape)(unsafe.Add(nil, bp+1592))).Def = b3RecR_SHAPEDEF(tls, rdr)
-		(*(*b3RecArgs_CreateCompoundShape)(unsafe.Add(nil, bp+1592))).GeometryId = b3RecR_GEOMID(tls, rdr)
+		memset(tls, bp+1584, 0, uint64(136))
+		(*(*b3RecArgs_CreateCompoundShape)(unsafe.Add(nil, bp+1584))).Body = b3RecR_BODYID(tls, rdr)
+		(*(*b3RecArgs_CreateCompoundShape)(unsafe.Add(nil, bp+1584))).Def = b3RecR_SHAPEDEF(tls, rdr)
+		(*(*b3RecArgs_CreateCompoundShape)(unsafe.Add(nil, bp+1584))).GeometryId = b3RecR_GEOMID(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_CreateCompoundShape(tls, bp+1592, rdr)
+			b3RecDispatch_CreateCompoundShape(tls, bp+1584, rdr)
 		}
 	case int32(0x46):
-		memset(tls, bp+1728, 0, uint64(12))
-		(*(*b3RecArgs_DestroyShape)(unsafe.Add(nil, bp+1728))).Shape = b3RecR_SHAPEID(tls, rdr)
-		(*(*b3RecArgs_DestroyShape)(unsafe.Add(nil, bp+1728))).UpdateBodyMass = b3RecR_BOOL(tls, rdr)
+		memset(tls, bp+1720, 0, uint64(12))
+		(*(*b3RecArgs_DestroyShape)(unsafe.Add(nil, bp+1720))).Shape = b3RecR_SHAPEID(tls, rdr)
+		(*(*b3RecArgs_DestroyShape)(unsafe.Add(nil, bp+1720))).UpdateBodyMass = b3RecR_BOOL(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_DestroyShape(tls, bp+1728, rdr)
+			b3RecDispatch_DestroyShape(tls, bp+1720, rdr)
 		}
 		break
 	case int32(0x50):
-		memset(tls, bp+1740, 0, uint64(16))
-		(*(*b3RecArgs_ShapeSetDensity)(unsafe.Add(nil, bp+1740))).Shape = b3RecR_SHAPEID(tls, rdr)
-		(*(*b3RecArgs_ShapeSetDensity)(unsafe.Add(nil, bp+1740))).Density = b3RecR_F32(tls, rdr)
-		(*(*b3RecArgs_ShapeSetDensity)(unsafe.Add(nil, bp+1740))).UpdateBodyMass = b3RecR_BOOL(tls, rdr)
+		memset(tls, bp+1732, 0, uint64(16))
+		(*(*b3RecArgs_ShapeSetDensity)(unsafe.Add(nil, bp+1732))).Shape = b3RecR_SHAPEID(tls, rdr)
+		(*(*b3RecArgs_ShapeSetDensity)(unsafe.Add(nil, bp+1732))).Density = b3RecR_F32(tls, rdr)
+		(*(*b3RecArgs_ShapeSetDensity)(unsafe.Add(nil, bp+1732))).UpdateBodyMass = b3RecR_BOOL(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_ShapeSetDensity(tls, bp+1740, rdr)
+			b3RecDispatch_ShapeSetDensity(tls, bp+1732, rdr)
 		}
 	case int32(0x51):
-		memset(tls, bp+1756, 0, uint64(12))
-		(*(*b3RecArgs_ShapeSetFriction)(unsafe.Add(nil, bp+1756))).Shape = b3RecR_SHAPEID(tls, rdr)
-		(*(*b3RecArgs_ShapeSetFriction)(unsafe.Add(nil, bp+1756))).Friction = b3RecR_F32(tls, rdr)
+		memset(tls, bp+1748, 0, uint64(12))
+		(*(*b3RecArgs_ShapeSetFriction)(unsafe.Add(nil, bp+1748))).Shape = b3RecR_SHAPEID(tls, rdr)
+		(*(*b3RecArgs_ShapeSetFriction)(unsafe.Add(nil, bp+1748))).Friction = b3RecR_F32(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_ShapeSetFriction(tls, bp+1756, rdr)
+			b3RecDispatch_ShapeSetFriction(tls, bp+1748, rdr)
 		}
 	case int32(0x52):
-		memset(tls, bp+1768, 0, uint64(12))
-		(*(*b3RecArgs_ShapeSetRestitution)(unsafe.Add(nil, bp+1768))).Shape = b3RecR_SHAPEID(tls, rdr)
-		(*(*b3RecArgs_ShapeSetRestitution)(unsafe.Add(nil, bp+1768))).Restitution = b3RecR_F32(tls, rdr)
+		memset(tls, bp+1760, 0, uint64(12))
+		(*(*b3RecArgs_ShapeSetRestitution)(unsafe.Add(nil, bp+1760))).Shape = b3RecR_SHAPEID(tls, rdr)
+		(*(*b3RecArgs_ShapeSetRestitution)(unsafe.Add(nil, bp+1760))).Restitution = b3RecR_F32(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_ShapeSetRestitution(tls, bp+1768, rdr)
+			b3RecDispatch_ShapeSetRestitution(tls, bp+1760, rdr)
 		}
 	case int32(0x53):
-		memset(tls, bp+1784, 0, uint64(48))
-		(*(*b3RecArgs_ShapeSetSurfaceMaterial)(unsafe.Add(nil, bp+1784))).Shape = b3RecR_SHAPEID(tls, rdr)
-		(*(*b3RecArgs_ShapeSetSurfaceMaterial)(unsafe.Add(nil, bp+1784))).Material = b3RecR_MATERIAL(tls, rdr)
+		memset(tls, bp+1776, 0, uint64(48))
+		(*(*b3RecArgs_ShapeSetSurfaceMaterial)(unsafe.Add(nil, bp+1776))).Shape = b3RecR_SHAPEID(tls, rdr)
+		(*(*b3RecArgs_ShapeSetSurfaceMaterial)(unsafe.Add(nil, bp+1776))).Material = b3RecR_MATERIAL(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_ShapeSetSurfaceMaterial(tls, bp+1784, rdr)
+			b3RecDispatch_ShapeSetSurfaceMaterial(tls, bp+1776, rdr)
 		}
 	case int32(0x54):
-		memset(tls, bp+1832, 0, uint64(40))
-		(*(*b3RecArgs_ShapeSetFilter)(unsafe.Add(nil, bp+1832))).Shape = b3RecR_SHAPEID(tls, rdr)
-		(*(*b3RecArgs_ShapeSetFilter)(unsafe.Add(nil, bp+1832))).Filter = b3RecR_FILTER(tls, rdr)
-		(*(*b3RecArgs_ShapeSetFilter)(unsafe.Add(nil, bp+1832))).InvokeContacts = b3RecR_BOOL(tls, rdr)
+		memset(tls, bp+1824, 0, uint64(40))
+		(*(*b3RecArgs_ShapeSetFilter)(unsafe.Add(nil, bp+1824))).Shape = b3RecR_SHAPEID(tls, rdr)
+		(*(*b3RecArgs_ShapeSetFilter)(unsafe.Add(nil, bp+1824))).Filter = b3RecR_FILTER(tls, rdr)
+		(*(*b3RecArgs_ShapeSetFilter)(unsafe.Add(nil, bp+1824))).InvokeContacts = b3RecR_BOOL(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_ShapeSetFilter(tls, bp+1832, rdr)
+			b3RecDispatch_ShapeSetFilter(tls, bp+1824, rdr)
 		}
 	case int32(0x55):
-		memset(tls, bp+1872, 0, uint64(12))
-		(*(*b3RecArgs_ShapeEnableSensorEvents)(unsafe.Add(nil, bp+1872))).Shape = b3RecR_SHAPEID(tls, rdr)
-		(*(*b3RecArgs_ShapeEnableSensorEvents)(unsafe.Add(nil, bp+1872))).Flag = b3RecR_BOOL(tls, rdr)
+		memset(tls, bp+1864, 0, uint64(12))
+		(*(*b3RecArgs_ShapeEnableSensorEvents)(unsafe.Add(nil, bp+1864))).Shape = b3RecR_SHAPEID(tls, rdr)
+		(*(*b3RecArgs_ShapeEnableSensorEvents)(unsafe.Add(nil, bp+1864))).Flag = b3RecR_BOOL(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_ShapeEnableSensorEvents(tls, bp+1872, rdr)
+			b3RecDispatch_ShapeEnableSensorEvents(tls, bp+1864, rdr)
 		}
 	case int32(0x56):
-		memset(tls, bp+1884, 0, uint64(12))
-		(*(*b3RecArgs_ShapeEnableContactEvents)(unsafe.Add(nil, bp+1884))).Shape = b3RecR_SHAPEID(tls, rdr)
-		(*(*b3RecArgs_ShapeEnableContactEvents)(unsafe.Add(nil, bp+1884))).Flag = b3RecR_BOOL(tls, rdr)
+		memset(tls, bp+1876, 0, uint64(12))
+		(*(*b3RecArgs_ShapeEnableContactEvents)(unsafe.Add(nil, bp+1876))).Shape = b3RecR_SHAPEID(tls, rdr)
+		(*(*b3RecArgs_ShapeEnableContactEvents)(unsafe.Add(nil, bp+1876))).Flag = b3RecR_BOOL(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_ShapeEnableContactEvents(tls, bp+1884, rdr)
+			b3RecDispatch_ShapeEnableContactEvents(tls, bp+1876, rdr)
 		}
 	case int32(0x57):
-		memset(tls, bp+1896, 0, uint64(12))
-		(*(*b3RecArgs_ShapeEnablePreSolveEvents)(unsafe.Add(nil, bp+1896))).Shape = b3RecR_SHAPEID(tls, rdr)
-		(*(*b3RecArgs_ShapeEnablePreSolveEvents)(unsafe.Add(nil, bp+1896))).Flag = b3RecR_BOOL(tls, rdr)
+		memset(tls, bp+1888, 0, uint64(12))
+		(*(*b3RecArgs_ShapeEnablePreSolveEvents)(unsafe.Add(nil, bp+1888))).Shape = b3RecR_SHAPEID(tls, rdr)
+		(*(*b3RecArgs_ShapeEnablePreSolveEvents)(unsafe.Add(nil, bp+1888))).Flag = b3RecR_BOOL(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_ShapeEnablePreSolveEvents(tls, bp+1896, rdr)
+			b3RecDispatch_ShapeEnablePreSolveEvents(tls, bp+1888, rdr)
 		}
 	case int32(0x58):
-		memset(tls, bp+1908, 0, uint64(12))
-		(*(*b3RecArgs_ShapeEnableHitEvents)(unsafe.Add(nil, bp+1908))).Shape = b3RecR_SHAPEID(tls, rdr)
-		(*(*b3RecArgs_ShapeEnableHitEvents)(unsafe.Add(nil, bp+1908))).Flag = b3RecR_BOOL(tls, rdr)
+		memset(tls, bp+1900, 0, uint64(12))
+		(*(*b3RecArgs_ShapeEnableHitEvents)(unsafe.Add(nil, bp+1900))).Shape = b3RecR_SHAPEID(tls, rdr)
+		(*(*b3RecArgs_ShapeEnableHitEvents)(unsafe.Add(nil, bp+1900))).Flag = b3RecR_BOOL(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_ShapeEnableHitEvents(tls, bp+1908, rdr)
+			b3RecDispatch_ShapeEnableHitEvents(tls, bp+1900, rdr)
 		}
 	case int32(0x59):
-		memset(tls, bp+1920, 0, uint64(24))
-		(*(*b3RecArgs_ShapeSetSphere)(unsafe.Add(nil, bp+1920))).Shape = b3RecR_SHAPEID(tls, rdr)
-		(*(*b3RecArgs_ShapeSetSphere)(unsafe.Add(nil, bp+1920))).Sphere = b3RecR_SPHERE(tls, rdr)
+		memset(tls, bp+1912, 0, uint64(24))
+		(*(*b3RecArgs_ShapeSetSphere)(unsafe.Add(nil, bp+1912))).Shape = b3RecR_SHAPEID(tls, rdr)
+		(*(*b3RecArgs_ShapeSetSphere)(unsafe.Add(nil, bp+1912))).Sphere = b3RecR_SPHERE(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_ShapeSetSphere(tls, bp+1920, rdr)
+			b3RecDispatch_ShapeSetSphere(tls, bp+1912, rdr)
 		}
 	case int32(0x5A):
-		memset(tls, bp+1944, 0, uint64(36))
-		(*(*b3RecArgs_ShapeSetCapsule)(unsafe.Add(nil, bp+1944))).Shape = b3RecR_SHAPEID(tls, rdr)
-		(*(*b3RecArgs_ShapeSetCapsule)(unsafe.Add(nil, bp+1944))).Capsule = b3RecR_CAPSULE(tls, rdr)
+		memset(tls, bp+1936, 0, uint64(36))
+		(*(*b3RecArgs_ShapeSetCapsule)(unsafe.Add(nil, bp+1936))).Shape = b3RecR_SHAPEID(tls, rdr)
+		(*(*b3RecArgs_ShapeSetCapsule)(unsafe.Add(nil, bp+1936))).Capsule = b3RecR_CAPSULE(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_ShapeSetCapsule(tls, bp+1944, rdr)
+			b3RecDispatch_ShapeSetCapsule(tls, bp+1936, rdr)
 		}
 	case int32(0x5B):
-		memset(tls, bp+1980, 0, uint64(36))
-		(*(*b3RecArgs_ShapeApplyWind)(unsafe.Add(nil, bp+1980))).Shape = b3RecR_SHAPEID(tls, rdr)
-		(*(*b3RecArgs_ShapeApplyWind)(unsafe.Add(nil, bp+1980))).Wind = b3RecR_VEC3(tls, rdr)
-		(*(*b3RecArgs_ShapeApplyWind)(unsafe.Add(nil, bp+1980))).Drag = b3RecR_F32(tls, rdr)
-		(*(*b3RecArgs_ShapeApplyWind)(unsafe.Add(nil, bp+1980))).Lift = b3RecR_F32(tls, rdr)
-		(*(*b3RecArgs_ShapeApplyWind)(unsafe.Add(nil, bp+1980))).MaxSpeed = b3RecR_F32(tls, rdr)
-		(*(*b3RecArgs_ShapeApplyWind)(unsafe.Add(nil, bp+1980))).Wake = b3RecR_BOOL(tls, rdr)
+		memset(tls, bp+1972, 0, uint64(36))
+		(*(*b3RecArgs_ShapeApplyWind)(unsafe.Add(nil, bp+1972))).Shape = b3RecR_SHAPEID(tls, rdr)
+		(*(*b3RecArgs_ShapeApplyWind)(unsafe.Add(nil, bp+1972))).Wind = b3RecR_VEC3(tls, rdr)
+		(*(*b3RecArgs_ShapeApplyWind)(unsafe.Add(nil, bp+1972))).Drag = b3RecR_F32(tls, rdr)
+		(*(*b3RecArgs_ShapeApplyWind)(unsafe.Add(nil, bp+1972))).Lift = b3RecR_F32(tls, rdr)
+		(*(*b3RecArgs_ShapeApplyWind)(unsafe.Add(nil, bp+1972))).MaxSpeed = b3RecR_F32(tls, rdr)
+		(*(*b3RecArgs_ShapeApplyWind)(unsafe.Add(nil, bp+1972))).Wake = b3RecR_BOOL(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_ShapeApplyWind(tls, bp+1980, rdr)
+			b3RecDispatch_ShapeApplyWind(tls, bp+1972, rdr)
 		}
 	case int32(0x5C):
-		memset(tls, bp+2016, 0, uint64(16))
-		(*(*b3RecArgs_ShapeSetName)(unsafe.Add(nil, bp+2016))).Shape = b3RecR_SHAPEID(tls, rdr)
-		(*(*b3RecArgs_ShapeSetName)(unsafe.Add(nil, bp+2016))).Name = b3RecR_STR(tls, rdr)
+		memset(tls, bp+2008, 0, uint64(16))
+		(*(*b3RecArgs_ShapeSetName)(unsafe.Add(nil, bp+2008))).Shape = b3RecR_SHAPEID(tls, rdr)
+		(*(*b3RecArgs_ShapeSetName)(unsafe.Add(nil, bp+2008))).Name = b3RecR_STR(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_ShapeSetName(tls, bp+2016, rdr)
+			b3RecDispatch_ShapeSetName(tls, bp+2008, rdr)
 		}
 	case int32(0x5D):
-		memset(tls, bp+2032, 0, uint64(56))
-		(*(*b3RecArgs_ShapeSetMeshMaterial)(unsafe.Add(nil, bp+2032))).Shape = b3RecR_SHAPEID(tls, rdr)
-		(*(*b3RecArgs_ShapeSetMeshMaterial)(unsafe.Add(nil, bp+2032))).Material = b3RecR_MATERIAL(tls, rdr)
-		(*(*b3RecArgs_ShapeSetMeshMaterial)(unsafe.Add(nil, bp+2032))).Index = b3RecR_I32(tls, rdr)
+		memset(tls, bp+2024, 0, uint64(56))
+		(*(*b3RecArgs_ShapeSetMeshMaterial)(unsafe.Add(nil, bp+2024))).Shape = b3RecR_SHAPEID(tls, rdr)
+		(*(*b3RecArgs_ShapeSetMeshMaterial)(unsafe.Add(nil, bp+2024))).Material = b3RecR_MATERIAL(tls, rdr)
+		(*(*b3RecArgs_ShapeSetMeshMaterial)(unsafe.Add(nil, bp+2024))).Index = b3RecR_I32(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_ShapeSetMeshMaterial(tls, bp+2032, rdr)
+			b3RecDispatch_ShapeSetMeshMaterial(tls, bp+2024, rdr)
 		}
 	case int32(0x5E):
-		memset(tls, bp+2088, 0, uint64(12))
-		(*(*b3RecArgs_ShapeSetHull)(unsafe.Add(nil, bp+2088))).Shape = b3RecR_SHAPEID(tls, rdr)
-		(*(*b3RecArgs_ShapeSetHull)(unsafe.Add(nil, bp+2088))).GeometryId = b3RecR_GEOMID(tls, rdr)
+		memset(tls, bp+2080, 0, uint64(12))
+		(*(*b3RecArgs_ShapeSetHull)(unsafe.Add(nil, bp+2080))).Shape = b3RecR_SHAPEID(tls, rdr)
+		(*(*b3RecArgs_ShapeSetHull)(unsafe.Add(nil, bp+2080))).GeometryId = b3RecR_GEOMID(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_ShapeSetHull(tls, bp+2088, rdr)
+			b3RecDispatch_ShapeSetHull(tls, bp+2080, rdr)
 		}
 	case int32(0x5F):
-		memset(tls, bp+2100, 0, uint64(24))
-		(*(*b3RecArgs_ShapeSetMesh)(unsafe.Add(nil, bp+2100))).Shape = b3RecR_SHAPEID(tls, rdr)
-		(*(*b3RecArgs_ShapeSetMesh)(unsafe.Add(nil, bp+2100))).GeometryId = b3RecR_GEOMID(tls, rdr)
-		(*(*b3RecArgs_ShapeSetMesh)(unsafe.Add(nil, bp+2100))).Scale = b3RecR_VEC3(tls, rdr)
+		memset(tls, bp+2092, 0, uint64(24))
+		(*(*b3RecArgs_ShapeSetMesh)(unsafe.Add(nil, bp+2092))).Shape = b3RecR_SHAPEID(tls, rdr)
+		(*(*b3RecArgs_ShapeSetMesh)(unsafe.Add(nil, bp+2092))).GeometryId = b3RecR_GEOMID(tls, rdr)
+		(*(*b3RecArgs_ShapeSetMesh)(unsafe.Add(nil, bp+2092))).Scale = b3RecR_VEC3(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_ShapeSetMesh(tls, bp+2100, rdr)
+			b3RecDispatch_ShapeSetMesh(tls, bp+2092, rdr)
 		}
 		break
 	case int32(0x90):
-		memset(tls, bp+2128, 0, uint64(136))
-		(*(*b3RecArgs_CreateParallelJoint)(unsafe.Add(nil, bp+2128))).World = b3RecR_WORLDID(tls, rdr)
-		(*(*b3RecArgs_CreateParallelJoint)(unsafe.Add(nil, bp+2128))).Def = b3RecR_PARALLELJOINTDEF(tls, rdr)
+		memset(tls, bp+2120, 0, uint64(136))
+		(*(*b3RecArgs_CreateParallelJoint)(unsafe.Add(nil, bp+2120))).World = b3RecR_WORLDID(tls, rdr)
+		(*(*b3RecArgs_CreateParallelJoint)(unsafe.Add(nil, bp+2120))).Def = b3RecR_PARALLELJOINTDEF(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_CreateParallelJoint(tls, bp+2128, rdr)
+			b3RecDispatch_CreateParallelJoint(tls, bp+2120, rdr)
 		}
 	case int32(0x91):
-		memset(tls, bp+2264, 0, uint64(168))
-		(*(*b3RecArgs_CreateDistanceJoint)(unsafe.Add(nil, bp+2264))).World = b3RecR_WORLDID(tls, rdr)
-		(*(*b3RecArgs_CreateDistanceJoint)(unsafe.Add(nil, bp+2264))).Def = b3RecR_DISTANCEJOINTDEF(tls, rdr)
+		memset(tls, bp+2256, 0, uint64(168))
+		(*(*b3RecArgs_CreateDistanceJoint)(unsafe.Add(nil, bp+2256))).World = b3RecR_WORLDID(tls, rdr)
+		(*(*b3RecArgs_CreateDistanceJoint)(unsafe.Add(nil, bp+2256))).Def = b3RecR_DISTANCEJOINTDEF(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_CreateDistanceJoint(tls, bp+2264, rdr)
+			b3RecDispatch_CreateDistanceJoint(tls, bp+2256, rdr)
 		}
 	case int32(0x92):
-		memset(tls, bp+2432, 0, uint64(120))
-		(*(*b3RecArgs_CreateFilterJoint)(unsafe.Add(nil, bp+2432))).World = b3RecR_WORLDID(tls, rdr)
-		(*(*b3RecArgs_CreateFilterJoint)(unsafe.Add(nil, bp+2432))).Def = b3RecR_FILTERJOINTDEF(tls, rdr)
+		memset(tls, bp+2424, 0, uint64(120))
+		(*(*b3RecArgs_CreateFilterJoint)(unsafe.Add(nil, bp+2424))).World = b3RecR_WORLDID(tls, rdr)
+		(*(*b3RecArgs_CreateFilterJoint)(unsafe.Add(nil, bp+2424))).Def = b3RecR_FILTERJOINTDEF(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_CreateFilterJoint(tls, bp+2432, rdr)
+			b3RecDispatch_CreateFilterJoint(tls, bp+2424, rdr)
 		}
 	case int32(0x93):
-		memset(tls, bp+2552, 0, uint64(176))
-		(*(*b3RecArgs_CreateMotorJoint)(unsafe.Add(nil, bp+2552))).World = b3RecR_WORLDID(tls, rdr)
-		(*(*b3RecArgs_CreateMotorJoint)(unsafe.Add(nil, bp+2552))).Def = b3RecR_MOTORJOINTDEF(tls, rdr)
+		memset(tls, bp+2544, 0, uint64(176))
+		(*(*b3RecArgs_CreateMotorJoint)(unsafe.Add(nil, bp+2544))).World = b3RecR_WORLDID(tls, rdr)
+		(*(*b3RecArgs_CreateMotorJoint)(unsafe.Add(nil, bp+2544))).Def = b3RecR_MOTORJOINTDEF(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_CreateMotorJoint(tls, bp+2552, rdr)
+			b3RecDispatch_CreateMotorJoint(tls, bp+2544, rdr)
 		}
 	case int32(0x94):
-		memset(tls, bp+2728, 0, uint64(160))
-		(*(*b3RecArgs_CreatePrismaticJoint)(unsafe.Add(nil, bp+2728))).World = b3RecR_WORLDID(tls, rdr)
-		(*(*b3RecArgs_CreatePrismaticJoint)(unsafe.Add(nil, bp+2728))).Def = b3RecR_PRISMATICJOINTDEF(tls, rdr)
+		memset(tls, bp+2720, 0, uint64(160))
+		(*(*b3RecArgs_CreatePrismaticJoint)(unsafe.Add(nil, bp+2720))).World = b3RecR_WORLDID(tls, rdr)
+		(*(*b3RecArgs_CreatePrismaticJoint)(unsafe.Add(nil, bp+2720))).Def = b3RecR_PRISMATICJOINTDEF(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_CreatePrismaticJoint(tls, bp+2728, rdr)
+			b3RecDispatch_CreatePrismaticJoint(tls, bp+2720, rdr)
 		}
 	case int32(0x95):
-		memset(tls, bp+2888, 0, uint64(160))
-		(*(*b3RecArgs_CreateRevoluteJoint)(unsafe.Add(nil, bp+2888))).World = b3RecR_WORLDID(tls, rdr)
-		(*(*b3RecArgs_CreateRevoluteJoint)(unsafe.Add(nil, bp+2888))).Def = b3RecR_REVOLUTEJOINTDEF(tls, rdr)
+		memset(tls, bp+2880, 0, uint64(168))
+		(*(*b3RecArgs_CreateRevoluteJoint)(unsafe.Add(nil, bp+2880))).World = b3RecR_WORLDID(tls, rdr)
+		(*(*b3RecArgs_CreateRevoluteJoint)(unsafe.Add(nil, bp+2880))).Def = b3RecR_REVOLUTEJOINTDEF(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_CreateRevoluteJoint(tls, bp+2888, rdr)
+			b3RecDispatch_CreateRevoluteJoint(tls, bp+2880, rdr)
 		}
 	case int32(0x96):
 		memset(tls, bp+3048, 0, uint64(192))
@@ -8181,94 +8424,148 @@ func b3RecDispatchOne(tls *_Stack, rdr uintptr) (r int32) {
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
 			b3RecDispatch_PogoJointSetNormal(tls, bp+5020, rdr)
 		}
+	case int32(0x8B):
+		memset(tls, bp+5040, 0, uint64(128))
+		(*(*b3RecArgs_CreateMotionLockJoint)(unsafe.Add(nil, bp+5040))).World = b3RecR_WORLDID(tls, rdr)
+		(*(*b3RecArgs_CreateMotionLockJoint)(unsafe.Add(nil, bp+5040))).Def = b3RecR_MOTIONLOCKJOINTDEF(tls, rdr)
+		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
+			b3RecDispatch_CreateMotionLockJoint(tls, bp+5040, rdr)
+		}
+	case int32(0x8C):
+		memset(tls, bp+5168, 0, uint64(16))
+		(*(*b3RecArgs_MotionLockJointEnableLinearLock)(unsafe.Add(nil, bp+5168))).Joint = b3RecR_JOINTID(tls, rdr)
+		(*(*b3RecArgs_MotionLockJointEnableLinearLock)(unsafe.Add(nil, bp+5168))).Axis = b3RecR_I32(tls, rdr)
+		(*(*b3RecArgs_MotionLockJointEnableLinearLock)(unsafe.Add(nil, bp+5168))).Flag = b3RecR_BOOL(tls, rdr)
+		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
+			b3RecDispatch_MotionLockJointEnableLinearLock(tls, bp+5168, rdr)
+		}
+	case int32(0x8D):
+		memset(tls, bp+5184, 0, uint64(12))
+		(*(*b3RecArgs_MotionLockJointEnableAngularLock)(unsafe.Add(nil, bp+5184))).Joint = b3RecR_JOINTID(tls, rdr)
+		(*(*b3RecArgs_MotionLockJointEnableAngularLock)(unsafe.Add(nil, bp+5184))).Flag = b3RecR_BOOL(tls, rdr)
+		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
+			b3RecDispatch_MotionLockJointEnableAngularLock(tls, bp+5184, rdr)
+		}
+		break
+	case int32(0x8E):
+		memset(tls, bp+5200, 0, uint64(208))
+		(*(*b3RecArgs_CreateTireJoint)(unsafe.Add(nil, bp+5200))).World = b3RecR_WORLDID(tls, rdr)
+		(*(*b3RecArgs_CreateTireJoint)(unsafe.Add(nil, bp+5200))).Def = b3RecR_TIREJOINTDEF(tls, rdr)
+		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
+			b3RecDispatch_CreateTireJoint(tls, bp+5200, rdr)
+		}
+	case int32(0x8F):
+		memset(tls, bp+5408, 0, uint64(32))
+		(*(*b3RecArgs_TireJointSetContact)(unsafe.Add(nil, bp+5408))).Joint = b3RecR_JOINTID(tls, rdr)
+		(*(*b3RecArgs_TireJointSetContact)(unsafe.Add(nil, bp+5408))).LocalPoint = b3RecR_VEC3(tls, rdr)
+		(*(*b3RecArgs_TireJointSetContact)(unsafe.Add(nil, bp+5408))).Normal = b3RecR_VEC3(tls, rdr)
+		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
+			b3RecDispatch_TireJointSetContact(tls, bp+5408, rdr)
+		}
+		break
+	case int32(0x71):
+		memset(tls, bp+5440, 0, uint64(12))
+		(*(*b3RecArgs_TireJointSetBrakeForce)(unsafe.Add(nil, bp+5440))).Joint = b3RecR_JOINTID(tls, rdr)
+		(*(*b3RecArgs_TireJointSetBrakeForce)(unsafe.Add(nil, bp+5440))).Force = b3RecR_F32(tls, rdr)
+		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
+			b3RecDispatch_TireJointSetBrakeForce(tls, bp+5440, rdr)
+		}
+		break
+	case int32(0x72):
+		memset(tls, bp+5452, 0, uint64(12))
+		(*(*b3RecArgs_RevoluteJointSetMaxSpringTorque)(unsafe.Add(nil, bp+5452))).Joint = b3RecR_JOINTID(tls, rdr)
+		(*(*b3RecArgs_RevoluteJointSetMaxSpringTorque)(unsafe.Add(nil, bp+5452))).Torque = b3RecR_F32(tls, rdr)
+		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
+			b3RecDispatch_RevoluteJointSetMaxSpringTorque(tls, bp+5452, rdr)
+		}
 		break
 	case int32(0xE8):
-		memset(tls, bp+5040, 0, uint64(64))
-		(*(*b3RecArgs_QueryOverlapAABB)(unsafe.Add(nil, bp+5040))).World = b3RecR_WORLDID(tls, rdr)
-		(*(*b3RecArgs_QueryOverlapAABB)(unsafe.Add(nil, bp+5040))).Aabb = b3RecR_AABB(tls, rdr)
-		(*(*b3RecArgs_QueryOverlapAABB)(unsafe.Add(nil, bp+5040))).Filter = b3RecR_QUERYFILTER(tls, rdr)
+		memset(tls, bp+5464, 0, uint64(64))
+		(*(*b3RecArgs_QueryOverlapAABB)(unsafe.Add(nil, bp+5464))).World = b3RecR_WORLDID(tls, rdr)
+		(*(*b3RecArgs_QueryOverlapAABB)(unsafe.Add(nil, bp+5464))).Aabb = b3RecR_AABB(tls, rdr)
+		(*(*b3RecArgs_QueryOverlapAABB)(unsafe.Add(nil, bp+5464))).Filter = b3RecR_QUERYFILTER(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_QueryOverlapAABB(tls, bp+5040, rdr)
+			b3RecDispatch_QueryOverlapAABB(tls, bp+5464, rdr)
 		}
 	case int32(0xE9):
-		memset(tls, bp+5104, 0, uint64(64))
-		(*(*b3RecArgs_QueryOverlapShape)(unsafe.Add(nil, bp+5104))).World = b3RecR_WORLDID(tls, rdr)
-		(*(*b3RecArgs_QueryOverlapShape)(unsafe.Add(nil, bp+5104))).Origin = b3RecR_POSITION(tls, rdr)
-		(*(*b3RecArgs_QueryOverlapShape)(unsafe.Add(nil, bp+5104))).Proxy = b3RecR_SHAPEPROXY(tls, rdr)
-		(*(*b3RecArgs_QueryOverlapShape)(unsafe.Add(nil, bp+5104))).Filter = b3RecR_QUERYFILTER(tls, rdr)
+		memset(tls, bp+5528, 0, uint64(64))
+		(*(*b3RecArgs_QueryOverlapShape)(unsafe.Add(nil, bp+5528))).World = b3RecR_WORLDID(tls, rdr)
+		(*(*b3RecArgs_QueryOverlapShape)(unsafe.Add(nil, bp+5528))).Origin = b3RecR_POSITION(tls, rdr)
+		(*(*b3RecArgs_QueryOverlapShape)(unsafe.Add(nil, bp+5528))).Proxy = b3RecR_SHAPEPROXY(tls, rdr)
+		(*(*b3RecArgs_QueryOverlapShape)(unsafe.Add(nil, bp+5528))).Filter = b3RecR_QUERYFILTER(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_QueryOverlapShape(tls, bp+5104, rdr)
+			b3RecDispatch_QueryOverlapShape(tls, bp+5528, rdr)
 		}
 	case int32(0xEA):
-		memset(tls, bp+5168, 0, uint64(64))
-		(*(*b3RecArgs_QueryCastRay)(unsafe.Add(nil, bp+5168))).World = b3RecR_WORLDID(tls, rdr)
-		(*(*b3RecArgs_QueryCastRay)(unsafe.Add(nil, bp+5168))).Origin = b3RecR_POSITION(tls, rdr)
-		(*(*b3RecArgs_QueryCastRay)(unsafe.Add(nil, bp+5168))).Translation = b3RecR_VEC3(tls, rdr)
-		(*(*b3RecArgs_QueryCastRay)(unsafe.Add(nil, bp+5168))).Filter = b3RecR_QUERYFILTER(tls, rdr)
+		memset(tls, bp+5592, 0, uint64(64))
+		(*(*b3RecArgs_QueryCastRay)(unsafe.Add(nil, bp+5592))).World = b3RecR_WORLDID(tls, rdr)
+		(*(*b3RecArgs_QueryCastRay)(unsafe.Add(nil, bp+5592))).Origin = b3RecR_POSITION(tls, rdr)
+		(*(*b3RecArgs_QueryCastRay)(unsafe.Add(nil, bp+5592))).Translation = b3RecR_VEC3(tls, rdr)
+		(*(*b3RecArgs_QueryCastRay)(unsafe.Add(nil, bp+5592))).Filter = b3RecR_QUERYFILTER(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_QueryCastRay(tls, bp+5168, rdr)
+			b3RecDispatch_QueryCastRay(tls, bp+5592, rdr)
 		}
 	case int32(0xEB):
-		memset(tls, bp+5232, 0, uint64(80))
-		(*(*b3RecArgs_QueryCastShape)(unsafe.Add(nil, bp+5232))).World = b3RecR_WORLDID(tls, rdr)
-		(*(*b3RecArgs_QueryCastShape)(unsafe.Add(nil, bp+5232))).Origin = b3RecR_POSITION(tls, rdr)
-		(*(*b3RecArgs_QueryCastShape)(unsafe.Add(nil, bp+5232))).Proxy = b3RecR_SHAPEPROXY(tls, rdr)
-		(*(*b3RecArgs_QueryCastShape)(unsafe.Add(nil, bp+5232))).Translation = b3RecR_VEC3(tls, rdr)
-		(*(*b3RecArgs_QueryCastShape)(unsafe.Add(nil, bp+5232))).Filter = b3RecR_QUERYFILTER(tls, rdr)
+		memset(tls, bp+5656, 0, uint64(80))
+		(*(*b3RecArgs_QueryCastShape)(unsafe.Add(nil, bp+5656))).World = b3RecR_WORLDID(tls, rdr)
+		(*(*b3RecArgs_QueryCastShape)(unsafe.Add(nil, bp+5656))).Origin = b3RecR_POSITION(tls, rdr)
+		(*(*b3RecArgs_QueryCastShape)(unsafe.Add(nil, bp+5656))).Proxy = b3RecR_SHAPEPROXY(tls, rdr)
+		(*(*b3RecArgs_QueryCastShape)(unsafe.Add(nil, bp+5656))).Translation = b3RecR_VEC3(tls, rdr)
+		(*(*b3RecArgs_QueryCastShape)(unsafe.Add(nil, bp+5656))).Filter = b3RecR_QUERYFILTER(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_QueryCastShape(tls, bp+5232, rdr)
+			b3RecDispatch_QueryCastShape(tls, bp+5656, rdr)
 		}
 	case int32(0xEC):
-		memset(tls, bp+5312, 0, uint64(64))
-		(*(*b3RecArgs_QueryCastRayClosest)(unsafe.Add(nil, bp+5312))).World = b3RecR_WORLDID(tls, rdr)
-		(*(*b3RecArgs_QueryCastRayClosest)(unsafe.Add(nil, bp+5312))).Origin = b3RecR_POSITION(tls, rdr)
-		(*(*b3RecArgs_QueryCastRayClosest)(unsafe.Add(nil, bp+5312))).Translation = b3RecR_VEC3(tls, rdr)
-		(*(*b3RecArgs_QueryCastRayClosest)(unsafe.Add(nil, bp+5312))).Filter = b3RecR_QUERYFILTER(tls, rdr)
+		memset(tls, bp+5736, 0, uint64(64))
+		(*(*b3RecArgs_QueryCastRayClosest)(unsafe.Add(nil, bp+5736))).World = b3RecR_WORLDID(tls, rdr)
+		(*(*b3RecArgs_QueryCastRayClosest)(unsafe.Add(nil, bp+5736))).Origin = b3RecR_POSITION(tls, rdr)
+		(*(*b3RecArgs_QueryCastRayClosest)(unsafe.Add(nil, bp+5736))).Translation = b3RecR_VEC3(tls, rdr)
+		(*(*b3RecArgs_QueryCastRayClosest)(unsafe.Add(nil, bp+5736))).Filter = b3RecR_QUERYFILTER(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_QueryCastRayClosest(tls, bp+5312, rdr)
+			b3RecDispatch_QueryCastRayClosest(tls, bp+5736, rdr)
 		}
 	case int32(0xED):
-		memset(tls, bp+5376, 0, uint64(88))
-		(*(*b3RecArgs_QueryCastMover)(unsafe.Add(nil, bp+5376))).World = b3RecR_WORLDID(tls, rdr)
-		(*(*b3RecArgs_QueryCastMover)(unsafe.Add(nil, bp+5376))).Origin = b3RecR_POSITION(tls, rdr)
-		(*(*b3RecArgs_QueryCastMover)(unsafe.Add(nil, bp+5376))).Mover = b3RecR_CAPSULE(tls, rdr)
-		(*(*b3RecArgs_QueryCastMover)(unsafe.Add(nil, bp+5376))).Translation = b3RecR_VEC3(tls, rdr)
-		(*(*b3RecArgs_QueryCastMover)(unsafe.Add(nil, bp+5376))).Filter = b3RecR_QUERYFILTER(tls, rdr)
+		memset(tls, bp+5800, 0, uint64(88))
+		(*(*b3RecArgs_QueryCastMover)(unsafe.Add(nil, bp+5800))).World = b3RecR_WORLDID(tls, rdr)
+		(*(*b3RecArgs_QueryCastMover)(unsafe.Add(nil, bp+5800))).Origin = b3RecR_POSITION(tls, rdr)
+		(*(*b3RecArgs_QueryCastMover)(unsafe.Add(nil, bp+5800))).Mover = b3RecR_CAPSULE(tls, rdr)
+		(*(*b3RecArgs_QueryCastMover)(unsafe.Add(nil, bp+5800))).Translation = b3RecR_VEC3(tls, rdr)
+		(*(*b3RecArgs_QueryCastMover)(unsafe.Add(nil, bp+5800))).Filter = b3RecR_QUERYFILTER(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_QueryCastMover(tls, bp+5376, rdr)
+			b3RecDispatch_QueryCastMover(tls, bp+5800, rdr)
 		}
 	case int32(0xEE):
-		memset(tls, bp+5464, 0, uint64(80))
-		(*(*b3RecArgs_QueryCollideMover)(unsafe.Add(nil, bp+5464))).World = b3RecR_WORLDID(tls, rdr)
-		(*(*b3RecArgs_QueryCollideMover)(unsafe.Add(nil, bp+5464))).Origin = b3RecR_POSITION(tls, rdr)
-		(*(*b3RecArgs_QueryCollideMover)(unsafe.Add(nil, bp+5464))).Mover = b3RecR_CAPSULE(tls, rdr)
-		(*(*b3RecArgs_QueryCollideMover)(unsafe.Add(nil, bp+5464))).Filter = b3RecR_QUERYFILTER(tls, rdr)
+		memset(tls, bp+5888, 0, uint64(80))
+		(*(*b3RecArgs_QueryCollideMover)(unsafe.Add(nil, bp+5888))).World = b3RecR_WORLDID(tls, rdr)
+		(*(*b3RecArgs_QueryCollideMover)(unsafe.Add(nil, bp+5888))).Origin = b3RecR_POSITION(tls, rdr)
+		(*(*b3RecArgs_QueryCollideMover)(unsafe.Add(nil, bp+5888))).Mover = b3RecR_CAPSULE(tls, rdr)
+		(*(*b3RecArgs_QueryCollideMover)(unsafe.Add(nil, bp+5888))).Filter = b3RecR_QUERYFILTER(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_QueryCollideMover(tls, bp+5464, rdr)
+			b3RecDispatch_QueryCollideMover(tls, bp+5888, rdr)
 		}
 		break
 	case int32(0xEF):
-		memset(tls, bp+5544, 0, uint64(8))
-		(*(*b3RecArgs_QueryTag)(unsafe.Add(nil, bp+5544))).Key = b3RecR_U64(tls, rdr)
+		memset(tls, bp+5968, 0, uint64(8))
+		(*(*b3RecArgs_QueryTag)(unsafe.Add(nil, bp+5968))).Key = b3RecR_U64(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_QueryTag(tls, bp+5544, rdr)
+			b3RecDispatch_QueryTag(tls, bp+5968, rdr)
 		}
 	case int32(0xF1):
-		memset(tls, bp+5552, 0, uint64(16))
-		(*(*b3RecArgs_StateHash)(unsafe.Add(nil, bp+5552))).World = b3RecR_WORLDID(tls, rdr)
-		(*(*b3RecArgs_StateHash)(unsafe.Add(nil, bp+5552))).Hash = b3RecR_U64(tls, rdr)
+		memset(tls, bp+5976, 0, uint64(16))
+		(*(*b3RecArgs_StateHash)(unsafe.Add(nil, bp+5976))).World = b3RecR_WORLDID(tls, rdr)
+		(*(*b3RecArgs_StateHash)(unsafe.Add(nil, bp+5976))).Hash = b3RecR_U64(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_StateHash(tls, bp+5552, rdr)
+			b3RecDispatch_StateHash(tls, bp+5976, rdr)
 		}
 		break
 	case int32(0xF2):
-		memset(tls, bp+5568, 0, uint64(24))
-		(*(*b3RecArgs_RecordingBounds)(unsafe.Add(nil, bp+5568))).Bounds = b3RecR_AABB(tls, rdr)
+		memset(tls, bp+5992, 0, uint64(24))
+		(*(*b3RecArgs_RecordingBounds)(unsafe.Add(nil, bp+5992))).Bounds = b3RecR_AABB(tls, rdr)
 		if (*b3RecReader)(unsafe.Pointer(rdr)).Ok != 0 {
-			b3RecDispatch_RecordingBounds(tls, bp+5568, rdr)
+			b3RecDispatch_RecordingBounds(tls, bp+5992, rdr)
 		}
 	default:
-		printf(tls, __ccgo_ts+27892, vaList(bp+5600, int32FromUint8(opcode), payloadSize))
+		printf(tls, __ccgo_ts+32280, vaList(bp+6024, int32FromUint8(opcode), payloadSize))
 		// payloadStart is in bounds, so size - payloadStart is the bytes left to skip over
 		if payloadSize > uint32FromInt32((*b3RecReader)(unsafe.Pointer(rdr)).Size-payloadStart) {
 			(*b3RecReader)(unsafe.Pointer(rdr)).Ok = boolUint8(false1 != 0)
@@ -9038,11 +9335,11 @@ func b3RecLoadSlots(tls *_Stack, rdr uintptr, data uintptr, size int32, registry
 	regStart = int32FromUint64(registryOffset)
 	regEnd = regStart + int32FromUint64(registryByteCount)
 	if regEnd > size {
-		printf(tls, __ccgo_ts+27948, 0)
+		printf(tls, __ccgo_ts+32336, 0)
 		return boolUint8(false1 != 0)
 	}
 	if regStart+int32(4) > size {
-		printf(tls, __ccgo_ts+27992, 0)
+		printf(tls, __ccgo_ts+32380, 0)
 		return boolUint8(false1 != 0)
 	}
 	dataEnd = data + uintptr(regEnd)
@@ -9058,7 +9355,7 @@ func b3RecLoadSlots(tls *_Stack, rdr uintptr, data uintptr, size int32, registry
 	// Each entry is at least 5 bytes (kind + 4-byte length). A count that cannot fit the remaining
 	// registry bytes is a corrupt header, so reject it before allocating.
 	if rp > dataEnd || uint64(count) > uint64FromInt64(int64(dataEnd)-int64(rp))/uint64(5) {
-		printf(tls, __ccgo_ts+28026, 0)
+		printf(tls, __ccgo_ts+32414, 0)
 		return boolUint8(false1 != 0)
 	}
 	slots = b3Alloc(tls, uint64(count)*uint64(16))
@@ -9069,7 +9366,7 @@ func b3RecLoadSlots(tls *_Stack, rdr uintptr, data uintptr, size int32, registry
 			break
 		}
 		if rp+uintptr(5) > dataEnd {
-			printf(tls, __ccgo_ts+28069, vaList(bp+8, i))
+			printf(tls, __ccgo_ts+32457, vaList(bp+8, i))
 			b3RecFreeSlots(tls, slots, int32FromUint32(count))
 			return boolUint8(false1 != 0)
 		}
@@ -9078,10 +9375,10 @@ func b3RecLoadSlots(tls *_Stack, rdr uintptr, data uintptr, size int32, registry
 		rp = rp + uintptr(5)
 		error1 = uintptrFromInt32(0)
 		if byteCount == uint32(0) || byteCount > uint32FromInt32(int32FromInt32(_INT32_MAX1)) {
-			error1 = __ccgo_ts + 28115
+			error1 = __ccgo_ts + 32503
 		} else {
 			if uint64(byteCount) > uint64FromInt64(int64(dataEnd)-int64(rp)) {
-				error1 = __ccgo_ts + 28141
+				error1 = __ccgo_ts + 32529
 			} else {
 				bytes = b3Alloc(tls, uint64(byteCount))
 				memcpy(tls, bytes, rp, uint64(byteCount))
@@ -9091,12 +9388,12 @@ func b3RecLoadSlots(tls *_Stack, rdr uintptr, data uintptr, size int32, registry
 				// Validate the compound.
 				// todo validate other types?
 				if int32FromUint8(kind) == int32(b3_geometryCompound) && b3ValidateCompound(tls, bytes, int32FromUint32(byteCount)) == uintptrFromInt32(0) {
-					error1 = __ccgo_ts + 28161
+					error1 = __ccgo_ts + 32549
 				}
 			}
 		}
 		if error1 != uintptrFromInt32(0) {
-			printf(tls, __ccgo_ts+28185, vaList(bp+8, i, error1))
+			printf(tls, __ccgo_ts+32573, vaList(bp+8, i, error1))
 			b3RecFreeSlots(tls, slots, int32FromUint32(count))
 			return boolUint8(false1 != 0)
 		}
@@ -9181,7 +9478,7 @@ func b3RecSeedKeyframeRegistry(tls *_Stack, player uintptr) {
 		id = b3AppendGeometry(tls, reg, (*b3RegistrySlot)(unsafe.Pointer(slot)).Kind, h, (*b3RegistrySlot)(unsafe.Pointer(slot)).Bytes, (*b3RegistrySlot)(unsafe.Pointer(slot)).ByteCount)
 		// Seeding in order without dedup keeps id == slot index.
 		if v2 = !!(id == uint32FromInt32(i)); !v2 {
-			b3InternalAssert(tls, __ccgo_ts+28221, __ccgo_ts+28239, int32FromInt32(2673))
+			b3InternalAssert(tls, __ccgo_ts+32609, __ccgo_ts+32627, int32FromInt32(2746))
 		}
 		_ = v2 || bool(int32FromInt32(0) != 0)
 		_ = id
@@ -9213,7 +9510,7 @@ func b3RecCaptureKeyframe(tls *_Stack, player uintptr) {
 	b3SerializeWorld(tls, world, bp, (*b3RecPlayer)(unsafe.Pointer(player)).KeyframeRec)
 	// Registry must not grow: all geometry was pre-seeded and the registry dedups exactly.
 	if v1 = !!((*b3Recording)(unsafe.Pointer((*b3RecPlayer)(unsafe.Pointer(player)).KeyframeRec)).Registry.Entries.Count == regCountBefore); !v1 {
-		b3InternalAssert(tls, __ccgo_ts+28263, __ccgo_ts+28239, int32FromInt32(2690))
+		b3InternalAssert(tls, __ccgo_ts+32651, __ccgo_ts+32627, int32FromInt32(2763))
 	}
 	_ = v1 || bool(int32FromInt32(0) != 0)
 	bodyBytes = uint64FromInt32((*b3RecPlayer)(unsafe.Pointer(player)).BodyIdCount) * uint64(8)
@@ -9412,7 +9709,7 @@ func b3RecPlayer_SubStepFrame(tls *_Stack, player uintptr) {
 		}
 		if op == int32(b3_recOpCreateBody) {
 			if v2 = !!(int32FromUint8((*b3RecPlayer)(unsafe.Pointer(player)).AtPreStep) == int32FromInt32(false1)); !v2 {
-				b3InternalAssert(tls, __ccgo_ts+28699, __ccgo_ts+28239, int32FromInt32(3161))
+				b3InternalAssert(tls, __ccgo_ts+33087, __ccgo_ts+32627, int32FromInt32(3234))
 			}
 			_ = v2 || bool(int32FromInt32(0) != 0)
 			haveCreateBodyOp = boolUint8(true1 != 0)
@@ -10216,12 +10513,12 @@ func b3RecPlayer_DrawFrameQueries(tls *_Stack, player uintptr, draw uintptr, que
 				}
 			}
 			if name != uintptrFromInt32(0) && int32FromUint8(*(*uint8)(unsafe.Add(nil, name))) != int32('\000') && id != uint64(0) {
-				__builtin_snprintf(tls, bp, uint64(64), __ccgo_ts+28726, vaList(bp+72, name, id))
+				__builtin_snprintf(tls, bp, uint64(64), __ccgo_ts+33114, vaList(bp+72, name, id))
 			} else {
 				if name != uintptrFromInt32(0) && int32FromUint8(*(*uint8)(unsafe.Add(nil, name))) != int32('\000') {
-					__builtin_snprintf(tls, bp, uint64(64), __ccgo_ts+28738, vaList(bp+72, name))
+					__builtin_snprintf(tls, bp, uint64(64), __ccgo_ts+33126, vaList(bp+72, name))
 				} else {
-					__builtin_snprintf(tls, bp, uint64(64), __ccgo_ts+28744, vaList(bp+72, id))
+					__builtin_snprintf(tls, bp, uint64(64), __ccgo_ts+33132, vaList(bp+72, id))
 				}
 			}
 			labelPos = (*b3RecDrawQuery)(unsafe.Pointer(q)).Origin
@@ -10508,7 +10805,7 @@ func b3SnapRCheck(tls *_Stack, r uintptr, need int32) {
 
 func b3SnapR_Bytes(tls *_Stack, r uintptr, dst uintptr, n int32) {
 	b3SnapRCheck(tls, r, n)
-	if !((*b3SnapReader)(unsafe.Pointer(r)).Ok != 0) {
+	if !((*b3SnapReader)(unsafe.Pointer(r)).Ok != 0) || n == 0 {
 		return
 	}
 	memcpy(tls, dst, (*b3SnapReader)(unsafe.Pointer(r)).Data+uintptr((*b3SnapReader)(unsafe.Pointer(r)).Cursor), uint64FromInt32(n))
